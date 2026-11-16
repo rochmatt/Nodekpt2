@@ -1,0 +1,6 @@
+.panel { margin: 20px 0; padding: 20px; }
+.costs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 16px 0; }
+.costs > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+.costs dt { font-size: 13px; color: var(--text-secondary); }
+.costs dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .panel { padding: 12px; } .costs { grid-template-columns: minmax(0, 1fr); } }

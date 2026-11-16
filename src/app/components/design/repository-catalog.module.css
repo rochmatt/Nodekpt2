@@ -1,0 +1,60 @@
+/* Page geometry stays outside the repository CSS reset. */
+.catalog { --repository-card-min: 280px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; min-width: 0; }
+/* The split card reserves 224px for its image at desktop widths. */
+.split { --repository-card-min: 560px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); }
+.item { min-width: 0; margin: 0; display:flex; flex-direction:column; gap:8px; }
+.item:focus-visible { outline: 2px solid var(--design-accent, #0064d2); outline-offset: 4px; border-radius: var(--design-radius, 16px); }
+.source { flex:1; min-width:0; }
+.source > div { height:100%; min-width:0; }
+.mobileOnly { display: none; }
+@media (min-width: 768px) {
+  /* A selected count is the maximum; wrap whole cards when the container narrows. */
+  .fixedColumns { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--repository-card-min), calc((100% - (var(--repository-columns) - 1) * 24px) / var(--repository-columns)))), 1fr)); }
+  /* An explicit Marketplace count is exact; inherited homepage grids retain their minimum card width. */
+  .fixedColumns.exactColumns { grid-template-columns: repeat(var(--repository-columns), minmax(0, 1fr)); }
+  .exactColumns .item { container: marketplace-card / inline-size; }
+}
+@container marketplace-card (max-width: 559px) {
+  .exactColumns[data-repository-card-style="thumb_split"] .source > div { flex-direction: column; }
+  .exactColumns[data-repository-card-style="thumb_split"] .source [data-mobile-thumbnail="header"] { width: 100%; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 767px) {
+  .mobileOnly { display: block; }
+  .catalog { grid-template-columns: minmax(0, 1fr); }
+  .desktopOnly { display: none; }
+  /* Keep the original price and action visible in the narrow phone dock. */
+  .catalog[data-repository-card-style="style2"] .source > div > :last-child > :first-child { flex-wrap: wrap; }
+}
+@media (max-width: 560px) { .folded > :nth-child(n + 9) { display: none; } }
+
+/* Ryusan cards size to their content so a long neighbouring card does not
+   add an empty text area beneath the thumbnail. */
+.catalog[data-repository-card-style="ryusan"] { align-items: start; }
+.catalog[data-repository-card-style="ryusan"] .source { flex: none; }
+.catalog[data-repository-card-style="ryusan"] .source > div { height: auto; }
+
+/* Marketplace rows align their titles and prices, with room for optional promos.
+   The homepage and compact phone cards keep their existing content height. */
+@media (min-width: 768px) {
+  .catalog.uniformCards[data-repository-card-style="ryusan"] { align-items: stretch; }
+  .catalog.uniformCards[data-repository-card-style="ryusan"] .source {
+    display: flex;
+    flex: 1;
+  }
+  .catalog.uniformCards[data-repository-card-style="ryusan"] .source > div {
+    flex: 1;
+    height: auto;
+  }
+  .uniformCards[data-repository-card-style="ryusan"] .source > div > div:first-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .uniformCards [data-ryusan-body] { display: flex; flex: 1; flex-direction: column; }
+  .uniformCards [data-ryusan-body] > h3 { min-height: 2.6em; }
+  .uniformCards [data-ryusan-promo] { margin-top: auto; }
+  .uniformCards [data-ryusan-price] { grid-template-rows: auto auto minmax(18px, auto); }
+}
+.item:has([data-catalog-compare]) { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--ui-radius); gap: 0; overflow: hidden; }
+.item:has([data-catalog-compare]) .source > div { border: 0; box-shadow: none; border-radius: 0; }
+.item > [data-catalog-compare] { padding: 8px 12px 12px; border-top: 1px solid var(--border-color); }

@@ -1,0 +1,673 @@
+/* ============================================================
+   Dashboard Layout — Refined Light Theme
+   ============================================================ */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+/* ===== Sidebar ===== */
+
+.sidebar {
+  width: 248px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  /* Animate both the slide-in (mobile drawer) AND the desktop collapse —
+     width transition needs to be on the same element so the labels fade
+     while the column shrinks. */
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              width    0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Desktop collapse: shrink to icon rail. The .layout.collapsed class on
+   the parent lets us scope every related rule (main margin, label hiding,
+   group label hiding) without having to thread `sidebarCollapsed` into every
+   child component. */
+.sidebarCollapsedDesktop {
+  width: 72px;
+}
+.sidebarCollapsedDesktop .navLabel,
+.sidebarCollapsedDesktop .navGroupLabel {
+  display: none;
+}
+.sidebarCollapsedDesktop .navGroup {
+  margin-bottom: 0.5rem;
+}
+.sidebarCollapsedDesktop .navItem {
+  justify-content: center;
+  padding: 0.7rem 0.5rem;
+}
+/* Icon-rail collapsed mode: the label is hidden, so there's no room for
+   the trailing dot indicator either. */
+.sidebarCollapsedDesktop .navItemActive::after { display: none; }
+.sidebarCollapsedDesktop .logoutBtn {
+  justify-content: center;
+  padding: 0.7rem 0.5rem;
+}
+.sidebarCollapsedDesktop .sidebarHeader {
+  padding: 1rem 0.5rem;
+  justify-content: center;
+}
+/* Hide the wide brand text while collapsed; the favicon-style mark in the
+   logo still reads at 72px. */
+.sidebarCollapsedDesktop .logo { display: none; }
+
+/* Collapse toggle button — panel-toggle icon pinned to the right edge of
+   the sidebar header on desktop. Hidden on mobile (the X close button
+   takes over). Sized larger + with teal accent so it's obvious as the
+   collapse affordance, not just decoration. */
+.collapseToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  background: var(--tint-accent-bg);
+  border: 1px solid var(--tint-accent-line);
+  color: var(--accent-primary, #0d9488);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease,
+              border-color 150ms ease, transform 150ms ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+.collapseToggle:hover {
+  background: var(--accent-primary, #0d9488);
+  color: var(--text-inverse);
+  border-color: var(--accent-primary, #0d9488);
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3);
+}
+.collapseToggle:active {
+  transform: scale(0.95);
+}
+/* In collapsed mode the header center-aligns and only this button is left;
+   give it a touch more breathing room visually. */
+.sidebarCollapsedDesktop .collapseToggle {
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .collapseToggle { display: none; }
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+  min-height: 76px;
+}
+
+.closeSidebar {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 7px;
+}
+.closeSidebar:hover { background: var(--bg-secondary); }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.logoIcon {
+  font-size: 1.8rem;
+  color: var(--accent-primary);
+  line-height: 1;
+}
+.logoText {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+@media (max-width: 768px) {
+  .logoIcon { font-size: 2rem; }
+  .logoText { font-size: 1.5rem; }
+  .logo { gap: 0.8rem; }
+}
+.logoAccent { color: var(--accent-primary); }
+
+/* ===== Navigation ===== */
+
+.nav {
+  flex: 1;
+  padding: 1rem 0.75rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Lovable-style navigation: quiet section labels, small 13px items, teal
+   active tint with a subtle right-side dot indicator. */
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.navGroupLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--text-tertiary);
+  padding: 0.4rem 0.75rem 0.5rem;
+  margin-bottom: 2px;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.navItem:hover {
+  background: rgba(13, 148, 136, 0.08);
+  color: var(--text-primary, #0f172a);
+}
+.navItem:hover .navIcon {
+  color: var(--tint-accent-fg, #0f766e);
+  opacity: 1;
+}
+.navItemActive {
+  background: rgba(13, 148, 136, 0.14);
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+}
+.navItemActive:hover {
+  background: rgba(13, 148, 136, 0.2);
+  color: var(--text-primary, #0f172a);
+}
+/* Tiny teal dot on the right when the item is active — matches Lovable. */
+.navItemActive::after {
+  content: '';
+  margin-left: auto;
+  height: 6px;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--accent-primary, #0d9488);
+  flex-shrink: 0;
+}
+
+/* "Start Selling" CTA card — Lovable style: teal-tint bg, teal solid icon
+   box, title + subtitle stack, right arrow. Sits at the top of the buyer
+   sidebar to nudge upgrade without competing visually with actual nav. */
+.ctaCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  border-radius: 12px;
+  background: rgba(13, 148, 136, 0.08);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.ctaCard:hover {
+  border-color: rgba(13, 148, 136, 0.4);
+  background: rgba(13, 148, 136, 0.12);
+}
+.ctaIcon {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--accent-primary, #0d9488);
+  color: var(--text-inverse);
+}
+.ctaText { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.ctaTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  line-height: 1.15;
+}
+.ctaSub {
+  font-size: 11px;
+  color: var(--text-secondary, #64748b);
+  line-height: 1.35;
+}
+.ctaArrow {
+  color: var(--tint-accent-fg, #0f766e);
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.ctaCard:hover .ctaArrow { transform: translateX(2px); }
+
+/* Legacy "Jadi Seller" gradient row — kept for any dashboards that still
+   render the single-row highlight variant when the sidebar is collapsed. */
+.navItemHighlight,
+.navItemHighlight.navItemActive {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: var(--text-inverse);
+  font-weight: 700;
+  box-shadow: 0 5px 14px -4px rgba(234, 88, 12, 0.5);
+  margin-bottom: 0.4rem;
+}
+.navItemHighlight:hover {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  color: var(--text-inverse);
+}
+.navItemHighlight .navIcon {
+  opacity: 1;
+  color: var(--text-inverse);
+  stroke: #fff;
+}
+/* Suppress the active-dot indicator on the highlight CTA — the gradient
+   background already signals it, another dot would look busy. */
+.navItemHighlight::after { display: none; }
+
+.navIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+.navItemActive .navIcon {
+  color: var(--tint-accent-fg, #0f766e);
+}
+.navItemActive {
+  font-weight: 600;
+}
+.navLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* ===== Sidebar Footer ===== */
+
+.sidebarFooter {
+  padding: 0.75rem 0.75rem 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Bordered card logout button — matches Lovable's sidebar footer. */
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-card, #fff);
+  color: var(--text-primary, #0f172a);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 7px;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.logoutBtn:hover {
+  border-color: rgba(13, 148, 136, 0.4);
+  background: rgba(13, 148, 136, 0.08);
+  color: var(--text-primary, #0f172a);
+}
+.logoutBtn:hover .navIcon {
+  color: var(--tint-accent-fg, #0f766e);
+}
+
+/* ===== Overlay (mobile) ===== */
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  z-index: 99;
+  backdrop-filter: blur(2px);
+}
+
+/* ===== Main Content ===== */
+
+.main {
+  flex: 1;
+  margin-left: 248px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Match the sidebar transition so the main column slides in lock-step
+     when collapse/expand fires. */
+  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Flex items default to min-width:auto → they refuse to shrink below their
+     intrinsic content size. A wide child (table, long word, fixed-width grid)
+     would then push `.main` beyond the viewport. With body's `overflow-x:hidden`
+     this manifests as silently CLIPPED content (yellow banner cut off on the
+     right, etc) — what the operator was seeing in mobile screenshots. The
+     min-width:0 lets `.main` shrink and pass the constraint down to children
+     who handle overflow themselves (tables get tableWrapper, etc). */
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 64px;
+}
+
+.menuToggle {
+  display: none;
+  /* Apple/Google guideline: ≥44px tap target. Was ~36px → easy to mis-tap. */
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 7px;
+  transition: background 0.15s;
+}
+.menuToggle:hover, .menuToggle:active { background: var(--bg-secondary); }
+.menuToggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Cart + chat wrappers — visible on desktop, hidden on mobile so the header
+   keeps only notifications, language, and the avatar. */
+.deskAction {
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .deskAction { display: none; }
+}
+
+/* ===== User Menu ===== */
+
+.userMenu { position: relative; }
+
+/* Solid-white pill (mirrors the landing ProfileMenu). Border + multi-layer
+   shadow give it clear definition against the translucent mobile header. */
+.userMenuTrigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--text-tertiary);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.08),
+    0 10px 24px -10px rgba(15, 23, 42, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.userMenuTrigger:hover {
+  border-color: var(--text-tertiary);
+  box-shadow:
+    0 3px 6px rgba(15, 23, 42, 0.1),
+    0 14px 28px -10px rgba(15, 23, 42, 0.4);
+}
+
+.userAvatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-inverse);
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.userName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userEmail {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userChev {
+  color: var(--text-tertiary);
+  margin-left: 0.25rem;
+  flex-shrink: 0;
+}
+
+.userMenuOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+/* Match the landing ProfileMenu dropdown so header pill + popup feel the
+   same on landing and dashboard. */
+.userMenuPanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 70;
+  min-width: 220px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  padding: 6px;
+  animation: fadeInUp 0.15s ease-out;
+}
+
+.userMenuHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 8px 14px 10px;
+  border-bottom: 1px solid var(--bg-secondary);
+  margin-bottom: 4px;
+}
+.userMenuHeader .userAvatar { width: 34px; height: 34px; font-size: 0.85rem; }
+.userMenuHeader .userName { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.userMenuHeader .userEmail {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.roleBadge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+.badgeAdmin  { background: var(--tw-amber-100); color: var(--tw-amber-800); }
+.badgeSeller { background: var(--tw-sky-100); color: var(--tw-sky-800); }
+.badgeBuyer  { background: var(--tint-accent-bd); color: var(--tint-accent-fg-strong); }
+
+.userMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  text-align: left;
+}
+.userMenuItem:hover { background: var(--bg-tertiary); }
+/* Teal glyph next to the label — mirrors the landing ProfileMenu accents. */
+.userMenuItem svg { color: #0d9488; flex-shrink: 0; }
+.userMenuItemDanger { color: var(--tw-red-600); }
+.userMenuItemDanger svg { color: currentColor; }
+.userMenuItemDanger:hover { background: rgba(220, 38, 38, 0.10); }
+.userMenuDivider {
+  height: 1px;
+  background: var(--bg-secondary);
+  margin: 4px 0;
+}
+
+/* ===== Content ===== */
+
+.content {
+  flex: 1;
+  padding: 2rem 2rem 3rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  /* Same reason as .main above — flex child needs min-width:0 to shrink
+     below content's intrinsic size. Without this, a hard-to-shrink child
+     (long table, fixed-width image, single-line URL) would force the entire
+     .content past viewport and silently clip the banner / header / page
+     content on mobile. */
+  min-width: 0;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+/* Desktop collapse: shift the main column to match the 72px icon rail. */
+.layout.collapsed .main { margin-left: 72px; }
+
+@media (max-width: 1024px) {
+  .content { padding: 1.5rem 1.25rem 2rem; }
+}
+
+/* Tablets and phones: the sidebar becomes an off-canvas drawer (hamburger in
+   the topbar) so the page gets the full width — a fixed 248px column left
+   tablets in portrait (~820px) with ~570px of cramped content and a topbar
+   that ran off the right edge. Desktop (≥1024px) keeps the fixed sidebar. */
+@media (max-width: 1023px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebarOpen { transform: translateX(0); }
+  .closeSidebar { display: block; }
+  .overlay { display: block; }
+  .main { margin-left: 0; }
+  .collapseToggle { display: none; }
+  /* Collapse mode is desktop-only; in the drawer it is the canonical
+     hide/show mechanism, so undo the icon-rail width override. */
+  .sidebarCollapsedDesktop { width: 248px; }
+  .sidebarCollapsedDesktop .navLabel,
+  .sidebarCollapsedDesktop .navGroupLabel,
+  .sidebarCollapsedDesktop .logo { display: revert; }
+  .sidebarCollapsedDesktop .navItem,
+  .sidebarCollapsedDesktop .logoutBtn { justify-content: flex-start; padding: 0.7rem 0.85rem; }
+  .sidebarCollapsedDesktop .sidebarHeader { padding: 1rem 0.85rem; justify-content: space-between; }
+  .layout.collapsed .main { margin-left: 0; }
+  .menuToggle { display: flex; }
+}
+
+@media (max-width: 768px) {
+  .content { padding: 1rem; }
+  .userMeta { display: none; }
+  /* Tighten the header on phones so the extra context-switch pill never
+     crowds notifications/language/avatar off the edge on small screens. */
+  .topbar { padding: 0.75rem 1rem; }
+  .topbarRight { gap: 8px; }
+  /* Keep the chevron visible on mobile — the landing ProfileMenu pill uses
+     the same avatar + chevron shape and we want the two headers to match. */
+}
+
+.mobileShortcuts { display: none; }
+@media (max-width:768px) {
+  [data-buyer-shell] .topbar { flex-wrap: wrap; gap: 8px; }
+  [data-buyer-shell] .topbarRight { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  [data-buyer-shell] .topbarRight button { min-width: 44px; min-height: 44px; }
+  [data-buyer-shell] .mobileShortcuts { display: flex; width: 100%; gap: 8px; }
+  .mobileShortcuts a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 10px; text-decoration: none; }
+  [data-buyer-shell] .closeSidebar { min-width: 44px; min-height: 44px; }
+}
+@media (max-width:768px) {
+  [data-buyer-shell] .topbarRight a { min-width: 44px; min-height: 44px; justify-content: center; }
+  [data-buyer-shell] .mobileShortcuts a:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+}
+/* The same drawer is used on portrait tablets, up to the desktop sidebar. */
+@media (min-width:769px) and (max-width:1023px) {
+  [data-buyer-shell] .topbar { flex-wrap: wrap; gap: 8px; }
+  [data-buyer-shell] .topbarRight { flex-wrap: wrap; min-width: 0; }
+  [data-buyer-shell] .topbarRight button,
+  [data-buyer-shell] .topbarRight a,
+  [data-buyer-shell] .closeSidebar { min-width: 44px; min-height: 44px; }
+}
+
+/* Shared refresh geometry; existing drawer/collapse/role behavior stays in place. */
+.sidebar { background: var(--bg-card); }
+.topbar { box-shadow: none; }
+.navItem { border-radius: var(--ui-control-radius); min-height: 42px; }
+.navItemActive { background: var(--tint-accent-bg); color: var(--tint-accent-fg); box-shadow: none; }
+.navGroupLabel { letter-spacing: .06em; font-size: 10px; color: var(--text-muted-strong); }
+.content { padding-top: 32px; }
+@media (max-width: 768px) { .content { padding-top: 24px; } .navItem { min-height: 44px; } }

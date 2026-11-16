@@ -1,0 +1,20 @@
+/* Repeated local selectors keep the footer above the scoped repository reset. */
+.footer.footer.footer {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:4px 10px;padding:12px 16px 16px;container-type:inline-size;}
+.light.light.light {--ryusan-price:#0064d2;--ryusan-muted:#687176;--ryusan-strike:#dc4b54;--ryusan-button:#0064d2;}
+.dark.dark.dark {--ryusan-price:#5eb0ff;--ryusan-muted:#a2b4cd;--ryusan-strike:#fb8b94;--ryusan-button:#0064d2;}
+.priceBlock.priceBlock.priceBlock {display:contents;}
+.label.label.label {display:block;grid-column:1 / -1;grid-row:1;margin:0;font-size:11px;line-height:1.35;font-weight:500;color:var(--ryusan-muted);}
+.amountLine.amountLine.amountLine {display:flex;grid-column:1;grid-row:2;align-items:baseline;gap:4px;min-width:0;}
+.from.from.from {font-size:clamp(10px,4cqi,12px);line-height:1.5;font-weight:500;color:var(--ryusan-muted);white-space:nowrap;}
+.amount.amount.amount {display:block;font-size:clamp(18px,7.5cqi,24px);line-height:1.25;font-weight:800;letter-spacing:-.025em;color:var(--ryusan-price);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.discountLine.discountLine.discountLine {display:flex;grid-column:1;grid-row:3;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin:0;}
+.original.original.original {display:block;font-size:12px;line-height:1.5;font-weight:500;color:var(--ryusan-strike);font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:line-through;}
+.percent.percent.percent {font-size:11px;line-height:1.5;font-weight:700;color:#e879f9;white-space:nowrap;}
+.buy.buy.buy {grid-column:2;grid-row:2 / 4;max-width:100%;padding:10px 14px;border:0;border-radius:12px;background:var(--ryusan-button);color:#fff;font:inherit;font-size:13px;line-height:1.5;font-weight:700;text-align:center;cursor:pointer;}
+.buy.buy.buy:hover {filter:brightness(.94);}
+.buy.buy.buy:focus-visible {outline:2px solid #38bdf8;outline-offset:3px;}
+.stock.stock.stock {display:contents;}
+.stockLabel.stockLabel.stockLabel {display:block;grid-column:2;grid-row:2;color:var(--ryusan-price);font-size:clamp(10px,4cqi,12px);line-height:1.5;font-weight:600;text-align:right;white-space:nowrap;}
+.green.green.green {--ryusan-price:#008a54;--ryusan-button:#007a4d;}
+.dark.green.green {--ryusan-price:#6ee7b7;}
+.neon.neon.neon {margin:16px;padding:16px;border:1px solid #895ad066;border-radius:16px;background:#100c24;--ryusan-price:#c084fc;--ryusan-muted:#b8accf;--ryusan-strike:#ada2c3;--ryusan-button:#8b5cf6;}

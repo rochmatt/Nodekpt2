@@ -1,0 +1,166 @@
+/* ============================================================================
+   ResponsiveTable — one data set, two layouts.
+
+   Strategy: render BOTH the <table> and the stacked cards into the DOM, then
+   let CSS pick which to show by viewport. No JS / matchMedia → SSR-safe, no
+   hydration flash, no layout shift. The row counts here are small (orders,
+   disputes, tickets — tens of rows at most) so the doubled DOM is negligible.
+
+   Breakpoint: 768px = Tailwind's `md`. Below it = phones/small tablets → cards.
+   ============================================================================ */
+
+/* Mobile-first: cards shown, table hidden. Flipped at >=768px. */
+.tableView { display: none; }
+.cardView {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Never let a child push the list wider than its parent → no page h-scroll. */
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .tableView { display: block; }
+  .cardView { display: none; }
+}
+
+/* ---- Desktop table ---- */
+/* Horizontal scroll only kicks in on the tablet 768–1024px range where a
+   many-column table can still be wider than the (sidebar-collapsed) content
+   area. On true desktop it never triggers. */
+.scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-card);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.table thead { background: var(--bg-secondary, #f8fafc); }
+.table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary, #475569);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+.table td {
+  padding: 0.85rem 1rem;
+  color: var(--text-primary, #0f172a);
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  vertical-align: middle;
+}
+.table tbody tr { transition: background 0.12s; }
+.table tbody tr:hover { background: var(--bg-secondary, #f8fafc); }
+.table tbody tr:last-child td { border-bottom: none; }
+.alignRight { text-align: right; }
+.alignCenter { text-align: center; }
+
+/* ---- Mobile cards ---- */
+.card {
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.04));
+  padding: 14px 14px 12px;
+  /* Box-sizing + min-width:0 so a long unbreakable value (UUID/IP) wraps
+     inside the card rather than stretching it past the viewport. */
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Whole-card link variant (e.g. a support ticket row). */
+a.card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+a.card:hover {
+  border-color: var(--accent-primary, #0d9488);
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(15, 23, 42, 0.08));
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.cardTitle {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary, #0f172a);
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.cardHeadExtra {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Divider only when there's both a head and a body. */
+.cardDivider {
+  height: 1px;
+  background: var(--border-color, #e2e8f0);
+  margin: 10px 0;
+}
+
+/* Two-column grid: labels in a fixed auto column, values LEFT-aligned in a
+   shared column so every value starts at the same x. The previous
+   right-aligned (space-between) layout made each value start at a different
+   position → ragged "zigzag" the operator flagged as berantakan. */
+.cardRows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px 14px;
+  align-items: baseline;
+  min-width: 0;
+  font-size: 0.8rem;
+}
+/* `display: contents` dissolves the wrapper so its label+value spans become
+   direct grid items and align to the shared columns. */
+.cardRow { display: contents; }
+.cardLabel {
+  color: var(--text-tertiary, #94a3b8);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.cardValue {
+  text-align: left;
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Full-width section at the bottom of the card (actions, ssh string, etc). */
+.cardFull {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cardFull > * { flex: 1 1 auto; }
+
+/* Empty state passthrough — caller supplies the node, we just center it. */
+.empty { width: 100%; }
+
+/* Shared refreshed tables, retaining the established phone card layout. */
+.scroll, .card { border-radius: var(--ui-radius); }
+.table th { text-transform: none; letter-spacing: 0; }
+.table td { padding-block: 16px; }

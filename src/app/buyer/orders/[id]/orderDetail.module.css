@@ -1,0 +1,160 @@
+/*
+ * Buyer order detail (/buyer/orders/[id]). Buyer pages are dark-ready: every colour comes from the
+ * global tokens (they flip under :root[data-theme="dark"]). Layout: header → status card →
+ * main column (service, access, history) beside an aside (payment, order facts). The page is a size
+ * container because the dashboard sidebar narrows it, not the viewport.
+ */
+.page { container-type: inline-size; display: grid; gap: 16px; min-width: 0; }
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+.back { display: inline-flex; align-items: center; gap: 6px; width: fit-content; font-size: 13px; font-weight: 600; color: var(--text-tertiary); text-decoration: none; }
+.back:hover { color: var(--text-primary); }
+.back:focus-visible, .iconBtn:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; border-radius: 6px; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
+.headMain { flex: 1 1 340px; min-width: 0; }
+.eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+.titleRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.title { margin: 0; font-family: var(--font-mono); font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.85rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; color: var(--text-primary); }
+.sub { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-secondary); overflow-wrap: anywhere; }
+.subMuted { color: var(--text-tertiary); }
+.headActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.headActions :global(.btn) { display: inline-flex; align-items: center; gap: 6px; }
+
+.iconBtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 30px; padding: 0 9px;
+  border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-card); color: var(--text-tertiary);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.iconBtn:hover { border-color: var(--border-color-hover); color: var(--text-primary); }
+
+/* ── Tones (status card + pill) ─────────────────────────────────────── */
+.toneAmber { --t-bg: var(--tw-amber-50); --t-bd: var(--tw-amber-200); --t-fg: var(--tw-amber-800); }
+.toneBlue { --t-bg: var(--tw-blue-50); --t-bd: var(--tw-blue-200); --t-fg: var(--tw-blue-800); }
+.toneGreen { --t-bg: var(--tw-green-50); --t-bd: var(--tw-green-200); --t-fg: var(--tw-green-800); }
+.toneRed { --t-bg: var(--tw-red-50); --t-bd: var(--tw-red-200); --t-fg: var(--tw-red-800); }
+.toneOrange { --t-bg: var(--tw-orange-50); --t-bd: var(--tw-orange-200); --t-fg: var(--tw-orange-800); }
+.toneEmerald { --t-bg: var(--tw-emerald-50); --t-bd: var(--tw-emerald-200); --t-fg: var(--tw-emerald-800); }
+.toneSlate { --t-bg: var(--bg-secondary); --t-bd: var(--border-color); --t-fg: var(--text-secondary); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--t-bd); background: var(--t-bg); color: var(--t-fg);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+}
+.pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ── Status card ────────────────────────────────────────────────────── */
+.status { min-width: 0; overflow: hidden; border: 1px solid var(--t-bd); border-radius: 16px; background: var(--bg-card); box-shadow: var(--shadow-xs); }
+.statusHead { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; background: var(--t-bg); }
+.statusIcon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 42px; height: 42px;
+  border: 1px solid var(--t-bd); border-radius: 11px; background: var(--bg-card); color: var(--t-fg);
+}
+.statusText { flex: 1; min-width: 0; }
+.statusTitleRow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.statusTitle { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: var(--t-fg); }
+.statusDesc { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+.statusNote { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); }
+.statusNote strong { color: var(--text-primary); }
+.countdown {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--t-bd); background: var(--bg-card); color: var(--t-fg); font-size: 12.5px; font-weight: 700; white-space: nowrap;
+}
+.statusBody { display: grid; gap: 14px; padding: 16px 20px 18px; border-top: 1px solid var(--t-bd); }
+.statusActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.statusActions :global(.btn) { display: inline-flex; align-items: center; gap: 6px; }
+.hint { font-size: 12.5px; line-height: 1.45; color: var(--text-tertiary); }
+.pendingNote { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--tw-amber-700); }
+
+/* Access summary (live VPS) */
+.access { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+.accessItem { min-width: 0; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-card); }
+.accessLabel { font-size: 12px; color: var(--text-tertiary); }
+.accessValue { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.accessValue > span { min-width: 0; }
+.accessNote { margin-top: 2px; font-size: 12px; color: var(--tw-amber-700); }
+
+/* ── Layout ─────────────────────────────────────────────────────────── */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.main, .aside { display: grid; gap: 16px; min-width: 0; align-content: start; }
+@container (min-width: 880px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(300px, 356px); }
+}
+@container (max-width: 879px) {
+  /* awaiting payment: the pay card comes first on narrow screens */
+  .asideFirst { order: -1; }
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────── */
+.card { min-width: 0; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-card); box-shadow: var(--shadow-xs); }
+.cardHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 16px 20px 0; }
+.cardTitle { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); }
+.cardTitle svg { flex-shrink: 0; color: var(--text-tertiary); }
+.cardBody { display: grid; gap: 14px; padding: 14px 20px 18px; }
+
+/* Spec tiles */
+.specs {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 1px; overflow: hidden;
+  border: 1px solid var(--border-color); border-radius: 12px; background: var(--border-color);
+}
+.spec { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px 16px; background: var(--bg-card); }
+.specIcon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 9px; background: var(--bg-secondary); color: var(--text-tertiary); }
+.specText { min-width: 0; }
+.specValue { overflow: hidden; font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--text-primary); text-overflow: ellipsis; white-space: nowrap; }
+.specLabel { margin-top: 2px; font-size: 12px; color: var(--text-tertiary); }
+
+/* Label / value rows. The first row's top border is pulled up and clipped, so two-column
+   lists need no per-column first-child logic. */
+.rows { display: grid; margin: 0; overflow: hidden; }
+.rowsTwo { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); column-gap: 28px; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: -1px; padding: 10px 0; border-top: 1px solid var(--border-color); font-size: 14px; }
+.row dt { flex-shrink: 0; color: var(--text-tertiary); }
+.row dd { min-width: 0; margin: 0; font-weight: 600; text-align: right; color: var(--text-primary); overflow-wrap: anywhere; }
+.valueLine { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; }
+.mono { font-family: var(--font-mono); font-weight: 600; }
+.muted { font-weight: 500; color: var(--text-tertiary); }
+.tag { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: var(--bg-secondary); color: var(--text-tertiary); font-family: var(--font-primary); font-size: 11.5px; font-weight: 600; }
+.link { color: var(--tint-accent-fg); font-weight: 600; text-decoration: none; }
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Payment summary */
+.sum { display: grid; gap: 2px; }
+.sumRow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; color: var(--text-secondary); }
+.sumRow > span:first-child { min-width: 0; }
+.amt { flex-shrink: 0; font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); }
+.sumTotal { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border-color); font-weight: 700; color: var(--text-primary); }
+.sumTotal .amt { font-size: 15px; font-weight: 700; }
+.sumTotal:first-child { margin-top: 0; padding-top: 5px; border-top: 0; }
+.sumSub { font-size: 12px; color: var(--text-tertiary); }
+.invoiceBox { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-secondary); }
+.invoiceHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.invoiceNo { display: grid; gap: 2px; min-width: 0; font-size: 13px; color: var(--text-secondary); }
+.invoiceNo code { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.invoiceHead :global(.btn) { display: inline-flex; align-items: center; gap: 6px; }
+.faktur { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 10px; border: 1px solid var(--status-paid-bd); border-radius: 8px; background: var(--status-paid-bg); color: var(--status-paid-fg); font-size: 12px; }
+.faktur code { font-family: var(--font-mono); font-size: 11.5px; }
+
+/* Transactions */
+.txList { display: grid; margin: 0; padding: 0; list-style: none; overflow: hidden; }
+.tx { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; margin-top: -1px; padding: 10px 0; border-top: 1px solid var(--border-color); }
+.txType { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.txMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; color: var(--text-tertiary); }
+.txAmount { grid-row: span 2; font-family: var(--font-mono); font-size: 14px; font-weight: 600; text-align: right; color: var(--text-primary); }
+.txRefund { color: var(--status-paid-fg); }
+
+/* Third-party components carry their own top margin — the grid gap spaces them here. */
+.flush:empty { display: none; }
+.flush > * { margin-top: 0 !important; }
+
+@container (max-width: 520px) {
+  .statusHead { padding: 16px; gap: 12px; }
+  .statusIcon { width: 38px; height: 38px; }
+  .statusBody { padding: 14px 16px 16px; }
+  .cardHead { padding: 14px 16px 0; }
+  .cardBody { padding: 12px 16px 16px; }
+  .spec { padding: 12px; gap: 10px; }
+  .headActions { width: 100%; }
+  .headActions > * { flex: 1 1 auto; justify-content: center; }
+}
+.cardPad { padding: 18px 20px; }
+@container (max-width: 520px) { .cardPad { padding: 16px; } }

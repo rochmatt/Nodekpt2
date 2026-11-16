@@ -1,0 +1,1931 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+.nodekpt-repository-mobile.nodekpt-repository-mobile,
+.nodekpt-repository-mobile.nodekpt-repository-mobile {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-orange-50: oklch(98% 0.016 73.684);
+    --color-orange-200: oklch(90.1% 0.076 70.697);
+    --color-orange-600: oklch(64.6% 0.222 41.116);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-yellow-400: oklch(85.2% 0.199 91.936);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-600: oklch(59.6% 0.145 163.225);
+    --color-cyan-300: oklch(86.5% 0.127 207.078);
+    --color-cyan-400: oklch(78.9% 0.154 211.53);
+    --color-sky-50: oklch(97.7% 0.013 236.62);
+    --color-sky-100: oklch(95.1% 0.026 236.824);
+    --color-blue-100: oklch(93.2% 0.032 255.585);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-200: oklch(92.8% 0.006 264.531);
+    --color-zinc-100: oklch(96.7% 0.001 286.375);
+    --color-zinc-200: oklch(92% 0.004 286.32);
+    --color-zinc-300: oklch(87.1% 0.006 286.286);
+    --color-zinc-400: oklch(70.5% 0.015 286.067);
+    --color-zinc-600: oklch(44.2% 0.017 285.786);
+    --color-zinc-700: oklch(37% 0.013 285.805);
+    --color-zinc-800: oklch(27.4% 0.006 286.033);
+    --color-zinc-900: oklch(21% 0.006 285.885);
+    --color-zinc-950: oklch(14.1% 0.005 285.823);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-2xl: 42rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+    --tracking-tight: -0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --blur-sm: 8px;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+    --color-ryusan-dark: #0a1628;
+    --color-ryusan-blue: #0064d2;
+    --color-ryusan-blue-light: #1a8cff;
+    --color-ryusan-blue-dark: #0052ab;
+    --color-ryusan-blue-pale: #e6f2ff;
+    --color-ryusan-light: #f5f9fc;
+    --color-ryusan-gray: #687176;
+    --color-ryusan-orange: #ff6b00;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile *,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::after,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::before,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::backdrop,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile,
+.nodekpt-repository-mobile.nodekpt-repository-mobile {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile h1,
+.nodekpt-repository-mobile.nodekpt-repository-mobile h2,
+.nodekpt-repository-mobile.nodekpt-repository-mobile h3,
+.nodekpt-repository-mobile.nodekpt-repository-mobile h4,
+.nodekpt-repository-mobile.nodekpt-repository-mobile h5,
+.nodekpt-repository-mobile.nodekpt-repository-mobile h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile b,
+.nodekpt-repository-mobile.nodekpt-repository-mobile strong {
+    font-weight: bolder;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile code,
+.nodekpt-repository-mobile.nodekpt-repository-mobile kbd,
+.nodekpt-repository-mobile.nodekpt-repository-mobile samp,
+.nodekpt-repository-mobile.nodekpt-repository-mobile pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile small {
+    font-size: 80%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile sub,
+.nodekpt-repository-mobile.nodekpt-repository-mobile sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile sub {
+    bottom: -0.25em;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile sup {
+    top: -0.5em;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile progress {
+    vertical-align: baseline;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile summary {
+    display: list-item;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ol,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ul,
+.nodekpt-repository-mobile.nodekpt-repository-mobile menu {
+    list-style: none;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile img,
+.nodekpt-repository-mobile.nodekpt-repository-mobile svg,
+.nodekpt-repository-mobile.nodekpt-repository-mobile video,
+.nodekpt-repository-mobile.nodekpt-repository-mobile canvas,
+.nodekpt-repository-mobile.nodekpt-repository-mobile audio,
+.nodekpt-repository-mobile.nodekpt-repository-mobile iframe,
+.nodekpt-repository-mobile.nodekpt-repository-mobile embed,
+.nodekpt-repository-mobile.nodekpt-repository-mobile object {
+    display: block;
+    vertical-align: middle;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile img,
+.nodekpt-repository-mobile.nodekpt-repository-mobile video {
+    max-width: 100%;
+    height: auto;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile button,
+.nodekpt-repository-mobile.nodekpt-repository-mobile input,
+.nodekpt-repository-mobile.nodekpt-repository-mobile select,
+.nodekpt-repository-mobile.nodekpt-repository-mobile optgroup,
+.nodekpt-repository-mobile.nodekpt-repository-mobile textarea,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::placeholder {
+    opacity: 1;
+  }
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    .nodekpt-repository-mobile.nodekpt-repository-mobile ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile textarea {
+    resize: vertical;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-year-field,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-month-field,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-day-field,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-hour-field,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-minute-field,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-second-field,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-millisecond-field,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :-moz-ui-invalid {
+    box-shadow: none;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile button,
+.nodekpt-repository-mobile.nodekpt-repository-mobile input:where([type="button"], [type="reset"], [type="submit"]),
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::file-selector-button {
+    appearance: button;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-inner-spin-button,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::-webkit-outer-spin-button {
+    height: auto;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .absolute {
+    position: absolute;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .relative {
+    position: relative;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .sticky {
+    position: sticky;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .inset-0 {
+    inset: 0px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .top-0 {
+    top: 0px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .top-1 {
+    top: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .top-1\.5 {
+    top: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .top-2 {
+    top: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .top-2\.5 {
+    top: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .top-4 {
+    top: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .right-0 {
+    right: 0px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .right-1 {
+    right: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .right-1\.5 {
+    right: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .right-2\.5 {
+    right: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bottom-0 {
+    bottom: 0px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bottom-1 {
+    bottom: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bottom-2 {
+    bottom: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .left-0 {
+    left: 0px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .left-1 {
+    left: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .left-1\.5 {
+    left: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .left-2 {
+    left: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .left-2\.5 {
+    left: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .z-20 {
+    z-index: 20;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .z-30 {
+    z-index: 30;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .my-1 {
+    margin-block: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .my-1\.5 {
+    margin-block: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .my-2 {
+    margin-block: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .my-2\.5 {
+    margin-block: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .my-3 {
+    margin-block: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mt-1 {
+    margin-top: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mb-2\.5 {
+    margin-bottom: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .block {
+    display: block;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .flex {
+    display: flex;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .grid {
+    display: grid;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .inline-flex {
+    display: inline-flex;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .aspect-\[4\/3\] {
+    aspect-ratio: 4/3;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .aspect-\[16\/9\] {
+    aspect-ratio: 16/9;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .aspect-\[16\/10\] {
+    aspect-ratio: 16/10;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-1 {
+    height: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-18 {
+    height: calc(var(--spacing) * 18);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-20 {
+    height: calc(var(--spacing) * 20);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-\[710px\] {
+    height: 710px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .h-full {
+    height: 100%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .max-h-56 {
+    max-height: calc(var(--spacing) * 56);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[2rem\] {
+    min-height: 2rem;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[30px\] {
+    min-height: 30px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[32px\] {
+    min-height: 32px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[38px\] {
+    min-height: 38px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[40px\] {
+    min-height: 40px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[48px\] {
+    min-height: 48px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[84px\] {
+    min-height: 84px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[210px\] {
+    min-height: 210px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-h-\[215px\] {
+    min-height: 215px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-2 {
+    width: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-3 {
+    width: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-18 {
+    width: calc(var(--spacing) * 18);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-28 {
+    width: calc(var(--spacing) * 28);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-32 {
+    width: calc(var(--spacing) * 32);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-\[260px\] {
+    width: 260px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .w-full {
+    width: 100%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .max-w-2xl {
+    max-width: var(--container-2xl);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .max-w-\[396px\] {
+    max-width: 396px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .max-w-full {
+    max-width: 100%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-w-0 {
+    min-width: 0px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .min-w-\[30px\] {
+    min-width: 30px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .flex-1 {
+    flex: 1;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shrink-0 {
+    flex-shrink: 0;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .-translate-x-1\/2 {
+    --repo-mobile-tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--repo-mobile-tw-translate-x) var(--repo-mobile-tw-translate-y);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .cursor-pointer {
+    cursor: pointer;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .touch-manipulation {
+    touch-action: manipulation;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .snap-x {
+    scroll-snap-type: x var(--repo-mobile-tw-scroll-snap-strictness);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .snap-mandatory {
+    --repo-mobile-tw-scroll-snap-strictness: mandatory;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .snap-start {
+    scroll-snap-align: start;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .scrollbar-none {
+    scrollbar-width: none;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .flex-col {
+    flex-direction: column;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .flex-wrap {
+    flex-wrap: wrap;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .items-baseline {
+    align-items: baseline;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .items-center {
+    align-items: center;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .items-end {
+    align-items: flex-end;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .items-start {
+    align-items: flex-start;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .justify-between {
+    justify-content: space-between;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .justify-center {
+    justify-content: center;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-1 {
+    gap: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-3\.5 {
+    gap: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-6 {
+    gap: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .gap-8 {
+    gap: calc(var(--spacing) * 8);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(.space-y-1 > :not(:last-child)) {
+    --repo-mobile-tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--repo-mobile-tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--repo-mobile-tw-space-y-reverse)));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(.space-y-1\.5 > :not(:last-child)) {
+    --repo-mobile-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--repo-mobile-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--repo-mobile-tw-space-y-reverse)));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(.space-y-2\.5 > :not(:last-child)) {
+    --repo-mobile-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--repo-mobile-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--repo-mobile-tw-space-y-reverse)));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(.space-y-3 > :not(:last-child)) {
+    --repo-mobile-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--repo-mobile-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--repo-mobile-tw-space-y-reverse)));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(.space-y-3\.5 > :not(:last-child)) {
+    --repo-mobile-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3.5) * var(--repo-mobile-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3.5) * calc(1 - var(--repo-mobile-tw-space-y-reverse)));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(.space-y-4 > :not(:last-child)) {
+    --repo-mobile-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--repo-mobile-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--repo-mobile-tw-space-y-reverse)));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(.space-y-6 > :not(:last-child)) {
+    --repo-mobile-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 6) * var(--repo-mobile-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--repo-mobile-tw-space-y-reverse)));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile :where(.space-y-8 > :not(:last-child)) {
+    --repo-mobile-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 8) * var(--repo-mobile-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--repo-mobile-tw-space-y-reverse)));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .overflow-hidden {
+    overflow: hidden;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .overflow-x-auto {
+    overflow-x: auto;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .overflow-y-auto {
+    overflow-y: auto;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .rounded {
+    border-radius: 0.25rem;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .rounded-\[38px\] {
+    border-radius: 38px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .rounded-\[50px\] {
+    border-radius: 50px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border {
+    border-style: var(--repo-mobile-tw-border-style);
+    border-width: 1px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-4 {
+    border-style: var(--repo-mobile-tw-border-style);
+    border-width: 4px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-t {
+    border-top-style: var(--repo-mobile-tw-border-style);
+    border-top-width: 1px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-b {
+    border-bottom-style: var(--repo-mobile-tw-border-style);
+    border-bottom-width: 1px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-l {
+    border-left-style: var(--repo-mobile-tw-border-style);
+    border-left-width: 1px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-blue-100 {
+    border-color: var(--color-blue-100);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-gray-100 {
+    border-color: var(--color-gray-100);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-gray-200 {
+    border-color: var(--color-gray-200);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-orange-200 {
+    border-color: var(--color-orange-200);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-orange-200\/70 {
+    border-color: color-mix(in srgb, oklch(90.1% 0.076 70.697) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-orange-200) 70%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-ryusan-blue {
+    border-color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-ryusan-orange {
+    border-color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-sky-100 {
+    border-color: var(--color-sky-100);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-slate-100 {
+    border-color: var(--color-slate-100);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-slate-200\/70 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 70%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-slate-200\/80 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-slate-200\/90 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 90%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-slate-300 {
+    border-color: var(--color-slate-300);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-slate-800 {
+    border-color: var(--color-slate-800);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-white\/10 {
+    border-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-white\/15 {
+    border-color: color-mix(in srgb, #fff 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-zinc-800 {
+    border-color: var(--color-zinc-800);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-zinc-800\/40 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 40%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-zinc-800\/70 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 70%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-zinc-800\/80 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 80%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .border-zinc-800\/90 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 90%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-\[\#0a1628\] {
+    background-color: #0a1628;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-\[\#0a1628\]\/95 {
+    background-color: color-mix(in oklab, #0a1628 95%, transparent);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-\[\#0f2341\] {
+    background-color: #0f2341;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-\[\#0f2341\]\/80 {
+    background-color: color-mix(in oklab, #0f2341 80%, transparent);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-\[\#0f2341\]\/95 {
+    background-color: color-mix(in oklab, #0f2341 95%, transparent);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-\[\#0064d2\] {
+    background-color: #0064d2;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-\[\#f5f9fc\] {
+    background-color: #f5f9fc;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-\[\#ff6b35\] {
+    background-color: #ff6b35;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-black {
+    background-color: var(--color-black);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-black\/60 {
+    background-color: color-mix(in srgb, #000 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-black\/65 {
+    background-color: color-mix(in srgb, #000 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 65%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-black\/70 {
+    background-color: color-mix(in srgb, #000 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 70%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-black\/75 {
+    background-color: color-mix(in srgb, #000 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 75%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-emerald-400 {
+    background-color: var(--color-emerald-400);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-orange-50\/50 {
+    background-color: color-mix(in srgb, oklch(98% 0.016 73.684) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-orange-50) 50%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-ryusan-blue {
+    background-color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-ryusan-blue-pale {
+    background-color: var(--color-ryusan-blue-pale);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-ryusan-dark {
+    background-color: var(--color-ryusan-dark);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-ryusan-dark\/80 {
+    background-color: color-mix(in srgb, #0a1628 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-ryusan-dark) 80%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-ryusan-light {
+    background-color: var(--color-ryusan-light);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-ryusan-orange {
+    background-color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-sky-50\/80 {
+    background-color: color-mix(in srgb, oklch(97.7% 0.013 236.62) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-50) 80%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-slate-300 {
+    background-color: var(--color-slate-300);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-slate-600 {
+    background-color: var(--color-slate-600);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-white {
+    background-color: var(--color-white);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-white\/80 {
+    background-color: color-mix(in srgb, #fff 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-white\/95 {
+    background-color: color-mix(in srgb, #fff 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-zinc-100 {
+    background-color: var(--color-zinc-100);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-zinc-900 {
+    background-color: var(--color-zinc-900);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-zinc-950 {
+    background-color: var(--color-zinc-950);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-gradient-to-br {
+    --repo-mobile-tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--repo-mobile-tw-gradient-stops));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .bg-gradient-to-t {
+    --repo-mobile-tw-gradient-position: to top in oklab;
+    background-image: linear-gradient(var(--repo-mobile-tw-gradient-stops));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .from-\[\#0a1628\]\/90 {
+    --repo-mobile-tw-gradient-from: color-mix(in oklab, #0a1628 90%, transparent);
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops, var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .from-black\/35 {
+    --repo-mobile-tw-gradient-from: color-mix(in srgb, #000 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-mobile-tw-gradient-from: color-mix(in oklab, var(--color-black) 35%, transparent);
+    }
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops, var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .from-black\/75 {
+    --repo-mobile-tw-gradient-from: color-mix(in srgb, #000 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-mobile-tw-gradient-from: color-mix(in oklab, var(--color-black) 75%, transparent);
+    }
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops, var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .from-ryusan-blue {
+    --repo-mobile-tw-gradient-from: var(--color-ryusan-blue);
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops, var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .via-transparent {
+    --repo-mobile-tw-gradient-via: transparent;
+    --repo-mobile-tw-gradient-via-stops: var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-via) var(--repo-mobile-tw-gradient-via-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position);
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .to-black\/15 {
+    --repo-mobile-tw-gradient-to: color-mix(in srgb, #000 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-mobile-tw-gradient-to: color-mix(in oklab, var(--color-black) 15%, transparent);
+    }
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops, var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .to-black\/30 {
+    --repo-mobile-tw-gradient-to: color-mix(in srgb, #000 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-mobile-tw-gradient-to: color-mix(in oklab, var(--color-black) 30%, transparent);
+    }
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops, var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .to-ryusan-blue-dark {
+    --repo-mobile-tw-gradient-to: var(--color-ryusan-blue-dark);
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops, var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .to-transparent {
+    --repo-mobile-tw-gradient-to: transparent;
+    --repo-mobile-tw-gradient-stops: var(--repo-mobile-tw-gradient-via-stops, var(--repo-mobile-tw-gradient-position), var(--repo-mobile-tw-gradient-from) var(--repo-mobile-tw-gradient-from-position), var(--repo-mobile-tw-gradient-to) var(--repo-mobile-tw-gradient-to-position));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .fill-amber-400 {
+    fill: var(--color-amber-400);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .fill-amber-400\/20 {
+    fill: color-mix(in srgb, oklch(82.8% 0.189 84.429) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      fill: color-mix(in oklab, var(--color-amber-400) 20%, transparent);
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .fill-yellow-400 {
+    fill: var(--color-yellow-400);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .object-cover {
+    object-fit: cover;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .object-center {
+    object-position: center;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-1 {
+    padding: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .px-1 {
+    padding-inline: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .py-1 {
+    padding-block: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pt-1 {
+    padding-top: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pt-1\.5 {
+    padding-top: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pt-2\.5 {
+    padding-top: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pr-1 {
+    padding-right: var(--spacing);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pb-1\.5 {
+    padding-bottom: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pb-2\.5 {
+    padding-bottom: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pb-20 {
+    padding-bottom: calc(var(--spacing) * 20);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .pl-2\.5 {
+    padding-left: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-center {
+    text-align: center;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-left {
+    text-align: left;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-right {
+    text-align: right;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .font-mono {
+    font-family: var(--font-mono);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--repo-mobile-tw-leading, var(--text-2xl--line-height));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-base {
+    font-size: var(--text-base);
+    line-height: var(--repo-mobile-tw-leading, var(--text-base--line-height));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--repo-mobile-tw-leading, var(--text-lg--line-height));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--repo-mobile-tw-leading, var(--text-sm--line-height));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--repo-mobile-tw-leading, var(--text-xs--line-height));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-\[8px\] {
+    font-size: 8px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-\[9px\] {
+    font-size: 9px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-\[10px\] {
+    font-size: 10px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-\[11px\] {
+    font-size: 11px;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .leading-none {
+    --repo-mobile-tw-leading: 1;
+    line-height: 1;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .leading-relaxed {
+    --repo-mobile-tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .leading-snug {
+    --repo-mobile-tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .leading-tight {
+    --repo-mobile-tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .font-black {
+    --repo-mobile-tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .font-bold {
+    --repo-mobile-tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .font-extrabold {
+    --repo-mobile-tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .font-medium {
+    --repo-mobile-tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .font-normal {
+    --repo-mobile-tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .font-semibold {
+    --repo-mobile-tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .tracking-tight {
+    --repo-mobile-tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .tracking-wider {
+    --repo-mobile-tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .whitespace-nowrap {
+    white-space: nowrap;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-\[\#0a1628\] {
+    color: #0a1628;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-\[\#0064d2\] {
+    color: #0064d2;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-amber-400 {
+    color: var(--color-amber-400);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-amber-500 {
+    color: var(--color-amber-500);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-cyan-300 {
+    color: var(--color-cyan-300);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-emerald-400 {
+    color: var(--color-emerald-400);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-emerald-500 {
+    color: var(--color-emerald-500);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-emerald-600 {
+    color: var(--color-emerald-600);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-ryusan-blue {
+    color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-ryusan-blue-light {
+    color: var(--color-ryusan-blue-light);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-ryusan-dark {
+    color: var(--color-ryusan-dark);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-ryusan-gray {
+    color: var(--color-ryusan-gray);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-ryusan-orange {
+    color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-slate-200 {
+    color: var(--color-slate-200);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-white {
+    color: var(--color-white);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-yellow-400 {
+    color: var(--color-yellow-400);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-zinc-200 {
+    color: var(--color-zinc-200);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-zinc-300 {
+    color: var(--color-zinc-300);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-zinc-400 {
+    color: var(--color-zinc-400);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .text-zinc-950 {
+    color: var(--color-zinc-950);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .uppercase {
+    text-transform: uppercase;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .tabular-nums {
+    --repo-mobile-tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--repo-mobile-tw-ordinal,) var(--repo-mobile-tw-slashed-zero,) var(--repo-mobile-tw-numeric-figure,) var(--repo-mobile-tw-numeric-spacing,) var(--repo-mobile-tw-numeric-fraction,);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .line-through {
+    text-decoration-line: line-through;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .opacity-40 {
+    opacity: 40%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .opacity-60 {
+    opacity: 60%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .opacity-75 {
+    opacity: 75%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .opacity-80 {
+    opacity: 80%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .opacity-85 {
+    opacity: 85%;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shadow {
+    --repo-mobile-tw-shadow: 0 1px 3px 0 var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-mobile-tw-inset-shadow), var(--repo-mobile-tw-inset-ring-shadow), var(--repo-mobile-tw-ring-offset-shadow), var(--repo-mobile-tw-ring-shadow), var(--repo-mobile-tw-shadow);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shadow-2xl {
+    --repo-mobile-tw-shadow: 0 25px 50px -12px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--repo-mobile-tw-inset-shadow), var(--repo-mobile-tw-inset-ring-shadow), var(--repo-mobile-tw-ring-offset-shadow), var(--repo-mobile-tw-ring-shadow), var(--repo-mobile-tw-shadow);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shadow-\[0_25px_70px_rgba\(0\,0\,0\,0\.75\)\] {
+    --repo-mobile-tw-shadow: 0 25px 70px var(--repo-mobile-tw-shadow-color, rgba(0,0,0,0.75));
+    box-shadow: var(--repo-mobile-tw-inset-shadow), var(--repo-mobile-tw-inset-ring-shadow), var(--repo-mobile-tw-ring-offset-shadow), var(--repo-mobile-tw-ring-shadow), var(--repo-mobile-tw-shadow);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shadow-\[0_25px_70px_rgba\(0\,100\,210\,0\.18\)\] {
+    --repo-mobile-tw-shadow: 0 25px 70px var(--repo-mobile-tw-shadow-color, rgba(0,100,210,0.18));
+    box-shadow: var(--repo-mobile-tw-inset-shadow), var(--repo-mobile-tw-inset-ring-shadow), var(--repo-mobile-tw-ring-offset-shadow), var(--repo-mobile-tw-ring-shadow), var(--repo-mobile-tw-shadow);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shadow-lg {
+    --repo-mobile-tw-shadow: 0 10px 15px -3px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-mobile-tw-inset-shadow), var(--repo-mobile-tw-inset-ring-shadow), var(--repo-mobile-tw-ring-offset-shadow), var(--repo-mobile-tw-ring-shadow), var(--repo-mobile-tw-shadow);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shadow-md {
+    --repo-mobile-tw-shadow: 0 4px 6px -1px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-mobile-tw-inset-shadow), var(--repo-mobile-tw-inset-ring-shadow), var(--repo-mobile-tw-ring-offset-shadow), var(--repo-mobile-tw-ring-shadow), var(--repo-mobile-tw-shadow);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shadow-sm {
+    --repo-mobile-tw-shadow: 0 1px 3px 0 var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-mobile-tw-inset-shadow), var(--repo-mobile-tw-inset-ring-shadow), var(--repo-mobile-tw-ring-offset-shadow), var(--repo-mobile-tw-ring-shadow), var(--repo-mobile-tw-shadow);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .shadow-xl {
+    --repo-mobile-tw-shadow: 0 20px 25px -5px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--repo-mobile-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-mobile-tw-inset-shadow), var(--repo-mobile-tw-inset-ring-shadow), var(--repo-mobile-tw-ring-offset-shadow), var(--repo-mobile-tw-ring-shadow), var(--repo-mobile-tw-shadow);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .backdrop-blur-md {
+    --repo-mobile-tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--repo-mobile-tw-backdrop-blur,) var(--repo-mobile-tw-backdrop-brightness,) var(--repo-mobile-tw-backdrop-contrast,) var(--repo-mobile-tw-backdrop-grayscale,) var(--repo-mobile-tw-backdrop-hue-rotate,) var(--repo-mobile-tw-backdrop-invert,) var(--repo-mobile-tw-backdrop-opacity,) var(--repo-mobile-tw-backdrop-saturate,) var(--repo-mobile-tw-backdrop-sepia,);
+    backdrop-filter: var(--repo-mobile-tw-backdrop-blur,) var(--repo-mobile-tw-backdrop-brightness,) var(--repo-mobile-tw-backdrop-contrast,) var(--repo-mobile-tw-backdrop-grayscale,) var(--repo-mobile-tw-backdrop-hue-rotate,) var(--repo-mobile-tw-backdrop-invert,) var(--repo-mobile-tw-backdrop-opacity,) var(--repo-mobile-tw-backdrop-saturate,) var(--repo-mobile-tw-backdrop-sepia,);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .backdrop-blur-sm {
+    --repo-mobile-tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--repo-mobile-tw-backdrop-blur,) var(--repo-mobile-tw-backdrop-brightness,) var(--repo-mobile-tw-backdrop-contrast,) var(--repo-mobile-tw-backdrop-grayscale,) var(--repo-mobile-tw-backdrop-hue-rotate,) var(--repo-mobile-tw-backdrop-invert,) var(--repo-mobile-tw-backdrop-opacity,) var(--repo-mobile-tw-backdrop-saturate,) var(--repo-mobile-tw-backdrop-sepia,);
+    backdrop-filter: var(--repo-mobile-tw-backdrop-blur,) var(--repo-mobile-tw-backdrop-brightness,) var(--repo-mobile-tw-backdrop-contrast,) var(--repo-mobile-tw-backdrop-grayscale,) var(--repo-mobile-tw-backdrop-hue-rotate,) var(--repo-mobile-tw-backdrop-invert,) var(--repo-mobile-tw-backdrop-opacity,) var(--repo-mobile-tw-backdrop-saturate,) var(--repo-mobile-tw-backdrop-sepia,);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--repo-mobile-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-mobile-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --repo-mobile-tw-gradient-from, --repo-mobile-tw-gradient-via, --repo-mobile-tw-gradient-to;
+    transition-timing-function: var(--repo-mobile-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-mobile-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--repo-mobile-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-mobile-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .duration-200 {
+    --repo-mobile-tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .duration-300 {
+    --repo-mobile-tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+@media (hover: hover) {
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .group-hover\:scale-105:is(:where(.group):hover *) {
+      --repo-mobile-tw-scale-x: 105%;
+      --repo-mobile-tw-scale-y: 105%;
+      --repo-mobile-tw-scale-z: 105%;
+      scale: var(--repo-mobile-tw-scale-x) var(--repo-mobile-tw-scale-y);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .group-hover\:scale-108:is(:where(.group):hover *) {
+      --repo-mobile-tw-scale-x: 108%;
+      --repo-mobile-tw-scale-y: 108%;
+      --repo-mobile-tw-scale-z: 108%;
+      scale: var(--repo-mobile-tw-scale-x) var(--repo-mobile-tw-scale-y);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .group-hover\:text-emerald-400:is(:where(.group):hover *) {
+      color: var(--color-emerald-400);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .group-hover\:text-ryusan-blue:is(:where(.group):hover *) {
+      color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-\[\#0064d2\]:hover {
+      border-color: #0064d2;
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-amber-500\/50:hover {
+      border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-amber-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-amber-500) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-cyan-400\/40:hover {
+      border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-cyan-400\/40:hover {
+        border-color: color-mix(in oklab, var(--color-cyan-400) 40%, transparent);
+      }
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-emerald-500\/50:hover {
+      border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-emerald-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-emerald-500) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-blue:hover {
+      border-color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-blue-light\/40:hover {
+      border-color: color-mix(in srgb, #1a8cff 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-blue-light\/40:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue-light) 40%, transparent);
+      }
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-blue\/40:hover {
+      border-color: color-mix(in srgb, #0064d2 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-blue\/40:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue) 40%, transparent);
+      }
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-blue\/50:hover {
+      border-color: color-mix(in srgb, #0064d2 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-blue\/50:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-orange:hover {
+      border-color: var(--color-ryusan-orange);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-orange\/50:hover {
+      border-color: color-mix(in srgb, #ff6b00 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-ryusan-orange\/50:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-orange) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-zinc-600:hover {
+      border-color: var(--color-zinc-600);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:border-zinc-700:hover {
+      border-color: var(--color-zinc-700);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:bg-emerald-400:hover {
+      background-color: var(--color-emerald-400);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:bg-orange-600:hover {
+      background-color: var(--color-orange-600);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:bg-ryusan-blue:hover {
+      background-color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:bg-ryusan-blue-dark:hover {
+      background-color: var(--color-ryusan-blue-dark);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:bg-white:hover {
+      background-color: var(--color-white);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:text-ryusan-blue:hover {
+      color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .hover\:opacity-100:hover {
+      opacity: 100%;
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .active\:scale-95:active {
+    --repo-mobile-tw-scale-x: 95%;
+    --repo-mobile-tw-scale-y: 95%;
+    --repo-mobile-tw-scale-z: 95%;
+    scale: var(--repo-mobile-tw-scale-x) var(--repo-mobile-tw-scale-y);
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .active\:scale-\[0\.98\]:active {
+    scale: 0.98;
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile .active\:scale-\[0\.99\]:active {
+    scale: 0.99;
+  }
+@media (width >= 40rem) {
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .sm\:h-20 {
+      height: calc(var(--spacing) * 20);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .sm\:w-20 {
+      width: calc(var(--spacing) * 20);
+    }
+  }
+@media (width >= 48rem) {
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .md\:p-8 {
+      padding: calc(var(--spacing) * 8);
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .md\:text-3xl {
+      font-size: var(--text-3xl);
+      line-height: var(--repo-mobile-tw-leading, var(--text-3xl--line-height));
+    }
+  }
+@media (width >= 64rem) {
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .lg\:col-span-5 {
+      grid-column: span 5 / span 5;
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .lg\:col-span-7 {
+      grid-column: span 7 / span 7;
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .lg\:w-\[360px\] {
+      width: 360px;
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .lg\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .lg\:flex-row {
+      flex-direction: row;
+    }
+    .nodekpt-repository-mobile.nodekpt-repository-mobile .lg\:items-center {
+      align-items: center;
+    }
+  }
+.nodekpt-repository-mobile.nodekpt-repository-mobile {
+  scroll-behavior: smooth;
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+@keyframes repo-mobile-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes repo-mobile-float-slow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+@keyframes repo-mobile-rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes repo-mobile-bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .animate-float {
+  animation: 6s ease-in-out infinite repo-mobile-float;
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .animate-float-slow {
+  animation: 8s ease-in-out infinite repo-mobile-float-slow;
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .animate-float-delay-1 {
+  animation: 6s ease-in-out 1s infinite repo-mobile-float;
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .animate-float-delay-2 {
+  animation: 6s ease-in-out 2s infinite repo-mobile-float;
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .animate-rotate-slow {
+  animation: 22s linear infinite repo-mobile-rotate-slow;
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .animate-bounce-soft {
+  animation: 2.5s ease-in-out infinite repo-mobile-bounce-soft;
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .glass-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .glass-card-dark {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgba(15, 35, 65, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.nodekpt-repository-mobile.nodekpt-repository-mobile .hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 100, 210, 0.15);
+}
+@property --repo-mobile-tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-mobile-tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-mobile-tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-mobile-tw-scroll-snap-strictness {
+  syntax: "*";
+  inherits: false;
+  initial-value: proximity;
+}
+@property --repo-mobile-tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-mobile-tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --repo-mobile-tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-mobile-tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-mobile-tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-mobile-tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --repo-mobile-tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --repo-mobile-tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-mobile-tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-mobile-tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-mobile-tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-mobile-tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-mobile-tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-mobile-tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-mobile-tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --repo-mobile-tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --repo-mobile-tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-mobile-tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-mobile-tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --repo-mobile-tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --repo-mobile-tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    .nodekpt-repository-mobile.nodekpt-repository-mobile *,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::before,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::after,
+.nodekpt-repository-mobile.nodekpt-repository-mobile ::backdrop {
+      --repo-mobile-tw-translate-x: 0;
+      --repo-mobile-tw-translate-y: 0;
+      --repo-mobile-tw-translate-z: 0;
+      --repo-mobile-tw-scroll-snap-strictness: proximity;
+      --repo-mobile-tw-space-y-reverse: 0;
+      --repo-mobile-tw-border-style: solid;
+      --repo-mobile-tw-gradient-position: initial;
+      --repo-mobile-tw-gradient-from: #0000;
+      --repo-mobile-tw-gradient-via: #0000;
+      --repo-mobile-tw-gradient-to: #0000;
+      --repo-mobile-tw-gradient-stops: initial;
+      --repo-mobile-tw-gradient-via-stops: initial;
+      --repo-mobile-tw-gradient-from-position: 0%;
+      --repo-mobile-tw-gradient-via-position: 50%;
+      --repo-mobile-tw-gradient-to-position: 100%;
+      --repo-mobile-tw-leading: initial;
+      --repo-mobile-tw-font-weight: initial;
+      --repo-mobile-tw-tracking: initial;
+      --repo-mobile-tw-ordinal: initial;
+      --repo-mobile-tw-slashed-zero: initial;
+      --repo-mobile-tw-numeric-figure: initial;
+      --repo-mobile-tw-numeric-spacing: initial;
+      --repo-mobile-tw-numeric-fraction: initial;
+      --repo-mobile-tw-shadow: 0 0 #0000;
+      --repo-mobile-tw-shadow-color: initial;
+      --repo-mobile-tw-shadow-alpha: 100%;
+      --repo-mobile-tw-inset-shadow: 0 0 #0000;
+      --repo-mobile-tw-inset-shadow-color: initial;
+      --repo-mobile-tw-inset-shadow-alpha: 100%;
+      --repo-mobile-tw-ring-color: initial;
+      --repo-mobile-tw-ring-shadow: 0 0 #0000;
+      --repo-mobile-tw-inset-ring-color: initial;
+      --repo-mobile-tw-inset-ring-shadow: 0 0 #0000;
+      --repo-mobile-tw-ring-inset: initial;
+      --repo-mobile-tw-ring-offset-width: 0px;
+      --repo-mobile-tw-ring-offset-color: #fff;
+      --repo-mobile-tw-ring-offset-shadow: 0 0 #0000;
+      --repo-mobile-tw-backdrop-blur: initial;
+      --repo-mobile-tw-backdrop-brightness: initial;
+      --repo-mobile-tw-backdrop-contrast: initial;
+      --repo-mobile-tw-backdrop-grayscale: initial;
+      --repo-mobile-tw-backdrop-hue-rotate: initial;
+      --repo-mobile-tw-backdrop-invert: initial;
+      --repo-mobile-tw-backdrop-opacity: initial;
+      --repo-mobile-tw-backdrop-saturate: initial;
+      --repo-mobile-tw-backdrop-sepia: initial;
+      --repo-mobile-tw-duration: initial;
+      --repo-mobile-tw-scale-x: 1;
+      --repo-mobile-tw-scale-y: 1;
+      --repo-mobile-tw-scale-z: 1;
+    }
+  }
+
+.nodekpt-repository-mobile.nodekpt-repository-mobile {font-family:var(--font-display),'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;min-width:0;}

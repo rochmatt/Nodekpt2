@@ -1,0 +1,49 @@
+.requestRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+}
+.requestInfo { flex: 1 1 280px; min-width: 0; }
+.requestHeading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.serverName { margin-top: 9px; font-size: 13px; color: #475569; overflow-wrap: anywhere; }
+.identity { display: flex; flex-wrap: wrap; gap: 7px 20px; margin-top: 7px; color: #0f172a; font-size: 13px; }
+.identity > span { min-width: 0; overflow-wrap: anywhere; }
+.identity code { font-family: var(--font-mono), monospace; font-weight: 700; }
+.fieldLabel { margin-right: 5px; color: #64748b; font-size: 12px; }
+.context { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 8px; font-size: 12px; color: #64748b; }
+.context > span { min-width: 0; overflow-wrap: anywhere; }
+.context strong { font-weight: 500; color: #334155; }
+.requestMeta { margin-top: 7px; font-size: 11.5px; color: #64748b; overflow-wrap: anywhere; }
+.requestActions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; max-width: 100%; }
+.requestActions button { min-height: 34px; }
+.actionBadge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1px 0 11px;
+  padding: 6px 10px;
+  border: 1px solid #fcd34d;
+  border-radius: 7px;
+  background: #fffbeb;
+  color: #92400e;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.actionBadge:hover { background: #fef3c7; }
+.serverTarget { outline: 2px solid #0d9488; outline-offset: 3px; scroll-margin-top: 100px; }
+.requestRow:focus { outline: 2px solid #0d9488; outline-offset: 2px; scroll-margin-top: 100px; }
+.filterBar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; color: #475569; }
+.filterBar > span { min-width: 0; overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .requestActions button, .actionBadge, .filterBar button { min-height: 44px; }
+}

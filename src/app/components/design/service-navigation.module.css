@@ -1,0 +1,28 @@
+/* Keep page geometry outside the repository scope, whose base reset clears margins. */
+.hub { box-sizing: border-box; width: 100%; max-width: 76rem; min-width: 0; margin: 22px auto 35px; padding-inline: 20px; color: var(--ds-ink); }
+/* Implicit mobile columns must fit the page even with live catalog text. */
+.hub :global(.grid) { grid-auto-columns: minmax(0, 1fr); }
+.hub :global(.grid) > * { min-width: 0; }
+.notice { font-size: 12px; line-height: 1.6; margin: 0 0 12px; color: var(--ds-muted); }
+@media (max-width: 639px) {
+  .hub :global([data-service-hub-model="live_notification_feed"] [role="link"]:not([data-service-hub-destination])) { flex-direction: column; align-items: stretch; }
+  .hub :global([data-service-hub-model="live_notification_feed"] [role="link"]:not([data-service-hub-destination]) > .min-w-0 > .flex) { flex-wrap: wrap; }
+  .hub :global([data-service-hub-model="live_notification_feed"] [role="link"]:not([data-service-hub-destination]) > .text-right) { text-align: left; }
+}
+@media (max-width: 560px) { .hub { padding-inline: 16px; } }
+
+.hub :global(.animal-navigation) { min-width: 0; color: var(--ds-ink); }
+.hub :global(.animal-controls) { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 16px; border: 1px solid var(--ds-line); border-radius: 16px; background: var(--ds-surface); }
+.hub :global(.animal-controls label) { display: flex; flex: 1 1 150px; min-width: 0; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; }
+.hub :global(.animal-controls select), .hub :global(.animal-controls button) { min-height: 44px; padding: 8px 12px; border: 1px solid var(--ds-line); border-radius: 8px; background: var(--ds-bg); color: var(--ds-ink); font: inherit; }
+.hub :global(.animal-controls button) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+.hub :global(.animal-navigation :is(select, button, [role="link"]):focus-visible) { outline: 3px solid var(--ds-accent, #0284c7); outline-offset: 3px; }
+.hub :global(.animal-notice) { margin: 10px 0; font-size: 12px; line-height: 1.6; color: var(--ds-muted); }
+.hub :global(.animal-navigation canvas) { max-width: 100%; }
+.hub :global(.animal-navigation[data-animal-playing="false"] *), .hub :global(.animal-navigation[data-animal-playing="false"] *::before), .hub :global(.animal-navigation[data-animal-playing="false"] *::after) { animation-play-state: paused !important; }
+@media (max-width: 639px) {
+  .hub :global(.animal-navigation .grid-cols-2) { grid-template-columns: minmax(0, 1fr); }
+  .hub :global(.animal-navigation [data-service-hub-destination] .flex) { flex-wrap: wrap; gap: 6px; }
+  .hub :global(.animal-controls label) { flex-basis: 100%; }
+  .hub :global(.animal-controls button) { width: 100%; }
+}

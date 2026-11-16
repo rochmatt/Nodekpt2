@@ -1,0 +1,3279 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+.nodekpt-repository-cards.nodekpt-repository-cards,
+.nodekpt-repository-cards.nodekpt-repository-cards {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-orange-50: oklch(98% 0.016 73.684);
+    --color-orange-100: oklch(95.4% 0.038 75.164);
+    --color-orange-200: oklch(90.1% 0.076 70.697);
+    --color-orange-600: oklch(64.6% 0.222 41.116);
+    --color-orange-700: oklch(55.3% 0.195 38.402);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-amber-900: oklch(41.4% 0.112 45.904);
+    --color-amber-950: oklch(27.9% 0.077 45.635);
+    --color-yellow-400: oklch(85.2% 0.199 91.936);
+    --color-emerald-50: oklch(97.9% 0.021 166.113);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-600: oklch(59.6% 0.145 163.225);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-emerald-800: oklch(43.2% 0.095 166.913);
+    --color-emerald-900: oklch(37.8% 0.077 168.94);
+    --color-emerald-950: oklch(26.2% 0.051 172.552);
+    --color-cyan-50: oklch(98.4% 0.019 200.873);
+    --color-cyan-200: oklch(91.7% 0.08 205.041);
+    --color-cyan-300: oklch(86.5% 0.127 207.078);
+    --color-cyan-400: oklch(78.9% 0.154 211.53);
+    --color-cyan-500: oklch(71.5% 0.143 215.221);
+    --color-cyan-600: oklch(60.9% 0.126 221.723);
+    --color-cyan-700: oklch(52% 0.105 223.128);
+    --color-cyan-800: oklch(45% 0.085 224.283);
+    --color-cyan-900: oklch(39.8% 0.07 227.392);
+    --color-cyan-950: oklch(30.2% 0.056 229.695);
+    --color-sky-300: oklch(82.8% 0.111 230.318);
+    --color-sky-400: oklch(74.6% 0.16 232.661);
+    --color-sky-500: oklch(68.5% 0.169 237.323);
+    --color-sky-950: oklch(29.3% 0.066 243.157);
+    --color-blue-50: oklch(97% 0.014 254.604);
+    --color-blue-100: oklch(93.2% 0.032 255.585);
+    --color-blue-200: oklch(88.2% 0.059 254.128);
+    --color-blue-400: oklch(70.7% 0.165 254.624);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-blue-600: oklch(54.6% 0.245 262.881);
+    --color-blue-700: oklch(48.8% 0.243 264.376);
+    --color-blue-800: oklch(42.4% 0.199 265.638);
+    --color-blue-900: oklch(37.9% 0.146 265.522);
+    --color-blue-950: oklch(28.2% 0.091 267.935);
+    --color-indigo-50: oklch(96.2% 0.018 272.314);
+    --color-indigo-100: oklch(93% 0.034 272.788);
+    --color-indigo-200: oklch(87% 0.065 274.039);
+    --color-indigo-400: oklch(67.3% 0.182 276.935);
+    --color-indigo-500: oklch(58.5% 0.233 277.117);
+    --color-indigo-600: oklch(51.1% 0.262 276.966);
+    --color-indigo-700: oklch(45.7% 0.24 277.023);
+    --color-indigo-950: oklch(25.7% 0.09 281.288);
+    --color-violet-300: oklch(81.1% 0.111 293.571);
+    --color-violet-400: oklch(70.2% 0.183 293.541);
+    --color-violet-500: oklch(60.6% 0.25 292.717);
+    --color-violet-600: oklch(54.1% 0.281 293.009);
+    --color-violet-950: oklch(28.3% 0.141 291.089);
+    --color-purple-200: oklch(90.2% 0.063 306.703);
+    --color-purple-500: oklch(62.7% 0.265 303.9);
+    --color-purple-600: oklch(55.8% 0.288 302.321);
+    --color-purple-900: oklch(38.1% 0.176 304.987);
+    --color-rose-50: oklch(96.9% 0.015 12.422);
+    --color-rose-200: oklch(89.2% 0.058 10.001);
+    --color-rose-300: oklch(81% 0.117 11.638);
+    --color-rose-500: oklch(64.5% 0.246 16.439);
+    --color-rose-600: oklch(58.6% 0.253 17.585);
+    --color-rose-700: oklch(51.4% 0.222 16.935);
+    --color-rose-950: oklch(27.1% 0.105 12.094);
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-slate-950: oklch(12.9% 0.042 264.695);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-400: oklch(70.7% 0.022 261.325);
+    --color-zinc-100: oklch(96.7% 0.001 286.375);
+    --color-zinc-200: oklch(92% 0.004 286.32);
+    --color-zinc-300: oklch(87.1% 0.006 286.286);
+    --color-zinc-400: oklch(70.5% 0.015 286.067);
+    --color-zinc-500: oklch(55.2% 0.016 285.938);
+    --color-zinc-600: oklch(44.2% 0.017 285.786);
+    --color-zinc-700: oklch(37% 0.013 285.805);
+    --color-zinc-800: oklch(27.4% 0.006 286.033);
+    --color-zinc-900: oklch(21% 0.006 285.885);
+    --color-zinc-950: oklch(14.1% 0.005 285.823);
+    --color-stone-900: oklch(21.6% 0.006 56.043);
+    --color-stone-950: oklch(14.7% 0.004 49.25);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-md: 28rem;
+    --container-3xl: 48rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+    --tracking-tight: -0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --drop-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.15);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --animate-ping: repo-cards-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    --animate-pulse: repo-cards-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-bounce: repo-cards-bounce 1s infinite;
+    --blur-sm: 8px;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+    --color-ryusan-dark: #0a1628;
+    --color-ryusan-blue: #0064d2;
+    --color-ryusan-blue-light: #1a8cff;
+    --color-ryusan-blue-dark: #0052ab;
+    --color-ryusan-blue-pale: #e6f2ff;
+    --color-ryusan-light: #f5f9fc;
+    --color-ryusan-gray: #687176;
+    --color-ryusan-orange: #ff6b00;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards *,
+.nodekpt-repository-cards.nodekpt-repository-cards ::after,
+.nodekpt-repository-cards.nodekpt-repository-cards ::before,
+.nodekpt-repository-cards.nodekpt-repository-cards ::backdrop,
+.nodekpt-repository-cards.nodekpt-repository-cards ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards,
+.nodekpt-repository-cards.nodekpt-repository-cards {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards h1,
+.nodekpt-repository-cards.nodekpt-repository-cards h2,
+.nodekpt-repository-cards.nodekpt-repository-cards h3,
+.nodekpt-repository-cards.nodekpt-repository-cards h4,
+.nodekpt-repository-cards.nodekpt-repository-cards h5,
+.nodekpt-repository-cards.nodekpt-repository-cards h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards b,
+.nodekpt-repository-cards.nodekpt-repository-cards strong {
+    font-weight: bolder;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards code,
+.nodekpt-repository-cards.nodekpt-repository-cards kbd,
+.nodekpt-repository-cards.nodekpt-repository-cards samp,
+.nodekpt-repository-cards.nodekpt-repository-cards pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards small {
+    font-size: 80%;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards sub,
+.nodekpt-repository-cards.nodekpt-repository-cards sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards sub {
+    bottom: -0.25em;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards sup {
+    top: -0.5em;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards progress {
+    vertical-align: baseline;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards summary {
+    display: list-item;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ol,
+.nodekpt-repository-cards.nodekpt-repository-cards ul,
+.nodekpt-repository-cards.nodekpt-repository-cards menu {
+    list-style: none;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards img,
+.nodekpt-repository-cards.nodekpt-repository-cards svg,
+.nodekpt-repository-cards.nodekpt-repository-cards video,
+.nodekpt-repository-cards.nodekpt-repository-cards canvas,
+.nodekpt-repository-cards.nodekpt-repository-cards audio,
+.nodekpt-repository-cards.nodekpt-repository-cards iframe,
+.nodekpt-repository-cards.nodekpt-repository-cards embed,
+.nodekpt-repository-cards.nodekpt-repository-cards object {
+    display: block;
+    vertical-align: middle;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards img,
+.nodekpt-repository-cards.nodekpt-repository-cards video {
+    max-width: 100%;
+    height: auto;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards button,
+.nodekpt-repository-cards.nodekpt-repository-cards input,
+.nodekpt-repository-cards.nodekpt-repository-cards select,
+.nodekpt-repository-cards.nodekpt-repository-cards optgroup,
+.nodekpt-repository-cards.nodekpt-repository-cards textarea,
+.nodekpt-repository-cards.nodekpt-repository-cards ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::placeholder {
+    opacity: 1;
+  }
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    .nodekpt-repository-cards.nodekpt-repository-cards ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards textarea {
+    resize: vertical;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-year-field,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-month-field,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-day-field,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-hour-field,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-minute-field,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-second-field,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-millisecond-field,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :-moz-ui-invalid {
+    box-shadow: none;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards button,
+.nodekpt-repository-cards.nodekpt-repository-cards input:where([type="button"], [type="reset"], [type="submit"]),
+.nodekpt-repository-cards.nodekpt-repository-cards ::file-selector-button {
+    appearance: button;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-inner-spin-button,
+.nodekpt-repository-cards.nodekpt-repository-cards ::-webkit-outer-spin-button {
+    height: auto;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pointer-events-none {
+    pointer-events: none;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .absolute {
+    position: absolute;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .relative {
+    position: relative;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .inset-0 {
+    inset: 0px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .top-1\.5 {
+    top: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .top-2 {
+    top: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .top-2\.5 {
+    top: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .top-3 {
+    top: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .right-1 {
+    right: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .right-2\.5 {
+    right: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .right-3 {
+    right: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bottom-1 {
+    bottom: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bottom-2 {
+    bottom: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bottom-2\.5 {
+    bottom: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bottom-3 {
+    bottom: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .left-1\.5 {
+    left: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .left-2 {
+    left: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .left-2\.5 {
+    left: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .z-0 {
+    z-index: 0;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .z-10 {
+    z-index: 10;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mx-1 {
+    margin-inline: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mx-auto {
+    margin-inline: auto;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .my-2 {
+    margin-block: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .my-3 {
+    margin-block: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .my-3\.5 {
+    margin-block: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .my-4 {
+    margin-block: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .my-5 {
+    margin-block: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .my-auto {
+    margin-block: auto;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mt-1 {
+    margin-top: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mb-2\.5 {
+    margin-bottom: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mb-3\.5 {
+    margin-bottom: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .ml-1 {
+    margin-left: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .ml-1\.5 {
+    margin-left: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .block {
+    display: block;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .flex {
+    display: flex;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .grid {
+    display: grid;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .inline-flex {
+    display: inline-flex;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .aspect-\[4\/3\] {
+    aspect-ratio: 4/3;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .aspect-\[16\/9\] {
+    aspect-ratio: 16/9;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .aspect-\[16\/10\] {
+    aspect-ratio: 16/10;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .h-full {
+    height: 100%;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .min-h-\[30px\] {
+    min-height: 30px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .min-h-\[440px\] {
+    min-height: 440px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .w-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .w-2 {
+    width: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .w-3 {
+    width: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .w-full {
+    width: 100%;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .max-w-\[170px\] {
+    max-width: 170px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .max-w-\[240px\] {
+    max-width: 240px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .max-w-md {
+    max-width: var(--container-md);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .min-w-0 {
+    min-width: 0px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .flex-1 {
+    flex: 1;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shrink-0 {
+    flex-shrink: 0;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-bounce {
+    animation: var(--animate-bounce);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-ping {
+    animation: var(--animate-ping);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-pulse {
+    animation: var(--animate-pulse);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .cursor-pointer {
+    cursor: pointer;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .list-disc {
+    list-style-type: disc;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .flex-col {
+    flex-direction: column;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .flex-wrap {
+    flex-wrap: wrap;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .items-baseline {
+    align-items: baseline;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .items-center {
+    align-items: center;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .items-end {
+    align-items: flex-end;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .items-start {
+    align-items: flex-start;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .justify-between {
+    justify-content: space-between;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .justify-center {
+    justify-content: center;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-1 {
+    gap: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-6 {
+    gap: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-8 {
+    gap: calc(var(--spacing) * 8);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-y-1 > :not(:last-child)) {
+    --repo-cards-tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--repo-cards-tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--repo-cards-tw-space-y-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-y-1\.5 > :not(:last-child)) {
+    --repo-cards-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--repo-cards-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--repo-cards-tw-space-y-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-y-2 > :not(:last-child)) {
+    --repo-cards-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--repo-cards-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--repo-cards-tw-space-y-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-y-2\.5 > :not(:last-child)) {
+    --repo-cards-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--repo-cards-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--repo-cards-tw-space-y-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-y-3 > :not(:last-child)) {
+    --repo-cards-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--repo-cards-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--repo-cards-tw-space-y-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-y-6 > :not(:last-child)) {
+    --repo-cards-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 6) * var(--repo-cards-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--repo-cards-tw-space-y-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-y-8 > :not(:last-child)) {
+    --repo-cards-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 8) * var(--repo-cards-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--repo-cards-tw-space-y-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-x-3 {
+    column-gap: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-x-1 > :not(:last-child)) {
+    --repo-cards-tw-space-x-reverse: 0;
+    margin-inline-start: calc(var(--spacing) * var(--repo-cards-tw-space-x-reverse));
+    margin-inline-end: calc(var(--spacing) * calc(1 - var(--repo-cards-tw-space-x-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-x-2 > :not(:last-child)) {
+    --repo-cards-tw-space-x-reverse: 0;
+    margin-inline-start: calc(calc(var(--spacing) * 2) * var(--repo-cards-tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--repo-cards-tw-space-x-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.space-x-3 > :not(:last-child)) {
+    --repo-cards-tw-space-x-reverse: 0;
+    margin-inline-start: calc(calc(var(--spacing) * 3) * var(--repo-cards-tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--repo-cards-tw-space-x-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .gap-y-1 {
+    row-gap: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.divide-y > :not(:last-child)) {
+    --repo-cards-tw-divide-y-reverse: 0;
+    border-bottom-style: var(--repo-cards-tw-border-style);
+    border-top-style: var(--repo-cards-tw-border-style);
+    border-top-width: calc(1px * var(--repo-cards-tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--repo-cards-tw-divide-y-reverse)));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.divide-slate-100 > :not(:last-child)) {
+    border-color: var(--color-slate-100);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards :where(.divide-zinc-800\/60 > :not(:last-child)) {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .overflow-hidden {
+    overflow: hidden;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .rounded {
+    border-radius: 0.25rem;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .rounded-md {
+    border-radius: var(--radius-md);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border {
+    border-style: var(--repo-cards-tw-border-style);
+    border-width: 1px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-t {
+    border-top-style: var(--repo-cards-tw-border-style);
+    border-top-width: 1px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-r {
+    border-right-style: var(--repo-cards-tw-border-style);
+    border-right-width: 1px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-b {
+    border-bottom-style: var(--repo-cards-tw-border-style);
+    border-bottom-width: 1px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-l {
+    border-left-style: var(--repo-cards-tw-border-style);
+    border-left-width: 1px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-dashed {
+    --repo-cards-tw-border-style: dashed;
+    border-style: dashed;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-\[\#22242A\] {
+    border-color: #22242A;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-\[\#a3e6cd\] {
+    border-color: #a3e6cd;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-\[\#b7eb8f\]\/70 {
+    border-color: color-mix(in oklab, #b7eb8f 70%, transparent);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-\[\#ffa39e\]\/70 {
+    border-color: color-mix(in oklab, #ffa39e 70%, transparent);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-amber-200 {
+    border-color: var(--color-amber-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-amber-200\/60 {
+    border-color: color-mix(in srgb, oklch(92.4% 0.12 95.746) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-200) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-amber-200\/80 {
+    border-color: color-mix(in srgb, oklch(92.4% 0.12 95.746) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-amber-300 {
+    border-color: var(--color-amber-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-amber-500\/40 {
+    border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-500) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-amber-800\/40 {
+    border-color: color-mix(in srgb, oklch(47.3% 0.137 46.201) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-800) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-blue-100\/80 {
+    border-color: color-mix(in srgb, oklch(93.2% 0.032 255.585) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-100) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-blue-200 {
+    border-color: var(--color-blue-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-blue-200\/70 {
+    border-color: color-mix(in srgb, oklch(88.2% 0.059 254.128) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-200) 70%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-blue-200\/80 {
+    border-color: color-mix(in srgb, oklch(88.2% 0.059 254.128) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-blue-800\/40 {
+    border-color: color-mix(in srgb, oklch(42.4% 0.199 265.638) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-800) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-200 {
+    border-color: var(--color-cyan-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-200\/80 {
+    border-color: color-mix(in srgb, oklch(91.7% 0.08 205.041) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-200\/90 {
+    border-color: color-mix(in srgb, oklch(91.7% 0.08 205.041) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-200) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-300 {
+    border-color: var(--color-cyan-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-300\/80 {
+    border-color: color-mix(in srgb, oklch(86.5% 0.127 207.078) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-300) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-400\/30 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-400\/40 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-400\/60 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-500 {
+    border-color: var(--color-cyan-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-500\/20 {
+    border-color: color-mix(in srgb, oklch(71.5% 0.143 215.221) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-500) 20%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-500\/30 {
+    border-color: color-mix(in srgb, oklch(71.5% 0.143 215.221) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-500) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-600\/70 {
+    border-color: color-mix(in srgb, oklch(60.9% 0.126 221.723) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-600) 70%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-800\/40 {
+    border-color: color-mix(in srgb, oklch(45% 0.085 224.283) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-800) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-900\/40 {
+    border-color: color-mix(in srgb, oklch(39.8% 0.07 227.392) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-900) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-950 {
+    border-color: var(--color-cyan-950);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-cyan-950\/80 {
+    border-color: color-mix(in srgb, oklch(30.2% 0.056 229.695) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-950) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-200 {
+    border-color: var(--color-emerald-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-200\/80 {
+    border-color: color-mix(in srgb, oklch(90.5% 0.093 164.15) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-400\/40 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-500 {
+    border-color: var(--color-emerald-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-500\/30 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-500\/40 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-700\/60 {
+    border-color: color-mix(in srgb, oklch(50.8% 0.118 165.612) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-700) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-800 {
+    border-color: var(--color-emerald-800);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-800\/40 {
+    border-color: color-mix(in srgb, oklch(43.2% 0.095 166.913) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-800) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-emerald-900\/60 {
+    border-color: color-mix(in srgb, oklch(37.8% 0.077 168.94) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-900) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-gray-100 {
+    border-color: var(--color-gray-100);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-indigo-100 {
+    border-color: var(--color-indigo-100);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-indigo-100\/80 {
+    border-color: color-mix(in srgb, oklch(93% 0.034 272.788) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-100) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-indigo-200 {
+    border-color: var(--color-indigo-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-orange-200 {
+    border-color: var(--color-orange-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-orange-200\/70 {
+    border-color: color-mix(in srgb, oklch(90.1% 0.076 70.697) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-orange-200) 70%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-orange-200\/80 {
+    border-color: color-mix(in srgb, oklch(90.1% 0.076 70.697) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-orange-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-purple-500\/40 {
+    border-color: color-mix(in srgb, oklch(62.7% 0.265 303.9) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-purple-500) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-rose-200 {
+    border-color: var(--color-rose-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-rose-500\/30 {
+    border-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-500) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-ryusan-blue\/20 {
+    border-color: color-mix(in srgb, #0064d2 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ryusan-blue) 20%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-sky-500 {
+    border-color: var(--color-sky-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-slate-100 {
+    border-color: var(--color-slate-100);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-slate-200\/70 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 70%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-slate-200\/80 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-slate-200\/90 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-violet-500 {
+    border-color: var(--color-violet-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-violet-500\/30 {
+    border-color: color-mix(in srgb, oklch(60.6% 0.25 292.717) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-violet-500) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-white {
+    border-color: var(--color-white);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-white\/10 {
+    border-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-white\/15 {
+    border-color: color-mix(in srgb, #fff 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-white\/20 {
+    border-color: color-mix(in srgb, #fff 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-400 {
+    border-color: var(--color-zinc-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-700 {
+    border-color: var(--color-zinc-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-700\/60 {
+    border-color: color-mix(in srgb, oklch(37% 0.013 285.805) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-700) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-700\/80 {
+    border-color: color-mix(in srgb, oklch(37% 0.013 285.805) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-700) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-800 {
+    border-color: var(--color-zinc-800);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-800\/40 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-800\/50 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 50%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-800\/60 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-800\/70 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 70%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-800\/80 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-800\/90 {
+    border-color: color-mix(in srgb, oklch(27.4% 0.006 286.033) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-zinc-800) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .border-zinc-900 {
+    border-color: var(--color-zinc-900);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#0B0C0E\] {
+    background-color: #0B0C0E;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#0B0C0E\]\/90 {
+    background-color: color-mix(in oklab, #0B0C0E 90%, transparent);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#0a1628\] {
+    background-color: #0a1628;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#0a1628\]\/80 {
+    background-color: color-mix(in oklab, #0a1628 80%, transparent);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#0f2341\] {
+    background-color: #0f2341;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#00a862\] {
+    background-color: #00a862;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#007a4d\] {
+    background-color: #007a4d;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#8b5cf6\] {
+    background-color: #8b5cf6;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#062c1e\] {
+    background-color: #062c1e;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#080d1a\] {
+    background-color: #080d1a;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#100c24\] {
+    background-color: #100c24;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#121316\] {
+    background-color: #121316;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#daf5e9\] {
+    background-color: #daf5e9;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#e6f9f0\] {
+    background-color: #e6f9f0;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#f5f8ff\] {
+    background-color: #f5f8ff;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#f5f9fc\] {
+    background-color: #f5f9fc;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-\[\#fff1f0\] {
+    background-color: #fff1f0;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-50\/50 {
+    background-color: color-mix(in srgb, oklch(98.7% 0.022 95.277) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-50) 50%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-50\/80 {
+    background-color: color-mix(in srgb, oklch(98.7% 0.022 95.277) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-50) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-400 {
+    background-color: var(--color-amber-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-500 {
+    background-color: var(--color-amber-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-500\/90 {
+    background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-500) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-950\/30 {
+    background-color: color-mix(in srgb, oklch(27.9% 0.077 45.635) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-950) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-950\/40 {
+    background-color: color-mix(in srgb, oklch(27.9% 0.077 45.635) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-950) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-amber-950\/60 {
+    background-color: color-mix(in srgb, oklch(27.9% 0.077 45.635) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-950) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black {
+    background-color: var(--color-black);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black\/40 {
+    background-color: color-mix(in srgb, #000 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black\/45 {
+    background-color: color-mix(in srgb, #000 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 45%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black\/55 {
+    background-color: color-mix(in srgb, #000 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 55%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black\/60 {
+    background-color: color-mix(in srgb, #000 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black\/65 {
+    background-color: color-mix(in srgb, #000 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 65%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black\/70 {
+    background-color: color-mix(in srgb, #000 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 70%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black\/75 {
+    background-color: color-mix(in srgb, #000 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 75%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-black\/80 {
+    background-color: color-mix(in srgb, #000 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-blue-50 {
+    background-color: var(--color-blue-50);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-blue-500 {
+    background-color: var(--color-blue-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-blue-600 {
+    background-color: var(--color-blue-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-blue-950\/60 {
+    background-color: color-mix(in srgb, oklch(28.2% 0.091 267.935) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-blue-950) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-cyan-50 {
+    background-color: var(--color-cyan-50);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-cyan-400 {
+    background-color: var(--color-cyan-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-cyan-500 {
+    background-color: var(--color-cyan-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-cyan-600 {
+    background-color: var(--color-cyan-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-cyan-950\/30 {
+    background-color: color-mix(in srgb, oklch(30.2% 0.056 229.695) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-cyan-950) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-cyan-950\/60 {
+    background-color: color-mix(in srgb, oklch(30.2% 0.056 229.695) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-cyan-950) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-50 {
+    background-color: var(--color-emerald-50);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-50\/70 {
+    background-color: color-mix(in srgb, oklch(97.9% 0.021 166.113) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-50) 70%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-400 {
+    background-color: var(--color-emerald-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-500\/15 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 15%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-600 {
+    background-color: var(--color-emerald-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-950 {
+    background-color: var(--color-emerald-950);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-950\/30 {
+    background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-950\/40 {
+    background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-950\/60 {
+    background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-emerald-950\/85 {
+    background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 85%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-indigo-50 {
+    background-color: var(--color-indigo-50);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-indigo-600 {
+    background-color: var(--color-indigo-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-orange-50 {
+    background-color: var(--color-orange-50);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-orange-50\/50 {
+    background-color: color-mix(in srgb, oklch(98% 0.016 73.684) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-orange-50) 50%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-orange-100 {
+    background-color: var(--color-orange-100);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-rose-50\/90 {
+    background-color: color-mix(in srgb, oklch(96.9% 0.015 12.422) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-50) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-rose-600 {
+    background-color: var(--color-rose-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-rose-950\/40 {
+    background-color: color-mix(in srgb, oklch(27.1% 0.105 12.094) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-950) 40%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-ryusan-blue {
+    background-color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-ryusan-blue-pale {
+    background-color: var(--color-ryusan-blue-pale);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-ryusan-blue\/10 {
+    background-color: color-mix(in srgb, #0064d2 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-ryusan-blue) 10%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-ryusan-dark {
+    background-color: var(--color-ryusan-dark);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-ryusan-dark\/80 {
+    background-color: color-mix(in srgb, #0a1628 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-ryusan-dark) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-ryusan-dark\/85 {
+    background-color: color-mix(in srgb, #0a1628 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-ryusan-dark) 85%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-ryusan-light {
+    background-color: var(--color-ryusan-light);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-ryusan-orange {
+    background-color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-sky-500 {
+    background-color: var(--color-sky-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-sky-950\/30 {
+    background-color: color-mix(in srgb, oklch(29.3% 0.066 243.157) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-950) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-slate-50 {
+    background-color: var(--color-slate-50);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-slate-900\/85 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 85%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-violet-600 {
+    background-color: var(--color-violet-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-violet-950\/30 {
+    background-color: color-mix(in srgb, oklch(28.3% 0.141 291.089) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-violet-950) 30%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-white {
+    background-color: var(--color-white);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-white\/10 {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-white\/95 {
+    background-color: color-mix(in srgb, #fff 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-100 {
+    background-color: var(--color-zinc-100);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-800 {
+    background-color: var(--color-zinc-800);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-900 {
+    background-color: var(--color-zinc-900);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-900\/60 {
+    background-color: color-mix(in srgb, oklch(21% 0.006 285.885) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-zinc-900) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-900\/90 {
+    background-color: color-mix(in srgb, oklch(21% 0.006 285.885) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-zinc-900) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-900\/95 {
+    background-color: color-mix(in srgb, oklch(21% 0.006 285.885) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-zinc-900) 95%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-950 {
+    background-color: var(--color-zinc-950);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-950\/60 {
+    background-color: color-mix(in srgb, oklch(14.1% 0.005 285.823) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-zinc-950) 60%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-950\/80 {
+    background-color: color-mix(in srgb, oklch(14.1% 0.005 285.823) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-zinc-950) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-zinc-950\/90 {
+    background-color: color-mix(in srgb, oklch(14.1% 0.005 285.823) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-zinc-950) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-gradient-to-b {
+    --repo-cards-tw-gradient-position: to bottom in oklab;
+    background-image: linear-gradient(var(--repo-cards-tw-gradient-stops));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-gradient-to-r {
+    --repo-cards-tw-gradient-position: to right in oklab;
+    background-image: linear-gradient(var(--repo-cards-tw-gradient-stops));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .bg-gradient-to-t {
+    --repo-cards-tw-gradient-position: to top in oklab;
+    background-image: linear-gradient(var(--repo-cards-tw-gradient-stops));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-\[\#0a1628\]\/95 {
+    --repo-cards-tw-gradient-from: color-mix(in oklab, #0a1628 95%, transparent);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-\[\#0f2341\]\/95 {
+    --repo-cards-tw-gradient-from: color-mix(in oklab, #0f2341 95%, transparent);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-\[\#0052ab\]\/95 {
+    --repo-cards-tw-gradient-from: color-mix(in oklab, #0052ab 95%, transparent);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-\[\#121316\] {
+    --repo-cards-tw-gradient-from: #121316;
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-black\/35 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, #000 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-black) 35%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-black\/85 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, #000 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-black) 85%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-emerald-950\/95 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(26.2% 0.051 172.552) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-emerald-950) 95%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-indigo-950\/95 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(25.7% 0.09 281.288) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-indigo-950) 95%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-ryusan-blue {
+    --repo-cards-tw-gradient-from: var(--color-ryusan-blue);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-ryusan-orange {
+    --repo-cards-tw-gradient-from: var(--color-ryusan-orange);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-sky-950\/95 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(29.3% 0.066 243.157) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-sky-950) 95%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-slate-950\/60 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(12.9% 0.042 264.695) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-slate-950) 60%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-slate-950\/65 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(12.9% 0.042 264.695) 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-slate-950) 65%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-slate-950\/75 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(12.9% 0.042 264.695) 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-slate-950) 75%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-slate-950\/80 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(12.9% 0.042 264.695) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-slate-950) 80%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-slate-950\/85 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(12.9% 0.042 264.695) 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-slate-950) 85%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-stone-950\/95 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(14.7% 0.004 49.25) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-stone-950) 95%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-violet-950\/95 {
+    --repo-cards-tw-gradient-from: color-mix(in srgb, oklch(28.3% 0.141 291.089) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-from: color-mix(in oklab, var(--color-violet-950) 95%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-white {
+    --repo-cards-tw-gradient-from: var(--color-white);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .from-zinc-900 {
+    --repo-cards-tw-gradient-from: var(--color-zinc-900);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-\[\#0a1628\]\/75 {
+    --repo-cards-tw-gradient-via: color-mix(in oklab, #0a1628 75%, transparent);
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-\[\#1e3a8a\]\/75 {
+    --repo-cards-tw-gradient-via: color-mix(in oklab, #1e3a8a 75%, transparent);
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-\[\#0064d2\]\/70 {
+    --repo-cards-tw-gradient-via: color-mix(in oklab, #0064d2 70%, transparent);
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-amber-950\/75 {
+    --repo-cards-tw-gradient-via: color-mix(in srgb, oklch(27.9% 0.077 45.635) 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-via: color-mix(in oklab, var(--color-amber-950) 75%, transparent);
+    }
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-black\/35 {
+    --repo-cards-tw-gradient-via: color-mix(in srgb, #000 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-via: color-mix(in oklab, var(--color-black) 35%, transparent);
+    }
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-blue-950\/75 {
+    --repo-cards-tw-gradient-via: color-mix(in srgb, oklch(28.2% 0.091 267.935) 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-via: color-mix(in oklab, var(--color-blue-950) 75%, transparent);
+    }
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-emerald-950\/70 {
+    --repo-cards-tw-gradient-via: color-mix(in srgb, oklch(26.2% 0.051 172.552) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-via: color-mix(in oklab, var(--color-emerald-950) 70%, transparent);
+    }
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-indigo-600 {
+    --repo-cards-tw-gradient-via: var(--color-indigo-600);
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-slate-950\/75 {
+    --repo-cards-tw-gradient-via: color-mix(in srgb, oklch(12.9% 0.042 264.695) 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-via: color-mix(in oklab, var(--color-slate-950) 75%, transparent);
+    }
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-transparent {
+    --repo-cards-tw-gradient-via: transparent;
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .via-zinc-950\/80 {
+    --repo-cards-tw-gradient-via: color-mix(in srgb, oklch(14.1% 0.005 285.823) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-via: color-mix(in oklab, var(--color-zinc-950) 80%, transparent);
+    }
+    --repo-cards-tw-gradient-via-stops: var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-via) var(--repo-cards-tw-gradient-via-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-\[\#f0f9ff\] {
+    --repo-cards-tw-gradient-to: #f0f9ff;
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-black\/15 {
+    --repo-cards-tw-gradient-to: color-mix(in srgb, #000 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-to: color-mix(in oklab, var(--color-black) 15%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-black\/20 {
+    --repo-cards-tw-gradient-to: color-mix(in srgb, #000 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-to: color-mix(in oklab, var(--color-black) 20%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-black\/30 {
+    --repo-cards-tw-gradient-to: color-mix(in srgb, #000 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-to: color-mix(in oklab, var(--color-black) 30%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-blue-900\/30 {
+    --repo-cards-tw-gradient-to: color-mix(in srgb, oklch(37.9% 0.146 265.522) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-to: color-mix(in oklab, var(--color-blue-900) 30%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-cyan-950\/20 {
+    --repo-cards-tw-gradient-to: color-mix(in srgb, oklch(30.2% 0.056 229.695) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-to: color-mix(in oklab, var(--color-cyan-950) 20%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-emerald-500 {
+    --repo-cards-tw-gradient-to: var(--color-emerald-500);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-emerald-900\/30 {
+    --repo-cards-tw-gradient-to: color-mix(in srgb, oklch(37.8% 0.077 168.94) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-to: color-mix(in oklab, var(--color-emerald-900) 30%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-purple-600 {
+    --repo-cards-tw-gradient-to: var(--color-purple-600);
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-purple-900\/30 {
+    --repo-cards-tw-gradient-to: color-mix(in srgb, oklch(38.1% 0.176 304.987) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-to: color-mix(in oklab, var(--color-purple-900) 30%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-stone-900\/30 {
+    --repo-cards-tw-gradient-to: color-mix(in srgb, oklch(21.6% 0.006 56.043) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-gradient-to: color-mix(in oklab, var(--color-stone-900) 30%, transparent);
+    }
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .to-transparent {
+    --repo-cards-tw-gradient-to: transparent;
+    --repo-cards-tw-gradient-stops: var(--repo-cards-tw-gradient-via-stops, var(--repo-cards-tw-gradient-position), var(--repo-cards-tw-gradient-from) var(--repo-cards-tw-gradient-from-position), var(--repo-cards-tw-gradient-to) var(--repo-cards-tw-gradient-to-position));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .fill-amber-400 {
+    fill: var(--color-amber-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .fill-amber-400\/20 {
+    fill: color-mix(in srgb, oklch(82.8% 0.189 84.429) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      fill: color-mix(in oklab, var(--color-amber-400) 20%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .fill-rose-500 {
+    fill: var(--color-rose-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .fill-ryusan-blue\/15 {
+    fill: color-mix(in srgb, #0064d2 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      fill: color-mix(in oklab, var(--color-ryusan-blue) 15%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .fill-yellow-400 {
+    fill: var(--color-yellow-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .object-cover {
+    object-fit: cover;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .object-center {
+    object-position: center;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .p-1 {
+    padding: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .px-1 {
+    padding-inline: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .py-1 {
+    padding-block: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .py-8 {
+    padding-block: calc(var(--spacing) * 8);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pt-1 {
+    padding-top: var(--spacing);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pt-3\.5 {
+    padding-top: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pb-0 {
+    padding-bottom: 0px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pb-3\.5 {
+    padding-bottom: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-center {
+    text-align: center;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-left {
+    text-align: left;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-right {
+    text-align: right;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .font-mono {
+    font-family: var(--font-mono);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .font-sans {
+    font-family: var(--font-sans);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--repo-cards-tw-leading, var(--text-2xl--line-height));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-base {
+    font-size: var(--text-base);
+    line-height: var(--repo-cards-tw-leading, var(--text-base--line-height));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--repo-cards-tw-leading, var(--text-lg--line-height));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--repo-cards-tw-leading, var(--text-sm--line-height));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--repo-cards-tw-leading, var(--text-xl--line-height));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--repo-cards-tw-leading, var(--text-xs--line-height));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-\[9px\] {
+    font-size: 9px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-\[10px\] {
+    font-size: 10px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-\[11px\] {
+    font-size: 11px;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .leading-relaxed {
+    --repo-cards-tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .leading-snug {
+    --repo-cards-tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .leading-tight {
+    --repo-cards-tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .font-black {
+    --repo-cards-tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .font-bold {
+    --repo-cards-tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .font-extrabold {
+    --repo-cards-tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .font-medium {
+    --repo-cards-tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .font-normal {
+    --repo-cards-tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .font-semibold {
+    --repo-cards-tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .tracking-tight {
+    --repo-cards-tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .tracking-wider {
+    --repo-cards-tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .whitespace-nowrap {
+    white-space: nowrap;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-\[\#00a862\] {
+    color: #00a862;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-\[\#007a4d\] {
+    color: #007a4d;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-\[\#c084fc\] {
+    color: #c084fc;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-\[\#cf1322\] {
+    color: #cf1322;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-\[\#e879f9\] {
+    color: #e879f9;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-amber-200 {
+    color: var(--color-amber-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-amber-400 {
+    color: var(--color-amber-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-amber-400\/90 {
+    color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-amber-400) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-amber-500 {
+    color: var(--color-amber-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-amber-600 {
+    color: var(--color-amber-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-amber-900 {
+    color: var(--color-amber-900);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-blue-400 {
+    color: var(--color-blue-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-blue-700 {
+    color: var(--color-blue-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-cyan-200 {
+    color: var(--color-cyan-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-cyan-300 {
+    color: var(--color-cyan-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-cyan-400 {
+    color: var(--color-cyan-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-cyan-600 {
+    color: var(--color-cyan-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-cyan-700 {
+    color: var(--color-cyan-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-cyan-800 {
+    color: var(--color-cyan-800);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-emerald-200 {
+    color: var(--color-emerald-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-emerald-400 {
+    color: var(--color-emerald-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-emerald-500 {
+    color: var(--color-emerald-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-emerald-600 {
+    color: var(--color-emerald-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-emerald-800 {
+    color: var(--color-emerald-800);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-gray-400 {
+    color: var(--color-gray-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-indigo-500 {
+    color: var(--color-indigo-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-indigo-600 {
+    color: var(--color-indigo-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-indigo-700 {
+    color: var(--color-indigo-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-orange-700 {
+    color: var(--color-orange-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-purple-200 {
+    color: var(--color-purple-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-red-400 {
+    color: var(--color-red-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-red-500 {
+    color: var(--color-red-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-rose-300 {
+    color: var(--color-rose-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-rose-500 {
+    color: var(--color-rose-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-rose-700 {
+    color: var(--color-rose-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-ryusan-blue {
+    color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-ryusan-blue-light {
+    color: var(--color-ryusan-blue-light);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-ryusan-dark {
+    color: var(--color-ryusan-dark);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-ryusan-gray {
+    color: var(--color-ryusan-gray);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-ryusan-orange {
+    color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-sky-300 {
+    color: var(--color-sky-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-sky-400 {
+    color: var(--color-sky-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-sky-500 {
+    color: var(--color-sky-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-200 {
+    color: var(--color-slate-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-900 {
+    color: var(--color-slate-900);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-slate-950 {
+    color: var(--color-slate-950);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-violet-300 {
+    color: var(--color-violet-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-violet-400 {
+    color: var(--color-violet-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-violet-500 {
+    color: var(--color-violet-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-white {
+    color: var(--color-white);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-white\/50 {
+    color: color-mix(in srgb, #fff 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-white) 50%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-white\/80 {
+    color: color-mix(in srgb, #fff 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-white\/90 {
+    color: color-mix(in srgb, #fff 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-white) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-white\/95 {
+    color: color-mix(in srgb, #fff 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-yellow-400 {
+    color: var(--color-yellow-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-zinc-200 {
+    color: var(--color-zinc-200);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-zinc-300 {
+    color: var(--color-zinc-300);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-zinc-300\/80 {
+    color: color-mix(in srgb, oklch(87.1% 0.006 286.286) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-zinc-300) 80%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-zinc-300\/90 {
+    color: color-mix(in srgb, oklch(87.1% 0.006 286.286) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-zinc-300) 90%, transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-zinc-400 {
+    color: var(--color-zinc-400);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-zinc-500 {
+    color: var(--color-zinc-500);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-zinc-900 {
+    color: var(--color-zinc-900);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .text-zinc-950 {
+    color: var(--color-zinc-950);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .capitalize {
+    text-transform: capitalize;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .uppercase {
+    text-transform: uppercase;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .tabular-nums {
+    --repo-cards-tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--repo-cards-tw-ordinal,) var(--repo-cards-tw-slashed-zero,) var(--repo-cards-tw-numeric-figure,) var(--repo-cards-tw-numeric-spacing,) var(--repo-cards-tw-numeric-fraction,);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .line-through {
+    text-decoration-line: line-through;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .opacity-40 {
+    opacity: 40%;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .opacity-80 {
+    opacity: 80%;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .opacity-90 {
+    opacity: 90%;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shadow {
+    --repo-cards-tw-shadow: 0 1px 3px 0 var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shadow-\[0_0_15px_rgba\(6\,182\,212\,0\.3\)\] {
+    --repo-cards-tw-shadow: 0 0 15px var(--repo-cards-tw-shadow-color, rgba(6,182,212,0.3));
+    box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shadow-\[0_0_25px_rgba\(139\,92\,246\,0\.2\)\] {
+    --repo-cards-tw-shadow: 0 0 25px var(--repo-cards-tw-shadow-color, rgba(139,92,246,0.2));
+    box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shadow-inner {
+    --repo-cards-tw-shadow: inset 0 2px 4px 0 var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shadow-lg {
+    --repo-cards-tw-shadow: 0 10px 15px -3px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shadow-md {
+    --repo-cards-tw-shadow: 0 4px 6px -1px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shadow-sm {
+    --repo-cards-tw-shadow: 0 1px 3px 0 var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .shadow-purple-600\/35 {
+    --repo-cards-tw-shadow-color: color-mix(in srgb, oklch(55.8% 0.288 302.321) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-cards-tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-purple-600) 35%, transparent) var(--repo-cards-tw-shadow-alpha), transparent);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .drop-shadow {
+    --repo-cards-tw-drop-shadow-size: drop-shadow(0 1px 2px var(--repo-cards-tw-drop-shadow-color, rgb(0 0 0 / 0.1))) drop-shadow(0 1px 1px var(--repo-cards-tw-drop-shadow-color, rgb(0 0 0 / 0.06)));
+    --repo-cards-tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow( 0 1px 1px rgb(0 0 0 / 0.06));
+    filter: var(--repo-cards-tw-blur,) var(--repo-cards-tw-brightness,) var(--repo-cards-tw-contrast,) var(--repo-cards-tw-grayscale,) var(--repo-cards-tw-hue-rotate,) var(--repo-cards-tw-invert,) var(--repo-cards-tw-saturate,) var(--repo-cards-tw-sepia,) var(--repo-cards-tw-drop-shadow,);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .drop-shadow-\[0_0_12px_rgba\(192\,132\,252\,0\.8\)\] {
+    --repo-cards-tw-drop-shadow-size: drop-shadow(0 0 12px var(--repo-cards-tw-drop-shadow-color, rgba(192,132,252,0.8)));
+    --repo-cards-tw-drop-shadow: var(--repo-cards-tw-drop-shadow-size);
+    filter: var(--repo-cards-tw-blur,) var(--repo-cards-tw-brightness,) var(--repo-cards-tw-contrast,) var(--repo-cards-tw-grayscale,) var(--repo-cards-tw-hue-rotate,) var(--repo-cards-tw-invert,) var(--repo-cards-tw-saturate,) var(--repo-cards-tw-sepia,) var(--repo-cards-tw-drop-shadow,);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .drop-shadow-sm {
+    --repo-cards-tw-drop-shadow-size: drop-shadow(0 1px 2px var(--repo-cards-tw-drop-shadow-color, rgb(0 0 0 / 0.15)));
+    --repo-cards-tw-drop-shadow: drop-shadow(var(--drop-shadow-sm));
+    filter: var(--repo-cards-tw-blur,) var(--repo-cards-tw-brightness,) var(--repo-cards-tw-contrast,) var(--repo-cards-tw-grayscale,) var(--repo-cards-tw-hue-rotate,) var(--repo-cards-tw-invert,) var(--repo-cards-tw-saturate,) var(--repo-cards-tw-sepia,) var(--repo-cards-tw-drop-shadow,);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .backdrop-blur-md {
+    --repo-cards-tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--repo-cards-tw-backdrop-blur,) var(--repo-cards-tw-backdrop-brightness,) var(--repo-cards-tw-backdrop-contrast,) var(--repo-cards-tw-backdrop-grayscale,) var(--repo-cards-tw-backdrop-hue-rotate,) var(--repo-cards-tw-backdrop-invert,) var(--repo-cards-tw-backdrop-opacity,) var(--repo-cards-tw-backdrop-saturate,) var(--repo-cards-tw-backdrop-sepia,);
+    backdrop-filter: var(--repo-cards-tw-backdrop-blur,) var(--repo-cards-tw-backdrop-brightness,) var(--repo-cards-tw-backdrop-contrast,) var(--repo-cards-tw-backdrop-grayscale,) var(--repo-cards-tw-backdrop-hue-rotate,) var(--repo-cards-tw-backdrop-invert,) var(--repo-cards-tw-backdrop-opacity,) var(--repo-cards-tw-backdrop-saturate,) var(--repo-cards-tw-backdrop-sepia,);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .backdrop-blur-sm {
+    --repo-cards-tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--repo-cards-tw-backdrop-blur,) var(--repo-cards-tw-backdrop-brightness,) var(--repo-cards-tw-backdrop-contrast,) var(--repo-cards-tw-backdrop-grayscale,) var(--repo-cards-tw-backdrop-hue-rotate,) var(--repo-cards-tw-backdrop-invert,) var(--repo-cards-tw-backdrop-opacity,) var(--repo-cards-tw-backdrop-saturate,) var(--repo-cards-tw-backdrop-sepia,);
+    backdrop-filter: var(--repo-cards-tw-backdrop-blur,) var(--repo-cards-tw-backdrop-brightness,) var(--repo-cards-tw-backdrop-contrast,) var(--repo-cards-tw-backdrop-grayscale,) var(--repo-cards-tw-backdrop-hue-rotate,) var(--repo-cards-tw-backdrop-invert,) var(--repo-cards-tw-backdrop-opacity,) var(--repo-cards-tw-backdrop-saturate,) var(--repo-cards-tw-backdrop-sepia,);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--repo-cards-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-cards-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --repo-cards-tw-gradient-from, --repo-cards-tw-gradient-via, --repo-cards-tw-gradient-to;
+    transition-timing-function: var(--repo-cards-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-cards-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--repo-cards-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-cards-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .duration-200 {
+    --repo-cards-tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .duration-300 {
+    --repo-cards-tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .duration-500 {
+    --repo-cards-tw-duration: 500ms;
+    transition-duration: 500ms;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .duration-700 {
+    --repo-cards-tw-duration: 700ms;
+    transition-duration: 700ms;
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .ease-out {
+    --repo-cards-tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+@media (hover: hover) {
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:translate-x-0\.5:is(:where(.group):hover *) {
+      --repo-cards-tw-translate-x: calc(var(--spacing) * 0.5);
+      translate: var(--repo-cards-tw-translate-x) var(--repo-cards-tw-translate-y);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:-translate-y-0\.5:is(:where(.group):hover *) {
+      --repo-cards-tw-translate-y: calc(var(--spacing) * -0.5);
+      translate: var(--repo-cards-tw-translate-x) var(--repo-cards-tw-translate-y);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:scale-105:is(:where(.group):hover *) {
+      --repo-cards-tw-scale-x: 105%;
+      --repo-cards-tw-scale-y: 105%;
+      --repo-cards-tw-scale-z: 105%;
+      scale: var(--repo-cards-tw-scale-x) var(--repo-cards-tw-scale-y);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:scale-108:is(:where(.group):hover *) {
+      --repo-cards-tw-scale-x: 108%;
+      --repo-cards-tw-scale-y: 108%;
+      --repo-cards-tw-scale-z: 108%;
+      scale: var(--repo-cards-tw-scale-x) var(--repo-cards-tw-scale-y);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:scale-110:is(:where(.group):hover *) {
+      --repo-cards-tw-scale-x: 110%;
+      --repo-cards-tw-scale-y: 110%;
+      --repo-cards-tw-scale-z: 110%;
+      scale: var(--repo-cards-tw-scale-x) var(--repo-cards-tw-scale-y);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-amber-400:is(:where(.group):hover *) {
+      color: var(--color-amber-400);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-amber-600:is(:where(.group):hover *) {
+      color: var(--color-amber-600);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-cyan-300:is(:where(.group):hover *) {
+      color: var(--color-cyan-300);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-cyan-700:is(:where(.group):hover *) {
+      color: var(--color-cyan-700);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-emerald-400:is(:where(.group):hover *) {
+      color: var(--color-emerald-400);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-emerald-600:is(:where(.group):hover *) {
+      color: var(--color-emerald-600);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-ryusan-blue:is(:where(.group):hover *) {
+      color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-sky-400:is(:where(.group):hover *) {
+      color: var(--color-sky-400);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:text-zinc-100:is(:where(.group):hover *) {
+      color: var(--color-zinc-100);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .group-hover\:opacity-100:is(:where(.group):hover *) {
+      opacity: 100%;
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:-translate-y-1:hover {
+      --repo-cards-tw-translate-y: calc(var(--spacing) * -1);
+      translate: var(--repo-cards-tw-translate-x) var(--repo-cards-tw-translate-y);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:scale-105:hover {
+      --repo-cards-tw-scale-x: 105%;
+      --repo-cards-tw-scale-y: 105%;
+      --repo-cards-tw-scale-z: 105%;
+      scale: var(--repo-cards-tw-scale-x) var(--repo-cards-tw-scale-y);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-amber-500:hover {
+      border-color: var(--color-amber-500);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-amber-500\/50:hover {
+      border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-amber-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-amber-500) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-blue-500\/50:hover {
+      border-color: color-mix(in srgb, oklch(62.3% 0.214 259.815) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-blue-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-blue-500) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-cyan-400\/60:hover {
+      border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 60%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-cyan-400\/60:hover {
+        border-color: color-mix(in oklab, var(--color-cyan-400) 60%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-cyan-500:hover {
+      border-color: var(--color-cyan-500);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-cyan-500\/50:hover {
+      border-color: color-mix(in srgb, oklch(71.5% 0.143 215.221) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-cyan-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-cyan-500) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-emerald-500:hover {
+      border-color: var(--color-emerald-500);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-emerald-500\/50:hover {
+      border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-emerald-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-emerald-500) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-emerald-500\/60:hover {
+      border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 60%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-emerald-500\/60:hover {
+        border-color: color-mix(in oklab, var(--color-emerald-500) 60%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-indigo-400\/60:hover {
+      border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 60%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-indigo-400\/60:hover {
+        border-color: color-mix(in oklab, var(--color-indigo-400) 60%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue:hover {
+      border-color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue-light\/50:hover {
+      border-color: color-mix(in srgb, #1a8cff 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue-light\/50:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue-light) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue\/30:hover {
+      border-color: color-mix(in srgb, #0064d2 30%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue\/30:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue) 30%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue\/40:hover {
+      border-color: color-mix(in srgb, #0064d2 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue\/40:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue) 40%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue\/50:hover {
+      border-color: color-mix(in srgb, #0064d2 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-blue\/50:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-ryusan-orange:hover {
+      border-color: var(--color-ryusan-orange);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-sky-500\/50:hover {
+      border-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-sky-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-sky-500) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-violet-500\/50:hover {
+      border-color: color-mix(in srgb, oklch(60.6% 0.25 292.717) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-violet-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-violet-500) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-white\/20:hover {
+      border-color: color-mix(in srgb, #fff 20%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-white\/20:hover {
+        border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+      }
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-zinc-500:hover {
+      border-color: var(--color-zinc-500);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:border-zinc-600:hover {
+      border-color: var(--color-zinc-600);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-\[\#7c3aed\]:hover {
+      background-color: #7c3aed;
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-\[\#00603c\]:hover {
+      background-color: #00603c;
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-amber-400:hover {
+      background-color: var(--color-amber-400);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-blue-500:hover {
+      background-color: var(--color-blue-500);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-cyan-400:hover {
+      background-color: var(--color-cyan-400);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-cyan-500:hover {
+      background-color: var(--color-cyan-500);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-cyan-700:hover {
+      background-color: var(--color-cyan-700);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-emerald-400:hover {
+      background-color: var(--color-emerald-400);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-emerald-700:hover {
+      background-color: var(--color-emerald-700);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-indigo-700:hover {
+      background-color: var(--color-indigo-700);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-orange-600:hover {
+      background-color: var(--color-orange-600);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-ryusan-blue:hover {
+      background-color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-ryusan-blue-dark:hover {
+      background-color: var(--color-ryusan-blue-dark);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-sky-400:hover {
+      background-color: var(--color-sky-400);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-violet-500:hover {
+      background-color: var(--color-violet-500);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-white:hover {
+      background-color: var(--color-white);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-zinc-200:hover {
+      background-color: var(--color-zinc-200);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:bg-zinc-700:hover {
+      background-color: var(--color-zinc-700);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:text-ryusan-blue-dark:hover {
+      color: var(--color-ryusan-blue-dark);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:text-slate-800:hover {
+      color: var(--color-slate-800);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:text-white:hover {
+      color: var(--color-white);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:text-zinc-200:hover {
+      color: var(--color-zinc-200);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow:hover {
+      --repo-cards-tw-shadow: 0 1px 3px 0 var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-2xl:hover {
+      --repo-cards-tw-shadow: 0 25px 50px -12px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.25));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-\[0_0_25px_rgba\(6\,182\,212\,0\.18\)\]:hover {
+      --repo-cards-tw-shadow: 0 0 25px var(--repo-cards-tw-shadow-color, rgba(6,182,212,0.18));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-\[0_0_30px_rgba\(6\,182\,212\,0\.12\)\]:hover {
+      --repo-cards-tw-shadow: 0 0 30px var(--repo-cards-tw-shadow-color, rgba(6,182,212,0.12));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-\[0_0_30px_rgba\(16\,185\,129\,0\.12\)\]:hover {
+      --repo-cards-tw-shadow: 0 0 30px var(--repo-cards-tw-shadow-color, rgba(16,185,129,0.12));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-\[0_0_30px_rgba\(59\,130\,246\,0\.12\)\]:hover {
+      --repo-cards-tw-shadow: 0 0 30px var(--repo-cards-tw-shadow-color, rgba(59,130,246,0.12));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-\[0_0_30px_rgba\(139\,92\,246\,0\.15\)\]:hover {
+      --repo-cards-tw-shadow: 0 0 30px var(--repo-cards-tw-shadow-color, rgba(139,92,246,0.15));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-\[0_0_30px_rgba\(245\,158\,11\,0\.12\)\]:hover {
+      --repo-cards-tw-shadow: 0 0 30px var(--repo-cards-tw-shadow-color, rgba(245,158,11,0.12));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-lg:hover {
+      --repo-cards-tw-shadow: 0 10px 15px -3px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .hover\:shadow-xl:hover {
+      --repo-cards-tw-shadow: 0 20px 25px -5px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--repo-cards-tw-shadow-color, rgb(0 0 0 / 0.1));
+      box-shadow: var(--repo-cards-tw-inset-shadow), var(--repo-cards-tw-inset-ring-shadow), var(--repo-cards-tw-ring-offset-shadow), var(--repo-cards-tw-ring-shadow), var(--repo-cards-tw-shadow);
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .active\:scale-95:active {
+    --repo-cards-tw-scale-x: 95%;
+    --repo-cards-tw-scale-y: 95%;
+    --repo-cards-tw-scale-z: 95%;
+    scale: var(--repo-cards-tw-scale-x) var(--repo-cards-tw-scale-y);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .active\:scale-98:active {
+    --repo-cards-tw-scale-x: 98%;
+    --repo-cards-tw-scale-y: 98%;
+    --repo-cards-tw-scale-z: 98%;
+    scale: var(--repo-cards-tw-scale-x) var(--repo-cards-tw-scale-y);
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards .active\:scale-\[0\.98\]:active {
+    scale: 0.98;
+  }
+@media (width >= 40rem) {
+    .nodekpt-repository-cards.nodekpt-repository-cards .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+@media (width >= 48rem) {
+    .nodekpt-repository-cards.nodekpt-repository-cards .md\:aspect-auto {
+      aspect-ratio: auto;
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .md\:w-56 {
+      width: calc(var(--spacing) * 56);
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .md\:flex-row {
+      flex-direction: row;
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .md\:bg-gradient-to-r {
+      --repo-cards-tw-gradient-position: to right in oklab;
+      background-image: linear-gradient(var(--repo-cards-tw-gradient-stops));
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .md\:text-2xl {
+      font-size: var(--text-2xl);
+      line-height: var(--repo-cards-tw-leading, var(--text-2xl--line-height));
+    }
+  }
+@media (width >= 64rem) {
+    .nodekpt-repository-cards.nodekpt-repository-cards .lg\:col-span-5 {
+      grid-column: span 5 / span 5;
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .lg\:col-span-7 {
+      grid-column: span 7 / span 7;
+    }
+    .nodekpt-repository-cards.nodekpt-repository-cards .lg\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+.nodekpt-repository-cards.nodekpt-repository-cards[data-repository-card-theme="dark"] .dark\:bg-emerald-950\/80 {
+      background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 80%, transparent);
+    }
+@supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards[data-repository-card-theme="dark"] .dark\:bg-emerald-950\/80 {
+        background-color: color-mix(in oklab, var(--color-emerald-950) 80%, transparent);
+      }
+    }
+.nodekpt-repository-cards.nodekpt-repository-cards[data-repository-card-theme="dark"] .dark\:bg-rose-950\/80 {
+      background-color: color-mix(in srgb, oklch(27.1% 0.105 12.094) 80%, transparent);
+    }
+@supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-cards.nodekpt-repository-cards[data-repository-card-theme="dark"] .dark\:bg-rose-950\/80 {
+        background-color: color-mix(in oklab, var(--color-rose-950) 80%, transparent);
+      }
+    }
+.nodekpt-repository-cards.nodekpt-repository-cards[data-repository-card-theme="dark"] .dark\:text-emerald-300 {
+      color: var(--color-emerald-300);
+    }
+.nodekpt-repository-cards.nodekpt-repository-cards[data-repository-card-theme="dark"] .dark\:text-emerald-400 {
+      color: var(--color-emerald-400);
+    }
+.nodekpt-repository-cards.nodekpt-repository-cards[data-repository-card-theme="dark"] .dark\:text-rose-300 {
+      color: var(--color-rose-300);
+    }
+.nodekpt-repository-cards.nodekpt-repository-cards[data-repository-card-theme="dark"] .dark\:text-zinc-600 {
+      color: var(--color-zinc-600);
+    }
+.nodekpt-repository-cards.nodekpt-repository-cards {
+  scroll-behavior: smooth;
+}
+.nodekpt-repository-cards.nodekpt-repository-cards {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+@keyframes repo-cards-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes repo-cards-float-slow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+@keyframes repo-cards-rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes repo-cards-bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-float {
+  animation: 6s ease-in-out infinite repo-cards-float;
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-float-slow {
+  animation: 8s ease-in-out infinite repo-cards-float-slow;
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-float-delay-1 {
+  animation: 6s ease-in-out 1s infinite repo-cards-float;
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-float-delay-2 {
+  animation: 6s ease-in-out 2s infinite repo-cards-float;
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-rotate-slow {
+  animation: 22s linear infinite repo-cards-rotate-slow;
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .animate-bounce-soft {
+  animation: 2.5s ease-in-out infinite repo-cards-bounce-soft;
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .glass-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .glass-card-dark {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgba(15, 35, 65, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.nodekpt-repository-cards.nodekpt-repository-cards .hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 100, 210, 0.15);
+}
+@property --repo-cards-tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-cards-tw-space-x-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-cards-tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-cards-tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --repo-cards-tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-cards-tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-cards-tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-cards-tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --repo-cards-tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --repo-cards-tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-cards-tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-cards-tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-cards-tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-cards-tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-cards-tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-cards-tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-cards-tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --repo-cards-tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --repo-cards-tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-cards-tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-cards-tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-cards-tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-cards-tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-cards-tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-cards-tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --repo-cards-tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --repo-cards-tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@keyframes repo-cards-ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes repo-cards-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes repo-cards-bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    .nodekpt-repository-cards.nodekpt-repository-cards *,
+.nodekpt-repository-cards.nodekpt-repository-cards ::before,
+.nodekpt-repository-cards.nodekpt-repository-cards ::after,
+.nodekpt-repository-cards.nodekpt-repository-cards ::backdrop {
+      --repo-cards-tw-space-y-reverse: 0;
+      --repo-cards-tw-space-x-reverse: 0;
+      --repo-cards-tw-divide-y-reverse: 0;
+      --repo-cards-tw-border-style: solid;
+      --repo-cards-tw-gradient-position: initial;
+      --repo-cards-tw-gradient-from: #0000;
+      --repo-cards-tw-gradient-via: #0000;
+      --repo-cards-tw-gradient-to: #0000;
+      --repo-cards-tw-gradient-stops: initial;
+      --repo-cards-tw-gradient-via-stops: initial;
+      --repo-cards-tw-gradient-from-position: 0%;
+      --repo-cards-tw-gradient-via-position: 50%;
+      --repo-cards-tw-gradient-to-position: 100%;
+      --repo-cards-tw-leading: initial;
+      --repo-cards-tw-font-weight: initial;
+      --repo-cards-tw-tracking: initial;
+      --repo-cards-tw-ordinal: initial;
+      --repo-cards-tw-slashed-zero: initial;
+      --repo-cards-tw-numeric-figure: initial;
+      --repo-cards-tw-numeric-spacing: initial;
+      --repo-cards-tw-numeric-fraction: initial;
+      --repo-cards-tw-shadow: 0 0 #0000;
+      --repo-cards-tw-shadow-color: initial;
+      --repo-cards-tw-shadow-alpha: 100%;
+      --repo-cards-tw-inset-shadow: 0 0 #0000;
+      --repo-cards-tw-inset-shadow-color: initial;
+      --repo-cards-tw-inset-shadow-alpha: 100%;
+      --repo-cards-tw-ring-color: initial;
+      --repo-cards-tw-ring-shadow: 0 0 #0000;
+      --repo-cards-tw-inset-ring-color: initial;
+      --repo-cards-tw-inset-ring-shadow: 0 0 #0000;
+      --repo-cards-tw-ring-inset: initial;
+      --repo-cards-tw-ring-offset-width: 0px;
+      --repo-cards-tw-ring-offset-color: #fff;
+      --repo-cards-tw-ring-offset-shadow: 0 0 #0000;
+      --repo-cards-tw-blur: initial;
+      --repo-cards-tw-brightness: initial;
+      --repo-cards-tw-contrast: initial;
+      --repo-cards-tw-grayscale: initial;
+      --repo-cards-tw-hue-rotate: initial;
+      --repo-cards-tw-invert: initial;
+      --repo-cards-tw-opacity: initial;
+      --repo-cards-tw-saturate: initial;
+      --repo-cards-tw-sepia: initial;
+      --repo-cards-tw-drop-shadow: initial;
+      --repo-cards-tw-drop-shadow-color: initial;
+      --repo-cards-tw-drop-shadow-alpha: 100%;
+      --repo-cards-tw-drop-shadow-size: initial;
+      --repo-cards-tw-backdrop-blur: initial;
+      --repo-cards-tw-backdrop-brightness: initial;
+      --repo-cards-tw-backdrop-contrast: initial;
+      --repo-cards-tw-backdrop-grayscale: initial;
+      --repo-cards-tw-backdrop-hue-rotate: initial;
+      --repo-cards-tw-backdrop-invert: initial;
+      --repo-cards-tw-backdrop-opacity: initial;
+      --repo-cards-tw-backdrop-saturate: initial;
+      --repo-cards-tw-backdrop-sepia: initial;
+      --repo-cards-tw-duration: initial;
+      --repo-cards-tw-ease: initial;
+      --repo-cards-tw-translate-x: 0;
+      --repo-cards-tw-translate-y: 0;
+      --repo-cards-tw-translate-z: 0;
+      --repo-cards-tw-scale-x: 1;
+      --repo-cards-tw-scale-y: 1;
+      --repo-cards-tw-scale-z: 1;
+    }
+  }
+
+.nodekpt-repository-cards.nodekpt-repository-cards {font-family:var(--font-display),'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;min-width:0;}

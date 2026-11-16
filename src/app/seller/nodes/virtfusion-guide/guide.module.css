@@ -1,0 +1,132 @@
+/* VirtFusion setup guide (seller). Tokens from globals.css; teal only on the primary CTA
+   (Live-Signal rule); machine values (IPs, commands, error texts) in JetBrains Mono. */
+.wrap {
+  --vg-check: #047857;
+  --vg-warn-bg: #fffbeb;
+  --vg-warn-border: #fde68a;
+  --vg-warn-text: #92400e;
+  max-width: 980px;
+  min-width: 0;
+}
+
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-lg); }
+.headText { min-width: 0; flex: 1 1 320px; }
+.headActions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* A / B / C overview */
+.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); }
+.ovCard {
+  display: flex; gap: 12px; align-items: flex-start; min-width: 0;
+  padding: var(--space-md) 18px; border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+  background: var(--bg-card); box-shadow: var(--shadow-xs); color: inherit; text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.ovCard:hover { border-color: var(--border-color-hover); }
+.ovCard:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.ovTitle { display: block; font-size: 0.92rem; font-weight: 700; color: var(--text-primary); }
+.ovDesc { display: block; margin-top: 2px; font-size: 0.8rem; line-height: 1.5; color: var(--text-tertiary); }
+
+.letter {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: var(--radius-full);
+  background: var(--bg-secondary); color: var(--text-primary); font-size: 0.82rem; font-weight: 700;
+}
+
+/* Parts and steps */
+.part { margin-bottom: var(--space-xl); scroll-margin-top: 90px; }
+.partTitle { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--space-md); font-size: 1.08rem; font-weight: 700; color: var(--text-primary); }
+.partIntro { margin: calc(var(--space-md) * -0.5) 0 var(--space-md); font-size: 0.86rem; line-height: 1.6; color: var(--text-secondary); }
+
+.step {
+  display: flex; gap: var(--space-md); min-width: 0; margin-bottom: 12px;
+  padding: 18px 20px; border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+  background: var(--bg-card); box-shadow: var(--shadow-xs); scroll-margin-top: 90px;
+}
+.stepNum {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 36px; height: 28px; padding: 0 8px; border-radius: var(--radius-full);
+  background: var(--bg-secondary); color: var(--text-primary);
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
+}
+.stepBody { flex: 1; min-width: 0; }
+.stepTitle { margin: 3px 0 8px; font-size: 0.98rem; font-weight: 700; color: var(--text-primary); }
+
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 0.8rem; color: var(--text-tertiary); }
+.path {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+  border: 1px solid var(--border-color); border-radius: var(--radius-full);
+  background: var(--bg-primary); color: var(--text-secondary); font-weight: 600; overflow-wrap: anywhere;
+}
+
+.items { margin: 0; padding-left: 1.15rem; font-size: 0.875rem; line-height: 1.65; color: var(--text-secondary); }
+.items li { margin-bottom: 6px; overflow-wrap: anywhere; }
+.items li::marker { color: var(--text-tertiary); }
+
+.code {
+  font-family: var(--font-mono); font-size: 0.8em; padding: 1px 6px; border-radius: 4px;
+  background: var(--bg-secondary); color: var(--text-primary); overflow-wrap: anywhere;
+}
+
+.ipRow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.ipChip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 5px 6px 5px 10px;
+  border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-primary);
+}
+.ipChip code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-primary); overflow-wrap: anywhere; }
+.copyBtn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid var(--border-color);
+  border-radius: 7px; background: var(--bg-card); color: var(--text-secondary); font-size: 0.74rem; cursor: pointer;
+}
+.copyBtn:hover { border-color: var(--border-color-hover); }
+.copyBtn:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+
+.check, .note, .warn { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 0.84rem; line-height: 1.55; }
+.check { color: var(--vg-check); }
+.note { padding: 8px 10px; border-radius: 10px; background: var(--bg-primary); color: var(--text-secondary); }
+.warn { padding: 8px 10px; border: 1px solid var(--vg-warn-border); border-radius: 10px; background: var(--vg-warn-bg); color: var(--vg-warn-text); }
+.check svg, .note svg, .warn svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Troubleshooting: message | cause & fix */
+.ts { border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--bg-card); box-shadow: var(--shadow-xs); overflow: hidden; }
+.tsHead, .tsRow { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: var(--space-md); padding: 12px 18px; }
+.tsHead { background: var(--bg-primary); border-bottom: 1px solid var(--border-color); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-tertiary); }
+.tsRow + .tsRow { border-top: 1px solid var(--border-color); }
+.tsMsg { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55; color: var(--text-primary); overflow-wrap: anywhere; }
+.tsFix { font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary); overflow-wrap: anywhere; }
+
+.ref { margin: var(--space-lg) 0 0; font-size: 0.8rem; line-height: 1.6; color: var(--text-tertiary); }
+.ref a { color: var(--accent-primary-dark); }
+
+
+/* Part D — NAT with a MikroTik CHR: value form + paste-ready command blocks */
+.codeWrap { position: relative; display: block; min-width: 0; margin: 8px 0 4px; }
+.codeBlock {
+  margin: 0; padding: 12px 14px; padding-right: 88px; overflow-x: auto;
+  border-radius: 10px; background: #0f172a; color: #e2e8f0;
+  font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; white-space: pre;
+}
+.codeCopy { position: absolute; top: 8px; right: 8px; background: #1e293b; border-color: #334155; color: #e2e8f0; }
+.codeCopy:hover { border-color: #64748b; }
+.natForm { display: block; margin: 10px 0 4px; padding: 14px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-primary); }
+.natFormHead { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; font-size: 0.86rem; color: var(--text-primary); }
+.natFormHead span { font-size: 0.8rem; color: var(--text-tertiary); }
+.natGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.natField { display: flex; flex-direction: column; min-width: 0; }
+.natField label { margin-bottom: 4px; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+.natField input { width: 100%; font-family: var(--font-mono); }
+.natFieldHint { margin-top: 3px; font-size: 0.74rem; line-height: 1.45; color: var(--text-tertiary); }
+.natFieldErr { margin-top: 3px; font-size: 0.74rem; color: #b91c1c; }
+.natCheck { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); cursor: pointer; }
+.natCheck input { margin-top: 3px; flex-shrink: 0; }
+.natHint { display: block; margin-top: 10px; font-size: 0.8rem; color: var(--vg-warn-text); }
+.passRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 2px; }
+
+@media (max-width: 760px) {
+  .overview { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .step { padding: 16px 14px; gap: 12px; }
+  .stepNum { min-width: 32px; }
+  .tsHead { display: none; }
+  .tsRow { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px; }
+  .natGrid { grid-template-columns: minmax(0, 1fr); }
+  .codeBlock { padding-right: 14px; padding-top: 40px; }
+}

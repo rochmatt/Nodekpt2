@@ -1,0 +1,23 @@
+.catalog { display: none; }
+.item { min-width: 0; margin: 0; display:flex; flex-direction:column; }
+.item:focus-visible { outline: 2px solid #0064d2; outline-offset: 3px; border-radius: 16px; }
+.item > div:first-child { flex:1; min-width:0; }
+@media (max-width: 767px) {
+  .catalog { display: grid; gap: 10px; }
+  .twoGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .oneColumn { grid-template-columns: minmax(0,1fr); }
+  .bento { gap: 14px; }
+  .swipe { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+  .swipe .item { flex: 0 0 auto; scroll-snap-align: start; }
+  .folded > :nth-child(n + 9) { display: none; }
+  :global(.nodekpt-desktop-catalog) { display: none !important; }
+}
+.item > [data-catalog-compare] { padding: 8px; border: 1px solid var(--border-color); border-radius: 0 0 var(--ui-control-radius) var(--ui-control-radius); background: var(--bg-card); }
+.catalog.catalog :global(.text-ryusan-blue) { color: var(--tint-accent-fg); }
+.catalog.catalog :global(.bg-ryusan-blue) { background-color: var(--ui-primary); }
+@media (max-width: 480px) { .item > [data-catalog-compare] > * { width: 100%; } }
+/* Local phone theme may be independent of the visitor/desktop preference. */
+.catalog[data-mobile-theme="light"] { --bg-card: #fff; --bg-secondary: #edf3fa; --text-primary: #102540; --text-secondary: #42576e; --text-muted-strong: #586b80; --border-color: #dce6f0; --border-color-hover: #b8c8d8; --tint-accent-fg: #0f766e; --tint-accent-bg: #ecfdf5; --tint-accent-line: #a7e5d6; }
+.catalog[data-mobile-theme="dark"] { --bg-card: #10243d; --bg-secondary: #172e48; --text-primary: #edf5ff; --text-secondary: #c5d3e5; --text-muted-strong: #b0c2d8; --border-color: #294059; --border-color-hover: #46617f; --tint-accent-fg: #5eead4; --tint-accent-bg: #103c37; --tint-accent-line: #285b54; }
+.catalog.catalog[data-mobile-theme="light"] :global(.text-slate-400) { color: var(--text-muted-strong); }
+.catalog.catalog[data-mobile-theme="light"] :global(.text-emerald-600) { color: var(--tint-accent-fg); }

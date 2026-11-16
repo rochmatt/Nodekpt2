@@ -1,0 +1,46 @@
+/* Package editor → "Plan / Varian": one card per plan with labelled fields (seller pages are light-only). */
+.wrap { display: grid; gap: 12px; }
+.card { min-width: 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+.cardOff { background: #f8fafc; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #eef2f6; }
+.badge { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; background: #f0fdfa; color: #0f766e; font-size: 12px; font-weight: 700; }
+.nameField { flex: 1 1 220px; min-width: 0; }
+.nameInput { width: 100%; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.switch { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 7px; background: #fff; font-size: 13px; font-weight: 600; color: #334155; cursor: pointer; }
+.switch input { width: 16px; height: 16px; accent-color: #0d9488; cursor: pointer; }
+.iconBtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 7px; background: #fff; font-size: 13px; font-weight: 600; color: #334155; cursor: pointer; }
+.iconBtn:hover:not(:disabled) { border-color: #cbd5e1; background: #f8fafc; }
+.iconBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+.danger { color: #b91c1c; }
+.danger:hover:not(:disabled) { border-color: #fecaca; background: #fef2f2; }
+.iconBtn:focus-visible, .switch:focus-within, .cyclesBtn:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; }
+
+.body { display: grid; gap: 14px; padding: 14px; }
+.group { display: grid; gap: 8px; }
+.groupTitle { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px 12px; }
+.rowWide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+/* align-content: start keeps every input at the same height in a row whether or not a hint follows it. */
+.field { display: grid; gap: 5px; align-content: start; min-width: 0; }
+.label { font-size: 12.5px; font-weight: 600; color: #475569; }
+.req { color: #dc2626; }
+.field :global(.form-input) { width: 100%; }
+.hint { font-size: 11.5px; line-height: 1.4; color: #64748b; }
+.hintWarn { color: #b45309; }
+.nodeAuto { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1px solid #99f6e4; border-radius: 8px; background: #f0fdfa; color: #0f766e; font-size: 14px; font-weight: 600; }
+
+.cyclesBtn { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #0f766e; font-size: 13px; font-weight: 700; cursor: pointer; }
+.cycles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 12px; padding: 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #eef2f6; }
+
+.addBtn { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 0; border-radius: 7px; background: #0d9488; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.addBtn:hover { background: #0f766e; }
+.addBtn:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; }
+.foot { font-size: 12px; line-height: 1.5; color: #64748b; }
+
+@media (max-width: 640px) {
+  .nameField { flex-basis: 100%; }
+  .rowWide { grid-template-columns: minmax(0, 1fr); }
+  .row, .cycles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .actions { width: 100%; margin-left: 0; }
+}

@@ -1,0 +1,1305 @@
+/* ============================================================
+   Shared Dashboard Page Styles — Refined Light Theme
+   ============================================================ */
+
+/* ===== Page Header ===== */
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.pageTitle {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
+}
+.pageSubtitle {
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+  margin-top: 0.375rem;
+  line-height: 1.5;
+}
+
+/* ===== Stats Grid ===== */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  transition: all 0.2s ease;
+}
+.statCard:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.statIcon {
+  margin-bottom: 0.875rem;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--tw-slate-100);
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.statLabel {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* ===== Stat Strip (4-up horizontal stat row) ===== */
+
+.statStripGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+.statStripItem {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  border-right: 1px solid var(--border-color);
+  transition: background 0.15s ease;
+}
+.statStripItem:last-child {
+  border-right: none;
+}
+.statStripItem:hover {
+  background: var(--bg-secondary);
+}
+
+@media (max-width: 880px) {
+  .statStripGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .statStripItem:nth-child(2) {
+    border-right: none;
+  }
+  .statStripItem:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+@media (max-width: 480px) {
+  .statStripGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .statStripItem {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .statStripItem:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ===== Cards ===== */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-xs);
+}
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.cardTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ===== Tables ===== */
+
+.tableWrapper {
+  overflow-x: auto;
+  /* Smooth iOS-style momentum scrolling. */
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  /* Right-edge fade hints "there is more content to the right" on touchscreens
+     where there's no scrollbar visible to signal overflow. */
+  background-image: linear-gradient(to right, var(--bg-card) 30%, rgba(255, 255, 255, 0)),
+                    linear-gradient(to right, rgba(0, 0, 0, 0), rgba(15, 23, 42, 0.08) 90%);
+  background-position: left center, right center;
+  background-repeat: no-repeat;
+  background-size: 30px 100%, 30px 100%;
+  background-attachment: local, scroll;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.table thead { background: var(--bg-secondary); }
+.table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-color);
+}
+.table td {
+  padding: 0.85rem 1rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+.table tbody tr { transition: background 0.12s; }
+.table tbody tr:hover { background: var(--bg-secondary); }
+.table tbody tr:last-child td { border-bottom: none; }
+
+/* Phone-only cell content (the ≤480 block shows it), e.g. a column folded into another. */
+.table .showOnPhone { display: none; }
+
+/* ===== Status Badges (clean pastel) ===== */
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Success — green */
+.statusActive, .statusApproved, .statusRunning, .statusSuccess, .statusPaid, .statusResolved {
+  background: var(--tw-emerald-100); color: var(--tw-emerald-800);
+}
+/* Warning — amber */
+.statusPending, .statusCreating, .statusOpen, .statusInProgress, .statusSellerReview {
+  background: var(--tw-amber-100); color: var(--tw-amber-800);
+}
+/* Neutral — slate */
+.statusInactive, .statusStopped, .statusSuspended, .statusClosed {
+  background: var(--bg-tertiary); color: var(--tw-slate-600);
+}
+/* Danger — red */
+.statusCancelled, .statusExpired, .statusRejected, .statusError, .statusFailed {
+  background: var(--tw-red-100); color: var(--tw-red-800);
+}
+/* Info — sky */
+.statusProvisioning, .statusMaintenance {
+  background: var(--tw-sky-100); color: var(--tw-sky-800);
+}
+/* Pending payment — purple */
+.statusPendingPayment {
+  background: var(--tw-violet-100); color: var(--tw-violet-800);
+}
+/* Completed — emerald, stronger green than .statusActive so the closed
+   order stands apart from the live one in mixed lists. */
+.statusCompleted {
+  background: var(--tint-accent-bd); color: var(--tint-accent-fg-strong);
+}
+
+/* Dark-mode status badges — OPT-IN only (buyer surfaces stamp data-theme="dark";
+   admin/seller never do, so they keep the light pastels above). Bright pastel
+   fills glare on the dark card — swap for translucent tints + brightened text.
+   Same palette as the .dashStatIcon* dark overrides below. */
+:root[data-theme="dark"] .statusActive,
+:root[data-theme="dark"] .statusApproved,
+:root[data-theme="dark"] .statusRunning,
+:root[data-theme="dark"] .statusSuccess,
+:root[data-theme="dark"] .statusPaid,
+:root[data-theme="dark"] .statusResolved {
+  background: rgba(16, 185, 129, 0.15); color: #6ee7b7;
+}
+:root[data-theme="dark"] .statusPending,
+:root[data-theme="dark"] .statusCreating,
+:root[data-theme="dark"] .statusOpen,
+:root[data-theme="dark"] .statusInProgress,
+:root[data-theme="dark"] .statusSellerReview {
+  background: rgba(245, 158, 11, 0.15); color: #fcd34d;
+}
+:root[data-theme="dark"] .statusInactive,
+:root[data-theme="dark"] .statusStopped,
+:root[data-theme="dark"] .statusSuspended,
+:root[data-theme="dark"] .statusClosed {
+  background: rgba(100, 116, 139, 0.20); color: #cbd5e1;
+}
+:root[data-theme="dark"] .statusCancelled,
+:root[data-theme="dark"] .statusExpired,
+:root[data-theme="dark"] .statusRejected,
+:root[data-theme="dark"] .statusError,
+:root[data-theme="dark"] .statusFailed {
+  background: rgba(239, 68, 68, 0.15); color: #fca5a5;
+}
+:root[data-theme="dark"] .statusProvisioning,
+:root[data-theme="dark"] .statusMaintenance {
+  background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
+}
+:root[data-theme="dark"] .statusPendingPayment {
+  background: rgba(167, 139, 250, 0.18); color: #c4b5fd;
+}
+:root[data-theme="dark"] .statusCompleted {
+  background: rgba(45, 212, 191, 0.15); color: #5eead4;
+}
+
+/* ===== Empty State ===== */
+
+.emptyState {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+.emptyTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+.emptyDesc {
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+  margin-bottom: 1.5rem;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== Forms inside dashboard ===== */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.formActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+/* ===== VPS Control Panel ===== */
+
+.vpsCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-xs);
+}
+.vpsCard:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.vpsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+.vpsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+  /* Without this, a long hostname inside .vpsName would refuse to shrink and
+     push the status badge off the card's right edge — operator saw the
+     "● Running" badge clipped to "● Runni". With min-width:0 the hostname
+     shrinks (ellipses kick in via .vpsName) and the badge stays on screen. */
+  min-width: 0;
+}
+.vpsHeader > .vpsName {
+  /* Truncate the link text instead of letting it push everything else off
+     the row. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vpsHeader > .statusBadge { flex-shrink: 0; }
+.vpsName {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+.vpsSpecs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.875rem;
+}
+.vpsSpec {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  /* A long value (email, hostname) wraps inside its half of the card. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* …and the icon never shrinks next to a long value (a 2-line CPU name squeezed it to a dot). */
+.vpsSpec > svg { flex-shrink: 0; }
+.vpsActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ===== Package Cards (SumoPod-style — marketplace) ===== */
+
+.pkgGrid {
+  display: grid;
+  /* Denser tile: 240px min lets the 1280px container fit 4 across, dropping
+     to 3 around ~1000px viewports and 2 on tablet without a media query. */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.pkgCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.125rem 1.125rem;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: var(--shadow-xs);
+}
+.pkgCard:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.pkgHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.packageIcon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 10px;
+  background: var(--tint-accent-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pkgMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.pkgNameRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.pkgName {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  /* Allow up to two lines instead of single-line ellipsis so longer names
+     like "VPS Ryzen 9 5950X Super Fast" stay readable in the card. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  min-height: 2.6em;
+}
+
+.pkgFeatured {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--tint-accent-bg);
+  color: var(--tint-accent-fg);
+  border: 1px solid var(--tint-accent-line);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pkgSeller {
+  font-size: 0.775rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.pkgPrice {
+  margin-bottom: 0.625rem;
+}
+
+.pkgPriceAmount {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.pkgPricePeriod {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  margin-left: 2px;
+}
+
+/* Spec grid — 2×2, always tidy regardless of card width */
+.specRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  font-size: 0.775rem;
+  color: var(--text-tertiary);
+  margin-bottom: 0.875rem;
+}
+.specRow span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pkgStock {
+  margin-top: auto;
+  padding-top: 0.625rem;
+}
+
+/* Full-width CTA button — flush bottom of card */
+.packageBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.875rem;
+  padding: 0.6rem;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 7px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+.packageBtn:hover {
+  background: var(--accent-primary-dark);
+  color: var(--text-inverse);
+}
+.packageBtnDisabled {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+/* Search input with embedded icon */
+.searchWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+.searchIconLeft {
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+.searchInputIcon {
+  width: 100%;
+  padding: 0.7rem 0.9rem 0.7rem 2.3rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.15s ease;
+}
+.searchInputIcon::placeholder {
+  color: var(--text-tertiary);
+}
+.searchInputIcon:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  /* Short labels: let the (flex-wrap) row move the whole button, never break its text. */
+  white-space: nowrap;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.actionBtn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--tint-accent-bg);
+}
+.actionBtnDanger:hover {
+  border-color: #ef4444;
+  color: var(--tw-red-700);
+  background: var(--tw-red-100);
+}
+.actionBtnSuccess {
+  /* Start button — neutral like other controls, teal hint on hover */
+}
+.actionBtnSuccess:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--tint-accent-bg);
+}
+
+/* ===== Button Group ===== */
+
+.btnGroup {
+  /* Was `inline-flex` which sizes to content — 4 buttons (Restart/Stop/Console/
+     Reinstall) wider than a mobile viewport leaked past the vpsCard edge and
+     got clipped by body overflow-x. `display:flex` + `flex-wrap` respects
+     parent width on phone, sticks to a single row when there's room. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.btnGroup .actionBtn {
+  border-radius: 0;
+  border: none;
+  border-right: 1px solid var(--border-color);
+  /* Equal-width buttons fill the row; on phone they can shrink to fit text. */
+  flex: 1 1 auto;
+}
+.btnGroup .actionBtn:last-child {
+  border-right: none;
+}
+/* On narrow phones, drop to a 2-up grid so each button has breathing room
+   instead of cramming all 4 onto a tiny row. */
+@media (max-width: 480px) {
+  .btnGroup .actionBtn {
+    flex-basis: calc(50% - 0px);
+    border-bottom: 1px solid var(--border-color);
+  }
+  /* Bottom row loses its bottom-border to stay flush with card edge. */
+  .btnGroup .actionBtn:nth-last-child(-n+2) { border-bottom: none; }
+  /* Re-style right-borders for the 2-column grid: only odd children show one. */
+  .btnGroup .actionBtn:nth-child(even) { border-right: none; }
+}
+.btnGroup .actionBtn:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.btnGroup .actionBtn:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+/* ===== Toolbar ===== */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Lovable-style card wrapper around the marketplace toolbar — visually
+   groups search + sort + history + chips as one unit. */
+.mktToolbarCard {
+  padding: 14px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+  margin-bottom: 1rem;
+}
+.mktToolbarCard .toolbar { margin-bottom: 0; }
+.mktToolbarCard .searchInputIcon,
+.mktToolbarCard .filterSelect {
+  height: 40px;
+  border-radius: 12px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.mktCount {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+}
+.mktCountNum {
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+.searchInput {
+  flex: 1;
+  min-width: 240px;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.15s ease;
+}
+.searchInput:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+.filterSelect {
+  padding: 0.7rem 0.9rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filterSelect:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+/* ===== Loading ===== */
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem;
+}
+
+/* ===== Toast ===== */
+
+.toastContainer {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 280px;
+  max-width: 420px;
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.toastSuccess { border-left: 4px solid var(--accent-success); }
+.toastError   { border-left: 4px solid var(--accent-danger); }
+.toastInfo    { border-left: 4px solid var(--accent-secondary); }
+.toastLoading { border-left: 4px solid #0d9488; }
+
+.toastMessage {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+.toastClose {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 0.25rem;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+.toastClose:hover { color: var(--text-primary); background: var(--bg-secondary); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== Pagination ===== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.pageBtn {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pageBtn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--tint-accent-bg);
+}
+.pageBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pageBtnActive {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  border-color: var(--accent-primary);
+}
+.pageBtnActive:hover { background: var(--accent-primary-dark); color: var(--text-inverse); }
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px) {
+  .pageTitle { font-size: 1.4rem; }
+  .statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Opt-in: the headline tile of an odd-count stats grid takes the whole row once the
+     grid is two-up, so the other tiles pair up instead of leaving an orphan. */
+  .statsGrid > .statWideSm { grid-column: 1 / -1; }
+  .vpsGrid { grid-template-columns: minmax(0, 1fr); }
+  .formGrid { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  .statsGrid { grid-template-columns: minmax(0, 1fr); }
+  .pageHeader { flex-direction: column; }
+
+  /* Tighter cells + smaller font so more columns peek into view, but cells
+     STILL WRAP — horizontal scroll on a phone is bad UX (operator confirmed
+     after the first attempt forced nowrap → "ada yang suruh geser ke kanan
+     dan kiri segala"). The wrapper still has overflow-x for tables that are
+     intrinsically too wide (long IPs etc), but ordinary text now flows. */
+  .table th, .table td {
+    padding: 0.5rem 0.55rem;
+    font-size: 0.78rem;
+    /* Break long unbreakable strings (UUIDs, IPs, hashes) inside cells so
+       they don't force the row wider than the wrapper. */
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  /* …except inside a scrolling .tableWrapper: there `anywhere` let the auto layout shrink
+     columns to one letter ("18 / 8. / 40" for an IP) on 4–6 column tables. Break a long
+     token only when it would overflow; a table that still can't fit scrolls in its box. */
+  .tableWrapper .table th, .tableWrapper .table td {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  /* Hide the most secondary columns at very narrow widths via opt-in utility.
+     Tables that mark <th>/<td className={styles.hideOnPhone}> drop those
+     columns under 480px so the page stays readable without scroll. */
+  .table .hideOnPhone { display: none; }
+  .table .showOnPhone { display: block; }
+  /* Key/value tables (label | value, opt-in): `anywhere` above lets the auto
+     layout squeeze the label column until words split ("Hostna|me",
+     "Userna|me"). Labels keep whole words; the value column still wraps. */
+  .table.kvTable td:first-child { white-space: nowrap; overflow-wrap: normal; word-break: normal; width: 1%; }
+  /* Opt-in: stat tiles with short values (counts, specs, Rupiah) stay two-up
+     instead of one tall column per tile. */
+  .statsGrid.statsGridCompact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .statsGridCompact .statCard { padding: 0.85rem 0.9rem; min-width: 0; }
+  .statsGridCompact .statIcon { width: 30px; height: 30px; margin-bottom: 0.55rem; }
+  .statsGridCompact .statValue { font-size: 1.1rem; overflow-wrap: anywhere; }
+  .statsGridCompact .statLabel { font-size: 0.74rem; }
+}
+
+/* ===== Product detail layout (marketplace/[slug]) ===== */
+/* Two-column grid that stacks below 900px so the sticky checkout sidebar
+ * drops below the spec/plan area on tablets and phones. */
+.productGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 1.5rem;
+  align-items: start;
+  /* Prevents a wide child (e.g. a long, single-token product description or
+   * a fixed-width variant card) from stretching the whole grid past the
+   * viewport on a narrow phone. */
+  min-width: 0;
+  max-width: 100%;
+}
+/* All direct grid children must opt-in to the minmax(0,…) behaviour so they
+ * can shrink below their content's intrinsic min-content size. Without this
+ * the carousel card insists on its image width and bumps the page wider. */
+.productGrid > * {
+  min-width: 0;
+}
+.productSidebar {
+  position: sticky;
+  top: 80px;
+}
+@media (max-width: 900px) {
+  .productGrid { grid-template-columns: minmax(0, 1fr); }
+  .productSidebar { position: static; }
+}
+
+/* ===== Variant product differentiation (marketplace list cards) ===== */
+/* Indigo palette is deliberately distinct from the teal "Featured" badge so
+ * buyers can tell at a glance that a product has multiple selectable plans. */
+.pkgVariantBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--tw-indigo-50);
+  color: var(--tw-indigo-700);
+  border: 1px solid var(--tw-indigo-200);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* "Starting from" caption above the headline price for VARIANT cards so the
+ * displayed price reads as a floor, not a fixed amount. */
+.pkgPriceFrom {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+/* Slightly tinted card border for VARIANT products — subtle but it draws
+ * the eye to the difference once you know the pattern. */
+.pkgCardVariant {
+  border-color: var(--tw-indigo-200);
+}
+.pkgCardVariant:hover {
+  border-color: #818cf8;
+}
+
+/* =========================================================================
+   Lovable dashboard style — mobile-first hero + stat cards + wallet + orders
+   Used on /buyer (and mirrored elsewhere). Tokens follow --accent-* /
+   --text-*. Only the layout is Lovable-flavoured; data stays real.
+   ========================================================================= */
+
+/* Hero — eyebrow chip, welcome heading, description, Browse VPS button. */
+.dashHero {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.dashEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  padding: 0.32rem 0.75rem;
+  border: 1px solid rgba(13, 148, 136, 0.3);
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.06);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tint-accent-fg, #0f766e);
+}
+.dashHeroTitle {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.dashHeroTitle .accent { color: var(--accent-primary, #0d9488); }
+.dashHeroDesc {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.dashHeroCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-card);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+.dashHeroCta:hover { border-color: rgba(13, 148, 136, 0.4); box-shadow: 0 8px 24px -12px rgba(13, 148, 136, 0.35); }
+.dashHeroCta:active { transform: scale(0.99); }
+.dashHeroCta .ico { color: var(--tint-accent-fg, #0f766e); }
+@media (min-width: 640px) {
+  .dashHeroTitle { font-size: 2rem; }
+}
+
+/* Stat cards — 2-col on phones, 4-col from md+. Per-metric ring colours. */
+.dashStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  .dashStatsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+}
+.dashStat {
+  position: relative;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card, #fff);
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  min-height: 148px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dashStat:hover {
+  border-color: rgba(13, 148, 136, 0.3);
+  box-shadow: 0 14px 32px -18px rgba(13, 148, 136, 0.35);
+  transform: translateY(-1px);
+}
+.dashStatTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.dashStatIcon {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  width: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+.dashStatIconSky    { background: rgba(2, 132, 199, 0.1);  border-color: rgba(2, 132, 199, 0.3);  color: var(--tw-sky-700); }
+.dashStatIconAmber  { background: rgba(217, 119, 6, 0.1);  border-color: rgba(217, 119, 6, 0.3);  color: var(--tw-amber-700); }
+.dashStatIconOrange { background: rgba(234, 88, 12, 0.1);  border-color: rgba(234, 88, 12, 0.3);  color: var(--tw-orange-700); }
+.dashStatIconViolet { background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.3); color: var(--tw-violet-700); }
+.dashStatIconTeal   { background: rgba(13, 148, 136, 0.1); border-color: rgba(13, 148, 136, 0.3); color: var(--tint-accent-fg); }
+/* Dark mode: the 10%-tint chips + 700-shade icon colors read low-contrast on a
+   dark card. Lift the tint and lighten the icon color so they still pop.
+   (:root[data-theme] stays global in CSS modules; the class names still hash.) */
+:root[data-theme="dark"] .dashStatIconSky,
+:root[data-theme="dark"] .dashRecentIcon.kindVps   { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; }
+:root[data-theme="dark"] .dashStatIconAmber        { background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.35); color: #fcd34d; }
+:root[data-theme="dark"] .dashStatIconOrange       { background: rgba(251, 146, 60, 0.15); border-color: rgba(251, 146, 60, 0.35); color: #fdba74; }
+:root[data-theme="dark"] .dashStatIconViolet,
+:root[data-theme="dark"] .dashRecentIcon.kindBare  { background: rgba(167, 139, 250, 0.15); border-color: rgba(167, 139, 250, 0.35); color: #c4b5fd; }
+:root[data-theme="dark"] .dashStatIconTeal         { background: rgba(45, 212, 191, 0.15); border-color: rgba(45, 212, 191, 0.35); color: #5eead4; }
+:root[data-theme="dark"] .dashRecentIcon.kindProxy { background: rgba(96, 165, 250, 0.15); border-color: rgba(96, 165, 250, 0.35); color: #93c5fd; }
+.dashStatTrend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  border-radius: 999px;
+  background: rgba(5, 150, 105, 0.1);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--tw-emerald-700);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.dashStatValue {
+  margin-top: 0.85rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  /* Long currency values (Rp 1.560.500) must not overflow the 2-col mobile
+     card. Allow the whole string to break onto a second line as a fallback,
+     and shrink the font a touch on very narrow screens. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.dashStatLabel {
+  margin-top: 0.75rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  opacity: 0.75;
+}
+.dashStatHint {
+  margin-top: 0.25rem;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+/* On very narrow phones, drop the value size a bit more so currency fits. */
+@media (max-width: 380px) {
+  .dashStatValue { font-size: 1.3rem; }
+}
+@media (min-width: 640px) {
+  .dashStatValue { font-size: 2rem; }
+}
+@media (min-width: 900px) {
+  .dashStatValue { font-size: 2.25rem; }
+}
+
+/* Wallet card — eyebrow + big Rp value + Top Up / History. */
+.dashWallet {
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card, #fff);
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+  margin-bottom: 1rem;
+}
+.dashWalletEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.dashWalletEyebrow .ico { color: var(--tint-accent-fg, #0f766e); }
+.dashWalletValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.dashWalletCurrency {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.dashWalletValue {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.dashWalletHint {
+  margin: 0.5rem 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.dashWalletActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Recent Orders — mobile list rows Lovable style. Reuses .card wrapper. */
+.dashRecent {
+  padding: 0;
+  overflow: hidden;
+}
+.dashRecentHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.1rem 1.1rem 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.dashRecentTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.dashRecentSubtitle {
+  margin: 0.15rem 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.dashRecentAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tint-accent-fg, #0f766e);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dashRecentAll:hover { text-decoration: underline; }
+.dashRecentList { list-style: none; margin: 0; padding: 0; }
+.dashRecentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+}
+.dashRecentRow:last-child { border-bottom: 0; }
+.dashRecentIcon {
+  display: grid;
+  place-items: center;
+  height: 2.4rem;
+  width: 2.4rem;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.dashRecentIcon.kindVps    { background: rgba(2, 132, 199, 0.1);  border-color: rgba(2, 132, 199, 0.3);  color: var(--tw-sky-700); }
+.dashRecentIcon.kindBare   { background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.3); color: var(--tw-violet-700); }
+.dashRecentIcon.kindProxy  { background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3); color: var(--tw-blue-700); }
+.dashRecentBody { flex: 1; min-width: 0; }
+.dashRecentTopLine {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.dashRecentName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dashRecentPrice {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.dashRecentSeller {
+  margin-top: 0.15rem;
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dashRecentFootLine {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.dashRecentDate {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Section spacer between cards on the dashboard. */
+.dashSection { margin-bottom: 1rem; }
+
+/* Bridge legacy pages to the shared Tailwind/shadcn surface and spacing scale. */
+.card, .vpsCard, .mktToolbarCard { border-radius: var(--ui-radius); box-shadow: var(--shadow-xs); }
+.card { padding: 24px; }
+.cardTitle { font-weight: 650; letter-spacing: -.02em; }
+.vpsCard:hover { transform: none; box-shadow: var(--shadow-xs); border-color: var(--border-color-hover); }
+.vpsName { color: var(--text-primary); text-decoration: none; }
+.vpsName:hover { color: var(--tint-accent-fg); text-decoration: underline; }
+.dashStat { padding: 20px; min-height: 164px; transition: border-color .15s; }
+.dashStat:hover { transform: none; box-shadow: var(--shadow-xs); }
+.dashStatValue { font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.dashStatLabel { font-weight: 600; }
+.dashStatHint { color: var(--text-muted-strong); }
+.table th { background: var(--bg-secondary); text-transform: none; letter-spacing: 0; font-size: 12px; }
+.table td { padding-block: 16px; }
+.searchInputIcon, .filterSelect { min-height: 44px; border-radius: var(--ui-control-radius); }
+@media (max-width: 640px) { .card { padding: 16px; } .dashStat { padding: 16px; } }

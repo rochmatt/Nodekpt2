@@ -1,0 +1,108 @@
+/* Floating rounded pill (Lovable MobileBottomNav) — centred, above the bottom
+   edge, translucent with blur. Shown ≤768px only. */
+.bar {
+  display: none;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(0.55rem + env(safe-area-inset-bottom));
+  z-index: 200;
+  width: calc(100% - 1.5rem);
+  max-width: 26rem;
+  background: var(--glass-96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.28);
+  padding: 6px;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2px;
+}
+@media (max-width: 768px) {
+  .bar { display: flex; }
+  /* Keep the authentication challenge clear of the floating navigation. The
+     marker exists only while Google is waiting for the local second factor. */
+  :global(body:has([data-google-factor-challenge])) .bar { display: none; }
+}
+
+/* Tile: icon + label, uniform muted colour; active = teal tint (Lovable). */
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  padding: 6px 2px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-secondary, #475569);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.tile:active { transform: scale(0.96); }
+.tileActive {
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--tint-accent-fg, #0f766e);
+}
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 24px;
+  width: 24px;
+}
+/* "Me" tile avatar — coloured initials circle (or photo), matches header. */
+.avatar {
+  height: 22px;
+  width: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  color: var(--text-inverse);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent-primary, #0d9488);
+  color: var(--text-inverse);
+  font-size: 9px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--bg-card);
+}
+/* Shared shell controls use existing NodeKPT tokens. */
+.tile { border: 0; background: transparent; font: inherit; min-width: 44px; min-height: 48px; cursor: pointer; }
+.tileActive { background: var(--bg-secondary); color: var(--accent-primary); }
+.label { font-size: 11px; line-height: 1.3; overflow-wrap: anywhere; }
+.tile:focus-visible, .service:focus-visible, .close:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.sessionRetry { position: absolute; bottom: 100%; right: 0; min-height: 44px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 12px; }
+.backdrop { position: fixed; inset: 0; z-index: 2100; background: rgba(15,23,42,.55); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--bg-card); color: var(--text-primary); width: 100%; max-width: 480px; max-height: calc(100dvh - 24px); overflow-y: auto; border-radius: 20px 20px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
+.sheetHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.sheetHeader h2 { margin: 0; font-size: 20px; }
+.close { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; }
+.service { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px; color: var(--text-primary); border-top: 1px solid var(--border-color); text-decoration: none; }
+.service svg:last-child { margin-left: auto; }
+:global(html[data-mobile-action]) .bar, :global(html[data-mobile-layer]) .bar, :global(html[data-mobile-keyboard]) .bar { display: none; }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:active { transform: none; } }
+.tileActive { background: var(--tint-accent-bg, var(--bg-secondary)); color: var(--tint-accent-fg, var(--text-primary)); }
+.badge { background: var(--tint-accent-fg, var(--text-primary)); color: var(--bg-card); }

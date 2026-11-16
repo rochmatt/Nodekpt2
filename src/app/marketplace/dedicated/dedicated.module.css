@@ -1,0 +1,273 @@
+/*
+ * /marketplace/dedicated — the price ladder. Global marketplace tokens (they flip in
+ * dark mode) plus a few local ones: the dedicated category colour (violet, as on the
+ * homepage rail), the ladder run (the logo's blue → green, cheapest → priciest) and the
+ * CTA pair (white on teal-700 = 5.5:1; dark: ink on teal-400).
+ */
+.page {
+  --ded-cat: #7c3aed;
+  --lad-a: #3b82f6; --lad-b: #10b981;
+  --cta-bg: #0f766e; --cta-fg: #ffffff; --cta-hover: #115e59;
+  --auto-fg: #047857;
+  --deal-fg: var(--accent-deal, #db2777);
+  --ink: var(--text-primary); --ink-2: var(--text-secondary); --ink-3: var(--text-tertiary);
+  --line: var(--border-color); --card: var(--bg-card); --soft: var(--bg-secondary);
+  max-width: 1200px; margin: 0 auto; padding: 24px 18px 72px;
+}
+:global(:root[data-theme="dark"]) .page {
+  --ded-cat: #a78bfa;
+  --lad-a: #60a5fa; --lad-b: #34d399;
+  --cta-bg: #2dd4bf; --cta-fg: #042b28; --cta-hover: #5eead4;
+  --auto-fg: #6ee7b7;
+  --deal-fg: #f472b6;
+}
+
+/* ── Intro: what this line is, real counts, the Canva rack on a violet hexagon ── */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-bottom: 22px; }
+.introCopy { min-width: 0; }
+.title { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); }
+.sub { margin: 10px 0 0; max-width: 44rem; font-size: 1rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.facts { margin: 12px 0 0; font-size: 0.85rem; font-weight: 600; color: var(--ink-3); }
+.introArt { position: relative; display: grid; place-items: center; width: 132px; height: 132px; isolation: isolate; }
+.introArt::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 54%; width: 96px; height: 110px; transform: translate(-50%, -50%);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: color-mix(in srgb, var(--ded-cat) 16%, transparent);
+}
+.introArt img { display: block; width: 112px; height: 112px; }
+:global(:root[data-theme="dark"]) .introArt::before { background: color-mix(in srgb, var(--ded-cat) 30%, transparent); }
+:global(:root[data-theme="dark"]) .introArt img { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.4)); }
+
+/* ── Controls: billing, location, automated panel ── */
+.board { margin-top: 4px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+.seg button {
+  padding: 7px 14px; border: 0; border-radius: 7px; background: transparent; cursor: pointer;
+  font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--ink-2);
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(2, 6, 23, 0.08), 0 2px 6px -2px rgba(2, 6, 23, 0.14); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 9999px;
+  background: var(--card); cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--ink-2);
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+.chip b { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
+.chip:hover { border-color: var(--ink-3); }
+.chip[aria-pressed="true"] { border-color: var(--ink); background: var(--soft); color: var(--ink); }
+.chipAuto[aria-pressed="true"] { border-color: color-mix(in srgb, var(--lad-b) 70%, var(--ink)); }
+.autoDot { width: 8px; height: 8px; border-radius: 50%; background: var(--lad-b); }
+.seg button:focus-visible, .chip:focus-visible, .cta:focus-visible, .ghost:focus-visible, .noMatch button:focus-visible {
+  outline: 2px solid var(--cta-bg); outline-offset: 2px;
+}
+
+/* ── The ladder ── */
+.ladderHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 28px 0 16px; }
+.h2 { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--ink); }
+.h3 { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+.range { margin: 0; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.range span { font-family: var(--font-primary); font-size: 0.85rem; font-weight: 500; color: var(--ink-3); }
+.note { margin: -6px 0 16px; font-size: 0.85rem; color: var(--ink-3); }
+.noMatch { margin: 0; padding: 28px 16px; border: 1px dashed var(--line); border-radius: 16px; text-align: center; color: var(--ink-3); }
+.noMatch button { margin-left: 6px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: var(--cta-bg); text-decoration: underline; text-underline-offset: 3px; }
+
+.ladder { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+/* one line through every node, cheapest (blue) at the top to priciest (green) */
+.ladder::before {
+  content: ''; position: absolute; top: 30px; bottom: 30px; left: 21px; width: 2px; border-radius: 4px;
+  background: linear-gradient(180deg, var(--lad-a), var(--lad-b));
+}
+.rung {
+  min-width: 0;
+  --rung: color-mix(in oklab, var(--lad-a) calc(100% - var(--f, 0) * 100%), var(--lad-b));
+  position: relative; display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 14px; align-items: start;
+}
+.rail { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; align-items: center; padding-top: 12px; }
+.node {
+  grid-row: span 2; display: grid; place-items: center; width: 44px; height: 50px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--rung); color: #ffffff; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700;
+  text-shadow: 0 1px 1px rgba(2, 6, 23, 0.25);
+}
+/* the rail says what each step costs over the one before; the card carries the price */
+.railPrice { display: none; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.railPrice small { font-family: var(--font-primary); font-size: 0.75rem; font-weight: 500; color: var(--ink-3); }
+.step { grid-row: span 2; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: color-mix(in srgb, var(--rung) 60%, var(--ink)); white-space: nowrap; }
+
+.card {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(176px, auto); gap: 22px; align-items: center;
+  padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.04);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--rung) 55%, var(--line));
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.04), 0 12px 26px -16px color-mix(in srgb, var(--rung) 55%, transparent);
+}
+.main { min-width: 0; }
+.card { min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.75rem; color: var(--ink-3); }
+.loc { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.flag { flex: none; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08); }
+.mode { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background: var(--soft); color: var(--ink-2); white-space: nowrap; }
+.modeAuto { background: color-mix(in srgb, var(--lad-b) 15%, transparent); color: var(--auto-fg); }
+.modeAuto::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pool { padding: 2px 9px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; background: color-mix(in srgb, var(--ded-cat) 14%, transparent); color: var(--ded-cat); }
+.name { margin: 6px 0 0; font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.name a { color: var(--ink); }
+.name a:hover { color: var(--cta-bg); }
+.cpu { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-2); }
+.cpu svg { flex: none; color: var(--ink-3); }
+.store { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.85rem; font-weight: 600; color: var(--ink-3); }
+.store:hover { color: var(--ink); }
+
+.specs { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.spec { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.spec dt { font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
+.spec dd { margin: 0; min-width: 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink); overflow-wrap: anywhere; }
+/* RAM against the biggest box on the ladder: filled part in the rung's colour on a faint track */
+.bar {
+  display: block; height: 4px; margin-top: 6px; border-radius: 4px;
+  background: linear-gradient(var(--rung), var(--rung)) left / var(--w) 100% no-repeat, color-mix(in srgb, var(--line) 75%, transparent);
+}
+
+.buy { display: grid; justify-items: end; gap: 6px; text-align: right; }
+.price { margin: 0; white-space: nowrap; }
+.priceVal { font-family: var(--font-mono); font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.unit { font-size: 0.75rem; color: var(--ink-3); }
+.alt { margin: 0; font-size: 0.75rem; color: var(--ink-3); }
+/* live seller promotion: the price it replaces, struck through, above the deal price */
+.was { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-3); white-space: nowrap; }
+.priceVal.dealVal, .railPrice.dealVal { color: var(--deal-fg); }
+.cta, .ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 7px;
+  font-size: 0.9rem; font-weight: 700; white-space: nowrap; transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.cta { margin-top: 4px; background: var(--cta-bg); color: var(--cta-fg); }
+.cta:hover { background: var(--cta-hover); color: var(--cta-fg); }
+.ghost { border: 1px solid var(--line); color: var(--ink); }
+.ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+
+/* ── Empty / error ── */
+.empty { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; padding: 32px; border: 1px dashed var(--line); border-radius: 16px; }
+.emptyRail { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.emptyRail li { width: 34px; height: 39px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--line); }
+.emptyRail li:nth-child(2) { opacity: 0.7; }
+.emptyRail li:nth-child(3) { opacity: 0.45; }
+.emptyText { margin: 8px 0 0; max-width: 40rem; font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+.emptyLinks { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.emptyLinks .cta { margin-top: 0; }
+.notice { margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--status-warn-bg); color: var(--status-warn-fg); font-weight: 600; }
+
+/* ── How renting works + the two panel modes ── */
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; margin-top: 64px; }
+.how > .h2 { grid-column: 1 / -1; }
+.howList { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.howList::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: 15px; width: 2px; border-radius: 4px; background: linear-gradient(180deg, var(--lad-a), var(--lad-b)); }
+.howList li {
+  --rung: color-mix(in oklab, var(--lad-a) calc(100% - var(--f, 0) * 100%), var(--lad-b));
+  position: relative; display: flex; align-items: center; gap: 14px; font-size: 1rem; line-height: 1.5; color: var(--ink);
+}
+.howNode {
+  flex: none; display: grid; place-items: center; width: 32px; height: 36px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--rung); color: #ffffff; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+}
+.modes { padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
+.modeList { margin: 0; display: grid; gap: 14px; }
+.modeList div { display: grid; gap: 6px; justify-items: start; }
+.modeList dd { margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--ink-2); }
+
+/* ── FAQ ── */
+.faq { max-width: 50rem; margin-top: 56px; }
+.faq .h2 { margin-bottom: 10px; }
+.faqItem { border-bottom: 1px solid var(--line); }
+.faqItem summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 2px;
+  list-style: none; cursor: pointer; font-size: 1rem; font-weight: 600; color: var(--ink);
+}
+.faqItem summary::-webkit-details-marker { display: none; }
+.faqItem summary svg { flex: none; color: var(--ink-3); transition: transform .2s ease; }
+.faqItem[open] summary svg { transform: rotate(180deg); }
+.faqItem p { margin: 0 0 16px; max-width: 44rem; font-size: 1rem; line-height: 1.65; color: var(--ink-2); }
+
+/* ── Seller band: the homepage's deep band, smaller ── */
+.seller {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
+  margin-top: 56px; padding: 28px 32px; border-radius: 24px; color: #cfe9e5;
+  background: #083a6b; /* plain, like the homepage bands (owner 2026-10-07) */
+}
+.sellerTitle { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: #ffffff; }
+.sellerBody { margin: 8px 0 0; max-width: 40rem; font-size: 1rem; line-height: 1.6; color: #b9d8d3; }
+.sellerCtas { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.ctaLight, .ghostLight {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 7px;
+  font-size: 0.9rem; font-weight: 700; white-space: nowrap; transition: background-color .15s ease, border-color .15s ease;
+}
+.ctaLight { background: #5eead4; color: #063a36; }
+.ctaLight:hover { background: #99f6e4; color: #063a36; }
+.ghostLight { border: 1px solid rgba(255, 255, 255, 0.35); color: #ffffff; }
+.ghostLight:hover { border-color: rgba(255, 255, 255, 0.7); color: #ffffff; }
+.ctaLight:focus-visible, .ghostLight:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .buy { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-top: 12px; border-top: 1px dashed var(--line); text-align: left; }
+  .buy .cta { margin: 0 0 0 auto; }
+}
+@media (max-width: 760px) {
+  .rung { grid-template-columns: 118px minmax(0, 1fr); gap: 10px; }
+  .card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .how { grid-template-columns: minmax(0, 1fr); }
+}
+/* Phones: two compact cards per row, numbered in ladder order; each card carries its
+   own rung (node + price), so the rail line goes. */
+@media (max-width: 560px) {
+  .page { padding: 16px 16px 56px; }
+  .intro { gap: 12px; margin-bottom: 16px; }
+  .introArt { width: 76px; height: 76px; }
+  .introArt::before { width: 56px; height: 64px; }
+  .introArt img { width: 68px; height: 68px; }
+  .sub { font-size: 0.9rem; }
+  .controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .controls::-webkit-scrollbar { display: none; }
+  .chips { flex-wrap: nowrap; }
+  .seg, .chip { flex: none; }
+  .ladderHead { margin-top: 20px; }
+  .h2 { font-size: 1.125rem; }
+  .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ladder::before { display: none; }
+  .rung { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; }
+  .rail { display: flex; align-items: center; gap: 8px; padding: 10px 10px 0; }
+  .node { grid-row: auto; flex: none; width: 26px; height: 30px; font-size: 0.75rem; }
+  .railPrice { display: inline; }
+  .step { display: none; }
+  .card { flex: 1; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 8px 10px 10px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .card:hover { box-shadow: none; }
+  .meta { gap: 4px 6px; }
+  .loc { min-width: 0; }
+  .name { margin-top: 4px; font-size: 0.9rem; }
+  .cpu, .store { font-size: 0.75rem; }
+  /* label and value on one line; the default mode badge goes (only the exception shows) */
+  .specs { gap: 6px; }
+  /* inline label + value; the RAM bar (a block inside the inline dd) still spans the full card width */
+  .spec { display: block; }
+  .spec dt, .spec dd { display: inline; }
+  .spec dt { margin-right: 6px; }
+  .spec dd { font-size: 0.75rem; }
+  .mode:not(.modeAuto) { display: none; }
+  .buy { margin-top: auto; display: grid; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--line); text-align: left; justify-items: stretch; }
+  .buy .price { display: none; }
+  .buy .cta { width: 100%; margin: 0; padding: 8px 10px; font-size: 0.85rem; }
+  .empty { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 18px; }
+  .emptyRail { display: none; }
+  .how { margin-top: 48px; }
+  .seller { padding: 22px 18px; border-radius: 16px; }
+  .sellerTitle { font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seg button, .chip, .card, .cta, .ghost, .ctaLight, .ghostLight, .faqItem summary svg { transition: none; }
+}

@@ -1,0 +1,23 @@
+.page { min-width: 0; }
+.presets, .dock { display: inline-flex; align-items: center; gap: 3px; color: var(--ds-ink, var(--text-primary)); background: var(--ds-surface, var(--bg-card, #fff)); border: 1px solid var(--ds-line, var(--border-color, #dbe4ee)); border-radius: 12px; font-family: inherit; }
+.presets { padding: 4px; white-space: nowrap; }
+.presets > svg { flex: none; margin: 0 3px; color: var(--accent-primary, #0284c7); }
+.presets button, .dock button { display: inline-flex; align-items: center; justify-content: center; flex: none; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.presets button { min-height: 30px; padding: 4px 6px; }
+.presets button[aria-pressed="true"] { background: var(--accent-primary, #0284c7); color: #fff; }
+.presets button:hover, .dock button:hover { background: var(--ds-bg, var(--bg-secondary, #eff6ff)); color: var(--accent-primary, #0284c7); }
+.presets button:focus-visible, .dock button:focus-visible { outline: 3px solid var(--accent-primary, #0284c7); outline-offset: 2px; }
+.dock { position: fixed; right: 18px; bottom: 20px; z-index: 1100; max-width: calc(100vw - 24px); padding: 5px; box-shadow: 0 8px 30px #0f172a26; }
+.dock button { min-width: 36px; min-height: 44px; }
+.dock button:disabled { opacity: .35; cursor: default; }
+.current { display: flex; align-items: center; gap: 6px; padding: 0 6px; font-size: 11px; font-weight: 700; }
+.current svg, .current output { color: var(--accent-primary, #0284c7); }
+.toggle { padding-inline: 5px; background: var(--ds-bg, var(--bg-secondary, #eff6ff)) !important; }
+@media (max-width: 1199px) { .presets { display: none; } }
+@media (max-width: 768px) {
+  .dock { right: 12px; bottom: calc(104px + var(--cookie-notice-height, 0px) + env(safe-area-inset-bottom, 0px)); gap: 1px; }
+  .dock button { min-width: 40px; }
+  .current { gap: 4px; padding-inline: 4px; }
+  .current > span { display: none; }
+  [data-mobile-storefront-header] .presets { display: inline-flex; margin: 8px 0 0; }
+}

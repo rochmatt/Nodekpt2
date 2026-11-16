@@ -1,0 +1,138 @@
+/* Mobile bottom-sheet variant of the language picker (matches Lovable). Desktop
+   uses the plain dropdown declared inline in LanguageSwitcher.js. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(2, 6, 15, 0.72);
+  backdrop-filter: blur(2px);
+  animation: ls-fade 0.2s ease-out;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  max-height: 75vh;
+  background: var(--bg-primary, #fff);
+  border-top: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -12px 40px -12px rgba(15, 23, 42, 0.3);
+  /* Extra bottom padding to clear the floating bottom bar (~72px tall +
+     safe-area). Language items stay above the bar instead of hiding. */
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  animation: ls-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.handle {
+  display: block;
+  height: 4px;
+  width: 42px;
+  margin: 0.55rem auto 0;
+  border-radius: 999px;
+  background: var(--border-color, #e2e8f0);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 1.15rem 0.35rem;
+}
+.title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary, #0f172a);
+}
+.close {
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  width: 2rem;
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tint-accent-fg, #0f766e);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+.close:hover { background: rgba(13, 148, 136, 0.1); }
+
+.sublabel {
+  padding: 0 1.15rem 0.75rem;
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0 1.15rem 0.4rem;
+  overflow-y: auto;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
+  text-align: left;
+  transition: background 0.15s ease;
+}
+.item:hover { background: var(--bg-secondary, #f1f5f9); }
+.itemActive {
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--tint-accent-fg, #0f766e);
+}
+.itemActive:hover { background: rgba(13, 148, 136, 0.18); }
+
+/* Country-code chip on the left (e.g. "ID" / "GB"). */
+.chip {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 6px;
+  background: var(--bg-secondary, #f1f5f9);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary, #475569);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.itemActive .chip {
+  border-color: rgba(13, 148, 136, 0.3);
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--tint-accent-fg, #0f766e);
+}
+
+.itemLabel { flex: 1; }
+.itemCheck {
+  color: var(--accent-primary, #0d9488);
+  flex-shrink: 0;
+}
+
+@keyframes ls-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ls-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .sheet { animation: none; }
+}

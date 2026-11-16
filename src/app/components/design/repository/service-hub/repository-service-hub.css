@@ -1,0 +1,2403 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-orange-50: oklch(98% 0.016 73.684);
+    --color-orange-200: oklch(90.1% 0.076 70.697);
+    --color-orange-600: oklch(64.6% 0.222 41.116);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-600: oklch(59.6% 0.145 163.225);
+    --color-teal-600: oklch(60% 0.118 184.704);
+    --color-cyan-200: oklch(91.7% 0.08 205.041);
+    --color-cyan-300: oklch(86.5% 0.127 207.078);
+    --color-cyan-400: oklch(78.9% 0.154 211.53);
+    --color-cyan-500: oklch(71.5% 0.143 215.221);
+    --color-sky-50: oklch(97.7% 0.013 236.62);
+    --color-sky-400: oklch(74.6% 0.16 232.661);
+    --color-sky-500: oklch(68.5% 0.169 237.323);
+    --color-sky-600: oklch(58.8% 0.158 241.966);
+    --color-blue-100: oklch(93.2% 0.032 255.585);
+    --color-blue-600: oklch(54.6% 0.245 262.881);
+    --color-blue-700: oklch(48.8% 0.243 264.376);
+    --color-indigo-500: oklch(58.5% 0.233 277.117);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-slate-950: oklch(12.9% 0.042 264.695);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --container-xl: 36rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --font-weight-normal: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+    --tracking-tight: -0.025em;
+    --tracking-wider: 0.05em;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --animate-spin: repo-service-hub-spin 1s linear infinite;
+    --animate-ping: repo-service-hub-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    --animate-pulse: repo-service-hub-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-bounce: repo-service-hub-bounce 1s infinite;
+    --blur-md: 12px;
+    --blur-2xl: 40px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+    --color-ryusan-dark: #0a1628;
+    --color-ryusan-blue: #0064d2;
+    --color-ryusan-blue-dark: #0052ab;
+    --color-ryusan-gray: #687176;
+    --color-ryusan-orange: #ff6b00;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub *,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::after,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::before,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::backdrop,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub h1,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub h2,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub h3,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub h4,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub h5,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub b,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub strong {
+    font-weight: bolder;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub code,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub kbd,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub samp,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub small {
+    font-size: 80%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub sub,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub sub {
+    bottom: -0.25em;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub sup {
+    top: -0.5em;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub progress {
+    vertical-align: baseline;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub summary {
+    display: list-item;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ol,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ul,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub menu {
+    list-style: none;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub img,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub svg,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub video,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub canvas,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub audio,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub iframe,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub embed,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub object {
+    display: block;
+    vertical-align: middle;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub img,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub video {
+    max-width: 100%;
+    height: auto;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub button,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub input,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub select,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub optgroup,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub textarea,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::placeholder {
+    opacity: 1;
+  }
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub textarea {
+    resize: vertical;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-year-field,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-month-field,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-day-field,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-hour-field,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-minute-field,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-second-field,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-millisecond-field,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :-moz-ui-invalid {
+    box-shadow: none;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub button,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub input:where([type="button"], [type="reset"], [type="submit"]),
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::file-selector-button {
+    appearance: button;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-inner-spin-button,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::-webkit-outer-spin-button {
+    height: auto;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .pointer-events-none {
+    pointer-events: none;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .absolute {
+    position: absolute;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .relative {
+    position: relative;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .inset-0 {
+    inset: 0px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .inset-2 {
+    inset: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .inset-x-0 {
+    inset-inline: 0px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .inset-x-4 {
+    inset-inline: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .-top-1 {
+    top: calc(var(--spacing) * -1);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .top-1 {
+    top: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .top-3 {
+    top: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .right-1 {
+    right: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .right-3\.5 {
+    right: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bottom-0 {
+    bottom: 0px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bottom-1 {
+    bottom: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bottom-3 {
+    bottom: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .left-1 {
+    left: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .left-3\.5 {
+    left: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .left-4 {
+    left: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .z-10 {
+    z-index: 10;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .z-20 {
+    z-index: 20;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .z-30 {
+    z-index: 30;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .my-2 {
+    margin-block: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .-mt-6 {
+    margin-top: calc(var(--spacing) * -6);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mt-1 {
+    margin-top: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .-mr-20 {
+    margin-right: calc(var(--spacing) * -20);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .block {
+    display: block;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .flex {
+    display: flex;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .grid {
+    display: grid;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .inline-flex {
+    display: inline-flex;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-0\.5 {
+    height: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-1 {
+    height: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-11 {
+    height: calc(var(--spacing) * 11);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-36 {
+    height: calc(var(--spacing) * 36);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-44 {
+    height: calc(var(--spacing) * 44);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-auto {
+    height: auto;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .h-full {
+    height: 100%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .min-h-\[220px\] {
+    min-height: 220px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .min-h-\[240px\] {
+    min-height: 240px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .min-h-\[300px\] {
+    min-height: 300px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-2 {
+    width: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-3 {
+    width: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-7 {
+    width: calc(var(--spacing) * 7);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-9 {
+    width: calc(var(--spacing) * 9);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-11 {
+    width: calc(var(--spacing) * 11);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-14 {
+    width: calc(var(--spacing) * 14);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-40 {
+    width: calc(var(--spacing) * 40);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-60 {
+    width: calc(var(--spacing) * 60);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-72 {
+    width: calc(var(--spacing) * 72);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-\[190px\] {
+    width: 190px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-\[210px\] {
+    width: 210px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-\[235px\] {
+    width: 235px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-\[260px\] {
+    width: 260px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .w-full {
+    width: 100%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .max-w-sm {
+    max-width: var(--container-sm);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .max-w-xl {
+    max-width: var(--container-xl);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .min-w-0 {
+    min-width: 0px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .flex-1 {
+    flex: 1;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shrink-0 {
+    flex-shrink: 0;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .-translate-y-1 {
+    --repo-service-hub-tw-translate-y: calc(var(--spacing) * -1);
+    translate: var(--repo-service-hub-tw-translate-x) var(--repo-service-hub-tw-translate-y);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .-translate-y-1\/2 {
+    --repo-service-hub-tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--repo-service-hub-tw-translate-x) var(--repo-service-hub-tw-translate-y);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .scale-90 {
+    --repo-service-hub-tw-scale-x: 90%;
+    --repo-service-hub-tw-scale-y: 90%;
+    --repo-service-hub-tw-scale-z: 90%;
+    scale: var(--repo-service-hub-tw-scale-x) var(--repo-service-hub-tw-scale-y);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .-rotate-3 {
+    rotate: calc(3deg * -1);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .rotate-2 {
+    rotate: 2deg;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .-skew-x-6 {
+    --repo-service-hub-tw-skew-x: skewX(calc(6deg * -1));
+    transform: var(--repo-service-hub-tw-rotate-x,) var(--repo-service-hub-tw-rotate-y,) var(--repo-service-hub-tw-rotate-z,) var(--repo-service-hub-tw-skew-x,) var(--repo-service-hub-tw-skew-y,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .transform {
+    transform: var(--repo-service-hub-tw-rotate-x,) var(--repo-service-hub-tw-rotate-y,) var(--repo-service-hub-tw-rotate-z,) var(--repo-service-hub-tw-skew-x,) var(--repo-service-hub-tw-skew-y,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-bounce {
+    animation: var(--animate-bounce);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-ping {
+    animation: var(--animate-ping);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-pulse {
+    animation: var(--animate-pulse);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-spin {
+    animation: var(--animate-spin);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .cursor-pointer {
+    cursor: pointer;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .flex-col {
+    flex-direction: column;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .flex-wrap {
+    flex-wrap: wrap;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .items-baseline {
+    align-items: baseline;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .items-center {
+    align-items: center;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .items-end {
+    align-items: flex-end;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .items-start {
+    align-items: flex-start;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .justify-between {
+    justify-content: space-between;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .justify-center {
+    justify-content: center;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-1 {
+    gap: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-3\.5 {
+    gap: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .gap-6 {
+    gap: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.space-y-1 > :not(:last-child)) {
+    --repo-service-hub-tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--repo-service-hub-tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--repo-service-hub-tw-space-y-reverse)));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.space-y-2 > :not(:last-child)) {
+    --repo-service-hub-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--repo-service-hub-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--repo-service-hub-tw-space-y-reverse)));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.space-y-2\.5 > :not(:last-child)) {
+    --repo-service-hub-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--repo-service-hub-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--repo-service-hub-tw-space-y-reverse)));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.space-y-3 > :not(:last-child)) {
+    --repo-service-hub-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--repo-service-hub-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--repo-service-hub-tw-space-y-reverse)));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.space-y-4 > :not(:last-child)) {
+    --repo-service-hub-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--repo-service-hub-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--repo-service-hub-tw-space-y-reverse)));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.space-y-5 > :not(:last-child)) {
+    --repo-service-hub-tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--repo-service-hub-tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--repo-service-hub-tw-space-y-reverse)));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.divide-y > :not(:last-child)) {
+    --repo-service-hub-tw-divide-y-reverse: 0;
+    border-bottom-style: var(--repo-service-hub-tw-border-style);
+    border-top-style: var(--repo-service-hub-tw-border-style);
+    border-top-width: calc(1px * var(--repo-service-hub-tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--repo-service-hub-tw-divide-y-reverse)));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.divide-slate-200\/40 > :not(:last-child)) {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 40%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.divide-slate-200\/80 > :not(:last-child)) {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.divide-white\/10 > :not(:last-child)) {
+    border-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .self-start {
+    align-self: flex-start;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .overflow-hidden {
+    overflow: hidden;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .rounded {
+    border-radius: 0.25rem;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .rounded-md {
+    border-radius: var(--radius-md);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border {
+    border-style: var(--repo-service-hub-tw-border-style);
+    border-width: 1px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-2 {
+    border-style: var(--repo-service-hub-tw-border-style);
+    border-width: 2px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-y {
+    border-block-style: var(--repo-service-hub-tw-border-style);
+    border-block-width: 1px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-t {
+    border-top-style: var(--repo-service-hub-tw-border-style);
+    border-top-width: 1px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-b {
+    border-bottom-style: var(--repo-service-hub-tw-border-style);
+    border-bottom-width: 1px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-dashed {
+    --repo-service-hub-tw-border-style: dashed;
+    border-style: dashed;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-amber-400\/30 {
+    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-400) 30%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-amber-500 {
+    border-color: var(--color-amber-500);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-amber-500\/30 {
+    border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-500) 30%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-300 {
+    border-color: var(--color-cyan-300);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-400\/25 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 25%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-400\/30 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 30%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-400\/40 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 40%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-400\/50 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 50%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-400\/60 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 60%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-400\/80 {
+    border-color: color-mix(in srgb, oklch(78.9% 0.154 211.53) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-400) 80%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-500\/30 {
+    border-color: color-mix(in srgb, oklch(71.5% 0.143 215.221) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-500) 30%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-cyan-500\/35 {
+    border-color: color-mix(in srgb, oklch(71.5% 0.143 215.221) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-cyan-500) 35%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-emerald-400\/40 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 40%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-emerald-400\/80 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 80%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-emerald-500\/25 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 25%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-emerald-500\/30 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 30%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-orange-200 {
+    border-color: var(--color-orange-200);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-ryusan-blue {
+    border-color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-ryusan-blue\/25 {
+    border-color: color-mix(in srgb, #0064d2 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ryusan-blue) 25%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-ryusan-dark\/20 {
+    border-color: color-mix(in srgb, #0a1628 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-ryusan-dark) 20%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-ryusan-orange {
+    border-color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-sky-400\/40 {
+    border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sky-400) 40%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-slate-200\/20 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 20%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-slate-200\/30 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 30%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-slate-200\/40 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 40%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-slate-200\/50 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 50%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-slate-200\/80 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-slate-200\/90 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 90%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-slate-900 {
+    border-color: var(--color-slate-900);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-white\/10 {
+    border-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .border-white\/15 {
+    border-color: color-mix(in srgb, #fff 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-\[\#0a1628\] {
+    background-color: #0a1628;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-\[\#0f2341\] {
+    background-color: #0f2341;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-\[\#0f2341\]\/95 {
+    background-color: color-mix(in oklab, #0f2341 95%, transparent);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-\[\#050d1a\] {
+    background-color: #050d1a;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-\[\#091e3a\]\/90 {
+    background-color: color-mix(in oklab, #091e3a 90%, transparent);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-\[\#081528\] {
+    background-color: #081528;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-\[\#091326\] {
+    background-color: #091326;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-\[\#f5f9fc\] {
+    background-color: #f5f9fc;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-amber-400 {
+    background-color: var(--color-amber-400);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-amber-500 {
+    background-color: var(--color-amber-500);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-amber-500\/15 {
+    background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-500) 15%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-black\/30 {
+    background-color: color-mix(in srgb, #000 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 30%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-black\/60 {
+    background-color: color-mix(in srgb, #000 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-cyan-400 {
+    background-color: var(--color-cyan-400);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-emerald-400 {
+    background-color: var(--color-emerald-400);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-emerald-500\/10 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 10%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-emerald-500\/15 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 15%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-ryusan-blue {
+    background-color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-ryusan-blue\/10 {
+    background-color: color-mix(in srgb, #0064d2 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-ryusan-blue) 10%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-ryusan-orange {
+    background-color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-ryusan-orange\/15 {
+    background-color: color-mix(in srgb, #ff6b00 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-ryusan-orange) 15%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-sky-500\/15 {
+    background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-500) 15%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-transparent {
+    background-color: transparent;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-white {
+    background-color: var(--color-white);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-white\/10 {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-white\/15 {
+    background-color: color-mix(in srgb, #fff 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-white\/95 {
+    background-color: color-mix(in srgb, #fff 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-gradient-to-b {
+    --repo-service-hub-tw-gradient-position: to bottom in oklab;
+    background-image: linear-gradient(var(--repo-service-hub-tw-gradient-stops));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-gradient-to-br {
+    --repo-service-hub-tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--repo-service-hub-tw-gradient-stops));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-gradient-to-r {
+    --repo-service-hub-tw-gradient-position: to right in oklab;
+    background-image: linear-gradient(var(--repo-service-hub-tw-gradient-stops));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-gradient-to-t {
+    --repo-service-hub-tw-gradient-position: to top in oklab;
+    background-image: linear-gradient(var(--repo-service-hub-tw-gradient-stops));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-\[\#0a1628\] {
+    --repo-service-hub-tw-gradient-from: #0a1628;
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-\[\#07152b\] {
+    --repo-service-hub-tw-gradient-from: #07152b;
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-\[\#061224\] {
+    --repo-service-hub-tw-gradient-from: #061224;
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-amber-50 {
+    --repo-service-hub-tw-gradient-from: var(--color-amber-50);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-amber-500 {
+    --repo-service-hub-tw-gradient-from: var(--color-amber-500);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-amber-500\/15 {
+    --repo-service-hub-tw-gradient-from: color-mix(in srgb, oklch(76.9% 0.188 70.08) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-service-hub-tw-gradient-from: color-mix(in oklab, var(--color-amber-500) 15%, transparent);
+    }
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-cyan-400 {
+    --repo-service-hub-tw-gradient-from: var(--color-cyan-400);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-cyan-400\/20 {
+    --repo-service-hub-tw-gradient-from: color-mix(in srgb, oklch(78.9% 0.154 211.53) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-service-hub-tw-gradient-from: color-mix(in oklab, var(--color-cyan-400) 20%, transparent);
+    }
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-emerald-500 {
+    --repo-service-hub-tw-gradient-from: var(--color-emerald-500);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-indigo-500 {
+    --repo-service-hub-tw-gradient-from: var(--color-indigo-500);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-ryusan-blue {
+    --repo-service-hub-tw-gradient-from: var(--color-ryusan-blue);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-sky-500 {
+    --repo-service-hub-tw-gradient-from: var(--color-sky-500);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .from-transparent {
+    --repo-service-hub-tw-gradient-from: transparent;
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .via-\[\#0a1628\]\/40 {
+    --repo-service-hub-tw-gradient-via: color-mix(in oklab, #0a1628 40%, transparent);
+    --repo-service-hub-tw-gradient-via-stops: var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-via) var(--repo-service-hub-tw-gradient-via-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .via-\[\#0b2140\] {
+    --repo-service-hub-tw-gradient-via: #0b2140;
+    --repo-service-hub-tw-gradient-via-stops: var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-via) var(--repo-service-hub-tw-gradient-via-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .via-\[\#0d2244\] {
+    --repo-service-hub-tw-gradient-via: #0d2244;
+    --repo-service-hub-tw-gradient-via-stops: var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-via) var(--repo-service-hub-tw-gradient-via-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .via-amber-400\/15 {
+    --repo-service-hub-tw-gradient-via: color-mix(in srgb, oklch(82.8% 0.189 84.429) 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-service-hub-tw-gradient-via: color-mix(in oklab, var(--color-amber-400) 15%, transparent);
+    }
+    --repo-service-hub-tw-gradient-via-stops: var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-via) var(--repo-service-hub-tw-gradient-via-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .via-cyan-400 {
+    --repo-service-hub-tw-gradient-via: var(--color-cyan-400);
+    --repo-service-hub-tw-gradient-via-stops: var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-via) var(--repo-service-hub-tw-gradient-via-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .via-emerald-400 {
+    --repo-service-hub-tw-gradient-via: var(--color-emerald-400);
+    --repo-service-hub-tw-gradient-via-stops: var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-via) var(--repo-service-hub-tw-gradient-via-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .via-ryusan-blue-dark {
+    --repo-service-hub-tw-gradient-via: var(--color-ryusan-blue-dark);
+    --repo-service-hub-tw-gradient-via-stops: var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-via) var(--repo-service-hub-tw-gradient-via-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .via-ryusan-orange {
+    --repo-service-hub-tw-gradient-via: var(--color-ryusan-orange);
+    --repo-service-hub-tw-gradient-via-stops: var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-via) var(--repo-service-hub-tw-gradient-via-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-\[\#0a1628\] {
+    --repo-service-hub-tw-gradient-to: #0a1628;
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-\[\#07152a\] {
+    --repo-service-hub-tw-gradient-to: #07152a;
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-\[\#051020\] {
+    --repo-service-hub-tw-gradient-to: #051020;
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-blue-600 {
+    --repo-service-hub-tw-gradient-to: var(--color-blue-600);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-blue-700 {
+    --repo-service-hub-tw-gradient-to: var(--color-blue-700);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-cyan-400 {
+    --repo-service-hub-tw-gradient-to: var(--color-cyan-400);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-cyan-500 {
+    --repo-service-hub-tw-gradient-to: var(--color-cyan-500);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-emerald-400 {
+    --repo-service-hub-tw-gradient-to: var(--color-emerald-400);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-emerald-500\/20 {
+    --repo-service-hub-tw-gradient-to: color-mix(in srgb, oklch(69.6% 0.17 162.48) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-service-hub-tw-gradient-to: color-mix(in oklab, var(--color-emerald-500) 20%, transparent);
+    }
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-orange-50\/60 {
+    --repo-service-hub-tw-gradient-to: color-mix(in srgb, oklch(98% 0.016 73.684) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-service-hub-tw-gradient-to: color-mix(in oklab, var(--color-orange-50) 60%, transparent);
+    }
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-orange-600 {
+    --repo-service-hub-tw-gradient-to: var(--color-orange-600);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-orange-600\/10 {
+    --repo-service-hub-tw-gradient-to: color-mix(in srgb, oklch(64.6% 0.222 41.116) 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-service-hub-tw-gradient-to: color-mix(in oklab, var(--color-orange-600) 10%, transparent);
+    }
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-ryusan-blue-dark {
+    --repo-service-hub-tw-gradient-to: var(--color-ryusan-blue-dark);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-sky-400 {
+    --repo-service-hub-tw-gradient-to: var(--color-sky-400);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-teal-600 {
+    --repo-service-hub-tw-gradient-to: var(--color-teal-600);
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .to-transparent {
+    --repo-service-hub-tw-gradient-to: transparent;
+    --repo-service-hub-tw-gradient-stops: var(--repo-service-hub-tw-gradient-via-stops, var(--repo-service-hub-tw-gradient-position), var(--repo-service-hub-tw-gradient-from) var(--repo-service-hub-tw-gradient-from-position), var(--repo-service-hub-tw-gradient-to) var(--repo-service-hub-tw-gradient-to-position));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .bg-clip-text {
+    background-clip: text;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .fill-current {
+    fill: currentcolor;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .stroke-\[3\] {
+    stroke-width: 3;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .object-cover {
+    object-fit: cover;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .p-1 {
+    padding: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .py-1 {
+    padding-block: var(--spacing);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .pt-2\.5 {
+    padding-top: calc(var(--spacing) * 2.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .pt-3\.5 {
+    padding-top: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .pb-3\.5 {
+    padding-bottom: calc(var(--spacing) * 3.5);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-left {
+    text-align: left;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-right {
+    text-align: right;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .font-mono {
+    font-family: var(--font-mono);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--repo-service-hub-tw-leading, var(--text-2xl--line-height));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--repo-service-hub-tw-leading, var(--text-3xl--line-height));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-base {
+    font-size: var(--text-base);
+    line-height: var(--repo-service-hub-tw-leading, var(--text-base--line-height));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--repo-service-hub-tw-leading, var(--text-lg--line-height));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--repo-service-hub-tw-leading, var(--text-sm--line-height));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--repo-service-hub-tw-leading, var(--text-xl--line-height));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--repo-service-hub-tw-leading, var(--text-xs--line-height));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-\[9px\] {
+    font-size: 9px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-\[10px\] {
+    font-size: 10px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-\[11px\] {
+    font-size: 11px;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .leading-none {
+    --repo-service-hub-tw-leading: 1;
+    line-height: 1;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .leading-relaxed {
+    --repo-service-hub-tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .leading-snug {
+    --repo-service-hub-tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .font-black {
+    --repo-service-hub-tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .font-bold {
+    --repo-service-hub-tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .font-extrabold {
+    --repo-service-hub-tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .font-normal {
+    --repo-service-hub-tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .font-semibold {
+    --repo-service-hub-tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .tracking-tight {
+    --repo-service-hub-tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .tracking-wider {
+    --repo-service-hub-tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-amber-500 {
+    color: var(--color-amber-500);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-blue-100 {
+    color: var(--color-blue-100);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-cyan-200 {
+    color: var(--color-cyan-200);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-cyan-300 {
+    color: var(--color-cyan-300);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-cyan-400 {
+    color: var(--color-cyan-400);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-emerald-500 {
+    color: var(--color-emerald-500);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-emerald-600 {
+    color: var(--color-emerald-600);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-ryusan-blue {
+    color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-ryusan-dark {
+    color: var(--color-ryusan-dark);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-ryusan-gray {
+    color: var(--color-ryusan-gray);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-ryusan-orange {
+    color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-sky-600 {
+    color: var(--color-sky-600);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-slate-950 {
+    color: var(--color-slate-950);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-transparent {
+    color: transparent;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-white {
+    color: var(--color-white);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-white\/70 {
+    color: color-mix(in srgb, #fff 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .text-white\/80 {
+    color: color-mix(in srgb, #fff 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .uppercase {
+    text-transform: uppercase;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .italic {
+    font-style: italic;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .underline {
+    text-decoration-line: underline;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .accent-ryusan-blue {
+    accent-color: var(--color-ryusan-blue);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .accent-ryusan-orange {
+    accent-color: var(--color-ryusan-orange);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .opacity-45 {
+    opacity: 45%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .opacity-60 {
+    opacity: 60%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .opacity-70 {
+    opacity: 70%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .opacity-75 {
+    opacity: 75%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .opacity-80 {
+    opacity: 80%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .opacity-95 {
+    opacity: 95%;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-2xl {
+    --repo-service-hub-tw-shadow: 0 25px 50px -12px var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-\[0_0_25px_rgba\(6\,182\,212\,0\.8\)\] {
+    --repo-service-hub-tw-shadow: 0 0 25px var(--repo-service-hub-tw-shadow-color, rgba(6,182,212,0.8));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-\[0_12px_40px_rgba\(0\,100\,210\,0\.06\)\] {
+    --repo-service-hub-tw-shadow: 0 12px 40px var(--repo-service-hub-tw-shadow-color, rgba(0,100,210,0.06));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-\[0_14px_40px_rgba\(15\,35\,65\,0\.06\)\] {
+    --repo-service-hub-tw-shadow: 0 14px 40px var(--repo-service-hub-tw-shadow-color, rgba(15,35,65,0.06));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-\[4px_4px_0px_\#0f172a\] {
+    --repo-service-hub-tw-shadow: 4px 4px 0px var(--repo-service-hub-tw-shadow-color, #0f172a);
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-\[4px_4px_0px_\#06b6d4\] {
+    --repo-service-hub-tw-shadow: 4px 4px 0px var(--repo-service-hub-tw-shadow-color, #06b6d4);
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-lg {
+    --repo-service-hub-tw-shadow: 0 10px 15px -3px var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-md {
+    --repo-service-hub-tw-shadow: 0 4px 6px -1px var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-sm {
+    --repo-service-hub-tw-shadow: 0 1px 3px 0 var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-xl {
+    --repo-service-hub-tw-shadow: 0 20px 25px -5px var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-xs {
+    --repo-service-hub-tw-shadow: 0 1px 2px 0 var(--repo-service-hub-tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--repo-service-hub-tw-inset-shadow), var(--repo-service-hub-tw-inset-ring-shadow), var(--repo-service-hub-tw-ring-offset-shadow), var(--repo-service-hub-tw-ring-shadow), var(--repo-service-hub-tw-shadow);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .shadow-ryusan-blue\/20 {
+    --repo-service-hub-tw-shadow-color: color-mix(in srgb, #0064d2 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --repo-service-hub-tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-ryusan-blue) 20%, transparent) var(--repo-service-hub-tw-shadow-alpha), transparent);
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .blur-2xl {
+    --repo-service-hub-tw-blur: blur(var(--blur-2xl));
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .contrast-125 {
+    --repo-service-hub-tw-contrast: contrast(125%);
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .drop-shadow-\[0_10px_22px_rgba\(249\,115\,22\,0\.42\)\] {
+    --repo-service-hub-tw-drop-shadow-size: drop-shadow(0 10px 22px var(--repo-service-hub-tw-drop-shadow-color, rgba(249,115,22,0.42)));
+    --repo-service-hub-tw-drop-shadow: var(--repo-service-hub-tw-drop-shadow-size);
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .drop-shadow-\[0_10px_24px_rgba\(6\,182\,212\,0\.4\)\] {
+    --repo-service-hub-tw-drop-shadow-size: drop-shadow(0 10px 24px var(--repo-service-hub-tw-drop-shadow-color, rgba(6,182,212,0.4)));
+    --repo-service-hub-tw-drop-shadow: var(--repo-service-hub-tw-drop-shadow-size);
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .drop-shadow-\[0_14px_28px_rgba\(0\,210\,255\,0\.38\)\] {
+    --repo-service-hub-tw-drop-shadow-size: drop-shadow(0 14px 28px var(--repo-service-hub-tw-drop-shadow-color, rgba(0,210,255,0.38)));
+    --repo-service-hub-tw-drop-shadow: var(--repo-service-hub-tw-drop-shadow-size);
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .drop-shadow-\[0_14px_28px_rgba\(245\,158\,11\,0\.42\)\] {
+    --repo-service-hub-tw-drop-shadow-size: drop-shadow(0 14px 28px var(--repo-service-hub-tw-drop-shadow-color, rgba(245,158,11,0.42)));
+    --repo-service-hub-tw-drop-shadow: var(--repo-service-hub-tw-drop-shadow-size);
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .drop-shadow-\[0_14px_28px_rgba\(245\,158\,11\,0\.45\)\] {
+    --repo-service-hub-tw-drop-shadow-size: drop-shadow(0 14px 28px var(--repo-service-hub-tw-drop-shadow-color, rgba(245,158,11,0.45)));
+    --repo-service-hub-tw-drop-shadow: var(--repo-service-hub-tw-drop-shadow-size);
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .drop-shadow-\[6px_8px_0px_rgba\(2\,132\,199\,0\.55\)\] {
+    --repo-service-hub-tw-drop-shadow-size: drop-shadow(6px 8px 0px var(--repo-service-hub-tw-drop-shadow-color, rgba(2,132,199,0.55)));
+    --repo-service-hub-tw-drop-shadow: var(--repo-service-hub-tw-drop-shadow-size);
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .saturate-150 {
+    --repo-service-hub-tw-saturate: saturate(150%);
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .filter {
+    filter: var(--repo-service-hub-tw-blur,) var(--repo-service-hub-tw-brightness,) var(--repo-service-hub-tw-contrast,) var(--repo-service-hub-tw-grayscale,) var(--repo-service-hub-tw-hue-rotate,) var(--repo-service-hub-tw-invert,) var(--repo-service-hub-tw-saturate,) var(--repo-service-hub-tw-sepia,) var(--repo-service-hub-tw-drop-shadow,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .backdrop-blur-md {
+    --repo-service-hub-tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--repo-service-hub-tw-backdrop-blur,) var(--repo-service-hub-tw-backdrop-brightness,) var(--repo-service-hub-tw-backdrop-contrast,) var(--repo-service-hub-tw-backdrop-grayscale,) var(--repo-service-hub-tw-backdrop-hue-rotate,) var(--repo-service-hub-tw-backdrop-invert,) var(--repo-service-hub-tw-backdrop-opacity,) var(--repo-service-hub-tw-backdrop-saturate,) var(--repo-service-hub-tw-backdrop-sepia,);
+    backdrop-filter: var(--repo-service-hub-tw-backdrop-blur,) var(--repo-service-hub-tw-backdrop-brightness,) var(--repo-service-hub-tw-backdrop-contrast,) var(--repo-service-hub-tw-backdrop-grayscale,) var(--repo-service-hub-tw-backdrop-hue-rotate,) var(--repo-service-hub-tw-backdrop-invert,) var(--repo-service-hub-tw-backdrop-opacity,) var(--repo-service-hub-tw-backdrop-saturate,) var(--repo-service-hub-tw-backdrop-sepia,);
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--repo-service-hub-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-service-hub-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --repo-service-hub-tw-gradient-from, --repo-service-hub-tw-gradient-via, --repo-service-hub-tw-gradient-to;
+    transition-timing-function: var(--repo-service-hub-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-service-hub-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--repo-service-hub-tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--repo-service-hub-tw-duration, var(--default-transition-duration));
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .duration-500 {
+    --repo-service-hub-tw-duration: 500ms;
+    transition-duration: 500ms;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .will-change-transform {
+    will-change: transform;
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+@media (hover: hover) {
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .group-hover\:translate-x-1:is(:where(.group):hover *) {
+      --repo-service-hub-tw-translate-x: var(--spacing);
+      translate: var(--repo-service-hub-tw-translate-x) var(--repo-service-hub-tw-translate-y);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .group-hover\:scale-105:is(:where(.group):hover *) {
+      --repo-service-hub-tw-scale-x: 105%;
+      --repo-service-hub-tw-scale-y: 105%;
+      --repo-service-hub-tw-scale-z: 105%;
+      scale: var(--repo-service-hub-tw-scale-x) var(--repo-service-hub-tw-scale-y);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .group-hover\:scale-110:is(:where(.group):hover *) {
+      --repo-service-hub-tw-scale-x: 110%;
+      --repo-service-hub-tw-scale-y: 110%;
+      --repo-service-hub-tw-scale-z: 110%;
+      scale: var(--repo-service-hub-tw-scale-x) var(--repo-service-hub-tw-scale-y);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .group-hover\:bg-ryusan-blue:is(:where(.group):hover *) {
+      background-color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .group-hover\:text-white:is(:where(.group):hover *) {
+      color: var(--color-white);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:-translate-y-0\.5:hover {
+      --repo-service-hub-tw-translate-y: calc(var(--spacing) * -0.5);
+      translate: var(--repo-service-hub-tw-translate-x) var(--repo-service-hub-tw-translate-y);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:-translate-y-1:hover {
+      --repo-service-hub-tw-translate-y: calc(var(--spacing) * -1);
+      translate: var(--repo-service-hub-tw-translate-x) var(--repo-service-hub-tw-translate-y);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:border-cyan-400:hover {
+      border-color: var(--color-cyan-400);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:border-ryusan-blue:hover {
+      border-color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:border-ryusan-blue\/40:hover {
+      border-color: color-mix(in srgb, #0064d2 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:border-ryusan-blue\/40:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue) 40%, transparent);
+      }
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:border-ryusan-blue\/50:hover {
+      border-color: color-mix(in srgb, #0064d2 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:border-ryusan-blue\/50:hover {
+        border-color: color-mix(in oklab, var(--color-ryusan-blue) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-cyan-500:hover {
+      background-color: var(--color-cyan-500);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-emerald-500\/20:hover {
+      background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 20%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-emerald-500\/20:hover {
+        background-color: color-mix(in oklab, var(--color-emerald-500) 20%, transparent);
+      }
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-orange-600:hover {
+      background-color: var(--color-orange-600);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-ryusan-blue-dark:hover {
+      background-color: var(--color-ryusan-blue-dark);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-sky-50\/50:hover {
+      background-color: color-mix(in srgb, oklch(97.7% 0.013 236.62) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-sky-50\/50:hover {
+        background-color: color-mix(in oklab, var(--color-sky-50) 50%, transparent);
+      }
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-sky-50\/60:hover {
+      background-color: color-mix(in srgb, oklch(97.7% 0.013 236.62) 60%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-sky-50\/60:hover {
+        background-color: color-mix(in oklab, var(--color-sky-50) 60%, transparent);
+      }
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-white\/5:hover {
+      background-color: color-mix(in srgb, #fff 5%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-white\/5:hover {
+        background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+      }
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-white\/15:hover {
+      background-color: color-mix(in srgb, #fff 15%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:bg-white\/15:hover {
+        background-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+      }
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:text-ryusan-blue:hover {
+      color: var(--color-ryusan-blue);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover\:opacity-100:hover {
+      opacity: 100%;
+    }
+  }
+@media (width >= 40rem) {
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:right-4 {
+      right: calc(var(--spacing) * 4);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:right-10 {
+      right: calc(var(--spacing) * 10);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:left-4 {
+      left: calc(var(--spacing) * 4);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:-mr-28 {
+      margin-right: calc(var(--spacing) * -28);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:h-52 {
+      height: calc(var(--spacing) * 52);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:min-h-\[260px\] {
+      min-height: 260px;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:min-h-\[340px\] {
+      min-height: 340px;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:w-48 {
+      width: calc(var(--spacing) * 48);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:w-72 {
+      width: calc(var(--spacing) * 72);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:w-\[245px\] {
+      width: 245px;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:w-\[275px\] {
+      width: 275px;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:w-\[305px\] {
+      width: 305px;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:w-\[330px\] {
+      width: 330px;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:flex-row {
+      flex-direction: row;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:items-center {
+      align-items: center;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:justify-end {
+      justify-content: flex-end;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.sm\:divide-x > :not(:last-child)) {
+      --repo-service-hub-tw-divide-x-reverse: 0;
+      border-inline-style: var(--repo-service-hub-tw-border-style);
+      border-inline-start-width: calc(1px * var(--repo-service-hub-tw-divide-x-reverse));
+      border-inline-end-width: calc(1px * calc(1 - var(--repo-service-hub-tw-divide-x-reverse)));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub :where(.sm\:divide-y-0 > :not(:last-child)) {
+      --repo-service-hub-tw-divide-y-reverse: 0;
+      border-bottom-style: var(--repo-service-hub-tw-border-style);
+      border-top-style: var(--repo-service-hub-tw-border-style);
+      border-top-width: calc(0px * var(--repo-service-hub-tw-divide-y-reverse));
+      border-bottom-width: calc(0px * calc(1 - var(--repo-service-hub-tw-divide-y-reverse)));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:p-5 {
+      padding: calc(var(--spacing) * 5);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:p-8 {
+      padding: calc(var(--spacing) * 8);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:px-6 {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:text-right {
+      text-align: right;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:text-3xl {
+      font-size: var(--text-3xl);
+      line-height: var(--repo-service-hub-tw-leading, var(--text-3xl--line-height));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:text-base {
+      font-size: var(--text-base);
+      line-height: var(--repo-service-hub-tw-leading, var(--text-base--line-height));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--repo-service-hub-tw-leading, var(--text-sm--line-height));
+    }
+  }
+@media (width >= 48rem) {
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .md\:w-\[325px\] {
+      width: 325px;
+    }
+  }
+@media (width >= 64rem) {
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:col-span-3 {
+      grid-column: span 3 / span 3;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:col-span-4 {
+      grid-column: span 4 / span 4;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:col-span-5 {
+      grid-column: span 5 / span 5;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:col-span-6 {
+      grid-column: span 6 / span 6;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:col-span-7 {
+      grid-column: span 7 / span 7;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:grid-cols-9 {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:flex-row {
+      flex-direction: row;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:items-center {
+      align-items: center;
+    }
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub .lg\:self-auto {
+      align-self: auto;
+    }
+  }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub[data-service-hub-theme="dark"] :where(.dark\:divide-white\/10 > :not(:last-child)) {
+      border-color: color-mix(in srgb, #fff 10%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+      }
+    }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub[data-service-hub-theme="dark"] .dark\:border-white\/10 {
+      border-color: color-mix(in srgb, #fff 10%, transparent);
+    }
+@supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub[data-service-hub-theme="dark"] .dark\:border-white\/10 {
+        border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+      }
+    }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub[data-service-hub-theme="dark"] .dark\:border-white\/20 {
+      border-color: color-mix(in srgb, #fff 20%, transparent);
+    }
+@supports (color: color-mix(in lab, red, red)) {
+      .nodekpt-repository-service-hub.nodekpt-repository-service-hub[data-service-hub-theme="dark"] .dark\:border-white\/20 {
+        border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+      }
+    }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub[data-service-hub-theme="dark"] .dark\:text-cyan-300 {
+      color: var(--color-cyan-300);
+    }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub[data-service-hub-theme="dark"] .dark\:text-emerald-300 {
+      color: var(--color-emerald-300);
+    }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub[data-service-hub-theme="dark"] .dark\:text-emerald-400 {
+      color: var(--color-emerald-400);
+    }
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub {
+  scroll-behavior: smooth;
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+@keyframes repo-service-hub-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes repo-service-hub-float-slow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+@keyframes repo-service-hub-rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes repo-service-hub-bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-float {
+  animation: 6s ease-in-out infinite repo-service-hub-float;
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-float-slow {
+  animation: 8s ease-in-out infinite repo-service-hub-float-slow;
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-float-delay-1 {
+  animation: 6s ease-in-out 1s infinite repo-service-hub-float;
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-float-delay-2 {
+  animation: 6s ease-in-out 2s infinite repo-service-hub-float;
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-rotate-slow {
+  animation: 22s linear infinite repo-service-hub-rotate-slow;
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .animate-bounce-soft {
+  animation: 2.5s ease-in-out infinite repo-service-hub-bounce-soft;
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .glass-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .glass-card-dark {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgba(15, 35, 65, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub .hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 100, 210, 0.15);
+}
+@property --repo-service-hub-tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-service-hub-tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-service-hub-tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-service-hub-tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --repo-service-hub-tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --repo-service-hub-tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --repo-service-hub-tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-service-hub-tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --repo-service-hub-tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --repo-service-hub-tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-service-hub-tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-service-hub-tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --repo-service-hub-tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --repo-service-hub-tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --repo-service-hub-tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-service-hub-tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-service-hub-tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-service-hub-tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-service-hub-tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-service-hub-tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-service-hub-tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-service-hub-tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --repo-service-hub-tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --repo-service-hub-tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --repo-service-hub-tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --repo-service-hub-tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --repo-service-hub-tw-divide-x-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes repo-service-hub-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes repo-service-hub-ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes repo-service-hub-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes repo-service-hub-bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    .nodekpt-repository-service-hub.nodekpt-repository-service-hub *,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::before,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::after,
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub ::backdrop {
+      --repo-service-hub-tw-translate-x: 0;
+      --repo-service-hub-tw-translate-y: 0;
+      --repo-service-hub-tw-translate-z: 0;
+      --repo-service-hub-tw-scale-x: 1;
+      --repo-service-hub-tw-scale-y: 1;
+      --repo-service-hub-tw-scale-z: 1;
+      --repo-service-hub-tw-rotate-x: initial;
+      --repo-service-hub-tw-rotate-y: initial;
+      --repo-service-hub-tw-rotate-z: initial;
+      --repo-service-hub-tw-skew-x: initial;
+      --repo-service-hub-tw-skew-y: initial;
+      --repo-service-hub-tw-space-y-reverse: 0;
+      --repo-service-hub-tw-divide-y-reverse: 0;
+      --repo-service-hub-tw-border-style: solid;
+      --repo-service-hub-tw-gradient-position: initial;
+      --repo-service-hub-tw-gradient-from: #0000;
+      --repo-service-hub-tw-gradient-via: #0000;
+      --repo-service-hub-tw-gradient-to: #0000;
+      --repo-service-hub-tw-gradient-stops: initial;
+      --repo-service-hub-tw-gradient-via-stops: initial;
+      --repo-service-hub-tw-gradient-from-position: 0%;
+      --repo-service-hub-tw-gradient-via-position: 50%;
+      --repo-service-hub-tw-gradient-to-position: 100%;
+      --repo-service-hub-tw-leading: initial;
+      --repo-service-hub-tw-font-weight: initial;
+      --repo-service-hub-tw-tracking: initial;
+      --repo-service-hub-tw-shadow: 0 0 #0000;
+      --repo-service-hub-tw-shadow-color: initial;
+      --repo-service-hub-tw-shadow-alpha: 100%;
+      --repo-service-hub-tw-inset-shadow: 0 0 #0000;
+      --repo-service-hub-tw-inset-shadow-color: initial;
+      --repo-service-hub-tw-inset-shadow-alpha: 100%;
+      --repo-service-hub-tw-ring-color: initial;
+      --repo-service-hub-tw-ring-shadow: 0 0 #0000;
+      --repo-service-hub-tw-inset-ring-color: initial;
+      --repo-service-hub-tw-inset-ring-shadow: 0 0 #0000;
+      --repo-service-hub-tw-ring-inset: initial;
+      --repo-service-hub-tw-ring-offset-width: 0px;
+      --repo-service-hub-tw-ring-offset-color: #fff;
+      --repo-service-hub-tw-ring-offset-shadow: 0 0 #0000;
+      --repo-service-hub-tw-blur: initial;
+      --repo-service-hub-tw-brightness: initial;
+      --repo-service-hub-tw-contrast: initial;
+      --repo-service-hub-tw-grayscale: initial;
+      --repo-service-hub-tw-hue-rotate: initial;
+      --repo-service-hub-tw-invert: initial;
+      --repo-service-hub-tw-opacity: initial;
+      --repo-service-hub-tw-saturate: initial;
+      --repo-service-hub-tw-sepia: initial;
+      --repo-service-hub-tw-drop-shadow: initial;
+      --repo-service-hub-tw-drop-shadow-color: initial;
+      --repo-service-hub-tw-drop-shadow-alpha: 100%;
+      --repo-service-hub-tw-drop-shadow-size: initial;
+      --repo-service-hub-tw-backdrop-blur: initial;
+      --repo-service-hub-tw-backdrop-brightness: initial;
+      --repo-service-hub-tw-backdrop-contrast: initial;
+      --repo-service-hub-tw-backdrop-grayscale: initial;
+      --repo-service-hub-tw-backdrop-hue-rotate: initial;
+      --repo-service-hub-tw-backdrop-invert: initial;
+      --repo-service-hub-tw-backdrop-opacity: initial;
+      --repo-service-hub-tw-backdrop-saturate: initial;
+      --repo-service-hub-tw-backdrop-sepia: initial;
+      --repo-service-hub-tw-duration: initial;
+      --repo-service-hub-tw-divide-x-reverse: 0;
+    }
+  }
+
+.nodekpt-repository-service-hub.nodekpt-repository-service-hub {font-family:var(--font-display),'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;min-width:0;}

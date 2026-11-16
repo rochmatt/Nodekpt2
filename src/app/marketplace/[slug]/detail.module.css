@@ -1,0 +1,443 @@
+/*
+ * Single-product (marketplace detail) redesign — isolated module.
+ * Ported from the NodeKPT Lovable reference (teal accent, card system).
+ * Scoped tokens on .page so colours are guaranteed regardless of globals.
+ */
+.page {
+  --accent: var(--accent-primary);
+  --accent-soft: var(--accent-primary-light);
+  /* Text/icon accent: teal-700 in light, teal-300 in dark (--accent-primary-dark has
+     no dark value, so as text it sank to ~3.3:1 on the dark cards). */
+  --accent-strong: var(--tint-accent-fg);
+  /* Fills under white text keep the deep teal in both themes. */
+  --accent-fill-strong: var(--accent-primary-dark);
+  --accent-line: var(--tint-accent-line);
+  /* Links: teal-600 in light, teal-300 in dark (teal-600 alone is ~4.8:1 on the dark page). */
+  --accent-link: var(--accent-primary);
+  /* Status boxes (coupon / wallet / out-of-stock): light values are the original literals. */
+  --ok-bg: #ecfdf5; --ok-bd: #6ee7b7; --ok-fg: #065f46;
+  --bad-bg: #fef2f2; --bad-bd: #fca5a5; --bad-fg: #b91c1c;
+  --warn-bg: #fffbeb; --warn-bd: #fde68a; --warn-fg: #92400e; --warn-icon: #b45309; --warn-soft-bg: #fef3c7;
+  --accent-tint: rgba(13, 148, 136, 0.10);
+  --accent-ring: rgba(13, 148, 136, 0.35);
+  --card: var(--bg-card);
+  --card-muted: var(--bg-primary);
+  --border-subtle: var(--border-color);
+  --ink: var(--text-primary);
+  --ink-muted: var(--text-secondary);
+  --ink-faint: var(--text-tertiary);
+  --radius: 1rem;
+
+  max-width: 80rem;
+  margin: 0 auto;
+  position: relative;
+}
+:global(:root[data-theme="dark"]) .page {
+  --accent-link: var(--tint-accent-fg);
+  --accent-line: rgba(45, 212, 191, 0.45);
+  --ok-bg: rgba(16, 185, 129, 0.14); --ok-bd: rgba(16, 185, 129, 0.38); --ok-fg: #34d399;
+  --bad-bg: rgba(239, 68, 68, 0.14); --bad-bd: rgba(239, 68, 68, 0.38); --bad-fg: #f87171;
+  --warn-bg: rgba(245, 158, 11, 0.14); --warn-bd: rgba(245, 158, 11, 0.38); --warn-fg: #fbbf24; --warn-icon: #fbbf24; --warn-soft-bg: rgba(245, 158, 11, 0.18);
+}
+
+/* faint teal star-field, like the reference constellation */
+.constellation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(13, 148, 136, 0.25), transparent 50%),
+    radial-gradient(1px 1px at 28% 64%, rgba(20, 184, 166, 0.18), transparent 50%),
+    radial-gradient(1.5px 1.5px at 48% 22%, rgba(13, 148, 136, 0.22), transparent 50%),
+    radial-gradient(1px 1px at 62% 78%, rgba(20, 184, 166, 0.14), transparent 50%),
+    radial-gradient(1px 1px at 78% 38%, rgba(13, 148, 136, 0.20), transparent 50%),
+    radial-gradient(1.5px 1.5px at 88% 72%, rgba(20, 184, 166, 0.24), transparent 50%);
+}
+
+.breadcrumb {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-faint);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.breadcrumb a { color: var(--accent-link); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.breadcrumb a:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumb svg { flex-shrink: 0; color: var(--ink-faint); }
+.breadcrumb .current { min-width: 0; max-width: 100%; color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── layout grid: content + sticky order rail ── */
+.grid {
+  position: relative;
+  z-index: 1;
+  margin-top: 16px;
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+}
+.leftCol { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.rightCol { display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 1024px) {
+  .rightCol { position: sticky; top: 20px; align-self: start; }
+}
+
+/* ── card system ── */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -18px rgba(15, 23, 42, 0.12);
+}
+.cardFeature {
+  background: linear-gradient(168deg, #ecfdf7 0%, #f6fffd 34%, var(--bg-card) 100%);
+  border: 1px solid rgba(13, 148, 136, 0.18);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -16px rgba(13, 148, 136, 0.28);
+}
+/* Dark theme: the mint-to-white wash would sit under light text — use a teal tint instead. */
+:global(:root[data-theme="dark"]) .cardFeature {
+  background: linear-gradient(168deg, rgba(13, 148, 136, 0.18) 0%, rgba(13, 148, 136, 0.07) 34%, var(--bg-card) 100%);
+  border-color: rgba(13, 148, 136, 0.32);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.5);
+}
+.pad { padding: 20px; }
+@media (min-width: 640px) { .pad { padding: 24px; } }
+
+/* ── buttons ── */
+.btnPrimary, .btnSecondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 600; font-size: 14px; line-height: 1;
+  border-radius: 12px; padding: 10px 18px; cursor: pointer; white-space: nowrap;
+  transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.btnPrimary {
+  border: 1px solid var(--accent); background: var(--accent); color: var(--text-inverse);
+  box-shadow: 0 1px 2px rgba(15,23,42,.08), 0 4px 12px -4px var(--accent-ring);
+}
+.btnPrimary:hover:not(:disabled) { background: var(--accent-fill-strong); border-color: var(--accent-fill-strong); transform: translateY(-1px); box-shadow: 0 2px 4px rgba(15,23,42,.1), 0 8px 18px -6px var(--accent-ring); }
+.btnPrimary:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.btnSecondary { border: 1px solid var(--border-subtle); background: var(--card); color: var(--ink); }
+.btnSecondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-tint); }
+.btnSecondary:disabled { opacity: .5; cursor: not-allowed; color: var(--ink-muted); background: var(--card-muted); }
+
+/* ── hero ── */
+.hero { position: relative; overflow: hidden; padding: 0; }
+.heroCover {
+  position: relative; height: 224px; width: 100%;
+  background:
+    radial-gradient(120% 80% at 20% 10%, rgba(20,184,166,0.28), transparent 60%),
+    radial-gradient(80% 60% at 90% 90%, rgba(15,118,110,0.35), transparent 60%),
+    linear-gradient(135deg, #052e2b 0%, #0b3d38 55%, var(--accent-primary) 120%);
+}
+@media (min-width: 640px) { .heroCover { height: 288px; } }
+@media (min-width: 1024px) { .heroCover { height: 320px; } }
+/* Cover and gallery match the standard 1280×800 card frame without cropping. */
+.heroCoverImg { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #0b3d38; }
+.heroCoverImg img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* The frame is a button that opens the full-size viewer. */
+.heroStageBtn { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.stageSoft { background: var(--card-muted); }
+.galNav {
+  position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 999px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.92); color: #0f172a; box-shadow: 0 1px 3px rgba(0,0,0,.18); transition: background .15s;
+}
+.galNav:hover { background: #fff; }
+.galPrev { left: 12px; }
+.galNext { right: 12px; }
+.galCount {
+  position: absolute; right: 12px; bottom: 12px; padding: 3px 9px; border-radius: 999px;
+  background: rgba(2,6,23,.62); color: #fff; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.galThumbs { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; border-top: 1px solid var(--border-subtle); scrollbar-width: thin; }
+.galThumb {
+  flex: 0 0 auto; width: 76px; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; cursor: pointer;
+  border: 2px solid transparent; border-radius: 8px; background: var(--card-muted); opacity: .72; transition: opacity .15s, border-color .15s;
+}
+.galThumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.galThumb:hover { opacity: 1; }
+.galThumbOn { border-color: var(--accent); opacity: 1; }
+.heroStageBtn:focus-visible, .galNav:focus-visible, .galThumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 640px) { .galThumb { width: 96px; } .galThumbs { padding: 12px 16px; } }
+/* Viewer (portaled to <body>, outside .page: literal overlay colours + global tokens only). */
+.galViewer {
+  position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center;
+  padding: 64px 16px 24px; background: rgba(2,6,23,.92);
+}
+.galViewerImg { max-width: min(1200px, 100%); max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.galViewerTop { position: absolute; top: 12px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+.galViewerCount { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.galViewerBtn {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.14); color: #fff; transition: background .15s;
+}
+.galViewerBtn:hover { background: rgba(255,255,255,.26); }
+.galViewerBtn:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.galViewerPrev, .galViewerNext { position: absolute; top: 50%; transform: translateY(-50%); }
+.galViewerPrev { left: 12px; }
+.galViewerNext { right: 12px; }
+@media (prefers-reduced-motion: reduce) { .galThumb, .galNav, .galViewerBtn { transition: none; } }
+.heroWordmark {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; letter-spacing: .02em; color: rgba(255,255,255,.92);
+  font-size: 30px; text-align: center; padding: 0 16px;
+}
+@media (min-width: 640px) { .heroWordmark { font-size: 38px; } }
+@media (min-width: 1024px) { .heroWordmark { font-size: 46px; } }
+.heroTop { position: absolute; right: 12px; top: 12px; display: flex; gap: 8px; }
+.heroBadge {
+  position: absolute; left: 12px; top: 12px;
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: 999px; background: rgba(255,255,255,.95); padding: 5px 10px;
+  font-size: 11px; font-weight: 600; color: var(--accent-strong); box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+.iconChip {
+  display: grid; place-items: center; height: 36px; width: 36px; border-radius: 999px;
+  background: rgba(255,255,255,.9); color: var(--ink); border: none; cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); backdrop-filter: blur(4px); transition: background .15s;
+}
+.iconChip:hover { background: var(--bg-card); }
+.heroHeader {
+  display: flex; flex-direction: column; gap: 20px;
+  border-top: 1px solid var(--border-subtle); padding: 20px;
+}
+@media (min-width: 640px) {
+  .heroHeader { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; }
+}
+.heroMeta { min-width: 0; flex: 1; }
+.tagRow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--ink-faint); }
+.verifiedTag {
+  display: inline-flex; align-items: center; gap: 4px; border-radius: 6px;
+  background: var(--accent-tint); padding: 2px 6px; font-weight: 500; color: var(--accent-strong);
+}
+.heroTitle { margin: 8px 0 0; font-size: 20px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+@media (min-width: 640px) { .heroTitle { font-size: 24px; } }
+@media (min-width: 1024px) { .heroTitle { font-size: 28px; } }
+.heroSubRow { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: var(--ink-muted); }
+.heroSubItem { display: inline-flex; align-items: center; gap: 4px; }
+.heroPriceWrap {
+  display: flex; flex-shrink: 0; align-items: flex-end; justify-content: space-between; gap: 12px;
+  border-top: 1px solid var(--border-subtle); padding-top: 16px;
+}
+@media (min-width: 640px) { .heroPriceWrap { display: block; border: 0; padding-top: 0; text-align: right; } }
+.heroPriceLabel { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+.heroPrice { font-size: 20px; font-weight: 700; color: var(--accent-strong); }
+@media (min-width: 640px) { .heroPrice { font-size: 24px; } }
+@media (min-width: 1024px) { .heroPrice { font-size: 28px; } }
+.heroPrice small { font-size: 14px; font-weight: 400; color: var(--ink-faint); }
+.heroStock { font-size: 12px; color: var(--ink-faint); }
+
+/* ── quick stats ── */
+/* ── spec card: six tiles, mirrors the Vultr bare-metal hardware card ── */
+.specHead { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.specBadge {
+  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-tint); color: var(--accent);
+}
+.specTitle { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.2px; color: var(--ink); text-wrap: balance; }
+.specDesc { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-faint); }
+.specGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .specGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+.specItem {
+  min-width: 0; /* long captions wrap inside the tile instead of widening the grid */
+  padding: 10px 12px; border-radius: 12px;
+  background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+  transition: border-color .15s ease;
+}
+@media (min-width: 640px) { .specItem { padding: 16px; } }
+.specItem:hover { border-color: var(--accent-ring); }
+.specLabel {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint);
+}
+.specLabel svg { flex-shrink: 0; color: var(--accent); }
+.specVal { font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.specSub { margin-top: 4px; font-size: 10.5px; line-height: 1.4; color: var(--ink-faint); overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .specLabel { font-size: 12px; }
+  .specVal { font-size: 16px; }
+  .specSub { font-size: 11.5px; }
+}
+
+/* ── section heading ── */
+.eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--accent-strong); }
+.secTitle { margin: 4px 0 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+@media (min-width: 640px) { .secTitle { font-size: 20px; } }
+.secHint { margin: 4px 0 0; font-size: 14px; color: var(--ink-muted); }
+.secHead { margin-bottom: 16px; }
+
+/* ── configurator ── */
+.field { display: block; }
+.fieldLabel { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.fieldLabelRow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.req { color: #ef4444; }
+.selectedTag { font-size: 12px; color: var(--accent-strong); }
+.input, .select {
+  width: 100%; border-radius: 12px; border: 1px solid var(--border-subtle);
+  background: var(--card-muted); padding: 10px 14px; font-size: 14px; color: var(--ink);
+  outline: none; transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.input::placeholder { color: var(--text-tertiary); }
+.input:focus, .select:focus { border-color: var(--accent); background: var(--bg-card); box-shadow: 0 0 0 4px var(--accent-tint); }
+.fieldNote { margin: 6px 0 0; font-size: 12px; color: var(--ink-faint); }
+
+.optGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 640px) { .optGrid3 { grid-template-columns: repeat(3, 1fr); } }
+.optCard {
+  position: relative; border-radius: 12px; border: 1px solid var(--border-subtle);
+  background: var(--bg-card); padding: 12px; text-align: left; cursor: pointer; transition: all .12s;
+}
+.optCard:hover { border-color: var(--accent); }
+.optCardActive { border-color: var(--accent); background: var(--accent-tint); box-shadow: 0 0 0 2px var(--accent-ring); }
+.optTitle { font-size: 14px; font-weight: 600; color: var(--ink); }
+.optNote { margin-top: 2px; font-size: 11px; color: var(--ink-muted); }
+.planPromoMeta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; max-width: 100%; }
+.planOriginalPrice { font-size: 11px; font-weight: 500; color: var(--ink-faint); }
+.planDiscountBadge { padding: 1px 6px; border-radius: 5px; background: var(--status-unpaid-bg); color: var(--status-unpaid-fg); font-size: 10px; font-weight: 700; line-height: 1.5; }
+.promoCountdown { margin-top: 12px; color: var(--accent-deal); text-align: center; font-size: 12px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+/* Windows on a line whose images are the evaluation edition (no license). */
+.winEvalNote { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; padding: 8px 10px; border-radius: 7px; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-fg); font-size: 12px; line-height: 1.5; }
+.winEvalNote svg { flex-shrink: 0; margin-top: 2px; color: var(--warn-icon); }
+.optCheck { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; height: 20px; width: 20px; border-radius: 999px; background: var(--accent); color: var(--text-inverse); }
+
+.cycleGrid { display: grid; gap: 8px; }
+@media (min-width: 640px) { .cycleGrid { grid-template-columns: repeat(2, 1fr); } }
+/* In the 380px sticky sidebar two cycle cards would squeeze the label + price
+   into ~160px each, so the picker stays single-column there. Scoped to the
+   desktop breakpoint — below 1024px the right column is full-width and the
+   2-up grid still reads fine. */
+@media (min-width: 1024px) { .rightCol .cycleGrid { grid-template-columns: 1fr; } }
+.cycleCard {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-card);
+  padding: 14px; text-align: left; cursor: pointer; transition: all .12s;
+}
+.cycleCard:hover { border-color: var(--accent); }
+.cycleCardActive { border-color: var(--accent); background: var(--accent-tint); box-shadow: 0 0 0 2px var(--accent-ring); }
+.cycleLabelRow { display: flex; align-items: center; gap: 8px; }
+.cycleLabel { font-size: 14px; font-weight: 600; color: var(--ink); }
+.cycleBadge { border-radius: 999px; background: var(--accent); padding: 2px 6px; font-size: 10px; font-weight: 600; color: var(--text-inverse); }
+.cyclePerMo { margin-top: 2px; font-size: 11px; color: var(--ink-muted); }
+.cyclePrice { font-size: 16px; font-weight: 600; color: var(--ink); text-align: right; white-space: nowrap; }
+
+/* mode toggle (monthly/hourly) + IP picker reuse .optGrid/.optCard */
+
+/* ── features ── */
+.featGrid { display: grid; gap: 12px; }
+@media (min-width: 640px) { .featGrid { grid-template-columns: repeat(2, 1fr); } }
+.featCard { display: flex; align-items: flex-start; gap: 12px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--card-muted); padding: 14px; }
+.featIcon { display: grid; place-items: center; height: 40px; width: 40px; flex-shrink: 0; border-radius: 10px; background: var(--accent-tint); color: var(--accent-strong); }
+.featTitle { font-size: 14px; font-weight: 600; color: var(--ink); }
+.featDesc { font-size: 12px; color: var(--ink-muted); }
+
+/* ── about ── */
+.aboutText { font-size: 14px; line-height: 1.7; color: var(--ink-muted); white-space: pre-wrap; margin: 0; }
+.highlights { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+@media (min-width: 640px) { .highlights { grid-template-columns: repeat(2, 1fr); } }
+.highlights li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--ink); }
+.highlights svg { margin-top: 2px; flex-shrink: 0; color: var(--accent); }
+
+/* ── reviews summary ── */
+.reviewsGrid { display: grid; gap: 24px; }
+@media (min-width: 640px) { .reviewsGrid { grid-template-columns: 180px 1fr; } }
+.reviewScoreBox { border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--card-muted); padding: 16px; text-align: center; }
+.reviewAvg { font-size: 30px; font-weight: 700; color: var(--ink); }
+@media (min-width: 640px) { .reviewAvg { font-size: 40px; } }
+.reviewStars { margin-top: 4px; display: flex; justify-content: center; gap: 2px; }
+.reviewCount { margin-top: 4px; font-size: 12px; color: var(--ink-muted); }
+.reviewBars { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.reviewBarRow { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+.reviewBarStar { width: 24px; color: var(--ink-muted); }
+.reviewBarTrack { height: 8px; flex: 1; overflow: hidden; border-radius: 999px; background: var(--card-muted); }
+.reviewBarFill { height: 100%; border-radius: 999px; background: var(--accent); }
+.reviewBarNum { width: 32px; text-align: right; color: var(--ink-muted); }
+
+/* ── order card ── */
+.orderEyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--accent-strong); }
+.orderTitle { margin: 4px 0 16px; font-size: 18px; font-weight: 600; color: var(--ink); }
+.orderRows { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.orderRow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.orderRowK { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); white-space: nowrap; }
+.orderRowV { min-width: 0; text-align: right; font-size: 13px; color: var(--ink); font-weight: 600; word-break: break-word; }
+.orderRowV.muted { font-style: italic; font-weight: 500; color: var(--ink-faint); }
+.divider { height: 1px; background: var(--border-subtle); margin: 16px 0; }
+.autoRenewBox { margin-top: 16px; display: flex; cursor: pointer; align-items: flex-start; gap: 10px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--card-muted); padding: 12px; }
+.autoRenewBox input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--accent); }
+.autoRenewTitle { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
+.autoRenewDesc { font-size: 12px; color: var(--ink-muted); }
+.totalBox { margin-top: 16px; border-radius: 12px; border: 1px solid var(--accent-ring); background: linear-gradient(135deg, rgba(13, 148, 136, 0.18) 0%, rgba(20, 184, 166, 0.08) 55%, rgba(6, 182, 212, 0.06) 100%); padding: 16px; }
+.totalTopRow { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-muted); }
+.totalAmount { margin-top: 4px; font-size: 22px; font-weight: 700; color: var(--accent-strong); }
+.totalAmount s { font-size: 14px; font-weight: 400; color: var(--text-tertiary); }
+.payNote { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--ink-faint); }
+.mt10 { margin-top: 10px; }
+.wFull { width: 100%; }
+
+/* ── seller card ── */
+.sellerHead { margin-bottom: 12px; }
+.sellerRow { display: flex; align-items: center; gap: 12px; }
+.sellerAvatar { position: relative; }
+.sellerAvatarInner { display: grid; place-items: center; height: 48px; width: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-soft), var(--accent-fill-strong)); font-size: 16px; font-weight: 600; color: var(--text-inverse); overflow: hidden; }
+.sellerAvatarInner img { width: 100%; height: 100%; object-fit: cover; }
+.sellerOnline { position: absolute; bottom: -2px; right: -2px; height: 12px; width: 12px; border-radius: 999px; border: 2px solid var(--bg-card); background: #22c55e; }
+.sellerName { display: flex; align-items: center; gap: 6px; }
+.sellerNameText { min-width: 0; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sellerTagline { font-size: 12px; color: var(--ink-muted); }
+.sellerStats { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--card-muted); text-align: center; }
+.sellerStat { padding: 12px 8px; border-left: 1px solid var(--border-subtle); }
+.sellerStat:first-child { border-left: 0; }
+.sellerStatV { font-size: 14px; font-weight: 500; color: var(--ink); }
+.sellerStatK { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); }
+.sellerActions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+/* Side by side when both labels fit on one line; otherwise each takes a full row
+   (a fixed 1fr/1fr grid folded "Chat Sekarang" onto two lines on phones). */
+.sellerActions > * { flex: 1 1 auto; }
+.sellerNote { margin-top: 16px; display: flex; align-items: center; gap: 8px; border-radius: 8px; background: var(--accent-tint); padding: 10px; font-size: 12px; color: var(--accent-strong); }
+
+/* ── mobile buy bar ── */
+.mobileBar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+  border-top: 1px solid var(--accent-ring);
+  background: linear-gradient(135deg, rgba(236, 254, 255, 0.97) 0%, rgba(240, 253, 250, 0.97) 45%, rgba(255, 255, 255, 0.97) 100%);
+  padding: 12px; box-shadow: 0 -6px 22px -10px rgba(13, 148, 136, 0.28);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+/* Phones (≤768px) show NodeKPT's floating bottom-nav pill (fixed, ~0.55rem +
+   ~3.5rem tall, z-200). Float the buy bar just ABOVE it so it isn't hidden —
+   same idea as the reference's 4.75rem offset. Tablet (769-1023px) has no pill,
+   so the bar sits flush at the bottom. */
+/* Dark theme: the cyan→mint→white wash would sit under teal-300 text — use a deep teal glass. */
+:global(:root[data-theme="dark"]) .mobileBar {
+  background: linear-gradient(135deg, rgba(8, 51, 68, 0.96) 0%, rgba(4, 47, 46, 0.96) 45%, rgba(15, 23, 42, 0.97) 100%);
+  border-top-color: rgba(45, 212, 191, 0.3);
+  box-shadow: 0 -6px 22px -10px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 768px) { .mobileBar { bottom: calc(4.6rem + env(safe-area-inset-bottom)); } }
+@media (min-width: 1024px) { .mobileBar { display: none; } }
+.mobileBarInner { max-width: 80rem; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.mobileBarLabel { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); }
+.mobileBarPrice { font-size: 18px; font-weight: 700; line-height: 1.15; color: var(--accent-strong); }
+.mobileBarBtn { flex-shrink: 0; height: 44px; padding: 0 20px; }
+.mobileBarPrice { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Small phones: "Login untuk Pesan" + the round back button left ~70px for the
+   price ("Rp 1.300.0" was cut off). The page already has a breadcrumb back. */
+@media (max-width: 400px) {
+  .mobileBarBack { display: none; }
+  .mobileBarPrice { font-size: 16px; }
+  .mobileBarBtn { padding: 0 14px; }
+}
+
+/* spacing helper so the mobile buy bar (+ bottom-nav pill on phones) never
+   covers the last cards. Tablet: just the buy bar. Phone: buy bar + pill. */
+.pageBottomPad { padding-bottom: 6rem; }
+@media (max-width: 768px) { .pageBottomPad { padding-bottom: 10.5rem; } }
+@media (min-width: 1024px) { .pageBottomPad { padding-bottom: 24px; } }

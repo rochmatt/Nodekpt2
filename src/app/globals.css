@@ -1,0 +1,1004 @@
+/* ============================================================================
+   NodeKPT Design System — Global CSS
+   Clean light theme inspired by joinbareng.com
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ============================================================================
+   Design Tokens (Light theme)
+   ============================================================================ */
+:root {
+  /* Surfaces */
+  --bg-primary: #f8fafc;        /* slate-50 — clean, bright tech background */
+  --bg-secondary: #f1f5f9;      /* slate-100 — alternating sections */
+  --bg-tertiary: #e2e8f0;       /* slate-200 — soft dividers */
+  --bg-card: #ffffff;           /* card surface */
+  --bg-card-hover: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.75);
+  --bg-glass-hover: rgba(255, 255, 255, 0.95);
+
+  /* Accent — modern teal */
+  --accent-primary: #0d9488;          /* teal-600 */
+  --accent-primary-light: #14b8a6;    /* teal-500 */
+  --accent-primary-dark: #0f766e;     /* teal-700 */
+  --accent-secondary: #0ea5e9;        /* sky-500  — secondary blue */
+  --accent-secondary-light: #38bdf8;
+  --accent-tertiary: #f97316;         /* orange-500 — highlight */
+  --accent-warning: #f59e0b;          /* amber-500 */
+  --accent-danger: #ef4444;           /* red-500 */
+  --accent-success: #10b981;          /* emerald-500 */
+  --accent-deal: #db2777;             /* pink-600 — deal/discount badge */
+
+  /* Gradients (Vibrant & Sophisticated) */
+  --gradient-primary: linear-gradient(135deg, #0f766e 0%, #0d9488 40%, #14b8a6 100%);
+  --gradient-secondary: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
+  --gradient-accent: linear-gradient(135deg, #0f766e 0%, #0ea5e9 60%, #38bdf8 100%);
+  --gradient-hero: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 60%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%);
+  --gradient-mesh: radial-gradient(ellipse at 20% 50%, rgba(13, 148, 136, 0.12) 0%, transparent 60%),
+                   radial-gradient(ellipse at 80% 20%, rgba(14, 165, 233, 0.1) 0%, transparent 60%),
+                   radial-gradient(ellipse at 50% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 60%);
+
+  /* Text */
+  --text-primary: #020617;       /* slate-950 — deep, sharp headings */
+  --text-secondary: #334155;     /* slate-700 — higher contrast body text */
+  --text-tertiary: #64748b;      /* slate-500 — muted */
+  --text-muted: #64748b;
+  --text-muted-strong: #475569;  /* slate-600 muted; dark variant lifts for readability */
+  --text-inverse: #ffffff;
+
+  /* Aliases */
+  --primary: #0d9488;
+  --primary-hsl: 174, 84%, 32%;
+  --border: #e2e8f0;
+
+  /* Borders */
+  --border-color: #e2e8f0;        /* slate-200 */
+  --border-color-hover: #cbd5e1;  /* slate-300 */
+  --border-accent: #14b8a6;
+
+  /* Shadows — premium and layered */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 16px 32px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 24px 48px rgba(15, 23, 42, 0.10), 0 8px 16px rgba(15, 23, 42, 0.05);
+  --shadow-glow: 0 20px 40px -10px rgba(13, 148, 136, 0.4), 0 10px 20px -5px rgba(13, 148, 136, 0.25), 0 4px 10px rgba(13, 148, 136, 0.1);
+  --shadow-glow-sm: 0 12px 24px -6px rgba(13, 148, 136, 0.3), 0 6px 12px -3px rgba(13, 148, 136, 0.15);
+
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Border Radius — generous */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --max-width: 1280px;
+  --header-height: 72px;
+}
+
+/* Dark theme foundation — OPT-IN ONLY (dormant until <html data-theme="dark">).
+   Deliberately NOT gated on `@media (prefers-color-scheme: dark)`: 100+ component
+   CSS rules still hardcode light colors (#fff backgrounds, dark text), so auto-
+   activating dark mode would break the live UI for every visitor whose device is
+   set to dark. Keep this opt-in until dark mode is fully audited across all
+   components and wired to an explicit user toggle that stamps data-theme on <html>. */
+:root[data-theme="dark"] {
+  /* native controls (unstyled inputs/textareas, scrollbars) follow the theme */
+  color-scheme: dark;
+  --bg-primary: #020617;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #1e293b;
+  --bg-card: #0f172a;
+  --bg-card-hover: #1e293b;
+  --bg-glass: rgba(15, 23, 42, 0.7);
+  --bg-glass-hover: rgba(30, 41, 59, 0.9);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-muted: #64748b;
+  --text-muted-strong: #94a3b8;  /* dark: lift slate-600 muted text for contrast */
+
+  --border-color: #1e293b;
+  --border-color-hover: #334155;
+
+  --gradient-hero: linear-gradient(180deg, #020617 0%, #0f172a 60%);
+  --gradient-card: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 8px 24px rgba(13, 148, 136, 0.15);
+  --shadow-glow-sm: 0 4px 12px rgba(13, 148, 136, 0.1);
+}
+
+/* ============================================================================
+   Reset & Base
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevents any descendant element from forcing horizontal scrolling at the
+   * viewport level — overflow-x:hidden on body alone isn't enough on iOS /
+   * some Android browsers because they propagate the scroll up to <html>. */
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  max-width: 100vw;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* Form controls don't inherit font-family by default — the browser renders them
+   in its own system UI font. Force them onto Inter so buttons, inputs, selects,
+   and textareas match the rest of the app (and the reference design). */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Native <select> option popups: keep them opaque and matched to the app's theme.
+   Without color-scheme, Chromium renders an appearance:none select's popup
+   see-through, so the option list bleeds through the page/modal behind it. The
+   app's dark mode is opt-in via data-theme (it deliberately ignores the OS
+   prefers-color-scheme — see the dark-theme note above), so tie the scheme to
+   data-theme, never the media query, or a light page on a dark OS would get a
+   dark popup. Custom-styled selects (appearance:none) keep their own box styling;
+   this only fixes the native popup. */
+select { color-scheme: light; max-width: 100%; }
+:root[data-theme="dark"] select { color-scheme: dark; }
+
+/* iOS Safari auto-zooms into any focused form control whose font-size is < 16px and
+   does NOT zoom back out — so after typing in a field (e.g. login) the next page looks
+   magnified until you pinch. Most inputs here are 14px (.form-input = 0.9rem, plus many
+   inline fontSize:14), so force 16px on TOUCH devices; iOS then never zooms. Scoped to
+   pointer:coarse so desktop (fine pointer) keeps its 14px inputs. !important is needed
+   to beat the .form-input class AND inline font sizes. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ===== Header icon cluster (cart / chat / language / notifications) =====
+   Plain/naked icons (no boxes or borders) with red count badges hugging the
+   glyph — matching the reference. Shared style so the four components line up
+   in size, hover, and badge. */
+.hdr-icon-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0;
+  border-radius: 8px;
+  background: transparent; border: none;
+  color: var(--tw-slate-600);
+  cursor: pointer; line-height: 1;
+  transition: background .15s ease, color .15s ease;
+}
+.hdr-icon-btn:hover { background: rgba(15, 23, 42, 0.05); color: #0f172a; }
+.hdr-icon-btn.is-text { width: auto; padding: 0 6px; gap: 5px; font-size: 13px; font-weight: 500; }
+.hdr-icon-badge {
+  position: absolute; top: 2px; right: 2px;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  background: #dc2626; color: #fff; border-radius: 999px;
+  font-size: 10px; font-weight: 600; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-primary-dark);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================================
+   Utilities
+   ============================================================================ */
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+/* Tighter side gutters on phones (16px), matching Lovable's px-4 — content /
+   cards sit closer to the screen edges instead of being deeply inset. */
+@media (max-width: 640px) {
+  .container { padding: 0 1rem; }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.glass {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-hover:hover {
+  background: var(--bg-card);
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-accent {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================================
+   Buttons
+   ============================================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+/* Touch devices (phones/tablets): guarantee a finger-friendly tap target on
+   small / icon buttons. `min-height` only — it never shrinks a button, and the
+   standard `.btn` is already ~41px so this is a no-op there; it only lifts the
+   padding-reduced and bare icon buttons the mobile audit flagged. Scoped to
+   `pointer: coarse` so desktop (mouse) layouts are completely untouched. Most
+   buttons here are inline-flex/centered, so their content stays centered. */
+@media (pointer: coarse) {
+  /* Not toggle switches: a 40x22 pill lifted to 40px tall turned into a dark circle. */
+  button:not([role="switch"]),
+  a.btn,
+  [role="button"] {
+    min-height: 40px;
+  }
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), var(--shadow-glow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: all 0.6s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-light);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--shadow-glow);
+  color: #fff;
+}
+
+.btn-primary:hover::after {
+  animation: shine 1.2s ease-out;
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-secondary);
+  border-color: var(--border-color-hover);
+  color: var(--text-primary);
+}
+
+.btn-accent {
+  background: var(--gradient-secondary);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-accent::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: all 0.6s ease;
+}
+
+.btn-accent:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+  color: #fff;
+}
+
+.btn-accent:hover::after {
+  animation: shine 1.2s ease-out;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.btn-outline:hover {
+  background: var(--tint-accent-bg);
+  color: var(--tint-accent-fg);
+  border-color: var(--accent-primary-dark);
+}
+
+.btn-danger {
+  background: var(--accent-danger);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+.btn-lg {
+  padding: 1rem 2.25rem;
+  font-size: 1rem;
+}
+
+.btn-icon {
+  padding: 0.6rem;
+  width: 40px;
+  height: 40px;
+}
+
+/* Disabled: every .btn variant reads as unavailable — no hover lift, glow or shine. Declared after
+   the variants so it wins over their :hover rules. */
+.btn:disabled,
+.btn:disabled:hover {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.btn:disabled::after { display: none; }
+
+/* ============================================================================
+   Form Elements
+   ============================================================================ */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ── Invoice / payment status chips ───────────────────────────────────────
+   Theme-aware status colours for the invoice pages (status box, paid/unpaid
+   badges, credit/balance figures). Light values reproduce the current look;
+   dark values swap the bright pastel FILLS for translucent tints that sit
+   correctly on the dark card (--bg-card #0f172a) and brighten the FOREGROUND
+   text for contrast. Opt-in dark only, same as the rest of the palette. */
+:root {
+  --status-paid-fg:    #059669;  --status-paid-bg:    #ecfdf5;  --status-paid-bd:    #a7f3d0;
+  --status-unpaid-fg:  #dc2626;  --status-unpaid-bg:  #fef2f2;  --status-unpaid-bd:  #fecaca;
+  --status-neutral-fg: #64748b;  --status-neutral-bg: #f1f5f9;  --status-neutral-bd: #e2e8f0;
+  --status-warn-fg:    #92400e;  --status-warn-bg:    #fffbeb;  --status-warn-bd:    #fde68a;
+  --tint-accent-fg:    #0f766e;  --tint-accent-bg:    #f0fdfa;  --tint-accent-bd:    #ccfbf1;
+  /* teal chip border / deeper text / teal-600 text — light values = the old literals */
+  --tint-accent-line:  #99f6e4;  --tint-accent-fg-strong: #134e4a;  --tint-accent-fg-soft: #0d9488;
+  /* profile cover (ProfileHero): mint wash in light, deep teal wash in dark */
+  --cover-mint-bg: #ecfdf5;
+  --cover-mint-dot: rgba(13, 148, 136, 0.28);
+  --cover-mint-grad: linear-gradient(120deg, #d1fae5 0%, #ecfeff 55%, #eef2ff 100%);
+  --tint-accent-grad:  linear-gradient(135deg, #f0fdfa 0%, #d1fae5 100%);
+  --tint-info-fg:      #4338ca;  --tint-info-bg:      #eef2ff;
+  --tint-blue-fg:      #1d4ed8;  --tint-blue-bg:      #eff6ff;
+  --tint-violet-fg:    #6d28d9;  --tint-violet-bg:    #f5f3ff;
+  --tint-cyan-fg:      #0e7490;  --tint-cyan-bg:      #ecfeff;
+}
+:root[data-theme="dark"] {
+  --status-paid-fg:    #34d399;  --status-paid-bg:    rgba(16, 185, 129, 0.14);  --status-paid-bd:    rgba(16, 185, 129, 0.38);
+  --status-unpaid-fg:  #f87171;  --status-unpaid-bg:  rgba(239, 68, 68, 0.14);   --status-unpaid-bd:  rgba(239, 68, 68, 0.38);
+  --status-neutral-fg: #94a3b8;  --status-neutral-bg: rgba(100, 116, 139, 0.16); --status-neutral-bd: rgba(100, 116, 139, 0.38);
+  --status-warn-fg:    #fbbf24;  --status-warn-bg:    rgba(245, 158, 11, 0.14);  --status-warn-bd:    rgba(245, 158, 11, 0.38);
+  --tint-accent-fg:    #5eead4;  --tint-accent-bg:    rgba(13, 148, 136, 0.16);  --tint-accent-bd:    rgba(13, 148, 136, 0.40);
+  --tint-accent-line:  rgba(45, 212, 191, 0.38);  --tint-accent-fg-strong: #99f6e4;  --tint-accent-fg-soft: #2dd4bf;
+  --cover-mint-bg: #0b1f24;
+  --cover-mint-dot: rgba(45, 212, 191, 0.22);
+  --cover-mint-grad: linear-gradient(120deg, rgba(13, 148, 136, 0.30) 0%, rgba(8, 145, 178, 0.18) 55%, rgba(99, 102, 241, 0.16) 100%);
+  --tint-accent-grad:  rgba(13, 148, 136, 0.15);
+  --tint-info-fg:      #a5b4fc;  --tint-info-bg:      rgba(99, 102, 241, 0.18);
+  --tint-blue-fg:      #93c5fd;  --tint-blue-bg:      rgba(59, 130, 246, 0.15);
+  --tint-violet-fg:    #c4b5fd;  --tint-violet-bg:    rgba(167, 139, 250, 0.15);
+  --tint-cyan-fg:      #67e8f9;  --tint-cyan-bg:      rgba(34, 211, 238, 0.15);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  /* Never wider than the container: an input outside a .form-group (grid cell,
+     flex row) otherwise keeps its ~20-character intrinsic width and runs past
+     the card on phones. */
+  max-width: 100%;
+  padding: 0.7rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary), 0 0 12px rgba(13, 148, 136, 0.25);
+}
+
+.form-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Native <select> dropdown option lists render with a TRANSPARENT background on
+   some platforms (notably Linux Chromium) when the options carry no explicit
+   background — whatever sits behind the popup bleeds through (e.g. the invoice
+   "Bayar Sekarang" button showing through the payment-method list). Give every
+   option/optgroup an opaque, theme-aware surface so the popup is always legible.
+   Applies app-wide; adapts to light/dark via the same tokens as .form-input. */
+option,
+optgroup {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Admin 711Proxy inline forms — tidy field stacking: label sits above a
+   full-width input (the .form-input base rule sets no width, so without this an
+   inline <label> renders its input beside the text and the textarea half-width). */
+.p711form label { display: flex; flex-direction: column; gap: 4px; color: #475569; font-weight: 500; }
+.p711form .form-input,
+.p711form .form-select,
+.p711form .form-textarea { width: 100%; }
+
+/* Always-visible keyboard focus ring for the marketplace faceted filters
+   (roving chips/toggles + opt-in .a11y-focus controls). Keyboard-only via
+   :focus-visible so a pointer click doesn't draw the ring. */
+[data-roving]:focus-visible,
+.a11y-focus:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.form-error {
+  font-size: 0.8rem;
+  color: var(--accent-danger);
+}
+
+/* ============================================================================
+   Cards
+   ============================================================================ */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.card-featured {
+  border-color: var(--accent-primary);
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.card-featured:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ============================================================================
+   Badges
+   ============================================================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+
+.badge-primary { background: #ccfbf1; color: #115e59; }
+.badge-success { background: #d1fae5; color: #065f46; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-danger  { background: #fee2e2; color: #991b1b; }
+.badge-info    { background: #e0f2fe; color: #075985; }
+
+/* ============================================================================
+   Animations
+   ============================================================================ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-glow {
+  0%   { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.35); }
+  70%  { box-shadow: 0 0 0 15px rgba(13, 148, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes shine {
+  0% { transform: skewX(-20deg) translateX(-150%); }
+  50%, 100% { transform: skewX(-20deg) translateX(250%); }
+}
+/* Honour the OS-level "reduce motion" preference — disable shimmer for
+   users with vestibular sensitivities. The block still renders, just
+   without the moving gradient. */
+@media (prefers-reduced-motion: reduce) {
+  /* Honor the user's OS-level "reduce motion" preference: neutralize all
+     decorative motion — floating hero orbs, the Featured-card gradient-border
+     pan (pkgBorderPan), pulse-glow, button shine, blink, etc. — and make every
+     transition near-instant. Uses a tiny duration (not `none`) so any JS relying
+     on transition/animation-end events still fires. Also relieves the continuous
+     repaint/battery cost of the always-on animations on mobile. */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+}
+
+.animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; }
+.animate-fadeIn   { animation: fadeIn 0.4s ease-out forwards; }
+.animate-delay-1 { animation-delay: 0.1s; }
+.animate-delay-2 { animation-delay: 0.2s; }
+.animate-delay-3 { animation-delay: 0.3s; }
+.animate-delay-4 { animation-delay: 0.4s; }
+.animate-delay-5 { animation-delay: 0.5s; }
+
+/* ============================================================================
+   Scrollbar
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color-hover);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ============================================================================
+   Responsive
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  :root {
+    --space-lg: 1rem;
+    --space-xl: 1.5rem;
+    --space-2xl: 2rem;
+    --space-3xl: 2.5rem;
+    --space-4xl: 3rem;
+  }
+  .container { padding: 0 var(--space-md); }
+  /* Clear the global floating bottom bar (MobileBottomBar) so page content
+     never hides behind it on phones. */
+  body { padding-bottom: var(--mobile-bottom-inset, 0px); }
+}
+
+/* Match Lovable's page gutters exactly: 16px (px-4) on phones, 24px (sm:px-6)
+   from 640px up — so cards on tablets aren't glued closer to the edge than
+   Lovable. Placed after the ≤768 rule so it wins in the 640–768 range. */
+@media (min-width: 640px) {
+  .container { padding: 0 1.5rem; }
+}
+
+/* ============================================================================
+   Responsive utilities — opt-in classes for inline-styled pages. Inline styles
+   cannot carry media queries, so a page adds one of these next to its inline
+   layout; every rule acts on narrow screens only, desktop is untouched.
+   ============================================================================ */
+
+/* One-line tab strip: on tablets/phones the tabs keep a single line and the
+   strip scrolls sideways (scrollbar hidden) instead of wrapping labels or
+   running past the screen edge. */
+@media (max-width: 1023px) {
+  .tab-strip {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .tab-strip::-webkit-scrollbar { display: none; }
+  .tab-strip > * { flex-shrink: 0; white-space: nowrap; }
+}
+
+@media (max-width: 640px) {
+  /* Multi-column form / detail grids become one column on phones. */
+  .grid-1-sm { grid-template-columns: minmax(0, 1fr) !important; }
+  .grid-1-sm > * { grid-column: 1 / -1 !important; }
+  /* Side-by-side rows stack on phones. */
+  .stack-sm { flex-direction: column !important; align-items: stretch !important; }
+  /* Page wrappers that add their own side padding on top of the layout gutter
+     (36–40px per side on a 360px phone): drop it so the page uses the same
+     16px gutter as every other dashboard page. */
+  .flush-x-sm { padding-left: 0 !important; padding-right: 0 !important; }
+}
+
+/* Long machine tokens (hostnames, UUIDs, hashes) wrap instead of widening
+   their box. */
+.break-anywhere { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+
+/* ============================================================================
+   Loading Spinner
+   ============================================================================ */
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Light-literal palette, dark-aware ─────────────────────────────────────
+   Every Tailwind status/neutral shade the buyer & public pages used as a raw
+   hex (amber-50 boxes, red-800 text, slate-900 headings…). LIGHT values are
+   the exact old literals, so light mode is pixel-identical; DARK values swap
+   pastel fills for translucent tints, pastel borders for mid tints, and deep
+   text shades for light ones. Name = the light shade it replaces. */
+:root {
+  --tw-amber-50: #fffbeb;
+  --tw-amber-100: #fef3c7;
+  --tw-amber-200: #fde68a;
+  --tw-amber-300: #fcd34d;
+  --tw-amber-700: #b45309;
+  --tw-amber-800: #92400e;
+  --tw-amber-900: #78350f;
+  --tw-yellow-50: #fefce8;
+  --tw-yellow-100: #fef9c3;
+  --tw-yellow-200: #fef08a;
+  --tw-yellow-700: #a16207;
+  --tw-yellow-800: #854d0e;
+  --tw-yellow-900: #713f12;
+  --tw-red-50: #fef2f2;
+  --tw-red-100: #fee2e2;
+  --tw-red-200: #fecaca;
+  --tw-red-300: #fca5a5;
+  --tw-red-600: #dc2626;
+  --tw-red-700: #b91c1c;
+  --tw-red-800: #991b1b;
+  --tw-red-900: #7f1d1d;
+  --tw-emerald-50: #ecfdf5;
+  --tw-emerald-100: #d1fae5;
+  --tw-emerald-200: #a7f3d0;
+  --tw-emerald-300: #6ee7b7;
+  --tw-emerald-700: #047857;
+  --tw-emerald-800: #065f46;
+  --tw-emerald-900: #064e3b;
+  --tw-green-50: #f0fdf4;
+  --tw-green-100: #dcfce7;
+  --tw-green-200: #bbf7d0;
+  --tw-green-300: #86efac;
+  --tw-green-700: #15803d;
+  --tw-green-800: #166534;
+  --tw-green-900: #14532d;
+  --tw-blue-50: #eff6ff;
+  --tw-blue-100: #dbeafe;
+  --tw-blue-200: #bfdbfe;
+  --tw-blue-300: #93c5fd;
+  --tw-blue-600: #2563eb;
+  --tw-blue-700: #1d4ed8;
+  --tw-blue-800: #1e40af;
+  --tw-blue-900: #1e3a8a;
+  --tw-indigo-50: #eef2ff;
+  --tw-indigo-100: #e0e7ff;
+  --tw-indigo-200: #c7d2fe;
+  --tw-indigo-700: #4338ca;
+  --tw-indigo-800: #3730a3;
+  --tw-violet-50: #f5f3ff;
+  --tw-violet-100: #ede9fe;
+  --tw-violet-200: #ddd6fe;
+  --tw-violet-600: #7c3aed;
+  --tw-violet-700: #6d28d9;
+  --tw-violet-800: #5b21b6;
+  --tw-purple-50: #faf5ff;
+  --tw-purple-100: #f3e8ff;
+  --tw-purple-200: #e9d5ff;
+  --tw-purple-700: #7e22ce;
+  --tw-purple-800: #6b21a8;
+  --tw-orange-50: #fff7ed;
+  --tw-orange-100: #ffedd5;
+  --tw-orange-200: #fed7aa;
+  --tw-orange-300: #fdba74;
+  --tw-orange-700: #c2410c;
+  --tw-orange-800: #9a3412;
+  --tw-sky-50: #f0f9ff;
+  --tw-sky-100: #e0f2fe;
+  --tw-sky-200: #bae6fd;
+  --tw-sky-700: #0369a1;
+  --tw-sky-800: #075985;
+  --tw-cyan-100: #cffafe;
+  --tw-cyan-700: #0e7490;
+  --tw-pink-50: #fdf2f8;
+  --tw-pink-100: #fce7f3;
+  --tw-pink-700: #be185d;
+  --tw-rose-50: #fff1f2;
+  --tw-rose-700: #be123c;
+  --tw-gray-50: #f9fafb;
+  --tw-gray-100: #f3f4f6;
+  --tw-gray-200: #e5e7eb;
+  --tw-gray-300: #d1d5db;
+  --tw-gray-600: #4b5563;
+  --tw-gray-700: #374151;
+  --tw-gray-800: #1f2937;
+  --tw-gray-900: #111827;
+  --tw-slate-100: #f1f5f9;
+  --tw-slate-600: #475569;
+  --tw-slate-700: #334155;
+  --tw-slate-800: #1e293b;
+  --tw-slate-900: #0f172a;
+  /* glass surfaces, skeleton, misc tints (light = the old literals) */
+  --glass-60: rgba(255, 255, 255, 0.6);  --glass-85: rgba(255, 255, 255, 0.85);
+  --glass-90: rgba(255, 255, 255, 0.9);  --glass-96: rgba(255, 255, 255, 0.96);
+  --hairline-80: rgba(226, 232, 240, 0.8);
+  --skel-base: #e2e8f0;  --skel-hi: #f1f5f9;
+  --tint-proxy-bg: #e1f5ee;  --tint-proxy-fg: #0f6e56;
+  --tw-rose-200: #fecdd3;  --tw-yellow-300: #fde047;
+  --tw-orange-900: #7c2d12;  --text-placeholder: #cbd5e1;
+}
+:root[data-theme="dark"] {
+  --tw-amber-50: rgba(245, 158, 11, 0.12);
+  --tw-amber-100: rgba(245, 158, 11, 0.18);
+  --tw-amber-200: rgba(245, 158, 11, 0.35);
+  --tw-amber-300: rgba(245, 158, 11, 0.5);
+  --tw-amber-700: #fbbf24;
+  --tw-amber-800: #fcd34d;
+  --tw-amber-900: #fde68a;
+  --tw-yellow-50: rgba(234, 179, 8, 0.12);
+  --tw-yellow-100: rgba(234, 179, 8, 0.18);
+  --tw-yellow-200: rgba(234, 179, 8, 0.35);
+  --tw-yellow-700: #facc15;
+  --tw-yellow-800: #fde047;
+  --tw-yellow-900: #fef08a;
+  --tw-red-50: rgba(239, 68, 68, 0.12);
+  --tw-red-100: rgba(239, 68, 68, 0.18);
+  --tw-red-200: rgba(239, 68, 68, 0.35);
+  --tw-red-300: rgba(239, 68, 68, 0.5);
+  --tw-red-600: #f87171;
+  --tw-red-700: #f87171;
+  --tw-red-800: #fca5a5;
+  --tw-red-900: #fecaca;
+  --tw-emerald-50: rgba(16, 185, 129, 0.12);
+  --tw-emerald-100: rgba(16, 185, 129, 0.18);
+  --tw-emerald-200: rgba(16, 185, 129, 0.35);
+  --tw-emerald-300: rgba(16, 185, 129, 0.5);
+  --tw-emerald-700: #34d399;
+  --tw-emerald-800: #6ee7b7;
+  --tw-emerald-900: #a7f3d0;
+  --tw-green-50: rgba(34, 197, 94, 0.12);
+  --tw-green-100: rgba(34, 197, 94, 0.18);
+  --tw-green-200: rgba(34, 197, 94, 0.35);
+  --tw-green-300: rgba(34, 197, 94, 0.5);
+  --tw-green-700: #4ade80;
+  --tw-green-800: #86efac;
+  --tw-green-900: #bbf7d0;
+  --tw-blue-50: rgba(59, 130, 246, 0.12);
+  --tw-blue-100: rgba(59, 130, 246, 0.18);
+  --tw-blue-200: rgba(59, 130, 246, 0.35);
+  --tw-blue-300: rgba(59, 130, 246, 0.5);
+  --tw-blue-600: #60a5fa;
+  --tw-blue-700: #60a5fa;
+  --tw-blue-800: #93c5fd;
+  --tw-blue-900: #bfdbfe;
+  --tw-indigo-50: rgba(99, 102, 241, 0.12);
+  --tw-indigo-100: rgba(99, 102, 241, 0.18);
+  --tw-indigo-200: rgba(99, 102, 241, 0.35);
+  --tw-indigo-700: #a5b4fc;
+  --tw-indigo-800: #a5b4fc;
+  --tw-violet-50: rgba(139, 92, 246, 0.12);
+  --tw-violet-100: rgba(139, 92, 246, 0.18);
+  --tw-violet-200: rgba(139, 92, 246, 0.35);
+  --tw-violet-600: #a78bfa;
+  --tw-violet-700: #c4b5fd;
+  --tw-violet-800: #c4b5fd;
+  --tw-purple-50: rgba(168, 85, 247, 0.12);
+  --tw-purple-100: rgba(168, 85, 247, 0.18);
+  --tw-purple-200: rgba(168, 85, 247, 0.35);
+  --tw-purple-700: #d8b4fe;
+  --tw-purple-800: #d8b4fe;
+  --tw-orange-50: rgba(249, 115, 22, 0.12);
+  --tw-orange-100: rgba(249, 115, 22, 0.18);
+  --tw-orange-200: rgba(249, 115, 22, 0.35);
+  --tw-orange-300: rgba(249, 115, 22, 0.5);
+  --tw-orange-700: #fb923c;
+  --tw-orange-800: #fdba74;
+  --tw-sky-50: rgba(14, 165, 233, 0.12);
+  --tw-sky-100: rgba(14, 165, 233, 0.18);
+  --tw-sky-200: rgba(14, 165, 233, 0.35);
+  --tw-sky-700: #7dd3fc;
+  --tw-sky-800: #7dd3fc;
+  --tw-cyan-100: rgba(6, 182, 212, 0.18);
+  --tw-cyan-700: #67e8f9;
+  --tw-pink-50: rgba(236, 72, 153, 0.12);
+  --tw-pink-100: rgba(236, 72, 153, 0.18);
+  --tw-pink-700: #f9a8d4;
+  --tw-rose-50: rgba(244, 63, 94, 0.12);
+  --tw-rose-700: #fda4af;
+  --tw-gray-50: #0f172a;
+  --tw-gray-100: #1e293b;
+  --tw-gray-200: #334155;
+  --tw-gray-300: #475569;
+  --tw-gray-600: #9ca3af;
+  --tw-gray-700: #d1d5db;
+  --tw-gray-800: #e5e7eb;
+  --tw-gray-900: #f3f4f6;
+  --tw-slate-100: #1e293b;
+  --tw-slate-600: #94a3b8;
+  --tw-slate-700: #cbd5e1;
+  --tw-slate-800: #e2e8f0;
+  --tw-slate-900: #f1f5f9;
+  --glass-60: rgba(15, 23, 42, 0.6);  --glass-85: rgba(15, 23, 42, 0.85);
+  --glass-90: rgba(15, 23, 42, 0.9);  --glass-96: rgba(15, 23, 42, 0.96);
+  --hairline-80: rgba(51, 65, 85, 0.8);
+  --skel-base: #1e293b;  --skel-hi: #2b3a52;
+  --tint-proxy-bg: rgba(16, 185, 129, 0.16);  --tint-proxy-fg: #6ee7b7;
+  --tw-rose-200: rgba(244, 63, 94, 0.35);  --tw-yellow-300: rgba(234, 179, 8, 0.5);
+  --tw-orange-900: #fdba74;  --text-placeholder: #64748b;
+}
+
+/* Dark theme defaults for controls that carry no colours of their own (buttons only —
+   an a.btn has no UA fill and reads as a link). Zero
+   specificity (:where) so any class or inline style still wins; without these the
+   UA's dark ButtonFace/Field greys showed up (color-scheme: dark). */
+:where(:root[data-theme="dark"]) button.btn:where(:not(.btn-primary, .btn-secondary, .btn-accent, .btn-danger, .btn-outline)) {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color-hover);
+  color: var(--text-primary);
+}
+:where(:root[data-theme="dark"]) button.btn:where(:not(.btn-primary, .btn-secondary, .btn-accent, .btn-danger, .btn-outline)):hover:not(:disabled) {
+  background-color: #273449;
+}
+:where(:root[data-theme="dark"]) :where(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"])) {
+  background-color: var(--bg-primary);
+  border-color: var(--border-color-hover);
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) { [data-mobile-action-bar] { --compare-bottom-offset: 8px; } }

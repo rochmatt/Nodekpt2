@@ -1,0 +1,68 @@
+/* InfoTicker — thin scrolling value-prop belt under the header. Uses the
+   landing teal tokens; kept low-contrast so it reads as a supporting strip,
+   not a banner. */
+.wrap {
+  position: relative;
+  z-index: 30;
+  /* The header is position:fixed, so the ticker (first flow element) would sit
+     behind it. Clear the fixed stack — announcement strip (--annc-h) + the
+     single-row header (--header-height) — so the ticker lands just beneath the
+     nav. The hero drops its matching top padding to compensate. */
+  padding: calc(var(--header-height) + var(--annc-h, 0px) + 1rem) 0 0;
+}
+
+.viewport {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: rgba(13, 148, 136, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  padding: 0.5rem 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 1rem;
+  animation: ticker-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tint-accent-fg);
+}
+
+.item svg {
+  flex-shrink: 0;
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+  }
+  /* Hide the duplicated half when static so items don't repeat. */
+  .item[aria-hidden='true'] {
+    display: none;
+  }
+}

@@ -1,0 +1,69 @@
+/* Cookie notice: small card bottom-left on desktop; full width above the floating
+   MobileBottomBar pill on phones (≤768px, see MobileBottomBar.module.css). */
+.bar {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 210;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+.text {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--tint-accent-fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ok {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ok:hover {
+  border-color: var(--accent-primary);
+}
+
+.ok:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .bar {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+    /* above the bottom nav pill: its offset (0.55rem) + its height + a gap */
+    bottom: calc(0.55rem + 72px + env(safe-area-inset-bottom));
+  }
+}

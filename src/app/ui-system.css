@@ -1,0 +1,87 @@
+/* Tailwind v4. Existing globals own the reset. Prefix both classes and theme
+   variables to coexist with the published Studio's precompiled Tailwind. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(nk);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(nk) important;
+@source '../';
+
+@theme inline {
+  --color-background: var(--bg-card);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-card);
+  --color-card-foreground: var(--text-primary);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--bg-secondary);
+  --color-secondary-foreground: var(--text-secondary);
+  --color-muted: var(--bg-secondary);
+  --color-muted-foreground: var(--text-muted-strong);
+  --color-accent: var(--tint-accent-bg);
+  --color-accent-foreground: var(--tint-accent-fg);
+  --color-border: var(--border-color);
+  --color-input: var(--border-color-hover);
+  --color-ring: var(--ui-primary);
+  --color-destructive: #b91c1c;
+  --radius-lg: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-sm: 0.375rem;
+  --font-sans: var(--font-primary);
+}
+
+:root {
+  --ui-primary: #0f766e;
+  --ui-radius: 0.75rem;
+  --ui-control-radius: 0.5rem;
+}
+:root[data-theme='dark'] { --ui-primary: #0f766e; }
+
+/* Explicit Studio themes can differ from the visitor's preference. */
+[data-site-design='studio'] {
+  --bg-card: var(--ds-surface);
+  --text-muted-strong: var(--ds-muted);
+  --tint-accent-fg: #0f766e;
+  --tint-accent-bg: #ecfdf5;
+  --tint-accent-line: #a7e5d6;
+}
+[data-site-design='studio'][data-design-theme='dark'],
+html[data-theme='dark'] [data-site-design='studio'][data-design-theme='visitor'] {
+  --tint-accent-fg: #5eead4;
+  --tint-accent-bg: #103c37;
+  --tint-accent-line: #285b54;
+}
+
+[data-slot='button'], [data-slot='input'], [data-slot='native-select'] {
+  font-family: var(--font-primary);
+  line-height: 1.5;
+}
+[data-slot='button'] { text-decoration: none; cursor: pointer; }
+[data-slot='button']:disabled { cursor: not-allowed; }
+[data-slot='input'], [data-slot='native-select'] { min-width: 0; }
+
+/* Existing repository layouts share the app's body face. Spec/code labels
+   retain their explicit monospace utilities. */
+.nodekpt-repository-cards.nodekpt-repository-cards.nodekpt-repository-cards,
+.nodekpt-repository-mobile.nodekpt-repository-mobile.nodekpt-repository-mobile {
+  font-family: var(--font-primary);
+}
+
+/* Bridge the established components to the same control geometry. */
+.btn { border-radius: var(--ui-control-radius); box-shadow: none; min-height: 40px; }
+.btn-primary { background: var(--ui-primary); }
+.btn-primary:hover { background: #115e59; box-shadow: none; transform: none; }
+.btn-primary::after { display: none; }
+.form-input, .form-select, .form-textarea {
+  border-radius: var(--ui-control-radius);
+  border-color: var(--border-color-hover);
+  box-shadow: none;
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  [data-slot='button'], [data-slot='input'], [data-slot='native-select'] { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot] { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
