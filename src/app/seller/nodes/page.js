@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { RetireNodeModal, NotifyCustomersModal, RetirementBanner } from '../../components/NodeRetirement';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import useStatusLabel from '../../lib/useStatusLabel';
 import { NODEKPT_EGRESS_V4, NODEKPT_EGRESS_V6 } from '../../lib/nodekptEgress';
 import { LOW_IPV4 } from '../../lib/ipv4Plan';
@@ -51,9 +52,9 @@ function HealthBadge({ node }) {
 export default function SellerNodesPage() {
   const t = useTranslations('sellerNodes');
   const tc = useTranslations('common');
-  const [nodes, setNodes] = useState([]);
+  const [nodes, setNodes] = useState(() => previewData('/api/seller/nodes', { role: 'SELLER' })?.nodes || []);
   const [routers, setRouters] = useState([]); // for MikroTik bind picker
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [editingNode, setEditingNode] = useState(null);
   const [storageNode, setStorageNode] = useState(null); // Virtualizor storage setup

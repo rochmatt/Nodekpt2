@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import { useToast } from '../../components/Toast';
 import ResponsiveTable from '../../components/ResponsiveTable';
 import styles from '../../components/dashboard.module.css';
@@ -25,8 +26,8 @@ function getPriorityColor(p) {
 
 export default function BuyerSupportPage() {
   const t = useTranslations('buyerSupport');
-  const [tickets, setTickets] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [tickets, setTickets] = useState(() => previewData('/api/support/tickets', { role: 'BUYER' })?.tickets || []);
+  const [loading, setLoading] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ subject: '', message: '', priority: 'MEDIUM' });
   const [submitting, setSubmitting] = useState(false);

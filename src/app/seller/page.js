@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import {
@@ -8,6 +8,7 @@ import {
   Sparkles, Store, ArrowUpRight, ArrowRight, Receipt, TrendingUp,
   Server, HardDrive, Globe,
 } from 'lucide-react';
+import { previewData } from '@/preview/api.mjs';
 import { api } from '../lib/api';
 import useStatusLabel from '../lib/useStatusLabel';
 import { useAuth } from '../components/AuthProvider';
@@ -45,9 +46,11 @@ export default function SellerDashboard() {
   const { user } = useAuth();
   const t = useTranslations('sellerDash');
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
-  const [profile, setProfile] = useState(null);
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const initialProfileData = useMemo(() => previewData('/api/seller/profile', { role: 'SELLER' }), []);
+  const initialOrdersData = useMemo(() => previewData('/api/seller/orders', { role: 'SELLER' }), []);
+  const [profile, setProfile] = useState(() => initialProfileData?.profile || null);
+  const [orders, setOrders] = useState(() => initialOrdersData?.orders || []);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     async function load() {

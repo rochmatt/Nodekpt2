@@ -7,6 +7,7 @@ import {
   Search, RefreshCw, Filter, ExternalLink,
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import { useToast } from '../../components/Toast';
 import ResponsiveTable from '../../components/ResponsiveTable';
 import styles from '../../components/dashboard.module.css';
@@ -67,10 +68,10 @@ function StatusPill({ user }) {
 }
 
 export default function AdminUsersPage() {
-  const [stats, setStats] = useState(null);
-  const [users, setUsers] = useState([]);
-  const [pagination, setPagination] = useState({ page: 1, limit: 25, total: 0, totalPages: 0 });
-  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState(() => previewData('/api/admin/users/stats', { role: 'ADMIN' })?.stats || null);
+  const [users, setUsers] = useState(() => previewData('/api/admin/users', { role: 'ADMIN' })?.users || []);
+  const [pagination, setPagination] = useState(() => previewData('/api/admin/users', { role: 'ADMIN' })?.pagination || { page: 1, limit: 25, total: 3, totalPages: 1 });
+  const [loading, setLoading] = useState(false);
 
   // Filters
   const [search, setSearch] = useState('');

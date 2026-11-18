@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import s from './financeCenterTabs.module.css';
 
 /**
@@ -63,7 +64,7 @@ export function errorText(error, t) {
  * response is never handed to the caller, because a different view can have a different row shape.
  */
 export function useResource(path) {
-  const [state, setState] = useState({ path, data: null, loading: Boolean(path), error: null });
+  const [state, setState] = useState(() => ({ path, data: path ? previewData(path, { role: 'ADMIN' }) : null, loading: false, error: null }));
   const generation = useRef(0);
   const load = useCallback(async () => {
     if (!path) return;

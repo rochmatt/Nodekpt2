@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
 import { Download, Printer, Wallet, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { api } from '../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import { useToast } from './Toast';
 import InvoicePaymentDialog from './InvoicePaymentDialog';
 import { payable, serviceEnded, serviceText, renewalHref, renewalLinkOnly, groupOf, paidToWallet } from '../lib/invoiceBuyer';
@@ -18,8 +19,8 @@ export default function BuyerInvoicesPanel() {
   const period=i=>i.periodStart||i.periodEnd?`${date(i.periodStart)} – ${date(i.periodEnd)}`:date(i.createdAt);
   const method=i=>paymentMethodLabel({gateway:i.paymentMethod},doc)||'—';
   const {addToast}=useToast();
-  const [rows,setRows]=useState([]),[stats,setStats]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(false),[summaryError,setSummaryError]=useState(false);
-  const [filter,setFilter]=useState('all'),[page,setPage]=useState(1),[pagination,setPagination]=useState({total:0,totalPages:0});
+  const [rows,setRows]=useState(()=>previewData('/api/buyer/invoices',{role:'BUYER'})?.invoices||[]),[stats,setStats]=useState(()=>previewData('/api/buyer/invoices/summary',{role:'BUYER'})),[loading,setLoading]=useState(false),[error,setError]=useState(false),[summaryError,setSummaryError]=useState(false);
+  const [filter,setFilter]=useState('all'),[page,setPage]=useState(1),[pagination,setPagination]=useState(()=>previewData('/api/buyer/invoices',{role:'BUYER'})?.pagination||{total:3,totalPages:1});
   const [draft,setDraft]=useState(emptyFilters),[filters,setFilters]=useState(emptyFilters),[exporting,setExporting]=useState(false),[payment,setPayment]=useState(null);
   const seq=useRef(0),sumSeq=useRef(0),exportPending=useRef(false);
   const query=useCallback(()=>new URLSearchParams({filter,...Object.fromEntries(Object.entries(filters).filter(([,v])=>v))}).toString(),[filter,filters]);

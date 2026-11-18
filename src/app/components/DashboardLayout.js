@@ -9,7 +9,7 @@ import { api } from '../lib/api';
 import {
   LayoutDashboard, Store, Server, Package, Boxes, ShoppingCart, Wallet, WalletCards,
   Users, ShieldCheck, Ticket, Settings, UserCircle, LifeBuoy, LogOut,
-  Menu, X, ChevronDown, PanelLeftClose, PanelLeftOpen, Activity, HardDriveDownload, HardDrive, Zap, Shield, Network, Disc, BookOpen,
+  Menu, X, ChevronDown, ChevronRight, Plus, PanelLeftClose, PanelLeftOpen, Activity, HardDriveDownload, HardDrive, Zap, Shield, Network, Disc, BookOpen,
   Scale, RefreshCcw, Star, FileText, Gift, Code2, ShieldAlert, MessageSquare, Globe, Heart, Clock, Mail, Crown, MonitorDown, BarChart3, Layout, Megaphone, Cloud, TrendingUp, ListOrdered,
   Handshake, ArrowRight, Search, Sparkles, Share2, Landmark,
 } from 'lucide-react';
@@ -280,6 +280,7 @@ export default function DashboardLayout({ children }) {
     sync(); media.addEventListener('change', sync); return () => media.removeEventListener('change', sync);
   }, []);
   const buyerShell = pathname === '/buyer' || pathname.startsWith('/buyer/');
+  const vpsObsidian = pathname === '/buyer/vps' || pathname.startsWith('/buyer/vps/');
   useMobileLayer({ open: buyerShell && drawerViewport && sidebarOpen, panelRef: sidebarRef, triggerRef: menuRef, onClose: () => setSidebarOpen(false) });
   // Desktop collapse / icon-only mode. Independent from `sidebarOpen` which
   // only drives the mobile drawer. Persisted in localStorage so a buyer (or
@@ -319,10 +320,13 @@ export default function DashboardLayout({ children }) {
   // Hydrate collapsed state from localStorage on mount. We don't read on every
   // render — that would mismatch SSR and trigger a hydration warning.
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('nodekpt:sidebarCollapsed');
-      if (saved === '1') setSidebarCollapsed(true);
-    } catch { /* private mode */ }
+    const id = requestAnimationFrame(() => {
+      try {
+        const saved = localStorage.getItem('nodekpt:sidebarCollapsed');
+        if (saved === '1') setSidebarCollapsed(true);
+      } catch { /* private mode */ }
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   function toggleCollapsed() {
@@ -447,8 +451,17 @@ export default function DashboardLayout({ children }) {
     return pathname.startsWith(href);
   };
 
+  const vpsSegment = vpsObsidian && pathname !== '/buyer/vps'
+    ? decodeURIComponent(pathname.replace(/^\/buyer\/vps\//, '').split('/')[0] || '')
+    : null;
+
   return (
-    <div data-ui-refresh="dashboard" data-buyer-shell={buyerShell || undefined} className={`${styles.layout} ${sidebarCollapsed ? styles.collapsed : ''}`}>
+    <div
+      data-ui-refresh="dashboard"
+      data-buyer-shell={buyerShell || undefined}
+      data-vps-obsidian={vpsObsidian ? 'true' : undefined}
+      className={`${styles.layout} ${sidebarCollapsed ? styles.collapsed : ''}`}
+    >
       {sidebarOpen && (
         <div data-shell-backdrop className={styles.overlay} onClick={() => setSidebarOpen(false)} />
       )}
@@ -480,6 +493,12 @@ export default function DashboardLayout({ children }) {
         </div>
 
         <nav className={styles.nav}>
+          {vpsObsidian && !sidebarCollapsed && (
+            <Link href="/marketplace" className={styles.deployServerCta} onClick={() => setSidebarOpen(false)}>
+              <Plus size={16} strokeWidth={2.4} />
+              <span>{translateNav('deployServer') || 'Deploy Server'}</span>
+            </Link>
+          )}
           {groups.map((group, i) => {
             // Falls back to the static `label` so admin (which we haven't
             // translated yet) keeps rendering. Once a group/item has a
@@ -532,25 +551,64 @@ export default function DashboardLayout({ children }) {
         </nav>
 
         <div className={styles.sidebarFooter}>
-          <button onClick={() => setLogoutOpen(true)} className={styles.logoutBtn} title={sidebarCollapsed ? (translateNav('logout') || 'Logout') : undefined}>
-            <LogOut className={styles.navIcon} size={18} strokeWidth={1.8} />
-            <span className={styles.navLabel}>{translateNav('logout') || 'Logout'}</span>
-          </button>
+          {vpsObsidian && !sidebarCollapsed ? (
+            <div className={styles.obsidianProfileCard}>
+              {(() => { const _avf = avatarFor(user); return (
+                <div className={styles.obsidianProfileAvatar} style={{ background: _avf.bg }}>{_avf.initials}</div>
+              ); })()}
+              <div className={styles.obsidianProfileMeta}>
+                <div className={styles.obsidianProfileName}>{user.name}</div>
+                <div className={styles.obsidianProfileEmail}>{user.email}</div>
+              </div>
+              <button
+                onClick={() => setLogoutOpen(true)}
+                className={styles.obsidianFooterLogout}
+                title={translateNav('logout') || 'Logout'}
+                aria-label={translateNav('logout') || 'Logout'}
+              >
+                <LogOut size={16} strokeWidth={1.9} />
+              </button>
+            </div>
+          ) : (
+            <button onClick={() => setLogoutOpen(true)} className={styles.logoutBtn} title={sidebarCollapsed ? (translateNav('logout') || 'Logout') : undefined}>
+              <LogOut className={styles.navIcon} size={18} strokeWidth={1.8} />
+              <span className={styles.navLabel}>{translateNav('logout') || 'Logout'}</span>
+            </button>
+          )}
         </div>
       </aside>
 
       {/* Main content */}
       <div className={styles.main}>
         <header className={styles.topbar}>
-          <button
-            className={styles.menuToggle}
-            ref={menuRef}
-            aria-expanded={sidebarOpen}
-            onClick={() => setSidebarOpen(true)}
-            aria-label={translateNav("openSidebar") || translateNav("groupMain") || "Menu"}
-          >
-            <Menu size={20} />
-          </button>
+          <div className={styles.topbarLeft}>
+            <button
+              className={styles.menuToggle}
+              ref={menuRef}
+              aria-expanded={sidebarOpen}
+              onClick={() => setSidebarOpen(true)}
+              aria-label={translateNav("openSidebar") || translateNav("groupMain") || "Menu"}
+            >
+              <Menu size={20} />
+            </button>
+            {vpsObsidian && (
+              <nav className={styles.obsidianBreadcrumb} aria-label="Breadcrumb">
+                <Link href="/buyer" className={styles.crumbLink}>Home</Link>
+                <ChevronRight size={13} className={styles.crumbSep} />
+                <span className={styles.crumbMuted}>{translateNav('groupServices') || 'Services'}</span>
+                <ChevronRight size={13} className={styles.crumbSep} />
+                {vpsSegment ? (
+                  <>
+                    <Link href="/buyer/vps" className={styles.crumbLink}>{translateNav('myVps') || 'My VPS'}</Link>
+                    <ChevronRight size={13} className={styles.crumbSep} />
+                    <span className={styles.crumbCurrent}>{vpsSegment}</span>
+                  </>
+                ) : (
+                  <span className={styles.crumbCurrent}>{translateNav('myVps') || 'My VPS'}</span>
+                )}
+              </nav>
+            )}
+          </div>
 
           <div className={styles.topbarRight}>
             {/* Context switch (Client Area ⇄ Seller Centre) — stays visible on

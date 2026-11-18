@@ -10497,14 +10497,18 @@
       "start": "Power on",
       "stop": "Power off",
       "restart": "Restart",
-      "vps.action": "Server action",
-      "vps.provisioned": "Provisioned",
-      "seller.vm_resize": "Resources changed",
-      "seller.vm_transfer": "Server transferred",
-      "vps.reinstall": "Reinstall",
-      "vps.reinstall_requested": "Reinstall requested",
-      "seller.vps_suspend": "Suspended",
-      "seller.vps_resume": "Resumed"
+      "vps": {
+        "action": "Server action",
+        "provisioned": "Provisioned",
+        "reinstall": "Reinstall",
+        "reinstall_requested": "Reinstall requested"
+      },
+      "seller": {
+        "vm_resize": "Resources changed",
+        "vm_transfer": "Server transferred",
+        "vps_suspend": "Suspended",
+        "vps_resume": "Resumed"
+      }
     },
     "privateIp": "Internal IPv4",
     "ipv6": "IPv6",

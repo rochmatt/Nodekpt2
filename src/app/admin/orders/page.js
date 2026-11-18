@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '../../components/AuthProvider';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import { providerTag } from '../../lib/providerLabel';
 import { useToast } from '../../components/Toast';
 import OrderIdCell, { SearchBar } from '../../components/OrderIdCell';
@@ -28,13 +29,13 @@ function getStatusClass(s) {
 }
 
 function AdminOrdersPageInner() {
-  const [orders, setOrders] = useState([]);
+  const [orders, setOrders] = useState(() => previewData('/api/admin/orders', { role: 'ADMIN' })?.orders || []);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1 });
   // The invoice document carries the buyer's tax data (NPWP/address), so it is gated on
   // tax.read — the same permission as its backend route and the /admin/orders/invoice page.
   const { hasPermission } = useAuth();
   const canInvoice = hasPermission('tax.read');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState('');
   const searchParams = useSearchParams();
   const [search, setSearch] = useState(searchParams.get('q') || '');

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, Clock, FileText, BookOpen, Search } from 'lucide-react';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import { useToast } from '../../components/Toast';
 import ResponsiveTable from '../../components/ResponsiveTable';
 import styles from '../../components/dashboard.module.css';
@@ -35,10 +36,10 @@ function StatCard({ label, value, danger }) {
 
 export default function AdminTicketsPage() {
   const { addToast } = useToast();
-  const [tickets, setTickets] = useState([]);
-  const [stats, setStats] = useState(null);
-  const [admins, setAdmins] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [tickets, setTickets] = useState(() => previewData('/api/admin/tickets', { role: 'ADMIN' })?.tickets || []);
+  const [stats, setStats] = useState(() => previewData('/api/admin/tickets/stats', { role: 'ADMIN' }));
+  const [admins, setAdmins] = useState(() => previewData('/api/admin/tickets/assignees', { role: 'ADMIN' })?.admins || []);
+  const [loading, setLoading] = useState(false);
   const [updating, setUpdating] = useState(null);
 
   const [filter, setFilter] = useState({

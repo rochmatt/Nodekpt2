@@ -1002,3 +1002,141 @@ optgroup {
 }
 
 @media (max-width: 768px) { [data-mobile-action-bar] { --compare-bottom-offset: 8px; } }
+
+/* ============================================================================
+   Obsidian Dark Slate Scope (/buyer/vps and /buyer/vps/*)
+   ============================================================================ */
+body:has([data-vps-obsidian="true"]),
+[data-vps-obsidian="true"] {
+  color-scheme: dark;
+  --bg-primary: #0f1318;
+  --bg-card: #161B22;
+  --bg-card-hover: #1F242D;
+  --bg-secondary: #1F242D;
+  --bg-tertiary: #262C36;
+  --bg-glass: rgba(22, 27, 34, 0.85);
+  --bg-glass-hover: rgba(31, 36, 45, 0.95);
+
+  --border: #262C36;
+  --border-color: #262C36;
+  --border-color-hover: #30363D;
+  --border-accent: #10B981;
+
+  --accent-primary: #10B981;
+  --accent-primary-light: #34D399;
+  --accent-primary-dark: #059669;
+  --primary: #10B981;
+  --accent-warning: #F59E0B;
+  --accent-danger: #EF4444;
+  --accent-success: #10B981;
+
+  --text-primary: #F0F6FC;
+  --text-secondary: #9CA3AF;
+  --text-tertiary: #6E7681;
+  --text-muted: #8B949E;
+  --text-muted-strong: #C9D1D9;
+  --text-inverse: #FFFFFF;
+
+  --tint-accent-fg: #34D399;
+  --tint-accent-bg: rgba(16, 185, 129, 0.12);
+  --tint-accent-bd: rgba(16, 185, 129, 0.30);
+  --tint-accent-line: rgba(16, 185, 129, 0.35);
+  --tint-accent-fg-strong: #6EE7B7;
+  --tint-accent-fg-soft: #10B981;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.55);
+
+  --tw-amber-50: rgba(245, 158, 11, 0.10);
+  --tw-amber-100: rgba(245, 158, 11, 0.16);
+  --tw-amber-200: rgba(245, 158, 11, 0.32);
+  --tw-amber-700: #F59E0B;
+  --tw-amber-800: #FBBF24;
+  --tw-amber-900: #FDE68A;
+  --tw-red-50: rgba(239, 68, 68, 0.10);
+  --tw-red-100: rgba(239, 68, 68, 0.16);
+  --tw-red-200: rgba(239, 68, 68, 0.32);
+  --tw-red-600: #EF4444;
+  --tw-red-700: #F87171;
+  --tw-red-800: #FCA5A5;
+  --tw-red-900: #FECACA;
+  --tw-emerald-50: rgba(16, 185, 129, 0.10);
+  --tw-emerald-100: rgba(16, 185, 129, 0.16);
+  --tw-emerald-200: rgba(16, 185, 129, 0.32);
+  --tw-emerald-700: #10B981;
+  --tw-emerald-800: #34D399;
+  --tw-emerald-900: #6EE7B7;
+  --tw-green-50: rgba(16, 185, 129, 0.10);
+  --tw-green-100: rgba(16, 185, 129, 0.16);
+  --tw-green-200: rgba(16, 185, 129, 0.32);
+  --tw-green-700: #10B981;
+  --tw-green-800: #34D399;
+  --tw-green-900: #6EE7B7;
+  --tw-blue-50: rgba(59, 130, 246, 0.10);
+  --tw-blue-100: rgba(59, 130, 246, 0.16);
+  --tw-blue-200: rgba(59, 130, 246, 0.32);
+  --tw-blue-700: #60A5FA;
+  --tw-blue-800: #93C5FD;
+  --tw-sky-50: rgba(14, 165, 233, 0.08);
+  --tw-sky-100: rgba(14, 165, 233, 0.16);
+  --tw-sky-200: rgba(14, 165, 233, 0.28);
+  --tw-sky-700: #38BDF8;
+  --tw-sky-800: #7DD3FC;
+  --tw-slate-100: #262C36;
+  --tw-slate-600: #9CA3AF;
+  --tw-slate-700: #C9D1D9;
+  --tw-slate-800: #E5E7EB;
+  --tw-slate-900: #F0F6FC;
+  --skel-base: #1F242D;
+  --skel-hi: #262C36;
+}
+
+body:has([data-vps-obsidian="true"]) {
+  background-color: #0f1318;
+  color: #F0F6FC;
+}
+
+body:has([data-vps-obsidian="true"]) .hdr-icon-btn {
+  color: #9CA3AF;
+}
+body:has([data-vps-obsidian="true"]) .hdr-icon-btn:hover {
+  background: #1F242D;
+  color: #F0F6FC;
+}
+body:has([data-vps-obsidian="true"]) select,
+body:has([data-vps-obsidian="true"]) input,
+body:has([data-vps-obsidian="true"]) textarea {
+  color-scheme: dark;
+}
+body:has([data-vps-obsidian="true"]) :where(.form-input, .form-select, .form-textarea, input.input) {
+  background-color: #0D1117;
+  border-color: #262C36;
+  color: #F0F6FC;
+}
+body:has([data-vps-obsidian="true"]) :where(.form-input, .form-select, .form-textarea, input.input):focus {
+  border-color: #10B981;
+  box-shadow: 0 0 0 1px #10B981;
+}
+body:has([data-vps-obsidian="true"]) .btn-secondary {
+  background-color: #161B22;
+  border-color: #262C36;
+  color: #F0F6FC;
+  box-shadow: none;
+}
+body:has([data-vps-obsidian="true"]) .btn-secondary:hover {
+  background-color: #1F242D;
+  border-color: #30363D;
+}
+body:has([data-vps-obsidian="true"]) .btn-primary {
+  background: #10B981;
+  color: #FFFFFF;
+  box-shadow: none;
+}
+body:has([data-vps-obsidian="true"]) .btn-primary:hover {
+  background: #059669;
+  box-shadow: none;
+  transform: none;
+}
+

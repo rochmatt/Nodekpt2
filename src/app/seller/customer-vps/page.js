@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Server, Cpu, Database, HardDrive, MapPin, Globe, User, Search, Building2, Clock, Settings2, X, Check, Loader2, ChevronDown, Play, Power, RotateCcw, RefreshCw, AlertTriangle, Download, KeyRound, Eye, EyeOff, Copy, Terminal, Trash2, Wallet, Recycle, CalendarClock } from 'lucide-react';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import { osLabel } from '../../lib/osIcon';
 import useStatusLabel from '../../lib/useStatusLabel';
 import { useToast } from '../../components/Toast';
@@ -47,8 +48,8 @@ export default function SellerCustomerVpsPage() {
   const t = useTranslations('sellerCustomerVps');
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
   const { addToast } = useToast();
-  const [instances, setInstances] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [instances, setInstances] = useState(() => previewData('/api/seller/customer-vps', { role: 'SELLER' })?.instances || []);
+  const [loading, setLoading] = useState(false);
   const [q, setQ] = useState('');
   const [portVps, setPortVps] = useState(null); // VPS whose ports are being edited (null = closed)
   const [draft, setDraft] = useState({});       // { [mappingId]: publicPort string }

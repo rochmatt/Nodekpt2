@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import { api } from '../../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import { useToast } from '../../../components/Toast';
 import { StatusBadge as DisputeStatusBadge, ReasonChip } from '../../../components/disputeUtil';
 import styles from '../../../components/dashboard.module.css';
@@ -308,21 +309,21 @@ function AccessSummary({ vps, t }) {
 
 export default function OrderDetailPage() {
   const { id } = useParams();
-  const [order, setOrder] = useState(null);
+  const [order, setOrder] = useState(() => previewData(`/api/buyer/orders/${id || 'demo-order'}`, { role: 'BUYER' })?.order || null);
   const [manualDelivery, setManualDelivery] = useState(null);
   const [proxyDelivery, setProxyDelivery] = useState(null);
   const [proxy711, setProxy711] = useState(null);
   const [bareMetalSpec, setBareMetalSpec] = useState(null);
   const [proxyApps, setProxyApps] = useState([]); // downloadable proxy client apps (.exe/.apk)
   const [tutorialVideoUrl, setTutorialVideoUrl] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [gateways, setGateways] = useState([]);
   const [gateway, setGateway] = useState('');
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState('');
   const [qr, setQr] = useState(null); // in-app QRIS/VA modal for gateway payment
   const [channel, setChannel] = useState('qris'); // iPaymu sub-channel (qris | va-*)
-  const [walletBalance, setWalletBalance] = useState(0);
+  const [walletBalance, setWalletBalance] = useState(() => previewData('/api/buyer/wallet', { role: 'BUYER' })?.spendableBalance || 250000);
   const [payingWallet, setPayingWallet] = useState(false);
   const [confirmingFree, setConfirmingFree] = useState(false);
   const [showWalletConfirm, setShowWalletConfirm] = useState(false);

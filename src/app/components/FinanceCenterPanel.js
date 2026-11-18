@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { ArrowUpRight, CheckCircle2, CircleDashed, Clock3, Lock, RefreshCw, ShieldAlert } from 'lucide-react';
 import { api } from '../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import s from './financeCenter.module.css';
 
 /**
@@ -135,8 +136,8 @@ function FinanceCard({ card, t, formatMoney, formatDate }) {
 export default function FinanceCenterPanel() {
   const t = useTranslations('financeCenter');
   const locale = useLocale();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState(() => previewData(ENDPOINT, { role: 'ADMIN' }));
+  const [loading, setLoading] = useState(false);
   // null | 'load' (anything else — retry may help) | 'mfa' (session without 2FA proof — retry never helps)
   const [failed, setFailed] = useState(null);
   const generation = useRef(0);

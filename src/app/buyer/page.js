@@ -1,13 +1,14 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import {
   Server, Package, Clock, Wallet, Cpu, Database, HardDrive, Globe,
-  ChevronLeft, ChevronRight, Sparkles, Store, ArrowUpRight, ArrowRight,
+  ChevronLeft, ChevronRight, Store, ArrowUpRight, ArrowRight,
   Receipt, TrendingUp,
 } from 'lucide-react';
+import { previewData } from '@/preview/api.mjs';
 import { api } from '../lib/api';
 import useStatusLabel from '../lib/useStatusLabel';
 import { useAuth } from '../components/AuthProvider';
@@ -62,10 +63,14 @@ export default function BuyerDashboard() {
   const { user } = useAuth();
   const t = useTranslations('buyerDash');
   const rt = useTranslations('purchaseReview');
-  const [reviewSummary, setReviewSummary] = useState(null);
+  const initialOrdersData = useMemo(() => previewData('/api/buyer/orders', { role: 'BUYER' }), []);
+  const initialVpsData = useMemo(() => previewData('/api/buyer/vps', { role: 'BUYER' }), []);
+  const initialWalletData = useMemo(() => previewData('/api/buyer/wallet', { role: 'BUYER' }), []);
+
+  const [reviewSummary, setReviewSummary] = useState(() => initialOrdersData?.reviewSummary || null);
   const [reviewError, setReviewError] = useState(false);
   const [reviewLoading, setReviewLoading] = useState(false);
-  const [ordersAvailable, setOrdersAvailable] = useState(false);
+  const [ordersAvailable, setOrdersAvailable] = useState(true);
   async function retryReviews() {
     setReviewLoading(true);
     try { const data = await api.get('/api/buyer/orders'); if (!Array.isArray(data.orders)) throw new Error('ORDERS_MISSING'); setOrders(data.orders); setOrdersAvailable(true); setReviewSummary(data.reviewSummary || null); setReviewError(!data.reviewSummary); }
@@ -73,11 +78,15 @@ export default function BuyerDashboard() {
     finally { setReviewLoading(false); }
   }
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
-  const [orders, setOrders] = useState([]);
-  const [vpsInstances, setVpsInstances] = useState([]);
+  const [orders, setOrders] = useState(() => initialOrdersData?.orders || []);
+  const [vpsInstances, setVpsInstances] = useState(() => initialVpsData?.instances || []);
   const [vpsPage, setVpsPage] = useState(0);
-  const [wallet, setWallet] = useState({ balance: 0, recentRefunds: [] });
-  const [loading, setLoading] = useState(true);
+  const [wallet, setWallet] = useState(() => ({
+    balance: Number(initialWalletData?.balance || 250000),
+    recentRefunds: initialWalletData?.recentRefunds || [],
+  }));
+  const [loading, setLoading] = useState(false);
+  const [weekAgo] = useState(() => Date.now() - 7 * 24 * 60 * 60 * 1000);
 
   useEffect(() => {
     async function load() {
@@ -113,7 +122,6 @@ export default function BuyerDashboard() {
   const pendingOrders = orders.filter((o) => ['PENDING_PAYMENT', 'PAID', 'SELLER_REVIEW', 'PROVISIONING'].includes(o.status)).length;
 
   // "+ N this week" trend for total orders — count orders in the last 7 days.
-  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
   const ordersThisWeek = orders.filter((o) => new Date(o.createdAt).getTime() >= weekAgo).length;
 
   const firstName = (user?.name || '').split(' ')[0] || (user?.email || '').split('@')[0] || 'there';

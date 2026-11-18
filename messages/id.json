@@ -10497,14 +10497,18 @@
       "start": "Nyalakan server",
       "stop": "Matikan server",
       "restart": "Restart server",
-      "vps.action": "Aksi server",
-      "vps.provisioned": "Provisioning selesai",
-      "seller.vm_resize": "Resource diubah",
-      "seller.vm_transfer": "Server dipindahkan",
-      "vps.reinstall": "Instal ulang",
-      "vps.reinstall_requested": "Permintaan instal ulang",
-      "seller.vps_suspend": "Ditangguhkan",
-      "seller.vps_resume": "Diaktifkan kembali"
+      "vps": {
+        "action": "Aksi server",
+        "provisioned": "Provisioning selesai",
+        "reinstall": "Instal ulang",
+        "reinstall_requested": "Permintaan instal ulang"
+      },
+      "seller": {
+        "vm_resize": "Resource diubah",
+        "vm_transfer": "Server dipindahkan",
+        "vps_suspend": "Ditangguhkan",
+        "vps_resume": "Diaktifkan kembali"
+      }
     },
     "privateIp": "IPv4 internal",
     "ipv6": "IPv6",

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Download, AlertTriangle, X, XCircle, Ban, Loader2, Pencil, Play, Pause, Trash2, Check, FileText, CheckCircle2 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import useStatusLabel from '../../lib/useStatusLabel';
 import { isProxyProduct } from '../../lib/proxyLines';
 import { useToast } from '../../components/Toast';
@@ -41,8 +42,8 @@ function SellerOrdersPageInner() {
   const t = useTranslations('sellerOrders');
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
   const tc = useTranslations('common');
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [orders, setOrders] = useState(() => previewData('/api/seller/orders', { role: 'SELLER' })?.orders || []);
+  const [loading, setLoading] = useState(false);
   const [approving, setApproving] = useState(null);
   // Seeded from ?q= so an alert/notification can point at ONE order instead of dropping the seller
   // on a bare list — they clicked through and found nothing actionable, twice.

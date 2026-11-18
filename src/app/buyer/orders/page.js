@@ -12,6 +12,7 @@ import {
   Search, X, Filter,
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import useStatusLabel from '../../lib/useStatusLabel';
 import ExpiryReminder from '../../components/ExpiryReminder';
 import OrderIdCell from '../../components/OrderIdCell';
@@ -157,8 +158,8 @@ function BuyerOrdersContent() {
   const [version, setVersion] = useState(0);
   const t = useTranslations('buyerOrders');
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [orders, setOrders] = useState(() => previewData('/api/buyer/orders', { role: 'BUYER' })?.orders || []);
+  const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [catF, setCatF] = useState('all');
 

@@ -10,6 +10,7 @@ import {
   RefreshCw, Clock, ArrowUpRight, ArrowDownRight, Globe, Bitcoin, Server, Lock, Share2,
 } from 'lucide-react';
 import { api } from '../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import { useToast } from './Toast';
 import ResponsiveTable from './ResponsiveTable';
 import { ListSkeleton } from './Skeleton';
@@ -324,18 +325,18 @@ export default function WalletPanel() {
   // "View invoices" link within the same role area.
   const pathname = usePathname();
   const invoicesHref = pathname?.startsWith('/seller') ? '/seller/invoices' : '/buyer/invoices';
-  const [stats, setStats] = useState(null);
+  const [stats, setStats] = useState(() => previewData('/api/buyer/wallet/stats', { role: 'BUYER' }));
   const [statsError, setStatsError] = useState(false);
   const [txError, setTxError] = useState(false);
   const [txLoading, setTxLoading] = useState(false);
   const txSeq = useRef(0);
-  const [transactions, setTransactions] = useState([]);
+  const [transactions, setTransactions] = useState(() => previewData('/api/buyer/wallet/transactions', { role: 'BUYER' })?.transactions || []);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1 });
   const [page, setPage] = useState(1);
   const [dateFrom, setDateFrom] = useState(''); // ledger date-range filter (YYYY-MM-DD, WIB)
   const [dateTo, setDateTo] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [gateways, setGateways] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [gateways, setGateways] = useState(() => previewData('/api/buyer/payment/topup-gateways', { role: 'BUYER' })?.gateways || []);
 
   // Per-gateway floor, straight from the server — each provider reports the same
   // number its own createInvoice rejects below, so the picker can never drift from
@@ -346,7 +347,7 @@ export default function WalletPanel() {
   // reachable dead end.
   const minOf = (id) => Number(gateways.find((g) => g.id === id)?.minAmountIdr || 0);
   const clearsMin = (id, n) => { const m = minOf(id); return !m || !(n > 0) || n >= m; };
-  const [gateway, setGateway] = useState('');
+  const [gateway, setGateway] = useState('ipaymu');
   // A provider-side decline (iPaymu "Suspicious buyer" risk check) refuses THIS payer on
   // every channel of that provider — a transient toast reads as "try again" and the buyer
   // hammers the same failing method. This persistent notice explains it + steers them to a

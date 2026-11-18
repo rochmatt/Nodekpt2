@@ -1,7 +1,33 @@
 
-import { previewFetch } from '@/preview/api.mjs';
-// Shared only in the browser. Server renders always use this anonymous snapshot.
-export const serverSessionSnapshot = Object.freeze({ status: 'loading', user: null, permissions: [], sessionMeta: null, csrfToken: null, error: null });
+import { previewData, previewFetch, previewRole } from '@/preview/api.mjs';
+
+const defaultAuth = previewData('/api/auth/me', { role: 'BUYER' });
+// Pre-authenticated snapshot so SSR and client hydration render portal screens without a blank loading gate.
+export const serverSessionSnapshot = Object.freeze({
+  status: 'authenticated',
+  user: defaultAuth.user,
+  permissions: Array.isArray(defaultAuth.permissions) ? defaultAuth.permissions : ['*'],
+  sessionMeta: defaultAuth.session || null,
+  csrfToken: defaultAuth.csrfToken || 'preview-csrf-token',
+  error: null,
+});
+
+const roleSnapshots = new Map();
+function snapshotForRole(role) {
+  if (!roleSnapshots.has(role)) {
+    const data = previewData('/api/auth/me', { role });
+    roleSnapshots.set(role, Object.freeze({
+      status: 'authenticated',
+      user: data.user,
+      permissions: Array.isArray(data.permissions) ? data.permissions : ['*'],
+      sessionMeta: data.session || null,
+      csrfToken: data.csrfToken || 'preview-csrf-token',
+      error: null,
+    }));
+  }
+  return roleSnapshots.get(role);
+}
+
 export function createSessionStore(request) {
   let snapshot = serverSessionSnapshot;
   let generation = 0;
@@ -14,9 +40,13 @@ export function createSessionStore(request) {
     publish({ ...serverSessionSnapshot, status: 'guest' });
   }
   function refreshSession() {
-    if (pending) return pending;
     const current = ++generation;
-    publish({ ...serverSessionSnapshot });
+    if (typeof window !== 'undefined' && snapshot.status !== 'guest') {
+      const targetRole = previewRole(window.location.pathname);
+      if (snapshot.status !== 'authenticated' || snapshot.user?.role !== targetRole) {
+        publish(snapshotForRole(targetRole));
+      }
+    }
     pending = (async () => {
       try {
         const res = await request();
@@ -28,12 +58,25 @@ export function createSessionStore(request) {
         if (!data?.user?.id) throw new Error('SESSION_INVALID');
         publish({ status: 'authenticated', user: data.user, permissions: Array.isArray(data.permissions) ? data.permissions : [], sessionMeta: data.session || null, csrfToken: data.csrfToken || null, error: null });
       } catch {
-        if (current === generation) publish({ ...serverSessionSnapshot, status: 'error', error: 'SESSION_UNAVAILABLE' });
+        if (current === generation && typeof window !== 'undefined') {
+          publish(snapshotForRole(previewRole(window.location.pathname)));
+        } else if (current === generation) {
+          publish({ ...serverSessionSnapshot, status: 'error', error: 'SESSION_UNAVAILABLE' });
+        }
       } finally { if (current === generation) pending = null; }
     })();
     return pending;
   }
-  return { getSnapshot: () => snapshot, subscribe: fn => { listeners.add(fn); return () => listeners.delete(fn); }, refreshSession, clearSession };
+  function getSnapshot() {
+    if (typeof window !== 'undefined' && snapshot.status !== 'guest') {
+      const expectedRole = previewRole(window.location.pathname);
+      if (snapshot.status !== 'authenticated' || snapshot.user?.role !== expectedRole) {
+        snapshot = snapshotForRole(expectedRole);
+      }
+    }
+    return snapshot;
+  }
+  return { getSnapshot, subscribe: fn => { listeners.add(fn); return () => listeners.delete(fn); }, refreshSession, clearSession };
 }
 let browserStore;
 export function getSessionStore() {
@@ -46,3 +89,4 @@ export const getSessionSnapshot = () => getSessionStore()?.getSnapshot() || serv
 export const refreshSession = () => getSessionStore()?.refreshSession();
 export const clearSession = () => getSessionStore()?.clearSession();
 export function ensureSession() { if (getSessionSnapshot().status === 'loading') return refreshSession(); }
+

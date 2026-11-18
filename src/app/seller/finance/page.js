@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { Wallet, Lock, Clock, ShoppingCart } from 'lucide-react';
 import { api } from '../../lib/api';
+import { previewData } from '@/preview/api.mjs';
 import useStatusLabel from '../../lib/useStatusLabel';
 import { useToast } from '../../components/Toast';
 import ResponsiveTable from '../../components/ResponsiveTable';
@@ -31,16 +32,19 @@ export default function SellerFinancePage() {
   const t = useTranslations('sellerFinance');
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
   const tc = useTranslations('common');
-  const [summary, setSummary] = useState(null);
-  const [payouts, setPayouts] = useState([]);
+  const [summary, setSummary] = useState(() => previewData('/api/seller/finance/summary', { role: 'SELLER' }));
+  const [payouts, setPayouts] = useState(() => previewData('/api/seller/payouts', { role: 'SELLER' })?.payouts || []);
   const [reportRefresh, setReportRefresh] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const transferKey = useRef(null);
   const actionLock = useRef(false);
   const handledAnchor = useRef(null);
   const [reqAmount, setReqAmount] = useState('');
-  const [method, setMethod] = useState({ payoutMethod: '', payoutAccount: '' });
+  const [method, setMethod] = useState(() => {
+    const s = previewData('/api/seller/finance/summary', { role: 'SELLER' });
+    return { payoutMethod: s?.payoutMethod || 'BCA', payoutAccount: s?.payoutAccount || '8810293841 a/n PT Demo Cloud Nusantara' };
+  });
   const [savingMethod, setSavingMethod] = useState(false);
   const [requesting, setRequesting] = useState(false);
   const [xferAmount, setXferAmount] = useState('');
