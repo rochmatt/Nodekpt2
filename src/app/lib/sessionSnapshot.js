@@ -1,3 +1,4 @@
+import { previewFetch } from '@/preview/api.mjs';
 // Shared only in the browser. Server renders always use this anonymous snapshot.
 export const serverSessionSnapshot = Object.freeze({ status: 'loading', user: null, permissions: [], sessionMeta: null, csrfToken: null, error: null });
 export function createSessionStore(request) {
@@ -36,7 +37,7 @@ export function createSessionStore(request) {
 let browserStore;
 export function getSessionStore() {
   if (typeof window === 'undefined') return null;
-  browserStore ||= createSessionStore(() => fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/auth/me`, { credentials: 'include' }));
+  browserStore ||= createSessionStore(() => previewFetch('/api/auth/me', { credentials: 'include' }));
   return browserStore;
 }
 export const subscribeSession = fn => getSessionStore()?.subscribe(fn) || (() => {});

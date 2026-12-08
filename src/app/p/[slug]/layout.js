@@ -1,3 +1,4 @@
+import { previewFetch } from '@/preview/api.mjs';
 /**
  * Public CMS page surface + per-page SEO. Wraps in SessionChrome (public
  * header/footer for guests, dashboard chrome for logged-in users).
@@ -5,11 +6,11 @@
 import SessionChrome from '../../components/SessionChrome';
 import { hasSessionCookie } from '../../lib/sessionCookie';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
+const API_BASE = '';
 
 async function fetchPage(slug) {
   try {
-    const r = await fetch(`${API_BASE}/api/pages/${encodeURIComponent(slug)}`, { next: { revalidate: 120 } });
+    const r = await previewFetch(`${API_BASE}/api/pages/${encodeURIComponent(slug)}`, { next: { revalidate: 120 } });
     if (!r.ok) return null;
     const d = await r.json();
     return d?.page || null;

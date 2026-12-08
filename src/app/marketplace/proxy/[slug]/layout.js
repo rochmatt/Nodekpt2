@@ -1,3 +1,4 @@
+import { previewFetch } from '@/preview/api.mjs';
 /**
  * Per-product proxy detail layout. Overrides the parent catalog layout's static
  * metadata with product-specific title/description/canonical, and emits a hard
@@ -7,11 +8,11 @@
 import JsonLd from '../../../components/JsonLd';
 import { productJsonLd } from '../../../lib/seo';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
+const API_BASE = '';
 
 async function fetchProduct(slug) {
   try {
-    const r = await fetch(`${API_BASE}/api/marketplace/packages/${encodeURIComponent(slug)}`, {
+    const r = await previewFetch(`${API_BASE}/api/marketplace/packages/${encodeURIComponent(slug)}`, {
       next: { revalidate: 300 },
     });
     if (r.status === 404) return 'GONE';

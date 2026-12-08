@@ -1,3 +1,4 @@
+import { previewFetch } from '@/preview/api.mjs';
 /**
  * /marketplace/proxy — residential IP packs from both proxy lines (9proxy share codes,
  * 711Proxy CDKeys) on one price-per-IP curve (ProxyCurve). Server Component: both
@@ -12,13 +13,13 @@ import { absoluteUrl } from '../../lib/seo';
 
 export const revalidate = 120;
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
+const API_BASE = '';
 const FAQ_COUNT = 4;
 
 /** null = that catalogue could not be loaded (shown as a notice, not as "no packs"). */
 async function getProducts(path) {
   try {
-    const r = await fetch(`${API_BASE}${path}`, { next: { revalidate: 120 } });
+    const r = await previewFetch(`${API_BASE}${path}`, { next: { revalidate: 120 } });
     if (!r.ok) return null;
     const d = await r.json();
     return Array.isArray(d.products) ? d.products : [];

@@ -1,3 +1,4 @@
+import { previewFetch } from '@/preview/api.mjs';
 import './globals.css';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
@@ -21,11 +22,11 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap', preload: false });
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
+const API_BASE = '';
 
 async function fetchBranding() {
   try {
-    const res = await fetch(`${API_BASE}/api/public/branding`, {
+    const res = await previewFetch(`${API_BASE}/api/public/branding`, {
       next: { revalidate: 30 }, // cache 30s — admin changes propagate quickly
     });
     if (!res.ok) return {};
@@ -38,7 +39,7 @@ async function fetchBranding() {
 
 async function fetchSiteDesign() {
   try {
-    const res = await fetch(`${API_BASE}/api/public/site-design`, { cache: 'no-store' });
+    const res = await previewFetch(`${API_BASE}/api/public/site-design`, { cache: 'no-store' });
     return res.ok ? (await res.json()).config : null;
   } catch { return null; }
 }

@@ -1,34 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NodeKPT UI preview for Gemini
 
-## Getting Started
+Frontend Next.js yang berdiri sendiri untuk mengedit tampilan NodeKPT di Gemini / Google AI Studio. Source: snapshot UI live NodeKPT terbaru (branch frontend-live-20261208, commit 8654d5d), dengan adapter preview data-contoh sehingga jalan tanpa backend. Folder `frontend/` dari proyek asal berada langsung di root repository ini.
 
-First, run the development server:
+## Menjalankan
 
-```bash
+Gunakan Node.js 20.9 atau lebih baru:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka alamat preview yang ditampilkan lingkungan Anda. Port default 3000; untuk port lain jalankan `npm run dev -- --port 3001`. Tidak perlu membuat `.env` atau memasukkan `JWT_SECRET`, `CSRF_SECRET`, maupun `NODE_CREDS_KEY`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Navigasi “Preview UI · data contoh” membuka Home, Katalog, Buyer, Seller, Admin, dan Login. Portal memilih akun contoh secara otomatis berdasarkan URL; ini bukan autentikasi produksi.
 
-## Learn More
+## Cara bekerja
 
-To learn more about Next.js, take a look at the following resources:
+- Halaman dan komponen UI tetap berada di `src/app/` dan `src/components/`.
+- `src/preview/api.mjs` menyediakan akun, paket VPS, pesanan, saldo, dan statistik sintetis. Tidak ada data pelanggan asli.
+- Pemanggilan API menggunakan `previewFetch`, yang mengembalikan data lokal. Tidak ada proxy ke backend NodeKPT.
+- Route `/api/[...path]` hanya menyediakan respons contoh lokal untuk tautan langsung dan koneksi realtime. Permintaan tulis ditolak. Tombol operasional menampilkan pesan preview dan tidak menjalankan pembayaran atau perintah server.
+- Halaman yang belum memiliki fixture khusus mendapat koleksi kosong. Tambahkan fixture sintetis di `src/preview/api.mjs` bila perlu untuk desain halaman tersebut.
+- CSP membatasi koneksi browser ke origin preview. Layanan pihak ketiga seperti Google login, editor CDN, dan console server tidak berfungsi dalam sandbox ini. Font Google dan bendera dari flagcdn.com diizinkan sebagai aset publik. Gambar eksternal lain dapat tidak ditampilkan.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Mengedit dengan Gemini
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Baca `GEMINI.md`, lalu edit komponen, CSS, dan token desain. Pertahankan nama field data serta struktur route agar perubahan tampilan mudah dipindahkan ke proyek utama. Salin perubahan UI yang sudah direview ke direktori `frontend/` proyek utama; adapter preview dan akun contoh hanya untuk repository ini.
 
-## Deploy on Vercel
+```sh
+npm run test:preview
+npm run build
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Repository ini khusus desain dan preview. Database, backend, worker, file `.env`, key produksi, dan riwayat repository utama tidak disertakan.

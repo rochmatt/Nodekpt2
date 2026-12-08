@@ -1,3 +1,4 @@
+import { previewFetch } from '@/preview/api.mjs';
 /**
  * Homepage route — a Server Component so the hero copy, the product grid and its
  * product links are in the initial HTML for SEO (crawlable without JS). It
@@ -29,11 +30,11 @@ const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-displa
 // `Cache-Control: s-maxage=300` on these marketplace endpoints.
 export const revalidate = 300;
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
+const API_BASE = '';
 
 async function getJson(path) {
   try {
-    const r = await fetch(`${API_BASE}${path}`, { next: { revalidate: 300 } });
+    const r = await previewFetch(`${API_BASE}${path}`, { next: { revalidate: 300 } });
     return r.ok ? await r.json() : null;
   } catch {
     return null;
@@ -42,7 +43,7 @@ async function getJson(path) {
 
 async function publishedDesign() {
   try {
-    const r = await fetch(`${API_BASE}/api/public/site-design`, { cache: 'no-store' });
+    const r = await previewFetch(`${API_BASE}/api/public/site-design`, { cache: 'no-store' });
     const { config } = r.ok ? await r.json() : {};
     return config || null;
   } catch { return null; }

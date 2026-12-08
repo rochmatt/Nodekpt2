@@ -5,21 +5,23 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.js');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Renamed CMS pages: old links (emails, search engines) land on the new slug. The dedicated-server
-  // terms used to name the supplier in their URL (white-label).
+  devIndicators: false,
+  // Renamed CMS pages keep working.
   async redirects() {
     return [
       { source: '/p/terms-hetzner', destination: '/p/terms-dedicated-hourly', permanent: true },
     ];
   },
-  // Proxy API requests to backend in development
-  async rewrites() {
-    return [
-      {
-        source: '/api/:path*',
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/api/:path*`,
-      },
-    ];
+  // Standalone UI sandbox: no backend proxy. All /api/* is answered locally by
+  // src/app/api/[...path]/route.js with synthetic data (writes are blocked).
+  async headers() {
+    return [{
+      source: '/:path*',
+      headers: [
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        { key: 'Content-Security-Policy', value: "connect-src 'self'; form-action 'self'; frame-src 'none'; object-src 'none'; img-src 'self' data: blob: https://flagcdn.com; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' 'unsafe-eval'" },
+      ],
+    }];
   },
 };
 

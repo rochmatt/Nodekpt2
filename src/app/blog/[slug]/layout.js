@@ -1,3 +1,4 @@
+import { previewFetch } from '@/preview/api.mjs';
 /**
  * Per-post SEO. Fetches the published post server-side and emits title /
  * description / canonical / OG + Article (BlogPosting) & BreadcrumbList
@@ -7,11 +8,11 @@
 import JsonLd from '../../components/JsonLd';
 import { articleJsonLd, breadcrumbJsonLd } from '../../lib/seo';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
+const API_BASE = '';
 
 async function fetchPost(slug) {
   try {
-    const r = await fetch(`${API_BASE}/api/blog/${encodeURIComponent(slug)}`, { next: { revalidate: 120 } });
+    const r = await previewFetch(`${API_BASE}/api/blog/${encodeURIComponent(slug)}`, { next: { revalidate: 120 } });
     if (!r.ok) return null;
     const d = await r.json();
     return d?.post || null;
