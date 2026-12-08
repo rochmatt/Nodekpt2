@@ -11,18 +11,23 @@
  * Renders:
  *  - Bandwidth quota progress bar + warning banner (if >=80%)
  *  - Suspended banner (if bandwidth-suspended)
- *  - Sparkline tiles: CPU, RAM, Disk, Net In, Net Out, Uptime
- *  - Range selector (24h / 7d / 30d / 90d)
+ *  - Stat tiles (current values): CPU, RAM, Disk, Net In, Net Out, Uptime
+ *  - Range selector (1h / 24h / 7d / 30d / 90d) scoping 4 charts (CPU, memory, network, disk I/O)
+ *    drawn from the hypervisor RRD when the API sends it, else from our stored samples.
  *
- * Pure SVG sparklines — no chart library dependency.
+ * Pure SVG charts (UsageChart) — no chart library dependency.
  */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshCw, AlertTriangle, Ban, Activity, Cpu, MemoryStick, HardDrive, ArrowDownToLine, ArrowUpFromLine, Clock, Zap, Infinity as InfinityIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { api } from '../lib/api';
 import TopupModal from './TopupModal';
+import UsageChart from './UsageChart';
+import { chartData, fmtBitRate, fmtByteRate, fmtMem, summarize } from '../lib/usageGraph.mjs';
+import cs from './usageCharts.module.css';
 
 const RANGES = [
+  { key: '1h',  labelKey: 'range1h' },
   { key: '24h', labelKey: 'range24h' },
   { key: '7d',  labelKey: 'range7d' },
   { key: '30d', labelKey: 'range30d' },
@@ -49,38 +54,11 @@ function fmtUptime(sec, t) {
   return t('upDay', { d, h: h % 24 });
 }
 
-function Sparkline({ values, color = '#0d9488', max, height = 40, width = 200 }) {
-  const t = useTranslations('usage');
-  if (!values || values.length < 2) {
-    return (
-      <div style={{
-        height, width: '100%', display: 'flex', alignItems: 'center',
-        justifyContent: 'center', color: '#94a3b8', fontSize: 11,
-      }}>{t('noData')}</div>
-    );
-  }
-  const m = max ?? Math.max(...values, 1);
-  const pts = values.map((v, i) => {
-    const x = (i / (values.length - 1)) * width;
-    const y = height - (v / m) * (height - 4) - 2;
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  });
-  const path = `M ${pts[0]} L ${pts.slice(1).join(' L ')}`;
-  const area = `M 0,${height} L ${pts.join(' L ')} L ${width},${height} Z`;
+function StatTile({ icon: Icon, label, value, sub }) {
   return (
-    <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none"
-         style={{ display: 'block' }}>
-      <path d={area} fill={color} fillOpacity={0.12} />
-      <path d={path} fill="none" stroke={color} strokeWidth={1.5} />
-    </svg>
-  );
-}
-
-function StatTile({ icon: Icon, label, value, sub, sparkValues, sparkColor, sparkMax }) {
-  return (
-    <div style={{
+    <div data-usage-tile style={{
       background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 10,
-      padding: 12, minHeight: 100, display: 'flex', flexDirection: 'column',
+      padding: 12, display: 'flex', flexDirection: 'column',
       gap: 4,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-tertiary)', fontSize: 12 }}>
@@ -88,9 +66,6 @@ function StatTile({ icon: Icon, label, value, sub, sparkValues, sparkColor, spar
       </div>
       <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
       {sub && <div style={{ fontSize: 11, color: '#94a3b8' }}>{sub}</div>}
-      <div style={{ marginTop: 'auto' }}>
-        <Sparkline values={sparkValues} color={sparkColor} max={sparkMax} />
-      </div>
     </div>
   );
 }
@@ -100,20 +75,24 @@ export default function UsagePanel({ fetchUrl, refreshUrl, allowRefresh = true, 
   const [range, setRange] = useState('24h');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const seq = useRef(0); // only the latest range request may land
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [topupOpen, setTopupOpen] = useState(false);
 
+  // First load shows the loading text; later loads keep the charts (dimmed, aria-busy).
   const load = useCallback(async () => {
-    setLoading(true);
+    const n = ++seq.current;
+    setBusy(true);
     setError('');
     try {
       const r = await api.get(`${fetchUrl}?range=${range}`);
-      setData(r);
+      if (n === seq.current) setData(r);
     } catch (e) {
-      setError(e.message || t('loadFailed'));
+      if (n === seq.current) setError(e.message || t('loadFailed'));
     } finally {
-      setLoading(false);
+      if (n === seq.current) { setLoading(false); setBusy(false); }
     }
   }, [fetchUrl, range, t]);
 
@@ -143,19 +122,22 @@ export default function UsagePanel({ fetchUrl, refreshUrl, allowRefresh = true, 
   const points = series?.points || [];
   const isDaily = series?.bucket === 'daily';
 
-  // Extract series arrays for sparklines
-  const cpuVals = points.map((p) => p.cpu ?? p.cpuAvg ?? 0);
-  const ramVals = points.map((p) => p.ramUsed ?? p.ramAvg ?? 0);
-  const diskVals = points.map((p) => p.diskUsed ?? 0);
   const rxVals = points.map((p) => Number(p.rx || 0));
   const txVals = points.map((p) => Number(p.tx || 0));
 
-  // For raw 24h, network is cumulative — compute rolling delta for nicer graph
-  let rxDelta = rxVals, txDelta = txVals;
-  if (!isDaily && points.length > 1) {
-    rxDelta = rxVals.map((v, i) => i === 0 ? 0 : Math.max(0, v - rxVals[i - 1]));
-    txDelta = txVals.map((v, i) => i === 0 ? 0 : Math.max(0, v - txVals[i - 1]));
-  }
+  const cd = chartData(series);
+  const cpuMax = summarize(cd.points.map((p) => p.cpu))?.max;
+  const stepText = (sec) => (sec >= 86400 ? t('stepDay', { n: Math.round(sec / 86400) })
+    : sec >= 3600 ? t('stepHour', { n: Math.round(sec / 3600) }) : t('stepMin', { n: Math.max(1, Math.round(sec / 60)) }));
+  const sourceNote = cd.source === 'rrd' ? t('sourceRrd', { step: stepText(cd.step) }) : isDaily ? t('sourceStoredDaily') : t('sourceStored');
+  const CHARTS = [
+    { id: 'cpu', title: t('chartCpu'), kind: 'pct', series: [{ key: 'cpu', label: 'CPU' }], fmtValue: (v) => `${v.toFixed(1)}%` },
+    { id: 'mem', title: t('chartMem'), kind: 'mem', series: [{ key: 'memUsed', label: t('memUsed') }],
+      fmtValue: (v, p) => (p.memTotal ? t('memOf', { used: fmtMem(v), total: fmtMem(p.memTotal) }) : fmtMem(v)) },
+    { id: 'net', title: t('chartNet'), kind: 'bits', series: [{ key: 'netIn', label: t('netIn') }, { key: 'netOut', label: t('netOut'), dashed: true }], fmtValue: fmtBitRate },
+    { id: 'disk', title: t('chartDisk'), kind: 'bytes', series: [{ key: 'diskRead', label: t('diskRead') }, { key: 'diskWrite', label: t('diskWrite'), dashed: true }],
+      fmtValue: fmtByteRate, emptyText: cd.hasDiskIo ? null : t('diskIoNA') },
+  ];
 
   // Bandwidth bar
   const bwUsed = Number(bandwidth?.usedBytes || 0);
@@ -168,9 +150,9 @@ export default function UsagePanel({ fetchUrl, refreshUrl, allowRefresh = true, 
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {showHeader && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', gap: 4, background: 'var(--bg-secondary)', padding: 3, borderRadius: 8 }}>
+          <div role="group" aria-label={t('rangeLabel')} style={{ display: 'flex', gap: 4, background: 'var(--bg-secondary)', padding: 3, borderRadius: 8 }}>
             {RANGES.map((r) => (
-              <button key={r.key} onClick={() => setRange(r.key)}
+              <button key={r.key} type="button" data-usage-range={r.key} aria-pressed={range === r.key} className={cs.rangeBtn} onClick={() => setRange(r.key)}
                 style={{
                   padding: '5px 12px', borderRadius: 6, border: 'none',
                   background: range === r.key ? 'var(--bg-card)' : 'transparent',
@@ -322,49 +304,44 @@ export default function UsagePanel({ fetchUrl, refreshUrl, allowRefresh = true, 
           icon={Cpu}
           label="CPU"
           value={snapshot?.cpuPct != null ? snapshot.cpuPct.toFixed(1) + '%' : '—'}
-          sub={isDaily ? t('cpuMax', { pct: (Math.max(...cpuVals) || 0).toFixed(1) }) : t('samples', { n: points.length })}
-          sparkValues={cpuVals}
-          sparkColor="#0d9488"
-          sparkMax={100}
+          sub={cpuMax != null ? t('cpuMax', { pct: cpuMax.toFixed(1) }) : null}
         />
         <StatTile
           icon={MemoryStick}
           label="RAM"
           value={snapshot?.ramUsedMb != null ? (snapshot.ramUsedMb / 1024).toFixed(2) + ' GB' : '—'}
-          sparkValues={ramVals}
-          sparkColor="#3b82f6"
         />
         <StatTile
           icon={HardDrive}
           label="Disk"
           value={snapshot?.diskUsedGb != null ? snapshot.diskUsedGb.toFixed(1) + ' GB' : '—'}
-          sparkValues={diskVals}
-          sparkColor="#8b5cf6"
         />
         <StatTile
           icon={ArrowDownToLine}
           label="Net In"
           value={fmtBytes(rxVals[rxVals.length - 1] || 0)}
-          sub={isDaily ? t('dailyCumul') : t('sampleDelta')}
-          sparkValues={rxDelta}
-          sparkColor="#10b981"
+          sub={isDaily ? t('dailyCumul') : t('sinceBoot')}
         />
         <StatTile
           icon={ArrowUpFromLine}
           label="Net Out"
           value={fmtBytes(txVals[txVals.length - 1] || 0)}
-          sub={isDaily ? t('dailyCumul') : t('sampleDelta')}
-          sparkValues={txDelta}
-          sparkColor="#f59e0b"
+          sub={isDaily ? t('dailyCumul') : t('sinceBoot')}
         />
         <StatTile
           icon={Clock}
           label="Uptime"
           value={fmtUptime(snapshot?.uptimeSec, t)}
           sub={snapshot?.status || ''}
-          sparkValues={[]}
         />
       </div>
+
+      {error && data && <div role="alert" style={{ fontSize: 12, color: 'var(--tw-red-600)', display: 'flex', alignItems: 'center', gap: 6 }}><AlertTriangle size={13} /> {error}</div>}
+
+      <div data-usage-charts aria-busy={busy} className={cs.charts}>
+        {CHARTS.map((c) => <UsageChart key={c.id} {...c} points={cd.points} range={series?.range || range} step={cd.step} />)}
+      </div>
+      <p data-usage-source className={cs.source}>{sourceNote}</p>
 
       <div style={{ fontSize: 11, color: '#94a3b8', textAlign: 'right' }}>
         {snapshot?.capturedAt ? t('updated', { date: new Date(snapshot.capturedAt).toLocaleString('id-ID') }) : t('neverPolled')}

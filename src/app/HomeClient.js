@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { useState, useEffect, useRef, Fragment } from 'react';
 import Link from 'next/link';
@@ -27,6 +25,7 @@ import ChatBell from './components/ChatBell';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import ThemeToggle from './components/ThemeToggle';
 import { PageScaleControls } from './components/design/HomePageScale';
+import StorefrontNavigation from './components/home/StorefrontNavigation';
 import TrustBadges from './components/TrustBadges';
 import CompareToggle from './components/CompareToggle';
 import WishlistToggle from './components/WishlistToggle';
@@ -38,7 +37,7 @@ import AddOnsSection from './components/AddOnsSection';
 import { countryNameFromLocation } from './lib/countryFlag';
 import { DEMO_PACKAGES, normalizeProxy, normalizeBare, interleaveProducts, productHref } from './lib/marketplacePreview';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 // Short "5M / 3H / 2D / YESTERDAY" timestamp (Lovable style — uppercased at
 // render time via CSS).
@@ -65,7 +64,7 @@ export function BrandLogo() {
     : null;
 
   if (fullLogoUrl) {
-    return <img src={fullLogoUrl} alt={siteName} style={{ height: 56, maxWidth: '100%', width: 'auto', objectFit: 'contain' }} />;
+    return <img src={fullLogoUrl} alt={siteName} className={styles.logoImg} style={{ maxWidth: '100%', width: 'auto', objectFit: 'contain' }} />;
   }
 
   const m = siteName.match(/^([A-Za-z]+)(.*)$/);
@@ -229,7 +228,7 @@ export function useSoftAuth() {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
-    previewFetch(`${API_BASE}/api/auth/me`, { credentials: 'include' })
+    fetch(`${API_BASE}/api/auth/me`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (active) setUser(d?.user || null); })
       .catch(() => { /* network error → treat as guest */ })
@@ -249,7 +248,7 @@ function ordersPath(role) {
 async function doLogout() {
   try {
     const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-    await previewFetch(`${API_BASE}/api/auth/logout`, {
+    await fetch(`${API_BASE}/api/auth/logout`, {
       method: 'POST', credentials: 'include',
       headers: csrf ? { 'X-CSRF-Token': csrf } : {},
     });
@@ -423,7 +422,7 @@ function CartButton() {
 // ============================================================================
 // Header Component
 // ============================================================================
-export function Header({ auth, hideLinks }) {
+export function Header({ auth, hideLinks, className = '', storefront = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const branding = useBranding();
@@ -463,7 +462,7 @@ export function Header({ auth, hideLinks }) {
   const close = () => setMenuOpen(false);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''}`}>
+    <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ''} ${className}`}>
       <div className={`container ${styles.headerInner}`}>
         <Link href="/" className={styles.logo} onClick={close}>
           <BrandLogo />
@@ -472,7 +471,7 @@ export function Header({ auth, hideLinks }) {
         {/* Primary nav — centred in the main row to match the single-row
             Lovable header (categories previously lived in a second sub-bar). */}
         <nav className={styles.headerNav} aria-label="Primary">
-          {navTree.map((it) => (
+          {storefront ? <StorefrontNavigation items={navTree} /> : navTree.map((it) => (
             it.children && it.children.length ? (
               <div key={it.href + it.label} className="navHasSub" style={{ position: 'relative' }}>
                 <Link href={it.href} className={styles.subNavLink} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -805,7 +804,7 @@ function MarketplaceSection({ auth, initialProducts, initialLocations }) {
     // Server already seeded the country tabs (SSR) → skip the client refetch.
     if (initialLocations?.length) return undefined;
     let active = true;
-    previewFetch(`${API_BASE}/api/marketplace/locations`)
+    fetch(`${API_BASE}/api/marketplace/locations`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (active && d?.locations) setCountries(d.locations.map((l) => l.name)); })
       .catch(() => {});
@@ -822,8 +821,8 @@ function MarketplaceSection({ auth, initialProducts, initialLocations }) {
     if (filter === 'all') return undefined;
     let active = true;
     Promise.allSettled([
-      previewFetch(`${API_BASE}/api/marketplace/packages?limit=16&location=${encodeURIComponent(filter)}`).then((r) => (r.ok ? r.json() : null)),
-      previewFetch(`${API_BASE}/api/bare-metal/inventory?pageSize=16&country=${encodeURIComponent(filter)}`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`${API_BASE}/api/marketplace/packages?limit=16&location=${encodeURIComponent(filter)}`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`${API_BASE}/api/bare-metal/inventory?pageSize=16&country=${encodeURIComponent(filter)}`).then((r) => (r.ok ? r.json() : null)),
     ]).then(([vpsR, bareR]) => {
       if (!active) return;
       const vps = (vpsR.value?.packages || []).map((p) => ({ ...p, kind: 'vps' }));
@@ -845,10 +844,10 @@ function MarketplaceSection({ auth, initialProducts, initialLocations }) {
     // drops that bucket. If everything's empty we fall back to DEMO_PACKAGES
     // so the section never goes blank pre-launch.
     Promise.allSettled([
-      previewFetch(`${API_BASE}/api/marketplace/packages?limit=16&sortBy=newest`).then((r) => r.ok ? r.json() : null),
-      previewFetch(`${API_BASE}/api/marketplace/proxy`).then((r) => r.ok ? r.json() : null),
+      fetch(`${API_BASE}/api/marketplace/packages?limit=16&sortBy=newest`).then((r) => r.ok ? r.json() : null),
+      fetch(`${API_BASE}/api/marketplace/proxy`).then((r) => r.ok ? r.json() : null),
       // Merged bare-metal feed: Hetzner (hourly) + Kimsufi (monthly), one shape.
-      previewFetch(`${API_BASE}/api/bare-metal/inventory?pageSize=16`).then((r) => r.ok ? r.json() : null),
+      fetch(`${API_BASE}/api/bare-metal/inventory?pageSize=16`).then((r) => r.ok ? r.json() : null),
     ]).then(([vpsR, proxyR, bareR]) => {
       if (!active) return;
       const vps = (vpsR.value?.packages || []).map((p) => ({ ...p, kind: 'vps' }));
@@ -1486,7 +1485,7 @@ function MobileBottomBar({ auth }) {
     const apiPath = role === 'SELLER' ? '/api/seller/conversations' : '/api/buyer/conversations';
     async function poll() {
       try {
-        const r = await previewFetch(`${API_BASE}${apiPath}`, { credentials: 'include' });
+        const r = await fetch(`${API_BASE}${apiPath}`, { credentials: 'include' });
         if (!r.ok) return;
         const d = await r.json();
         const convos = Array.isArray(d?.conversations) ? d.conversations : (Array.isArray(d) ? d : []);
@@ -1717,7 +1716,7 @@ function NotifPopup({ auth, variant = 'mobile' }) {
     let cancelled = false;
     async function poll() {
       try {
-        const r = await previewFetch(`${API_BASE}/api/notifications/unread-count`, { credentials: 'include' });
+        const r = await fetch(`${API_BASE}/api/notifications/unread-count`, { credentials: 'include' });
         if (!r.ok) return;
         const d = await r.json();
         if (!cancelled) setUnread(d.count || 0);
@@ -1732,7 +1731,7 @@ function NotifPopup({ auth, variant = 'mobile' }) {
   useEffect(() => {
     if (!open || !loggedIn) return;
     let cancelled = false;
-    previewFetch(`${API_BASE}/api/notifications?limit=10`, { credentials: 'include' })
+    fetch(`${API_BASE}/api/notifications?limit=10`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (!cancelled) setItems(Array.isArray(d?.items) ? d.items : []); })
       .catch(() => { if (!cancelled) setItems([]); });

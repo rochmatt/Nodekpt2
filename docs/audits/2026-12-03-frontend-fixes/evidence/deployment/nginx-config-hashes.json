@@ -1,0 +1,5 @@
+{
+  "file": "/www/server/panel/vhost/nginx/extension/nodekpt.com/00-incident-security.conf",
+  "before": "38e7b737828487b2ad147e919b162bab592fc0604849da03fd12b5b2971e0293",
+  "after": "193e3f9ff7b9800d985960132852e15739b10240d008f8fe4dbba0e7bad542ff"
+}

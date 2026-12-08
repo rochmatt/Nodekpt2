@@ -9,7 +9,7 @@ import { hasMobileCards, mobileProductWindow, usesCompactMobileHeader, mobileCar
 import MobileCardPresentation from './MobileCardPresentation';
 import s from './mobile-product-browser.module.css';
 
-export default function MobileProductBrowser({ products, config, catalogItem, renderProducts, moreHref, catalogFailed = false, anchorId }) {
+export default function MobileProductBrowser({ products, config, catalogItem, renderProducts, moreHref, catalogFailed = false }) {
   const t = useTranslations('siteDesign');
   const [position, setPosition] = useState(0);
   const root = useRef(null);
@@ -35,7 +35,7 @@ export default function MobileProductBrowser({ products, config, catalogItem, re
     root.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
   }
 
-  return <div id={anchorId} className={s.root} ref={root} data-mobile-product-browser={mode}
+  return <div className={s.root} ref={root} data-mobile-product-browser={mode}
     style={{ scrollMarginTop: usesCompactMobileHeader(config) ? '12px' : 'calc(var(--header-height, 72px) + var(--annc-h, 0px) + 12px)' }}>
     {!products.length ? <div className={s.controls}>
       <p className={s.progress} role="status">{t(catalogFailed ? 'mobileProductCatalogError' : 'mobileProductPublicEmpty')}</p>

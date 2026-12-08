@@ -13,6 +13,7 @@ import { api } from '../../../../lib/api';
 import { useToast } from '../../../../components/Toast';
 import { PageSkeleton } from '../../../../components/Skeleton';
 import InvoiceDocView from '../../../../components/InvoiceDocView';
+import { useBreadcrumbTitle } from '../../../../components/Breadcrumbs';
 
 export default function InvoiceViewPage() {
   const t = useTranslations('invoiceDoc');
@@ -35,6 +36,8 @@ export default function InvoiceViewPage() {
     return () => { stop = true; };
   }, [orderNumber, addToast, t]);
 
+  useBreadcrumbTitle(data?.invoiceNumber);
+
   if (loading) return <PageSkeleton />;
 
   if (err || !data) {
@@ -50,7 +53,6 @@ export default function InvoiceViewPage() {
   return (
     <InvoiceDocView
       data={data}
-      backHref="/buyer/invoices"
       pdfHref={data.hasPdf ? `/api/buyer/orders/${data.orderId}/invoice` : null}
     />
   );

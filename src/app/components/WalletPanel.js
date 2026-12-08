@@ -10,7 +10,6 @@ import {
   RefreshCw, Clock, ArrowUpRight, ArrowDownRight, Globe, Bitcoin, Server, Lock, Share2,
 } from 'lucide-react';
 import { api } from '../lib/api';
-import { previewData } from '@/preview/api.mjs';
 import { useToast } from './Toast';
 import ResponsiveTable from './ResponsiveTable';
 import { ListSkeleton } from './Skeleton';
@@ -325,18 +324,18 @@ export default function WalletPanel() {
   // "View invoices" link within the same role area.
   const pathname = usePathname();
   const invoicesHref = pathname?.startsWith('/seller') ? '/seller/invoices' : '/buyer/invoices';
-  const [stats, setStats] = useState(() => previewData('/api/buyer/wallet/stats', { role: 'BUYER' }));
+  const [stats, setStats] = useState(null);
   const [statsError, setStatsError] = useState(false);
   const [txError, setTxError] = useState(false);
   const [txLoading, setTxLoading] = useState(false);
   const txSeq = useRef(0);
-  const [transactions, setTransactions] = useState(() => previewData('/api/buyer/wallet/transactions', { role: 'BUYER' })?.transactions || []);
+  const [transactions, setTransactions] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1 });
   const [page, setPage] = useState(1);
   const [dateFrom, setDateFrom] = useState(''); // ledger date-range filter (YYYY-MM-DD, WIB)
   const [dateTo, setDateTo] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [gateways, setGateways] = useState(() => previewData('/api/buyer/payment/topup-gateways', { role: 'BUYER' })?.gateways || []);
+  const [loading, setLoading] = useState(true);
+  const [gateways, setGateways] = useState([]);
 
   // Per-gateway floor, straight from the server — each provider reports the same
   // number its own createInvoice rejects below, so the picker can never drift from
@@ -347,7 +346,7 @@ export default function WalletPanel() {
   // reachable dead end.
   const minOf = (id) => Number(gateways.find((g) => g.id === id)?.minAmountIdr || 0);
   const clearsMin = (id, n) => { const m = minOf(id); return !m || !(n > 0) || n >= m; };
-  const [gateway, setGateway] = useState('ipaymu');
+  const [gateway, setGateway] = useState('');
   // A provider-side decline (iPaymu "Suspicious buyer" risk check) refuses THIS payer on
   // every channel of that provider — a transient toast reads as "try again" and the buyer
   // hammers the same failing method. This persistent notice explains it + steers them to a
@@ -469,22 +468,22 @@ export default function WalletPanel() {
     try {
       const r = await api.post('/api/buyer/wallet/topup', { amount: amt, gateway, channel });
       if (r.qrImage) {
-        setQr({ image: r.qrImage, amount: r.amount || amt, orderId: r.orderId, paymentUrl: r.paymentUrl });
+        setQr({ image: r.qrImage, amount: r.chargeAmount ?? r.amount ?? amt, creditedAmount: r.amount || amt, orderId: r.orderId, paymentUrl: r.paymentUrl });
       } else if (r.vaNumber) {
-        setQr({ vaNumber: r.vaNumber, vaBank: r.vaBank, amount: r.amount || amt, orderId: r.orderId });
+        setQr({ vaNumber: r.vaNumber, vaBank: r.vaBank, amount: r.chargeAmount ?? r.amount ?? amt, creditedAmount: r.amount || amt, orderId: r.orderId });
       } else if (r.paymentUrl) {
         window.location.href = r.paymentUrl; // gateway without in-app QR → redirect
       } else {
         addToast(t('topupCreated'), 'success');
       }
     } catch (e) {
-      if (e.code === 'GATEWAY_DECLINED') {
+      if (e.code === 'GATEWAY_DECLINED' || e.code === 'GATEWAY_UNAVAILABLE') {
         // Provider refused THIS payer (risk check) — repeats on every channel of that
         // provider. Surface a PERSISTENT notice + auto-select a different provider that's
         // already in the picker, so the buyer pivots instead of hammering the same one.
         const failed = gateways.find((g) => g.id === gateway);
         const alt = gateways.find((g) => g.id !== gateway);
-        setDeclineNotice({ failedName: failed?.name || gateway, altName: alt?.name || null, detail: e.message });
+        setDeclineNotice({ failedName: failed?.name || gateway, altName: alt?.name || null, detail: e.message, unavailable: e.code === 'GATEWAY_UNAVAILABLE' });
         if (alt) setGateway(alt.id);
       } else {
         addToast(e.message || t('topupError'), 'error');
@@ -757,7 +756,7 @@ export default function WalletPanel() {
 
               {declineNotice && (
                 <div style={{ marginBottom: 14, padding: '12px 14px', borderRadius: 10, background: 'var(--tw-amber-100)', border: '1px solid var(--tw-amber-200)', color: 'var(--tw-amber-800)', fontSize: 13, lineHeight: 1.5 }}>
-                  {t.rich('declineHead', { name: declineNotice.failedName, b: (c) => <strong>{c}</strong>, i: (c) => <em>{c}</em> })}
+                  {t.rich(declineNotice.unavailable ? 'unavailableHead' : 'declineHead', { name: declineNotice.failedName, b: (c) => <strong>{c}</strong>, i: (c) => <em>{c}</em> })}
                   {declineNotice.altName
                     ? t.rich('declineAlt', { name: declineNotice.altName, b: (c) => <strong>{c}</strong> })
                     : t('declineNoAlt')}
@@ -765,6 +764,14 @@ export default function WalletPanel() {
               )}
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 8 }}>{t('methodLabel')}</label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 10, marginBottom: 14 }}>
+                {gateways.some((g) => g.id === 'qrisstatic') && (
+                  <MethodCard
+                    sel={gateway === 'qrisstatic'}
+                    disabled={!clearsMin('qrisstatic', amt)}
+                    onClick={() => setGateway('qrisstatic')}
+                    Icon={QrCode} title={t('qrisStaticTitle')} sub={t('qrisStaticSub')} badge={t('qrisStaticBadge')}
+                  />
+                )}
                 {gateways.some((g) => g.id === 'ipaymu') ? (
                   <>
                     <MethodCard
@@ -781,7 +788,7 @@ export default function WalletPanel() {
                     />
                   </>
                 ) : (
-                  gateways.filter((g) => g.id !== 'paypal' && g.id !== 'cryptomus').map((g) => (
+                  gateways.filter((g) => !['paypal', 'cryptomus', 'qrisstatic'].includes(g.id)).map((g) => (
                     <MethodCard key={g.id} sel={gateway === g.id} onClick={() => setGateway(g.id)} Icon={CreditCard} title={g.name} sub="" />
                   ))
                 )}

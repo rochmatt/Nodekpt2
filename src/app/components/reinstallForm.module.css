@@ -1,0 +1,72 @@
+/* Reinstall form (2026-12-02): fields + summary side by side when the form itself is wide
+   (VPS tab), stacked when narrow (list modal, phones). Container query, stacked by default. */
+.wrap { container-type: inline-size; }
+.grid { display: grid; gap: 20px; align-items: start; }
+@container (min-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr) 300px; }
+  .summary { position: sticky; top: 16px; }
+}
+
+.fields { display: grid; gap: 18px; min-width: 0; }
+.group { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; }
+.legend { padding: 0; font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+
+/* Visually hidden but focusable and announced (native radios stay the real controls). */
+.vh {
+  position: absolute; clip-path: inset(50%); overflow: hidden;
+  width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; white-space: nowrap;
+}
+
+.families { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: 8px; }
+.family {
+  position: relative; display: grid; justify-items: center; gap: 6px; padding: 12px 8px;
+  border: 2px solid var(--border-color); border-radius: 7px; background: var(--bg-card);
+  cursor: pointer; text-align: center; font-size: 12.5px; font-weight: 700;
+}
+.versions { display: grid; gap: 6px; }
+.version {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 44px;
+  border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-card);
+  cursor: pointer; font-size: 13px;
+}
+.version input { accent-color: var(--accent-primary); margin: 0; }
+.on { border-color: var(--accent-primary); background: var(--tint-accent-bg); }
+.family:focus-within, .version:focus-within { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.badge { padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.current { background: var(--tw-amber-100); color: var(--tw-amber-800); }
+.popular { background: var(--tw-emerald-100); color: var(--tw-emerald-800); }
+
+.field { display: grid; gap: 4px; }
+.label { font-size: 12.5px; font-weight: 600; }
+.hint { font-size: 12px; color: var(--text-tertiary); line-height: 1.45; }
+.error { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--tw-red-800); line-height: 1.45; }
+.error svg { flex-shrink: 0; margin-top: 2px; }
+.mono { font-family: var(--font-mono); width: 100%; }
+.invalid { border-color: var(--tw-red-500, #ef4444); }
+.pwRow { display: flex; gap: 6px; flex-wrap: wrap; }
+.pwRow input { flex: 1 1 180px; min-width: 0; }
+.iconBtn { display: inline-flex; align-items: center; gap: 6px; }
+.keys { min-height: 76px; resize: vertical; }
+
+.summary {
+  display: grid; gap: 12px; padding: 16px; min-width: 0;
+  border: 1px solid var(--border-color); border-radius: 7px; background: var(--bg-card);
+}
+.summaryTitle { margin: 0; font-size: 14px; font-weight: 700; }
+.dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 12.5px; }
+.dl dt { color: var(--text-tertiary); }
+.dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.warn {
+  display: flex; gap: 8px; align-items: flex-start; padding: 10px; font-size: 12.5px; line-height: 1.45;
+  background: var(--tw-red-50); border: 1px solid var(--tw-red-200); border-radius: 7px; color: var(--tw-red-900);
+}
+.warn svg { flex-shrink: 0; color: var(--tw-red-600, #dc2626); margin-top: 1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; line-height: 1.45; cursor: pointer; }
+.check input { margin: 2px 0 0; accent-color: #dc2626; width: 16px; height: 16px; flex-shrink: 0; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.danger { background: #dc2626; color: var(--text-inverse); display: inline-flex; align-items: center; gap: 6px; }
+.danger:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.dialog { margin: auto; border: 0; border-radius: 12px; padding: 24px; width: min(600px, calc(100% - 32px)); max-width: none; max-height: 90dvh; overflow-y: auto; background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-xl); }
+.dialog:modal { overscroll-behavior: contain; }
+.dialog::backdrop { background: rgba(15,23,42,.55); overflow: hidden; overscroll-behavior: contain; }

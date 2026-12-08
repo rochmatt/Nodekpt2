@@ -5,13 +5,12 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Sparkles, X, Check, Pencil, Archive, ArchiveRestore, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api';
-import { previewData } from '@/preview/api.mjs';
 import { useToast } from '../../components/Toast';
 import ResponsiveTable from '../../components/ResponsiveTable';
 import styles from '../../components/dashboard.module.css';
 import { PageSkeleton } from '../../components/Skeleton';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 
 function formatPrice(p) {
@@ -22,8 +21,8 @@ export default function SellerPackagesPage() {
   const t = useTranslations('sellerPackages');
   const tc = useTranslations('common');
   const router = useRouter();
-  const [packages, setPackages] = useState(() => previewData('/api/seller/packages', { role: 'SELLER' })?.packages || []);
-  const [loading, setLoading] = useState(false);
+  const [packages, setPackages] = useState([]);
+  const [loading, setLoading] = useState(true);
   // Premium boost modal — null when closed, the target package when open.
   const [boostPkg, setBoostPkg] = useState(null);
   // Category filter — sellers mix VPS and physical Bare Metal listings in one

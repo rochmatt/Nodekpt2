@@ -6,7 +6,7 @@ import { Newspaper, Calendar, ArrowRight } from 'lucide-react';
 import { api } from '../lib/api';
 import { useLocale, useTranslations } from 'next-intl';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (u) => (!u ? '' : u.startsWith('http') ? u : `${API_BASE}${u}`);
 const TEAL = '#0d9488'; // lucide icons get it as an SVG attribute — keep a literal
 

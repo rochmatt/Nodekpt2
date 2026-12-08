@@ -2,22 +2,28 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Plus, Pencil, Trash2, X, Stethoscope, Server, Cpu, MemoryStick,
   HardDrive, MapPin, Globe, KeyRound, Activity, RefreshCcw, Network, AlertTriangle,
   Wand2, CheckCircle2, XCircle, Clock, ChevronDown, ListChecks, Megaphone, PowerOff,
   Package, Monitor, Disc, ExternalLink, Plug, BookOpen,
+  Search, RefreshCw, Copy, Check, Ellipsis, ArrowLeft, Users, Briefcase,
+  UserPlus, Sparkles, Loader2, MonitorPlay, ShieldCheck, Terminal, Shield,
 } from 'lucide-react';
 import { RetireNodeModal, NotifyCustomersModal, RetirementBanner } from '../../components/NodeRetirement';
 import { api } from '../../lib/api';
-import { previewData } from '@/preview/api.mjs';
+import { inventoryVmAddress } from '../../lib/vmAddress.mjs';
 import useStatusLabel from '../../lib/useStatusLabel';
 import { NODEKPT_EGRESS_V4, NODEKPT_EGRESS_V6 } from '../../lib/nodekptEgress';
 import { LOW_IPV4 } from '../../lib/ipv4Plan';
 import { useToast } from '../../components/Toast';
 import styles from '../../components/dashboard.module.css';
+import nodeStyles from '../../components/sellerNodes.module.css';
 import { PageSkeleton } from '../../components/Skeleton';
+import SellerVmCreate from '../../components/SellerVmCreate';
+import SellerVmAssignModal from '../../components/SellerVmAssignModal';
+import { OsIcon, osLabel } from '../../lib/osIcon';
 
 // Rich-text tags for the long setup guides (i18n ns sellerNodes): <b>, <c> (code), <i>.
 const RICH = { b: (c) => <strong>{c}</strong>, c: (c) => <code>{c}</code>, i: (c) => <em>{c}</em> };
@@ -49,12 +55,13 @@ function HealthBadge({ node }) {
   return <span style={{ ...pill, background: '#fee2e2', color: '#991b1b' }} title={node.healthError || 'unknown'}>{dot('#ef4444')}{t('healthDown')}</span>;
 }
 
+
 export default function SellerNodesPage() {
   const t = useTranslations('sellerNodes');
   const tc = useTranslations('common');
-  const [nodes, setNodes] = useState(() => previewData('/api/seller/nodes', { role: 'SELLER' })?.nodes || []);
+  const [nodes, setNodes] = useState([]);
   const [routers, setRouters] = useState([]); // for MikroTik bind picker
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingNode, setEditingNode] = useState(null);
   const [storageNode, setStorageNode] = useState(null); // Virtualizor storage setup
@@ -63,6 +70,24 @@ export default function SellerNodesPage() {
   const [autoSetupNode, setAutoSetupNode] = useState(null); // Proxmox SSH auto-setup
   const [busyId, setBusyId] = useState(null);
   const { addToast, toastPromise } = useToast();
+  const tw = useTranslations('sellerNodeWs');
+
+  // List view
+  const [nodeSearch, setNodeSearch] = useState('');
+  const [isSyncingAll, setIsSyncingAll] = useState(false);
+  const [openDropdownId, setOpenDropdownId] = useState(null);
+  const [copiedIp, setCopiedIp] = useState(null);
+  // Workspace view. Kept in the URL (?node=&tab=) so a VM detail page can link back to the tab it came from.
+  const [selectedNodeId, setSelectedNodeId] = useState(null);
+  const [activeTab, setActiveTab] = useState('overview');
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (!e.target.closest?.(`.${nodeStyles.dropdownWrap}`)) setOpenDropdownId(null);
+    }
+    window.addEventListener('click', handleClickOutside);
+    return () => window.removeEventListener('click', handleClickOutside);
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -80,73 +105,41 @@ export default function SellerNodesPage() {
     }
   }, [addToast, t]);
 
-  async function handleBindRouter(node, routerId) {
-    setBusyId(node.id);
-    try {
-      const r = await api.put(`/api/seller/nodes/${node.id}/nat-router`, {
-        natRouterId: routerId || null,
-      });
-      // VirtFusion: existing private-IP VPS get their forwards in the background (backfill.vps).
-      const backfill = Number(r?.backfill?.vps) || 0;
-      addToast(routerId ? (backfill > 0 ? t('routerBoundBackfill', { n: backfill }) : t('routerBound')) : t('routerUnbound'), 'success');
-      load();
-    } catch (e) {
-      addToast(e.code === 'NAT_IP_IS_HOST_IP' ? t('natHostIpRefused', { ip: e.details?.ip || '' }) : (e.message || t('bindFailed')), 'error');
-    } finally {
-      setBusyId(null);
-    }
-  }
-
-  useEffect(() => { load(); }, [load]);
-
-  async function handleDelete(node) {
-    if (!confirm(t('deleteConfirm', { name: node.name }))) return;
-    setBusyId(node.id);
-    try {
-      await api.delete(`/api/seller/nodes/${node.id}`);
-      addToast(t('deleted'), 'success');
-      load();
-    } catch (e) {
-      // Node punya VPS / paket aktif — server menolak dengan 409 + rincian.
-      // Tawarkan force delete dengan pesan jelas tentang apa yang akan ikut
-      // hilang. Tetap eksplisit — bukan otomatis cascade.
-      if (e.code === 'NODE_HAS_DEPENDENTS' && e.details) {
-        const { vpsInstances = 0, packages = 0 } = e.details;
-        const lines = [
-          t('deleteInUse', { name: node.name }),
-          vpsInstances ? t('deleteInUseVps', { count: vpsInstances }) : null,
-          packages ? t('deleteInUsePackages', { count: packages }) : null,
-          '',
-          t('deleteForceAsk'),
-        ].filter(Boolean).join('\n');
-        if (!confirm(lines)) { setBusyId(null); return; }
-        try {
-          await toastPromise(
-            api.delete(`/api/seller/nodes/${node.id}?force=true`),
-            { loading: t('forceDeleting'), success: t('forceDeleted'), error: (err) => t('failedWith', { error: err.message || 'unknown' }) },
-          );
-          load();
-        } catch { /* toast handles error */ }
-      } else {
-        addToast(t('deleteFailed', { error: e.message || 'unknown' }), 'error');
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const q = new URLSearchParams(window.location.search);
+      if (q.get('node')) {
+        setSelectedNodeId(q.get('node'));
+        if (WS_TABS.includes(q.get('tab'))) setActiveTab(q.get('tab'));
       }
-    } finally { setBusyId(null); }
+      load();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [load]);
+
+  function openWorkspace(id, tab = 'overview') {
+    setSelectedNodeId(id);
+    setActiveTab(tab);
+    setOpenDropdownId(null);
+    const url = new URL(window.location.href);
+    if (id) { url.searchParams.set('node', id); url.searchParams.set('tab', tab); }
+    else { url.searchParams.delete('node'); url.searchParams.delete('tab'); }
+    window.history.replaceState(null, '', url);
   }
 
-  async function handleRecheck(node) {
-    setBusyId(node.id);
+  async function handleSyncAll() {
+    if (isSyncingAll || nodes.length === 0) return;
+    setIsSyncingAll(true);
     try {
-      await toastPromise(
-        api.post(`/api/seller/nodes/${node.id}/healthcheck`),
-        {
-          loading: t('checking', { name: node.name }),
-          success: (r) => r.ok ? t('checkOk', { ms: r.latency }) : null,
-          error: (e, r) => r?.error || r?.node?.healthError || e?.message || t('checkNoResponse'),
-        }
-      );
-      load();
-    } catch { /* handled */ }
-    finally { setBusyId(null); }
+      const results = await Promise.allSettled(nodes.map((n) => api.post(`/api/seller/nodes/${n.id}/sync`)));
+      // Same rule as a single sync: ok with warnings (nothing usable came back) is not a success.
+      const failed = nodes.filter((n, i) => results[i].status === 'rejected' || !results[i].value?.ok || results[i].value?.warnings?.length);
+      if (failed.length) addToast(tw('syncAllPartial', { ok: nodes.length - failed.length, total: nodes.length, names: failed.map((n) => n.name).join(', ') }), 'error');
+      else addToast(tw('syncAllDone', { n: nodes.length }), 'success');
+      await load();
+    } finally {
+      setIsSyncingAll(false);
+    }
   }
 
   async function handleSync(node) {
@@ -170,18 +163,193 @@ export default function SellerNodesPage() {
     finally { setBusyId(null); }
   }
 
+  async function handleRecheck(node) {
+    setBusyId(node.id);
+    try {
+      await toastPromise(
+        api.post(`/api/seller/nodes/${node.id}/healthcheck`),
+        {
+          loading: t('checking', { name: node.name }),
+          success: (r) => r.ok ? t('checkOk', { ms: r.latency }) : null,
+          error: (e, r) => r?.error || r?.node?.healthError || e?.message || t('checkNoResponse'),
+        }
+      );
+      load();
+    } catch { /* handled */ }
+    finally { setBusyId(null); }
+  }
+
+  async function handleDelete(node) {
+    if (!confirm(t('deleteConfirm', { name: node.name }))) return;
+    setBusyId(node.id);
+    const leave = () => { if (String(selectedNodeId) === String(node.id)) openWorkspace(null); };
+    try {
+      await api.delete(`/api/seller/nodes/${node.id}`);
+      addToast(t('deleted'), 'success');
+      leave();
+      load();
+    } catch (e) {
+      // Node punya VPS / paket aktif — server menolak dengan 409 + rincian.
+      // Tawarkan force delete dengan pesan jelas tentang apa yang akan ikut
+      // hilang. Tetap eksplisit — bukan otomatis cascade.
+      if (e.code === 'NODE_HAS_DEPENDENTS' && e.details) {
+        const { vpsInstances = 0, packages = 0 } = e.details;
+        const lines = [
+          t('deleteInUse', { name: node.name }),
+          vpsInstances ? t('deleteInUseVps', { count: vpsInstances }) : null,
+          packages ? t('deleteInUsePackages', { count: packages }) : null,
+          '',
+          t('deleteForceAsk'),
+        ].filter(Boolean).join('\n');
+        if (!confirm(lines)) { setBusyId(null); return; }
+        try {
+          await toastPromise(
+            api.delete(`/api/seller/nodes/${node.id}?force=true`),
+            { loading: t('forceDeleting'), success: t('forceDeleted'), error: (err) => t('failedWith', { error: err.message || 'unknown' }) },
+          );
+          leave();
+          load();
+        } catch { /* toast handles error */ }
+      } else {
+        addToast(t('deleteFailed', { error: e.message || 'unknown' }), 'error');
+      }
+    } finally { setBusyId(null); }
+  }
+
+  async function handleBindRouter(node, routerId) {
+    setBusyId(node.id);
+    try {
+      const r = await api.put(`/api/seller/nodes/${node.id}/nat-router`, {
+        natRouterId: routerId || null,
+      });
+      // VirtFusion: existing private-IP VPS get their forwards in the background (backfill.vps).
+      const backfill = Number(r?.backfill?.vps) || 0;
+      addToast(routerId ? (backfill > 0 ? t('routerBoundBackfill', { n: backfill }) : t('routerBound')) : t('routerUnbound'), 'success');
+      load();
+    } catch (e) {
+      addToast(e.code === 'NAT_IP_IS_HOST_IP' ? t('natHostIpRefused', { ip: e.details?.ip || '' }) : (e.message || t('bindFailed')), 'error');
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  const filteredNodes = nodes.filter((node) => {
+    const q = nodeSearch.trim().toLowerCase();
+    return !q || [node.name, node.hostname, node.cpuModel, node.location].some((x) => x && x.toLowerCase().includes(q));
+  });
+
   if (loading) return <PageSkeleton />;
 
-  return (
+  // Node dialogs live here so both the list and the workspace can open them.
+  const modals = (
     <>
-      <div className={styles.pageHeader}>
+      {editingNode && (
+        <NodeEditModal
+          node={editingNode}
+          onClose={() => setEditingNode(null)}
+          onSaved={() => { setEditingNode(null); load(); }}
+        />
+      )}
+      {autoSetupNode && (
+        <ProxmoxAutoSetupModal
+          node={autoSetupNode}
+          onClose={() => setAutoSetupNode(null)}
+          onDone={() => { setAutoSetupNode(null); load(); }}
+        />
+      )}
+      {storageNode && (
+        <StorageSetupModal
+          node={storageNode}
+          onClose={() => setStorageNode(null)}
+          onDone={() => { setStorageNode(null); load(); }}
+        />
+      )}
+      {retireNode && (
+        <RetireNodeModal
+          node={retireNode}
+          onClose={() => setRetireNode(null)}
+          onDone={() => { setRetireNode(null); load(); }}
+        />
+      )}
+      {notify && (
+        <NotifyCustomersModal
+          node={notify.node}
+          defaultTemplate={notify.template}
+          onClose={() => { setNotify(null); load(); }}
+        />
+      )}
+    </>
+  );
+
+  const selectedNode = selectedNodeId ? nodes.find((n) => String(n.id) === String(selectedNodeId)) : null;
+  if (selectedNode) {
+    return (
+      <>
+        {modals}
+        <NodeWorkspace
+          key={selectedNode.id}
+          node={selectedNode}
+          routers={routers}
+          busy={busyId === selectedNode.id}
+          tab={activeTab}
+          onTab={(tab) => openWorkspace(selectedNode.id, tab)}
+          onBack={() => openWorkspace(null)}
+          onSync={() => handleSync(selectedNode)}
+          onRecheck={() => handleRecheck(selectedNode)}
+          onEdit={() => setEditingNode(selectedNode)}
+          onAutoSetup={() => setAutoSetupNode(selectedNode)}
+          onStorage={() => setStorageNode(selectedNode)}
+          onRetire={() => setRetireNode(selectedNode)}
+          onNotify={(template) => setNotify({ node: selectedNode, template: template || 'maintenance' })}
+          onDelete={() => handleDelete(selectedNode)}
+          onBindRouter={(routerId) => handleBindRouter(selectedNode, routerId)}
+          onRetirementChanged={load}
+        />
+      </>
+    );
+  }
+
+  // ==========================================================================
+  // VIEW 1: DAFTAR NODE HYPERVISOR (ULTRA-CLEAN LIST)
+  // ==========================================================================
+  return (
+    <div className={nodeStyles.page}>
+      <div className={nodeStyles.header}>
         <div>
-          <h1 className={styles.pageTitle}>{t('title')}</h1>
-          <p className={styles.pageSubtitle}>{t('subtitle')}</p>
+          <h1 className={nodeStyles.title}>{t('title')}</h1>
+          <p className={nodeStyles.subtitle}>{t('subtitle')}</p>
         </div>
-        <button className="btn btn-primary btn-sm" onClick={() => setShowForm((v) => !v)} style={{ gap: 6 }}>
-          {showForm ? <><X size={14} /> {tc('cancel')}</> : <><Plus size={14} /> {t('addNode')}</>}
-        </button>
+        <div className={nodeStyles.headerControls}>
+          <div className={nodeStyles.searchWrap}>
+            <Search size={15} className={nodeStyles.searchIcon} />
+            <input
+              type="text"
+              value={nodeSearch}
+              onChange={(e) => setNodeSearch(e.target.value)}
+              placeholder={tw('searchNodes')}
+              aria-label={tw('searchNodes')}
+              className={nodeStyles.searchInput}
+            />
+          </div>
+          <button
+            type="button"
+            onClick={handleSyncAll}
+            disabled={isSyncingAll || nodes.length === 0}
+            className={nodeStyles.btnSync}
+            title={tw('syncAllTitle')}
+          >
+            <RefreshCw size={14} className={isSyncingAll ? 'animate-spin' : ''} />
+            {isSyncingAll ? tw('syncingAll') : tw('syncAll')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowForm((v) => !v)}
+            className={nodeStyles.btnAdd}
+          >
+            {showForm ? <X size={15} /> : <Plus size={15} />}
+            {showForm ? tc('cancel') : t('addNode')}
+          </button>
+        </div>
       </div>
 
       {showForm && (
@@ -192,79 +360,764 @@ export default function SellerNodesPage() {
         />
       )}
 
-      {editingNode && (
-        <NodeEditModal
-          node={editingNode}
-          onClose={() => setEditingNode(null)}
-          onSaved={() => { setEditingNode(null); load(); }}
-        />
-      )}
+      {modals}
 
-      {autoSetupNode && (
-        <ProxmoxAutoSetupModal
-          node={autoSetupNode}
-          onClose={() => setAutoSetupNode(null)}
-          onDone={() => { setAutoSetupNode(null); load(); }}
-        />
-      )}
-
-      {storageNode && (
-        <StorageSetupModal
-          node={storageNode}
-          onClose={() => setStorageNode(null)}
-          onDone={() => { setStorageNode(null); load(); }}
-        />
-      )}
-
-      {retireNode && (
-        <RetireNodeModal
-          node={retireNode}
-          onClose={() => setRetireNode(null)}
-          onDone={() => { setRetireNode(null); load(); }}
-        />
-      )}
-
-      {notify && (
-        <NotifyCustomersModal
-          node={notify.node}
-          defaultTemplate={notify.template}
-          onClose={() => { setNotify(null); load(); }}
-        />
-      )}
-
-      {nodes.length === 0 && !showForm ? (
-        <div className={styles.card}>
-          <div className={styles.emptyState}>
-            <div className={styles.emptyIcon}>
-              <Server size={48} strokeWidth={1.5} color="#94a3b8" />
+      {filteredNodes.length === 0 && !showForm ? (
+        <div className={nodeStyles.tableCard}>
+          <div className={nodeStyles.emptyState}>
+            <div className={nodeStyles.emptyIcon}>
+              <Server size={32} />
             </div>
-            <div className={styles.emptyTitle}>{t('emptyTitle')}</div>
-            <div className={styles.emptyDesc}>{t('emptyDesc')}</div>
+            <div className={nodeStyles.emptyTitle}>{t('emptyTitle')}</div>
+            <div className={nodeStyles.emptySubtitle}>{t('emptyDesc')}</div>
           </div>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 360px), 1fr))', gap: 16 }}>
-          {nodes.map((node) => (
-            <NodeCard
-              key={node.id}
-              node={node}
-              routers={routers}
-              busy={busyId === node.id}
-              onEdit={() => setEditingNode(node)}
-              onDelete={() => handleDelete(node)}
-              onRecheck={() => handleRecheck(node)}
-              onSync={() => handleSync(node)}
-              onStorage={() => setStorageNode(node)}
-              onAutoSetup={() => setAutoSetupNode(node)}
-              onBindRouter={(routerId) => handleBindRouter(node, routerId)}
-              onRetire={() => setRetireNode(node)}
-              onNotify={(template) => setNotify({ node, template: template || 'maintenance' })}
-              onRetirementChanged={load}
-            />
-          ))}
+        <div className={nodeStyles.tableCard}>
+          <div className={nodeStyles.tableHeader}>
+            <div style={{ gridColumn: 'span 2' }}>{tw('colHostname')}</div>
+            <div style={{ gridColumn: 'span 2' }}>{tw('colIp')}</div>
+            <div style={{ gridColumn: 'span 3' }}>{tw('colCpu')}</div>
+            <div style={{ gridColumn: 'span 1', textAlign: 'center' }}>{tw('colVms')}</div>
+            <div style={{ gridColumn: 'span 2' }}>{tw('colRam')}</div>
+            <div style={{ gridColumn: 'span 2', textAlign: 'right' }}>{tw('colAction')}</div>
+          </div>
+          <div className={nodeStyles.tableBody}>
+            {filteredNodes.map((node) => (
+              <NodeRow
+                key={node.id}
+                node={node}
+                routers={routers}
+                busy={busyId === node.id}
+                isDropdownOpen={openDropdownId === node.id}
+                onToggleDropdown={(e) => {
+                  e?.stopPropagation();
+                  setOpenDropdownId(openDropdownId === node.id ? null : node.id);
+                }}
+                copiedIp={copiedIp}
+                onCopyIp={(ip, e) => {
+                  e?.stopPropagation();
+                  navigator.clipboard?.writeText(ip);
+                  setCopiedIp(ip);
+                  setTimeout(() => setCopiedIp(null), 2000);
+                }}
+                onManage={(n) => openWorkspace(n.id)}
+                onManageTab={(n, tabKey) => openWorkspace(n.id, tabKey)}
+                onEdit={() => setEditingNode(node)}
+                onDelete={() => handleDelete(node)}
+                onRecheck={() => handleRecheck(node)}
+                onSync={() => handleSync(node)}
+                onStorage={() => setStorageNode(node)}
+                onAutoSetup={() => setAutoSetupNode(node)}
+                onBindRouter={(routerId) => handleBindRouter(node, routerId)}
+                onRetire={() => setRetireNode(node)}
+                onNotify={(template) => setNotify({ node, template: template || 'maintenance' })}
+                onRetirementChanged={load}
+              />
+            ))}
+          </div>
         </div>
       )}
-    </>
+    </div>
+  );
+}
+// ============================================================================
+// Node workspace (owner 2026-11-20: Hypervisor Manager design). Every number,
+// row and button here comes from the real node APIs; nothing is sample data.
+// ============================================================================
+const WS_TABS = ['overview', 'vms', 'seller-vms', 'ipam', 'os'];
+const VM_DOT = { RUNNING: '#10b981', STOPPED: '#ef4444' };
+const IP_PILL = { FREE: 'statusPill', ALLOCATED: 'ipPillUsed', RESERVED: 'tabAlertBadge' };
+const pctOf = (used, total) => (total > 0 ? Math.min(100, Math.round(((used || 0) * 100) / total)) : null);
+const fillClass = (pct) => (pct >= 85 ? nodeStyles.statFillDanger : pct >= 65 ? nodeStyles.statFillWarning : nodeStyles.statFillNormal);
+const toGb = (mb) => (mb ? Math.round((mb / 1024) * 10) / 10 : 0);
+const vmIp = inventoryVmAddress;
+const osBusy = (o) => o.buildStatus === 'QUEUED' || o.buildStatus === 'BUILDING';
+
+function vmSpec(vm) {
+  const os = vm.managedBy?.osTemplate || vm.sellerVm?.osTemplate;
+  return [vm.cores ? `${vm.cores} vCPU` : null, vm.ramMb ? `${toGb(vm.ramMb)} GB RAM` : null, vm.diskGb ? `${vm.diskGb} GB` : null, `VMID ${vm.vmId}`, os ? osLabel(os) : null].filter(Boolean).join(' · ');
+}
+
+function StatCard({ Icon, label, pct, used, total, unit, foot }) {
+  return (
+    <div className={nodeStyles.statCard}>
+      <div className={nodeStyles.statTop}>
+        <span className={nodeStyles.statLabel}><Icon size={16} color="#059669" aria-hidden="true" /> {label}</span>
+        <span className={`${nodeStyles.statPct} ${pct >= 85 ? nodeStyles.statPctHigh : ''}`}>{pct == null ? '—' : `${pct}%`}</span>
+      </div>
+      <div className={nodeStyles.statVal}>{pct == null ? '—' : used} <span className={nodeStyles.statTotal}>/ {pct == null ? '—' : total} {unit}</span></div>
+      <div className={nodeStyles.statTrack}><div className={fillClass(pct || 0)} style={{ height: '100%', width: `${pct ? Math.max(pct, 2) : 0}%` }} /></div>
+      <p className={nodeStyles.statFoot}>{foot}</p>
+    </div>
+  );
+}
+
+function CopyChip({ value, copied, onCopy, label }) {
+  return (
+    <span className={nodeStyles.ipBox}>
+      <span>{value}</span>
+      <button type="button" className={nodeStyles.btnCopy} onClick={() => onCopy(value)} aria-label={label} title={label}>
+        {copied === value ? <Check size={13} color="#059669" aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+      </button>
+    </span>
+  );
+}
+
+function TableNote({ cols, children, error }) {
+  return <tr><td colSpan={cols} className={error ? nodeStyles.tableNoteError : nodeStyles.tableNote} role={error ? 'alert' : undefined}>{children}</td></tr>;
+}
+
+function NodeWorkspace({ node, routers, busy, tab, onTab, onBack, onSync, onRecheck, onEdit, onAutoSetup, onStorage, onRetire, onNotify, onDelete, onBindRouter, onRetirementChanged }) {
+  const tw = useTranslations('sellerNodeWs');
+  const t = useTranslations('sellerNodes');
+  const tv = useTranslations('sellerNodeVms');
+  const ti = useTranslations('sellerNodeIpam');
+  const to = useTranslations('sellerNodeOsImages');
+  const sl = useStatusLabel();
+  const locale = useLocale();
+  const { addToast, toastPromise } = useToast();
+  const isVf = node.type === 'VIRTFUSION';
+  const isProxmox = node.type === 'PROXMOX';
+  const retiring = node.retirement?.status === 'ACTIVE';
+  const [copied, setCopied] = useState(null);
+  const [vmState, setVmState] = useState({ loading: true, error: null, vms: [], schedules: {} });
+  const [packages, setPackages] = useState([]);
+  const [vmQuery, setVmQuery] = useState('');
+  const [assignVm, setAssignVm] = useState(null);
+  const [ipam, setIpam] = useState({ loading: true, error: null, blocks: [] });
+  const [blockId, setBlockId] = useState(null);
+  const [addrs, setAddrs] = useState({ loading: false, error: null, list: [] });
+  const [ipQuery, setIpQuery] = useState('');
+  const [ipFilter, setIpFilter] = useState('ALL');
+  const [osState, setOsState] = useState({ loading: true, error: null, items: [], hasSsh: true, buildSupported: true, reason: null });
+  const [osQuery, setOsQuery] = useState('');
+  const [osFilter, setOsFilter] = useState('ALL');
+  const [rescanning, setRescanning] = useState(false);
+  const [buildingAll, setBuildingAll] = useState(false);
+
+  const date = (d) => (d ? new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+  const fmtSched = (d) => new Date(d).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const fullPage = (sub) => `/seller/nodes/${node.id}/${sub}`;
+
+  const loadVms = useCallback(async () => {
+    try {
+      const d = await api.get(`/api/seller/nodes/${node.id}/vms`);
+      setVmState({ loading: false, error: null, vms: d.vms || [], schedules: d.schedules || {} });
+    } catch (e) { setVmState({ loading: false, error: e.message || tv('loadError'), vms: [], schedules: {} }); }
+  }, [node.id, tv]);
+  // Refresh the monthly counter even when the inventory stays open overnight.
+  useEffect(() => {
+    if (!vmState.vms.some((vm) => vm.managedBy?.hourlyUsage)) return undefined;
+    const now = new Date();
+    const nextMonth = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
+    const timer = setTimeout(loadVms, Math.min(nextMonth - now.getTime() + 250, 2147483647));
+    return () => clearTimeout(timer);
+  }, [loadVms, vmState.vms]);
+  const loadIpam = useCallback(async () => {
+    try {
+      const d = await api.get(`/api/seller/nodes/${node.id}/ipblocks`);
+      const blocks = d.blocks || [];
+      setIpam({ loading: false, error: null, blocks });
+      setBlockId((cur) => (blocks.some((b) => b.id === cur) ? cur : blocks[0]?.id || null));
+    } catch (e) { setIpam({ loading: false, error: e.message || ti('loadBlockError'), blocks: [] }); }
+  }, [node.id, ti]);
+  const loadAddrs = useCallback(async (id) => {
+    if (!id) return;
+    setAddrs((a) => ({ ...a, loading: true, error: null }));
+    try {
+      const d = await api.get(`/api/seller/ipblocks/${id}/addresses`);
+      setAddrs({ loading: false, error: null, list: d.addresses || [] });
+    } catch (e) { setAddrs({ loading: false, error: e.message || ti('loadIpError'), list: [] }); }
+  }, [ti]);
+  const loadOs = useCallback(async () => {
+    try {
+      const d = await api.get(`/api/seller/nodes/${node.id}/os-images`);
+      setOsState({ loading: false, error: null, items: d.items || [], hasSsh: d.hasSsh !== false, buildSupported: d.buildSupported !== false, reason: d.buildUnsupportedReason || null });
+    } catch (e) { setOsState((s) => ({ ...s, loading: false, error: e.message || to('loadError') })); }
+  }, [node.id, to]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      loadVms(); loadOs();
+      if (!isVf) loadIpam();
+      api.get('/api/seller/packages').then((d) => setPackages(d.packages || d || [])).catch(() => {});
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [loadVms, loadOs, loadIpam, isVf]);
+  useEffect(() => {
+    const timer = setTimeout(() => loadAddrs(blockId), 0);
+    return () => clearTimeout(timer);
+  }, [blockId, loadAddrs]);
+  // While a template is queued/building, poll so its status updates live (same as the OS images page).
+  const osActive = osState.items.some(osBusy);
+  useEffect(() => {
+    if (!osActive) return undefined;
+    const timer = setInterval(loadOs, 5000);
+    return () => clearInterval(timer);
+  }, [osActive, loadOs]);
+
+  async function copy(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(value);
+      setTimeout(() => setCopied(null), 1500);
+    } catch { addToast(tw('copyFailed'), 'error'); }
+  }
+
+  async function toggleReserve(a) {
+    const next = a.status === 'RESERVED' ? 'FREE' : 'RESERVED';
+    try {
+      await api.patch(`/api/seller/ipaddresses/${a.id}`, { status: next });
+      addToast(next === 'RESERVED' ? ti('ipReserved') : ti('ipReleased'), 'success');
+      loadAddrs(blockId);
+      loadIpam();
+    } catch (e) { addToast(e.message || ti('genericError'), 'error'); }
+  }
+
+  async function buildOs(o) {
+    try {
+      await api.post(`/api/seller/nodes/${node.id}/os-images/${o.id}/build`);
+      addToast(to('buildStarted', { name: o.name }), 'success');
+      setOsState((s) => ({ ...s, items: s.items.map((x) => (x.id === o.id ? { ...x, buildStatus: 'QUEUED', buildError: null } : x)) }));
+      loadOs();
+    } catch (e) { addToast(e?.code === 'NO_SSH' ? tw('osNeedsSsh') : (e?.message || to('buildStartError')), 'error'); }
+  }
+
+  const missingBuildable = osState.items.filter((o) => !o.detected && o.buildable && !osBusy(o));
+  async function buildAll() {
+    setBuildingAll(true);
+    const failed = [];
+    for (const o of missingBuildable) {
+      try { await api.post(`/api/seller/nodes/${node.id}/os-images/${o.id}/build`); }
+      catch (e) { failed.push(`${o.name}: ${e.message}`); if (e?.code === 'NO_SSH') break; }
+    }
+    if (failed.length) addToast(tw('buildAllPartial', { ok: missingBuildable.length - failed.length, total: missingBuildable.length, error: failed[0] }), 'error');
+    else addToast(tw('buildAllStarted', { n: missingBuildable.length }), 'success');
+    await loadOs();
+    setBuildingAll(false);
+  }
+
+  async function rescan() {
+    setRescanning(true);
+    try {
+      await toastPromise(api.post(`/api/seller/nodes/${node.id}/sync-os-images`), {
+        loading: to('rescanLoading'),
+        success: (r) => (r.skipped ? null : to('syncDone', { detected: r.detected, total: r.total })),
+        error: (e, r) => (r?.reason ? to('skipped', { reason: r.reason }) : (e?.message || to('syncFailed'))),
+      });
+      await loadOs();
+    } catch { /* the toast already shows the error */ } finally { setRescanning(false); }
+  }
+
+  // ---- derived data ----
+  const buyerVms = vmState.vms.filter((vm) => vm.managed);
+  const sellerVms = vmState.vms.filter((vm) => !vm.managed);
+  const q = vmQuery.trim().toLowerCase();
+  const matchVm = (vm) => !q || [vm.name, vm.vmId, vmIp(vm), vm.managedBy?.buyer, vm.managedBy?.orderNumber].some((x) => x && String(x).toLowerCase().includes(q));
+  const block = ipam.blocks.find((b) => b.id === blockId) || null;
+  const iq = ipQuery.trim().toLowerCase();
+  const shownIps = addrs.list.filter((a) => (ipFilter === 'ALL' || a.status === ipFilter) && (!iq || a.address.includes(iq) || (a.vpsInstance?.hostname || '').toLowerCase().includes(iq)));
+  const osReady = osState.items.filter((o) => o.detected).length;
+  const osMissing = osState.items.length - osReady;
+  const osPct = osState.items.length ? Math.round((osReady * 100) / osState.items.length) : 0;
+  const oq = osQuery.trim().toLowerCase();
+  const shownOs = osState.items.filter((o) => (osFilter === 'ALL' || (osFilter === 'READY' ? o.detected : !o.detected)) && (!oq || [o.name, o.templateName, o.version, o.buildVmid].some((x) => x && String(x).toLowerCase().includes(oq))));
+  const cpuPct = pctOf(node.usedCpu, node.totalCpu), ramPct = pctOf(node.usedRamMb, node.totalRamMb), diskPct = pctOf(node.usedDiskGb, node.totalDiskGb);
+  const endpoint = `${node.hostname}${node.port ? `:${node.port}` : ''}`;
+  const tabIcon = (key, Icon) => <Icon size={16} color={tab === key ? '#059669' : '#94a3b8'} aria-hidden="true" />;
+  const vmCount = (n) => (vmState.loading || vmState.error ? null : <span className={nodeStyles.tabCountBadge}>{n}</span>);
+
+  const searchBox = (value, set, placeholder) => (
+    <div className={nodeStyles.searchWrap} style={{ width: 240 }}>
+      <Search size={14} className={nodeStyles.searchIcon} aria-hidden="true" />
+      <input type="search" value={value} onChange={(e) => set(e.target.value)} placeholder={placeholder} aria-label={placeholder} className={nodeStyles.searchInput} />
+    </div>
+  );
+  const vmRows = (list, cols, render, emptyText) => {
+    if (vmState.loading) return <TableNote cols={cols}>{tw('loading')}</TableNote>;
+    if (vmState.error) return <TableNote cols={cols} error>{vmState.error}</TableNote>;
+    if (list.length === 0) return <TableNote cols={cols}>{emptyText}</TableNote>;
+    const shown = list.filter(matchVm);
+    return shown.length ? shown.map(render) : <TableNote cols={cols}>{tw('noMatch', { q: vmQuery })}</TableNote>;
+  };
+  const vmName = (vm) => (
+    <div className={nodeStyles.vmIdent}>
+      <span className={nodeStyles.vmDot} style={{ background: VM_DOT[vm.status] || '#f59e0b' }} title={sl(vm.status)} />
+      <div style={{ minWidth: 0 }}>
+        <div className={nodeStyles.vmTitle}>
+          <Link href={fullPage(`vms/${vm.vmId}`)} className={nodeStyles.vmName}>{vm.name}</Link>
+          <span className={nodeStyles.vmStatus} style={{ color: VM_DOT[vm.status] || '#b45309' }}>{sl(vm.status)}</span>
+          {vm.managedBy?.planName && <span className={nodeStyles.hypervisorTag} style={{ fontSize: 10 }}>{vm.managedBy.planName}</span>}
+        </div>
+        <p className={nodeStyles.vmSpec}>{vmSpec(vm)}</p>
+      </div>
+    </div>
+  );
+  const ipCell = (vm) => (vmIp(vm) ? <CopyChip value={vmIp(vm)} copied={copied} onCopy={copy} label={tw('copyIp')} /> : '—');
+
+  return (
+    <div className={nodeStyles.workspace}>
+      <div className={nodeStyles.workspaceHeader}>
+        <div>
+          <button type="button" onClick={onBack} className={nodeStyles.workspaceBreadcrumb}><ArrowLeft size={14} aria-hidden="true" /> {tw('allNodes')}</button>
+          <div className={nodeStyles.workspaceTitleWrap}>
+            <h1 className={nodeStyles.workspaceTitle}>{tw('nodeTitle', { name: node.name })}</h1>
+            <span className={nodeStyles.hypervisorTag}>{isVf ? 'VirtFusion' : node.type}</span>
+            <span className={node.status === 'ACTIVE' ? nodeStyles.statusPill : `${nodeStyles.statusPill} ${nodeStyles.statusPillOffline}`}>
+              <span className={nodeStyles.statusDotPulse} style={node.status === 'ACTIVE' ? undefined : { background: '#94a3b8' }} /> {sl(node.status)}
+            </span>
+            <span className={nodeStyles.workspaceIpChip}>{endpoint}</span>
+          </div>
+        </div>
+        <div className={nodeStyles.workspaceActions}>
+          <button type="button" onClick={onSync} disabled={busy} className={nodeStyles.btnSync}>
+            <RefreshCw size={14} className={busy ? 'animate-spin' : ''} aria-hidden="true" /> {tw('syncNode')}
+          </button>
+          {isProxmox && (
+            <Link href={fullPage('vms/create')} className={nodeStyles.btnAdd}>
+              <Plus size={15} aria-hidden="true" /> {t('createVm')}
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <div className={nodeStyles.tabBarWrap}>
+        <div className={nodeStyles.tabBar} role="tablist">
+          <button type="button" role="tab" aria-selected={tab === 'overview'} onClick={() => onTab('overview')} className={`${nodeStyles.tabButton} ${tab === 'overview' ? nodeStyles.tabButtonActive : ''}`}>
+            {tabIcon('overview', Activity)} {tw('tabOverview')}
+          </button>
+          <button type="button" role="tab" aria-selected={tab === 'vms'} onClick={() => onTab('vms')} className={`${nodeStyles.tabButton} ${tab === 'vms' ? nodeStyles.tabButtonActive : ''}`}>
+            {tabIcon('vms', Users)} {tw('tabBuyerVms')} {vmCount(buyerVms.length)}
+          </button>
+          <button type="button" role="tab" aria-selected={tab === 'seller-vms'} onClick={() => onTab('seller-vms')} className={`${nodeStyles.tabButton} ${tab === 'seller-vms' ? nodeStyles.tabButtonActive : ''}`}>
+            {tabIcon('seller-vms', Briefcase)} {tw('tabSellerVms')} {vmCount(sellerVms.length)}
+          </button>
+          {isVf ? (
+            <Link href={fullPage('ipv4')} className={nodeStyles.tabButton}>{tabIcon('ipam', Network)} {t('vfIpv4Btn')}</Link>
+          ) : (
+            <button type="button" role="tab" aria-selected={tab === 'ipam'} onClick={() => onTab('ipam')} className={`${nodeStyles.tabButton} ${tab === 'ipam' ? nodeStyles.tabButtonActive : ''}`}>
+              {tabIcon('ipam', Network)} {tw('tabIpam')}
+            </button>
+          )}
+          <button type="button" role="tab" aria-selected={tab === 'os'} onClick={() => onTab('os')} className={`${nodeStyles.tabButton} ${tab === 'os' ? nodeStyles.tabButtonActive : ''}`}>
+            {tabIcon('os', Disc)} {tw('tabOs')}
+            {!osState.loading && !osState.error && osMissing > 0 && <span className={nodeStyles.tabAlertBadge}>{tw('missingCount', { n: osMissing })}</span>}
+          </button>
+        </div>
+      </div>
+
+      {tab === 'overview' && (
+        <div className={nodeStyles.wsStack}>
+          <div className={nodeStyles.statsGrid}>
+            <StatCard Icon={Cpu} label={tw('cpuUsage')} pct={cpuPct} used={node.usedCpu} total={node.totalCpu} unit={tw('coreUnit')}
+              foot={node.cpuModel ? `${node.cpuSockets > 1 ? `${node.cpuSockets}× ` : ''}${node.cpuModel}` : '—'} />
+            <StatCard Icon={MemoryStick} label={tw('ramUsage')} pct={ramPct} used={toGb(node.usedRamMb)} total={toGb(node.totalRamMb)} unit="GB"
+              foot={ramPct == null ? '—' : tw('ramFree', { n: toGb((node.totalRamMb || 0) - (node.usedRamMb || 0)) })} />
+            <StatCard Icon={HardDrive} label={tw('diskUsage')} pct={diskPct} used={node.usedDiskGb} total={node.totalDiskGb} unit="GB"
+              foot={diskPct == null ? '—' : tw('diskFree', { n: (node.totalDiskGb || 0) - (node.usedDiskGb || 0) })} />
+          </div>
+          {cpuPct == null && ramPct == null && diskPct == null && (
+            <p className={nodeStyles.wsNote}>
+              {node.lastSyncAt ? t('syncedNoCapacity', { ago: timeAgo(node.lastSyncAt, t) }) : t.rich('notSynced', RICH)}
+              {node.lastSyncAt && isVf && <span style={{ display: 'block', marginTop: 4 }}>{t.rich('vfNoCapacityHint', RICH)}</span>}
+            </p>
+          )}
+
+          <div className={nodeStyles.overviewLowerGrid}>
+            <div className={nodeStyles.nodeInfoCard}>
+              <div>
+                <h3 className={nodeStyles.cardSectionTitle}>{tw('infoTitle')}</h3>
+                <p className={nodeStyles.cardSectionSub}>{tw('infoSub')}</p>
+              </div>
+              <table className={nodeStyles.infoTable}>
+                <tbody>
+                  <tr className={nodeStyles.infoTr}><td className={nodeStyles.infoTdLabel}>{tw('hypervisor')}</td><td className={nodeStyles.infoTdValue}>{isVf ? 'VirtFusion' : node.type}</td></tr>
+                  <tr className={nodeStyles.infoTr}><td className={nodeStyles.infoTdLabel}>{tw('endpoint')}</td><td className={nodeStyles.infoTdValue}><CopyChip value={endpoint} copied={copied} onCopy={copy} label={tw('copyIp')} /></td></tr>
+                  <tr className={nodeStyles.infoTr}><td className={nodeStyles.infoTdLabel}>{tw('location')}</td><td className={nodeStyles.infoTdValue}>{node.location || '—'}</td></tr>
+                  <tr className={nodeStyles.infoTr}><td className={nodeStyles.infoTdLabel}>{tw('health')}</td><td className={nodeStyles.infoTdValue}><HealthBadge node={node} /></td></tr>
+                  <tr className={nodeStyles.infoTr}><td className={nodeStyles.infoTdLabel}>{tw('services')}</td><td className={nodeStyles.infoTdValue}>{t('packagesCount', { count: node._count?.packages || 0 })} · {t('vpsCount', { count: node._count?.vpsInstances || 0 })}</td></tr>
+                  <tr className={nodeStyles.infoTr}><td className={nodeStyles.infoTdLabel}>{tw('limits')}</td><td className={nodeStyles.infoTdValue}>{node.maxConcurrent ?? '—'} {t('concurrentUnit')} · {node.rateLimitPerMinute ?? '—'}{t('perMinute')}</td></tr>
+                  <tr className={nodeStyles.infoTr}><td className={nodeStyles.infoTdLabel}>{tw('lastSync')}</td><td className={nodeStyles.infoTdValue}>{node.lastSyncAt ? timeAgo(node.lastSyncAt, t) : '—'}</td></tr>
+                </tbody>
+              </table>
+              {!node.healthOk && node.healthError && <div className={nodeStyles.wsError} role="alert"><strong>Error:</strong> {node.healthError}</div>}
+              {isVf && node.panelConfig && (
+                <p className={nodeStyles.wsNote}>{t.rich('vfPanelLine', { ...RICH, group: node.panelConfig.groupName || `#${node.panelConfig.hypervisorGroupId}`, pkg: node.panelConfig.packageName || `#${node.panelConfig.packageId}` })}</p>
+              )}
+              {isVf && (<><VfIpv4Stock free={node.freeIpv4} /><VfNatGate node={node} /><p className={nodeStyles.wsNote}>{t('vfIpNote')}</p></>)}
+              <NatRouterBinder node={node} routers={routers} busy={busy} onBind={onBindRouter} />
+              <CredentialRotationBanner node={node} />
+              {node.type === 'VMWARE' && <EsxiSetupChecklist node={node} />}
+            </div>
+
+            <div className={nodeStyles.quickActionsCard}>
+              <div>
+                <h3 className={nodeStyles.cardSectionTitle}>{tw('actionsTitle')}</h3>
+                <p className={nodeStyles.cardSectionSub}>{tw('actionsSub')}</p>
+              </div>
+              <div className={nodeStyles.quickGrid}>
+                <button type="button" onClick={onRecheck} disabled={busy} className={nodeStyles.btnQuick}><Stethoscope size={15} color="#059669" aria-hidden="true" /> {tw('checkConnection')}</button>
+                {isProxmox && <button type="button" onClick={onAutoSetup} disabled={busy} className={nodeStyles.btnQuick}><Wand2 size={15} color="#059669" aria-hidden="true" /> {tw('autoSetup')}</button>}
+                {node.type === 'VIRTUALIZOR' && <button type="button" onClick={onStorage} disabled={busy} className={nodeStyles.btnQuick}><HardDrive size={15} color="#059669" aria-hidden="true" /> {tw('storageSetup')}</button>}
+                {isVf && (
+                  <a href={`https://${node.hostname}${node.port && node.port !== 443 ? `:${node.port}` : ''}/admin`} target="_blank" rel="noopener noreferrer" className={nodeStyles.btnQuick}>
+                    <ExternalLink size={15} color="#059669" aria-hidden="true" /> {t('vfOpenPanel')}
+                  </a>
+                )}
+                <button type="button" onClick={onEdit} disabled={busy} className={nodeStyles.btnQuick}><Pencil size={15} color="#64748b" aria-hidden="true" /> {tw('editNode')}</button>
+                {!retiring && <button type="button" onClick={() => onNotify('maintenance')} disabled={busy} className={nodeStyles.btnQuick}><Megaphone size={15} color="#64748b" aria-hidden="true" /> {t('notifyButton')}</button>}
+              </div>
+              <div className={nodeStyles.retireActionRow}>
+                {!retiring && <button type="button" onClick={onRetire} disabled={busy} className={nodeStyles.btnRetireNode}><PowerOff size={14} aria-hidden="true" /> {t('retireButton')}</button>}
+                <button type="button" onClick={onDelete} disabled={busy} className={nodeStyles.btnDeleteNode} aria-label={tw('deleteNode')} title={tw('deleteNode')}><Trash2 size={16} aria-hidden="true" /></button>
+              </div>
+              <RetirementBanner node={node} onChanged={onRetirementChanged} onNotify={onNotify} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'vms' && (
+        <div className={nodeStyles.vmCard}>
+          <div className={nodeStyles.vmHeader}>
+            <div>
+              <div className={nodeStyles.wsTitleRow}>
+                <h2 className={nodeStyles.cardSectionTitle}>{tw('buyerVmsTitle')}</h2>
+                {!vmState.loading && !vmState.error && <span className={nodeStyles.statusPill}>{tw('activeServices', { n: buyerVms.length })}</span>}
+              </div>
+              <p className={nodeStyles.cardSectionSub}>{tw.rich('buyerVmsSub', { ...RICH, node: node.name })}</p>
+            </div>
+            <div className={nodeStyles.wsTools}>
+              {searchBox(vmQuery, setVmQuery, tw('searchBuyerVms'))}
+              <button type="button" onClick={loadVms} className={nodeStyles.btnSync} aria-label={tw('refresh')} title={tw('refresh')}><RefreshCw size={14} aria-hidden="true" /></button>
+              <Link href={fullPage('vms')} className={nodeStyles.btnSync}>{tw('fullInventory')}</Link>
+            </div>
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <table className={nodeStyles.cleanTable}>
+              <thead>
+                <tr className={nodeStyles.cleanTheadTr}>
+                  <th className={nodeStyles.cleanTh}>{tw('colServerPlan')}</th>
+                  <th className={nodeStyles.cleanTh}>{tv('colNetwork')}</th>
+                  <th className={nodeStyles.cleanTh}>{tw('colBuyerOrder')}</th>
+                  <th className={nodeStyles.cleanTh}>{tw('colExpires')}</th>
+                  <th className={nodeStyles.cleanTh} style={{ textAlign: 'right' }}>{tw('colAction')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {vmRows(buyerVms, 5, (vm) => (
+                  <tr key={vm.vmId} className={nodeStyles.cleanTr}>
+                    <td className={nodeStyles.cleanTd}>{vmName(vm)}</td>
+                    <td className={nodeStyles.cleanTd}>{ipCell(vm)}</td>
+                    <td className={nodeStyles.cleanTd}>
+                      <div className={nodeStyles.buyerCell}>
+                        <span><CheckCircle2 size={13} color="#059669" aria-hidden="true" /> {vm.managedBy?.buyer || tv('managed')}</span>
+                        {vm.managedBy?.orderNumber && <Link href={`/seller/orders/${vm.managedBy.orderNumber}`} className={nodeStyles.orderLink}>{vm.managedBy.orderNumber}</Link>}
+                      </div>
+                    </td>
+                    <td className={nodeStyles.cleanTd} style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 500 }}>
+                      {vm.managedBy?.hourlyUsage ? (
+                        <div title={tw('hourlyUsageHint')}>
+                          <strong>{tw('hourlyUsage', { hours: vm.managedBy.hourlyUsage.hoursThisMonth })}</strong>
+                          <div style={{ marginTop: 4 }}>{tw('hourlyReset', { date: new Date(vm.managedBy.hourlyUsage.resetsAt).toLocaleDateString(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' }) })}</div>
+                        </div>
+                      ) : date(vm.managedBy?.expiresAt)}
+                    </td>
+                    <td className={nodeStyles.cleanTd} style={{ textAlign: 'right' }}><Link href={fullPage(`vms/${vm.vmId}`)} className={nodeStyles.btnManage}>{tw('manageVm')}</Link></td>
+                  </tr>
+                ), tw('noBuyerVms'))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {tab === 'seller-vms' && (
+        <div className={nodeStyles.wsStack}>
+          <SellerVmCreate nodeId={node.id} onInventoryChange={loadVms} />
+          <div className={nodeStyles.vmCard}>
+            <div className={nodeStyles.vmHeader}>
+              <div>
+                <div className={nodeStyles.wsTitleRow}>
+                  <h2 className={nodeStyles.cardSectionTitle}>{tw('sellerVmsTitle')}</h2>
+                  {!vmState.loading && !vmState.error && <span className={nodeStyles.hypervisorTag}>{tw('internalCount', { n: sellerVms.length })}</span>}
+                </div>
+                <p className={nodeStyles.cardSectionSub}>{tw('sellerVmsSub')}</p>
+              </div>
+              <div className={nodeStyles.wsTools}>
+                {searchBox(vmQuery, setVmQuery, tw('searchSellerVms'))}
+                <button type="button" onClick={loadVms} className={nodeStyles.btnSync} aria-label={tw('refresh')} title={tw('refresh')}><RefreshCw size={14} aria-hidden="true" /></button>
+                {isProxmox && <Link href={fullPage('vms/create')} className={nodeStyles.btnAdd}><Plus size={14} aria-hidden="true" /> {t('createVm')}</Link>}
+              </div>
+            </div>
+            <div style={{ overflowX: 'auto' }}>
+              <table className={nodeStyles.cleanTable}>
+                <thead>
+                  <tr className={nodeStyles.cleanTheadTr}>
+                    <th className={nodeStyles.cleanTh}>{tw('colServer')}</th>
+                    <th className={nodeStyles.cleanTh}>{tv('colNetwork')}</th>
+                    <th className={nodeStyles.cleanTh}>{tv('colNodekptStatus')}</th>
+                    <th className={nodeStyles.cleanTh} style={{ textAlign: 'right' }}>{tw('colAction')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {vmRows(sellerVms, 4, (vm) => {
+                    const sched = vmState.schedules[vm.vmId];
+                    const scheduled = sched && ['PENDING', 'RUNNING'].includes(sched.status);
+                    return (
+                      <tr key={vm.vmId} className={nodeStyles.cleanTr}>
+                        <td className={nodeStyles.cleanTd}>{vmName(vm)}</td>
+                        <td className={nodeStyles.cleanTd}>{ipCell(vm)}</td>
+                        <td className={nodeStyles.cleanTd}>
+                          {scheduled ? (
+                            <span className={nodeStyles.schedNote}><Clock size={12} aria-hidden="true" /> {sched.status === 'RUNNING' ? tv('schedRunning') : `${tv('schedFor', { buyer: sched.buyerEmail })} · ${fmtSched(sched.runAt)}`}</span>
+                          ) : sched?.status === 'FAILED' ? (
+                            <span className={nodeStyles.tabAlertBadge} title={sched.lastError || ''}>{tv('schedFailed')}</span>
+                          ) : (
+                            <span className={nodeStyles.tabCountBadge}>{tv('notAssigned')}</span>
+                          )}
+                        </td>
+                        <td className={nodeStyles.cleanTd} style={{ textAlign: 'right' }}>
+                          <div className={nodeStyles.rowActions}>
+                            {!scheduled && (
+                              <button type="button" onClick={() => setAssignVm(vm)} disabled={!!vm.sellerVm && !vm.sellerVm.canAssign} className={nodeStyles.btnAssign}>
+                                <UserPlus size={13} aria-hidden="true" /> {tw('assign')}
+                              </button>
+                            )}
+                            <Link href={fullPage(`vms/${vm.vmId}`)} className={nodeStyles.btnManage}>{tw('manageVm')}</Link>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  }, tw('noSellerVms'))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'ipam' && !isVf && (
+        <div className={nodeStyles.ipamLayout}>
+          <div className={nodeStyles.ipamSidebar}>
+            <div className={nodeStyles.wsTitleRow} style={{ justifyContent: 'space-between' }}>
+              <h3 className={nodeStyles.cardSectionTitle}>{tw('ipamTitle')}</h3>
+              <Link href={fullPage('ipam')} className={nodeStyles.btnAdd} style={{ fontSize: 12, padding: '0.4rem 0.75rem' }}><Plus size={13} aria-hidden="true" /> {ti('addBlock')}</Link>
+            </div>
+            {ipam.loading ? <p className={nodeStyles.wsNote}>{tw('loading')}</p>
+              : ipam.error ? <div className={nodeStyles.wsError} role="alert">{ipam.error}</div>
+              : ipam.blocks.length === 0 ? <div className={nodeStyles.subnetCard}><strong>{ti('noBlocks')}</strong><p className={nodeStyles.wsNote}>{ti('noBlocksDesc')}</p></div>
+              : ipam.blocks.map((b) => {
+                const st = b.stats || {};
+                const used = (st.usable || 0) - (st.FREE || 0);
+                const pct = pctOf(used, st.usable);
+                return (
+                  <button type="button" key={b.id} onClick={() => setBlockId(b.id)} className={`${nodeStyles.subnetCard} ${b.id === blockId ? nodeStyles.subnetCardActive : ''}`} aria-pressed={b.id === blockId}>
+                    <span className={nodeStyles.subnetTop}>
+                      <span className={nodeStyles.subnetCidr}>{b.cidr}</span>
+                      <span className={nodeStyles.hypervisorTag}>{b.kind === 'PUBLIC' ? tw('kindPublic') : 'NAT'}</span>
+                    </span>
+                    <span className={nodeStyles.subnetMeta}>GW: {b.gateway} · {b.bridge}{b.vlanTag ? ` · VLAN ${b.vlanTag}` : ''}</span>
+                    <span className={nodeStyles.statTrack} style={{ height: 6 }}><span className={fillClass(pct || 0)} style={{ display: 'block', height: '100%', width: `${pct || 0}%` }} /></span>
+                    <span className={nodeStyles.subnetStats}>
+                      <span style={{ color: '#059669', fontWeight: 700 }}>{st.FREE || 0} {ti('statFree')}</span>
+                      <span>{used} {ti('statUsed')} · {st.total || 0} {ti('statTotal')}</span>
+                    </span>
+                  </button>
+                );
+              })}
+          </div>
+
+          <div className={nodeStyles.ipamMain}>
+            {block ? (
+              <>
+                <div className={nodeStyles.vmHeader}>
+                  <div>
+                    <h3 className={nodeStyles.cardSectionTitle} style={{ fontFamily: 'monospace' }}>{block.cidr}</h3>
+                    <p className={nodeStyles.cardSectionSub}>{tw('blockMeta', { gateway: block.gateway, dns: block.dnsServers || '—' })}</p>
+                  </div>
+                  <div className={nodeStyles.wsTools}>
+                    <button type="button" onClick={() => { loadAddrs(block.id); loadIpam(); }} className={nodeStyles.btnSync}><RefreshCw size={13} aria-hidden="true" /> {tw('refresh')}</button>
+                    <Link href={fullPage('ipam')} className={nodeStyles.btnSync}>{tw('manageBlock')}</Link>
+                  </div>
+                </div>
+                <div className={nodeStyles.ipFilterBar}>
+                  {searchBox(ipQuery, setIpQuery, ti('searchIp'))}
+                  <div className={nodeStyles.pillGroup}>
+                    {['ALL', 'FREE', 'ALLOCATED', 'RESERVED'].map((st) => (
+                      <button key={st} type="button" onClick={() => setIpFilter(st)} aria-pressed={ipFilter === st} className={`${nodeStyles.filterPill} ${ipFilter === st ? nodeStyles.filterPillActive : ''}`}>
+                        {st === 'ALL' ? tw('all') : ti(`st_${st}`)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div style={{ overflowX: 'auto' }}>
+                  <table className={nodeStyles.cleanTable}>
+                    <thead>
+                      <tr className={nodeStyles.cleanTheadTr}>
+                        <th className={nodeStyles.cleanTh}>{ti('colIp')}</th>
+                        <th className={nodeStyles.cleanTh}>{tw('colStatus')}</th>
+                        <th className={nodeStyles.cleanTh}>{ti('colUsedBy')}</th>
+                        <th className={nodeStyles.cleanTh}>{ti('colNote')}</th>
+                        <th className={nodeStyles.cleanTh} style={{ textAlign: 'right' }}>{ti('colAction')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {addrs.loading ? <TableNote cols={5}>{tw('loading')}</TableNote>
+                        : addrs.error ? <TableNote cols={5} error>{addrs.error}</TableNote>
+                        : shownIps.length === 0 ? <TableNote cols={5}>{ti('noIpMatch')}</TableNote>
+                        : shownIps.slice(0, 500).map((a) => (
+                          <tr key={a.id} className={nodeStyles.cleanTr}>
+                            <td className={nodeStyles.cleanTd} style={{ fontFamily: 'monospace', fontWeight: 700 }}>{a.address}</td>
+                            <td className={nodeStyles.cleanTd}><span className={nodeStyles[IP_PILL[a.status] || 'hypervisorTag']}>{ti(`st_${a.status}`)}</span></td>
+                            <td className={nodeStyles.cleanTd} style={{ fontFamily: 'monospace', fontSize: 12, color: 'var(--text-secondary)' }}>
+                              {a.vpsInstance ? (a.vpsInstance.hostname || a.vpsInstance.id.slice(0, 8)) : a.allocatedAt ? ti('cooldownSince', { date: new Date(a.releasedAt || a.allocatedAt).toLocaleString(locale) }) : '—'}
+                            </td>
+                            <td className={nodeStyles.cleanTd} style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{a.note || '—'}</td>
+                            <td className={nodeStyles.cleanTd} style={{ textAlign: 'right' }}>
+                              {a.status === 'ALLOCATED' || a.status === 'COOLDOWN' ? <span className={nodeStyles.wsMuted}>{ti('locked')}</span>
+                                : a.status === 'EXCLUDED' ? <span className={nodeStyles.wsMuted}>{ti('autoExcluded')}</span>
+                                : <button type="button" onClick={() => toggleReserve(a)} className={nodeStyles.btnAssign} style={{ fontSize: 11, padding: '3px 8px' }}>{a.status === 'RESERVED' ? ti('release') : ti('markReserved')}</button>}
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+                {shownIps.length > 500 && <p className={nodeStyles.wsNote}>{ti('showingRows', { n: shownIps.length })}</p>}
+              </>
+            ) : (
+              <p className={nodeStyles.wsNote}>{ipam.loading ? tw('loading') : ti('noBlocksDesc')}</p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {tab === 'os' && (
+        <div className={nodeStyles.wsStack}>
+          {osState.error && <div className={nodeStyles.wsError} role="alert">{osState.error}</div>}
+          <div className={nodeStyles.osCardsGrid}>
+            <div className={nodeStyles.osReadinessCard}>
+              <div className={nodeStyles.wsTitleRow} style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <div>
+                  <span className={nodeStyles.wsLabel}>{tw('osReadiness')}</span>
+                  <div className={nodeStyles.wsTitleRow} style={{ alignItems: 'baseline', marginTop: 4 }}>
+                    <span className={nodeStyles.osBig}>{osPct}%</span>
+                    <span className={nodeStyles.wsMuted}>{tw('osReadyOf', { ready: osReady, total: osState.items.length })}</span>
+                  </div>
+                </div>
+                <span className={osMissing === 0 ? nodeStyles.statusPill : nodeStyles.tabAlertBadge}>{osMissing === 0 ? tw('osComplete') : tw('missingCount', { n: osMissing })}</span>
+              </div>
+              <div className={nodeStyles.statTrack}><div className={nodeStyles.statFillNormal} style={{ height: '100%', width: `${osPct}%` }} /></div>
+              <span className={nodeStyles.wsMuted}>{osState.hasSsh ? tw('sshReady') : tw('sshMissing')}</span>
+            </div>
+            <button type="button" onClick={() => setOsFilter(osFilter === 'READY' ? 'ALL' : 'READY')} aria-pressed={osFilter === 'READY'} className={`${nodeStyles.osFilterCard} ${osFilter === 'READY' ? nodeStyles.osFilterCardActive : ''}`}>
+              <span className={nodeStyles.wsLabel}><CheckCircle2 size={16} color="#059669" aria-hidden="true" /> {to('available')}</span>
+              <span className={nodeStyles.osBig}>{osReady}</span>
+            </button>
+            <button type="button" onClick={() => setOsFilter(osFilter === 'MISSING' ? 'ALL' : 'MISSING')} aria-pressed={osFilter === 'MISSING'} className={`${nodeStyles.osFilterCard} ${nodeStyles.osFilterCardWarning} ${osFilter === 'MISSING' ? nodeStyles.osFilterCardWarningActive : ''}`}>
+              <span className={nodeStyles.wsLabel}><AlertTriangle size={16} color="#d97706" aria-hidden="true" /> {tw('notBuilt')}</span>
+              <span className={nodeStyles.osBig} style={{ color: '#b45309' }}>{osMissing}</span>
+            </button>
+          </div>
+
+          {!osState.buildSupported && <p className={nodeStyles.wsNote}>{osState.reason || to('buildUnavailable')}</p>}
+          {osState.buildSupported && missingBuildable.length > 0 && osState.hasSsh && (
+            <div className={nodeStyles.osMissingAlert}>
+              <div className={nodeStyles.wsTitleRow}>
+                <AlertTriangle size={18} color="#d97706" style={{ flexShrink: 0 }} aria-hidden="true" />
+                <span>{tw.rich('osMissingAlert', { ...RICH, n: missingBuildable.length, node: node.name })}</span>
+              </div>
+              <button type="button" onClick={buildAll} disabled={buildingAll} className={nodeStyles.btnBuildAll}>
+                {buildingAll ? <Loader2 size={13} className="animate-spin" aria-hidden="true" /> : <Wand2 size={13} aria-hidden="true" />} {tw('buildAll', { n: missingBuildable.length })}
+              </button>
+            </div>
+          )}
+
+          <div className={nodeStyles.vmCard}>
+            <div className={nodeStyles.vmHeader}>
+              <div>
+                <h3 className={nodeStyles.cardSectionTitle}>{tw('osTitle')}</h3>
+                <p className={nodeStyles.cardSectionSub}>{tw('osSub')}</p>
+              </div>
+              <div className={nodeStyles.wsTools}>
+                <Link href={fullPage('os-images')} className={nodeStyles.btnSync}><ShieldCheck size={14} aria-hidden="true" /> {tw('sshSetup')}</Link>
+                <button type="button" onClick={rescan} disabled={rescanning} className={nodeStyles.btnAdd}>
+                  <RefreshCw size={14} className={rescanning ? 'animate-spin' : ''} aria-hidden="true" /> {to('rescan')}
+                </button>
+              </div>
+            </div>
+            <div className={nodeStyles.ipFilterBar}>
+              {searchBox(osQuery, setOsQuery, tw('searchOs'))}
+              <div className={nodeStyles.pillGroup}>
+                {[['ALL', tw('all')], ['READY', to('available')], ['MISSING', to('missing')]].map(([key, label]) => (
+                  <button key={key} type="button" onClick={() => setOsFilter(key)} aria-pressed={osFilter === key} className={`${nodeStyles.filterPill} ${osFilter === key ? nodeStyles.filterPillActive : ''}`}>{label}</button>
+                ))}
+              </div>
+            </div>
+            <div style={{ overflowX: 'auto' }}>
+              <table className={nodeStyles.cleanTable}>
+                <thead>
+                  <tr className={nodeStyles.cleanTheadTr}>
+                    <th className={nodeStyles.cleanTh}>{tw('colOs')}</th>
+                    <th className={nodeStyles.cleanTh}>{to('colTemplate')}</th>
+                    <th className={nodeStyles.cleanTh}>{tw('colStatus')}</th>
+                    <th className={nodeStyles.cleanTh}>{to('colLastCheck')}</th>
+                    <th className={nodeStyles.cleanTh} style={{ textAlign: 'right' }}>{to('colAction')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {osState.loading ? <TableNote cols={5}>{tw('loading')}</TableNote>
+                    : shownOs.length === 0 ? <TableNote cols={5}>{osState.items.length ? tw('noMatch', { q: osQuery }) : tw('noOs')}</TableNote>
+                    : shownOs.map((o) => (
+                      <tr key={o.id} className={nodeStyles.cleanTr}>
+                        <td className={nodeStyles.cleanTd}>
+                          <div className={nodeStyles.wsTitleRow}>
+                            <span className={nodeStyles.osIconBox}><OsIcon os={o.slug || o.name} size={18} /></span>
+                            <div>
+                              <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{o.name}</div>
+                              {o.version && <div className={nodeStyles.wsMuted}>{o.version}</div>}
+                            </div>
+                          </div>
+                        </td>
+                        <td className={nodeStyles.cleanTd}>
+                          <div style={{ fontFamily: 'monospace', fontSize: 12 }}>
+                            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{o.detectedAs || o.templateName || '—'}</div>
+                            {o.buildVmid && <div className={nodeStyles.wsMuted}>VMID {o.buildVmid}</div>}
+                          </div>
+                        </td>
+                        <td className={nodeStyles.cleanTd}>
+                          {osBusy(o) ? <span className={nodeStyles.ipPillUsed}><Loader2 size={11} className="animate-spin" aria-hidden="true" /> {o.buildStatus === 'QUEUED' ? to('queued') : to('building2')}</span>
+                            : o.detected ? <span className={nodeStyles.statusPill}>{to('available')}</span>
+                            : o.buildStatus === 'FAILED' ? <span className={nodeStyles.tabAlertBadge} title={o.buildError || ''}>{to('failed')}</span>
+                            : <span className={nodeStyles.tabAlertBadge}>{to('missing')}</span>}
+                        </td>
+                        <td className={nodeStyles.cleanTd} style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{o.lastCheckAt ? timeAgo(o.lastCheckAt, t) : to('never')}</td>
+                        <td className={nodeStyles.cleanTd} style={{ textAlign: 'right' }}>
+                          {!osState.buildSupported || osBusy(o) ? <span className={nodeStyles.wsMuted}>—</span>
+                            : !o.buildable ? (o.detected ? null : <Link href={fullPage('os-images')} className={nodeStyles.btnSync} style={{ fontSize: 11, padding: '4px 10px' }}>{tw('openSetup')}</Link>)
+                            : !osState.hasSsh ? <Link href={fullPage('os-images')} className={nodeStyles.btnSync} style={{ fontSize: 11, padding: '4px 10px' }}>{to('addSshBtn')}</Link>
+                            : (
+                              <button type="button" onClick={() => buildOs(o)} title={o.buildError || ''} className={o.detected ? nodeStyles.btnSync : nodeStyles.btnAdd} style={{ fontSize: 11, padding: '4px 10px' }}>
+                                {o.detected ? <><RefreshCw size={12} aria-hidden="true" /> {tw('rebuild')}</> : <><Wand2 size={12} aria-hidden="true" /> {o.buildStatus === 'FAILED' ? to('retry') : tw('build')}</>}
+                              </button>
+                            )}
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {assignVm && (
+        <SellerVmAssignModal vm={assignVm} nodeId={node.id} packages={packages} onClose={() => setAssignVm(null)}
+          onDone={() => { setAssignVm(null); loadVms(); }} addToast={addToast} />
+      )}
+    </div>
   );
 }
 
@@ -514,7 +1367,7 @@ function EsxiSetupChecklist({ node }) {
       setMountMsg({ ok: false, text: e.message || t('esxiMountFailed') });
     } finally { setMountBusy(false); }
   };
-  useEffect(() => { load(); }, [node.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const timer = setTimeout(load, 0); return () => clearTimeout(timer); }, [node.id]);
 
   if (loading && !data) {
     return (
@@ -668,6 +1521,262 @@ function VfNatGate({ node }) {
     <div role="alert" style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 12, lineHeight: 1.5, padding: '6px 10px', borderRadius: 7, background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b' }}>
       <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: 2 }} />
       <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{t('vfNatBlocked')}</span>
+    </div>
+  );
+}
+
+function NodeRow({
+  node,
+  routers = [],
+  busy,
+  onManage,
+  onManageTab,
+  isDropdownOpen,
+  onToggleDropdown,
+  copiedIp,
+  onCopyIp,
+  onEdit,
+  onDelete,
+  onRecheck,
+  onSync,
+  onStorage,
+  onAutoSetup,
+  onBindRouter,
+  onRetire,
+  onNotify,
+  onRetirementChanged,
+}) {
+  const t = useTranslations('sellerNodes');
+  const tw = useTranslations('sellerNodeWs');
+  const sl = useStatusLabel();
+  const retiring = node.retirement?.status === 'ACTIVE';
+  const cpuPct = node.totalCpu && node.totalCpu > 0 ? Math.round(((node.usedCpu || 0) * 100) / node.totalCpu) : null;
+  const ramPct = node.totalRamMb && node.totalRamMb > 0 ? Math.round(((node.usedRamMb || 0) * 100) / node.totalRamMb) : 0;
+  const isRamHigh = ramPct >= 85;
+  const ramUsedGb = Math.round((node.usedRamMb || 0) / 1024);
+  const ramTotalGb = Math.round((node.totalRamMb || 0) / 1024);
+
+  return (
+    <div className={nodeStyles.tableRow}>
+      {/* Col 1: Hostname */}
+      <div className={nodeStyles.colHostname}>
+        <div className={nodeStyles.nodeIconBox}>
+          <Server size={16} />
+        </div>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button type="button" onClick={() => onManage && onManage(node)} className={nodeStyles.nodeNameText} title={node.name}>
+              {node.name}
+            </button>
+            <span
+              className={`${nodeStyles.statusDot} ${
+                node.healthOk ? nodeStyles.dotHealthy : node.healthCheckedAt ? nodeStyles.dotDown : nodeStyles.dotUnchecked
+              }`}
+              title={node.healthOk ? t('healthOk') : node.healthError || t('healthUnchecked')}
+            />
+          </div>
+          <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 1 }}>
+            {sl(node.status)} • {node.type === 'VIRTFUSION' ? 'VirtFusion' : node.type || 'Node'}
+          </div>
+        </div>
+      </div>
+
+      {/* Col 2: IP Address */}
+      <div className={nodeStyles.colIp}>
+        <span className={nodeStyles.ipChip}>{node.hostname || '-'}</span>
+        {node.hostname && (
+          <button
+            type="button"
+            className={nodeStyles.btnCopy}
+            onClick={(e) => onCopyIp(node.hostname, e)}
+            title={tw('copyIp')}
+            aria-label={tw('copyIp')}
+          >
+            {copiedIp === node.hostname ? <Check size={13} color="#059669" /> : <Copy size={13} />}
+          </button>
+        )}
+      </div>
+
+      {/* Col 3: Processor */}
+      <div className={nodeStyles.colCpu}>
+        <Cpu size={14} style={{ flexShrink: 0, color: 'var(--text-tertiary)' }} />
+        <span className={nodeStyles.cpuText} title={node.cpuModel || '-'}>
+          {node.cpuSockets > 1 ? `${node.cpuSockets}× ` : ''}{node.cpuModel || node.location || '-'}
+        </span>
+      </div>
+
+      {/* Col 4: Jumlah VM */}
+      <div className={nodeStyles.colVm}>
+        <span className={nodeStyles.vmBadge}>
+          {node._count?.vpsInstances || 0} VM
+        </span>
+      </div>
+
+      {/* Col 5: RAM Indicator */}
+      <div className={nodeStyles.colRam}>
+        <div className={nodeStyles.ramTop}>
+          <span className={nodeStyles.ramUsedTotal}>{ramUsedGb}/{ramTotalGb} GB</span>
+          <span className={`${nodeStyles.ramPct} ${isRamHigh ? nodeStyles.ramPctHigh : nodeStyles.ramPctNormal}`}>
+            {ramPct}%
+          </span>
+        </div>
+        <div className={nodeStyles.ramTrack}>
+          <div
+            className={`${nodeStyles.ramFill} ${isRamHigh ? nodeStyles.ramFillHigh : nodeStyles.ramFillNormal}`}
+            style={{ width: `${Math.min(ramPct, 100)}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Col 6: Actions */}
+      <div className={nodeStyles.colActions}>
+        <button
+          type="button"
+          onClick={() => onManage && onManage(node)}
+          className={nodeStyles.btnManage}
+        >
+          {tw('manage')}
+        </button>
+        <div className={nodeStyles.dropdownWrap}>
+          <button
+            type="button"
+            className={nodeStyles.btnDots}
+            onClick={onToggleDropdown}
+            title={tw('moreOptions')}
+            aria-label={tw('moreOptions')}
+          >
+            <Ellipsis size={16} />
+          </button>
+          {isDropdownOpen && (
+            <div className={nodeStyles.dropdownMenu}>
+              <button
+                type="button"
+                className={nodeStyles.dropdownItem}
+                onClick={() => onManageTab && onManageTab(node, 'overview')}
+              >
+                <Stethoscope size={14} /> {tw('tabOverview')}
+              </button>
+              <button
+                type="button"
+                className={nodeStyles.dropdownItem}
+                disabled={busy}
+                onClick={onSync}
+              >
+                <RefreshCcw size={14} /> {tw('syncNode')}
+              </button>
+              <button
+                type="button"
+                className={nodeStyles.dropdownItem}
+                onClick={() => onManageTab && onManageTab(node, 'vms')}
+              >
+                <Monitor size={14} /> {tw('tabBuyerVms')}
+              </button>
+              <button
+                type="button"
+                className={nodeStyles.dropdownItem}
+                onClick={() => onManageTab && onManageTab(node, 'seller-vms')}
+              >
+                <Briefcase size={14} /> {tw('tabSellerVms')}
+              </button>
+              {node.type !== 'VIRTFUSION' ? (
+                <button
+                  type="button"
+                  className={nodeStyles.dropdownItem}
+                  onClick={() => onManageTab && onManageTab(node, 'ipam')}
+                >
+                  <Network size={14} /> {tw('tabIpam')}
+                </button>
+              ) : (
+                <Link
+                  href={`/seller/nodes/${node.id}/ipv4`}
+                  className={nodeStyles.dropdownItem}
+                >
+                  <Network size={14} /> {t('vfIpv4Btn')}
+                </Link>
+              )}
+              <button
+                type="button"
+                className={nodeStyles.dropdownItem}
+                onClick={() => onManageTab && onManageTab(node, 'os')}
+              >
+                <Disc size={14} /> {tw('tabOs')}
+              </button>
+              {node.type === 'PROXMOX' && (
+                <button
+                  type="button"
+                  className={nodeStyles.dropdownItem}
+                  disabled={busy}
+                  onClick={onAutoSetup}
+                >
+                  <Wand2 size={14} /> {tw('autoSetupProxmox')}
+                </button>
+              )}
+              {node.type === 'VIRTUALIZOR' && (
+                <button
+                  type="button"
+                  className={nodeStyles.dropdownItem}
+                  disabled={busy}
+                  onClick={onStorage}
+                >
+                  <HardDrive size={14} /> {tw('storageSetup')}
+                </button>
+              )}
+              {node.type === 'VIRTFUSION' && (
+                <a
+                  href={`https://${node.hostname}${node.port && node.port !== 443 ? `:${node.port}` : ''}/admin`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={nodeStyles.dropdownItem}
+                >
+                  <ExternalLink size={14} /> {t('vfOpenPanel')}
+                </a>
+              )}
+              <button
+                type="button"
+                className={nodeStyles.dropdownItem}
+                disabled={busy}
+                onClick={onEdit}
+              >
+                <Pencil size={14} /> {tw('editNode')}
+              </button>
+              <div className={nodeStyles.dropdownDivider} />
+              {!retiring && (
+                <button
+                  type="button"
+                  className={nodeStyles.dropdownItem}
+                  disabled={busy}
+                  onClick={onRetire}
+                >
+                  <PowerOff size={14} /> {t('retireButton')}
+                </button>
+              )}
+              <button
+                type="button"
+                className={`${nodeStyles.dropdownItem} ${nodeStyles.dropdownItemDanger}`}
+                disabled={busy}
+                onClick={onDelete}
+              >
+                <Trash2 size={14} /> {tw('deleteNode')}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Row context alerts if present */}
+      {!node.healthOk && node.healthError && (
+        <div style={{ gridColumn: 'span 12', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: 8, fontSize: 11, color: '#991b1b', marginTop: 4 }}>
+          <strong>Error:</strong> {node.healthError}
+        </div>
+      )}
+      {node.type === 'VMWARE' && (
+        <div style={{ gridColumn: 'span 12', marginTop: 4 }}>
+          <EsxiSetupChecklist node={node} />
+        </div>
+      )}
+      <div style={{ gridColumn: 'span 12' }}>
+        <RetirementBanner node={node} onChanged={onRetirementChanged} onNotify={onNotify} />
+      </div>
     </div>
   );
 }
@@ -848,7 +1957,7 @@ function NodeCard({ node, routers = [], busy, onEdit, onDelete, onRecheck, onSyn
             <Monitor size={12} /> VM
           </Link>
         )}
-        {node.type === 'PROXMOX' && <Link href={`/seller/nodes/${node.id}/vms?create=1`} className="btn btn-primary btn-sm" style={{ gap: 4 }}><Plus size={12} /> {t('createVm')}</Link>}
+        {node.type === 'PROXMOX' && <Link href={`/seller/nodes/${node.id}/vms/create`} className="btn btn-primary btn-sm" style={{ gap: 4 }}><Plus size={12} /> {t('createVm')}</Link>}
         {node.type === 'VIRTUALIZOR' && (
           <button className="btn btn-secondary btn-sm" disabled={busy} onClick={onStorage} style={{ gap: 4 }}>
             <HardDrive size={12} /> Storage
@@ -1061,9 +2170,8 @@ function StorageSetupModal({ node, onClose, onDone }) {
 function CredentialRotationBanner({ node }) {
   const t = useTranslations('sellerNodes');
   // Only show for nodes with credentials configured
-  if (!node.credentialUpdatedAt) return null;
-  const days = Math.floor((Date.now() - new Date(node.credentialUpdatedAt).getTime()) / (1000 * 60 * 60 * 24));
-  if (days < 90) return null;
+  const [days] = useState(() => node.credentialUpdatedAt ? Math.floor((Date.now() - new Date(node.credentialUpdatedAt).getTime()) / (1000 * 60 * 60 * 24)) : 0);
+  if (!node.credentialUpdatedAt || days < 90) return null;
   return (
     <div style={{
       background: '#fef3c7', border: '1px solid #fcd34d', borderRadius: 8,
@@ -1873,6 +2981,8 @@ function NodeEditModal({ node, onClose, onSaved }) {
     addonPriceRamGb: node.addonPriceRamGb ?? '',
     addonPriceDiskGb: node.addonPriceDiskGb ?? '',
     addonPriceBackup: node.addonPriceBackup ?? '',
+    addonPriceIpv4: node.addonPriceIpv4 ?? '',
+    addonMaxIpv4: node.addonMaxIpv4 ?? '',
     // Public uptime board opt-out (default true).
     publishUptime: node.publishUptime !== false,
     // VirtFusion: group / base package / TLS policy (panelConfig)
@@ -1926,6 +3036,10 @@ function NodeEditModal({ node, onClose, onSaved }) {
       body.addonPriceRamGb = form.addonPriceRamGb === '' ? null : Number(form.addonPriceRamGb);
       body.addonPriceDiskGb = form.addonPriceDiskGb === '' ? null : Number(form.addonPriceDiskGb);
       body.addonPriceBackup = form.addonPriceBackup === '' ? null : Number(form.addonPriceBackup);
+      if (node.type === 'PROXMOX') {
+        body.addonPriceIpv4 = form.addonPriceIpv4 === '' ? null : Number(form.addonPriceIpv4);
+        body.addonMaxIpv4 = form.addonMaxIpv4 === '' ? null : Number(form.addonMaxIpv4);
+      }
       body.publishUptime = !!form.publishUptime;
       if (node.type === 'VIRTFUSION') {
         const pc = node.panelConfig || {};
@@ -2238,6 +3352,19 @@ function NodeEditModal({ node, onClose, onSaved }) {
                   value={form.addonPriceBackup}
                   onChange={(e) => setForm({ ...form, addonPriceBackup: e.target.value })} />
               </div>
+              {node.type === 'PROXMOX' && <>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="node-ipv4-price">{t('nePriceIpv4')}</label>
+                  <input id="node-ipv4-price" className="form-input" type="number" min={1} max={10000000} step={1}
+                    value={form.addonPriceIpv4} onChange={(e) => setForm({ ...form, addonPriceIpv4: e.target.value })} />
+                </div>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="node-ipv4-max">{t('neMaxIpv4')}</label>
+                  <input id="node-ipv4-max" className="form-input" type="number" min={1} max={16} step={1}
+                    value={form.addonMaxIpv4} onChange={(e) => setForm({ ...form, addonMaxIpv4: e.target.value })} />
+                </div>
+                <p style={{ gridColumn: '1 / -1', fontSize: 12, color: '#713f12', margin: 0 }}>{t('neIpv4Hint')}</p>
+              </>}
             </div>
           </div>
 

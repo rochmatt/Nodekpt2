@@ -9,7 +9,7 @@
  *   - browser doesn't support push (Safari < 16, in-app webviews, etc.)
  *   - already subscribed on this device
  *   - permission previously denied (re-asking won't pop the dialog anyway)
- *   - dismissed this session
+ *   - closed on this device in the last 30 days (localStorage timestamp, owner 2026-12-03)
  *
  * Clicking Enable runs the regular subscribe flow from lib/webpush. The Web
  * Push spec requires the permission prompt be in response to a real user
@@ -21,9 +21,11 @@ import Link from 'next/link';
 import { Bell, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from './AuthProvider';
+import { useBannerTurn } from './BannerQueue';
+import { isSnoozed } from '../lib/bannerQueue.mjs';
 import { isPushSupported, getSubscriptionStatus, subscribe } from '../lib/webpush';
 
-const DISMISS_KEY = 'nodekpt:pushPromptDismissed';
+const DISMISS_KEY = 'nodekpt:pushPromptDismissedAt';
 
 export default function PushNotificationBanner() {
   const { user } = useAuth();
@@ -35,7 +37,7 @@ export default function PushNotificationBanner() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setDismissed(typeof window !== 'undefined' && sessionStorage.getItem(DISMISS_KEY) === '1');
+    try { setDismissed(isSnoozed(localStorage.getItem(DISMISS_KEY))); } catch { /* storage disabled */ }
   }, []);
 
   // Resolve push state once we have a user. matchMedia / navigator APIs are
@@ -46,15 +48,13 @@ export default function PushNotificationBanner() {
     getSubscriptionStatus().then(setStatus).catch(() => setStatus(null));
   }, [user]);
 
-  if (!user || dismissed || !status) return null;
-  if (!status.supported) return null;
   // 'denied' = user blocked previously; the prompt is permanently silenced for
   // this origin, so showing a banner that does nothing on click is just noise.
-  if (status.permission === 'denied') return null;
-  if (status.subscribed) return null;
+  const myTurn = useBannerTurn('push', !!user && !dismissed && !!status && !!status.supported && status.permission !== 'denied' && !status.subscribed);
+  if (!myTurn) return null;
 
   function close() {
-    sessionStorage.setItem(DISMISS_KEY, '1');
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch { /* storage disabled */ }
     setDismissed(true);
   }
 
@@ -74,7 +74,7 @@ export default function PushNotificationBanner() {
     : '/buyer/notifications';
 
   return (
-    <div style={{
+    <div data-shell-banner="push" style={{
       background: 'var(--tint-accent-bg)', border: '1px solid var(--tint-accent-line)', borderRadius: 9,
       padding: '12px 16px', margin: '0 0 16px',
       display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
@@ -110,6 +110,7 @@ export default function PushNotificationBanner() {
         <button
           type="button"
           onClick={close}
+          data-banner-close
           aria-label={tc('close')}
           style={{ border: 'none', background: 'transparent', color: 'var(--tint-accent-fg)', cursor: 'pointer', display: 'inline-flex', padding: 4 }}
         >

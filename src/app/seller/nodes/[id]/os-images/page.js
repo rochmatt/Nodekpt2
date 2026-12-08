@@ -1,8 +1,7 @@
 'use client';
 
 import { use, useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, RefreshCw, CheckCircle2, AlertCircle, Terminal, Copy, Hammer, KeyRound, Loader2, XCircle } from 'lucide-react';
+import { RefreshCw, CheckCircle2, AlertCircle, Copy, Hammer, KeyRound, Loader2, XCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { api } from '../../../../lib/api';
 import { useToast } from '../../../../components/Toast';
@@ -20,8 +19,6 @@ export default function SellerNodeOsImagesPage({ params }) {
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
   const [hasSsh, setHasSsh] = useState(true);
-  const [showInstructions, setShowInstructions] = useState(false);
-  const [showWindowsSetup, setShowWindowsSetup] = useState(false);
   const [showSshForm, setShowSshForm] = useState(false);
   // Mode "managed" = NodeKPT generates an ed25519 keypair, seller installs the
   // pubkey on their server. Password/key kept as legacy fallback.
@@ -144,18 +141,7 @@ export default function SellerNodeOsImagesPage({ params }) {
     }
   }
 
-  // Windows WITHOUT a downloadUrl → the manual instruction modal. Windows WITH a downloadUrl
-  // (vzdump backup hosted somewhere) uses the unified Build branch so it auto-restores like Linux.
   function osAction(o) {
-    if (o.family === 'windows' && !o.buildable) {
-      if (o.detected) return null;
-      return proxmoxScripts ? (
-        <button onClick={() => setShowWindowsSetup(true)} className="btn btn-sm"
-          style={{ background: '#0d9488', color: '#fff', padding: '4px 10px', fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-          {t('setupAuto')}
-        </button>
-      ) : <span style={{ fontSize: 11, color: '#94a3b8' }}>—</span>;
-    }
     if (!buildSupported) return <span style={{ fontSize: 11, color: '#94a3b8' }}>—</span>;
     if (!o.buildable) return null;
     if (o.buildStatus === 'QUEUED' || o.buildStatus === 'BUILDING') {
@@ -207,12 +193,6 @@ export default function SellerNodeOsImagesPage({ params }) {
     finally { setSyncing(false); }
   }
 
-  function copyScript() {
-    const cmd = 'curl -fsSL https://nodekpt.com/api/public/seller-iso-sync.sh | bash';
-    navigator.clipboard?.writeText(cmd);
-    addToast(t('cmdCopied'), 'success');
-  }
-
   if (loading) return <div style={{ padding: 40, textAlign: 'center' }}>{tc('loading')}</div>;
 
   const detected = items.filter((i) => i.detected);
@@ -221,18 +201,11 @@ export default function SellerNodeOsImagesPage({ params }) {
   // (node password/key changed). Detect it to prompt a credential rotation.
   const authFailed = items.some((i) => i.buildStatus === 'FAILED'
     && /authentication|permission denied|all configured auth|auth method|publickey|password/i.test(i.buildError || ''));
-  // The Sync Script and the Windows auto-setup script drive Proxmox (qm, its VNC
-  // console) — hide them on ESXi/other nodes. An older API shape without nodeType
-  // keeps showing them, as before.
-  const proxmoxScripts = !nodeType || nodeType === 'PROXMOX';
 
   return (
     <>
       <div className={styles.pageHeader}>
         <div>
-          <Link href="/seller/nodes" style={{ fontSize: 12, color: 'var(--text-muted)', textDecoration: 'none' }}>
-            <ArrowLeft size={12} style={{ display: 'inline', marginRight: 4 }} /> {t('allNodes')}
-          </Link>
           <h1 className={styles.pageTitle}>{t('title')}</h1>
           <p className={styles.pageSubtitle}>{t('subtitle')}</p>
         </div>
@@ -243,12 +216,6 @@ export default function SellerNodeOsImagesPage({ params }) {
             style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
             <KeyRound size={14} /> {hasSsh ? t('updateSshBtn') : t('addSshBtn')}
           </button>
-          {proxmoxScripts && (
-            <button onClick={() => setShowInstructions(true)} className="btn btn-secondary btn-sm"
-              style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
-              <Terminal size={14} /> Sync Script
-            </button>
-          )}
           <button onClick={manualSync} disabled={syncing} className="btn btn-sm"
             style={{ background: '#0d9488', color: '#fff', display: 'inline-flex', gap: 4, alignItems: 'center' }}>
             <RefreshCw size={14} className={syncing ? 'spin' : ''} />
@@ -382,159 +349,6 @@ export default function SellerNodeOsImagesPage({ params }) {
           ]}
         />
       </div>
-
-      {/* Sync script instructions modal */}
-      {showInstructions && (
-        <div onClick={() => setShowInstructions(false)} style={{
-          position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.55)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16,
-        }}>
-          <div onClick={(e) => e.stopPropagation()} style={{
-            background: '#fff', borderRadius: 12, padding: 24,
-            maxWidth: 600, width: '100%', maxHeight: '90vh', overflowY: 'auto',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
-          }}>
-            <h3 style={{ margin: '0 0 12px 0' }}>📜 OS Image Sync Script</h3>
-            <p style={{ fontSize: 13, color: '#475569' }}>
-              {t('syncScriptIntro')}
-            </p>
-            <ol style={{ fontSize: 12, color: '#475569', lineHeight: 1.6 }}>
-              <li>{t('syncStep1')}</li>
-              <li>{t('syncStep2')}</li>
-              <li>{t('syncStep3')}</li>
-              <li>{t('syncStep4')}</li>
-              <li>{t('syncStep5')}</li>
-            </ol>
-            <div style={{
-              padding: 12, background: '#0f172a', borderRadius: 8,
-              fontFamily: 'var(--font-mono)', fontSize: 12, color: '#fff',
-              position: 'relative', marginTop: 12,
-            }}>
-              <code>curl -fsSL https://nodekpt.com/api/public/seller-iso-sync.sh | bash</code>
-              <button onClick={copyScript} style={{
-                position: 'absolute', top: 8, right: 8,
-                background: '#334155', color: '#fff', border: 'none',
-                padding: '4px 8px', borderRadius: 4, cursor: 'pointer',
-                display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11,
-              }}>
-                <Copy size={10} /> Copy
-              </button>
-            </div>
-            <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 8 }}>
-              {t('syncScriptSafe')}
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
-              <button onClick={() => setShowInstructions(false)} className="btn btn-sm">{tc('close')}</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Windows Setup modal */}
-      {showWindowsSetup && (
-        <div onClick={() => setShowWindowsSetup(false)} style={{
-          position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.55)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16,
-        }}>
-          <div onClick={(e) => e.stopPropagation()} style={{
-            background: '#fff', borderRadius: 12, padding: 24,
-            maxWidth: 680, width: '100%', maxHeight: '90vh', overflowY: 'auto',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
-          }}>
-            <h3 style={{ margin: '0 0 8px 0' }}>{t('winSetupTitle')}</h3>
-            <p style={{ fontSize: 13, color: '#475569', marginTop: 0 }}>
-              {t.rich('winSetupIntro', { b: (c) => <strong>{c}</strong> })}
-            </p>
-
-            <div style={{
-              padding: 12, background: '#fef3c7', border: '1px solid #fde68a',
-              borderRadius: 8, fontSize: 12, color: '#92400e', marginTop: 12,
-            }}>
-              {t.rich('winEvalWarning', { b: (c) => <strong>{c}</strong> })}
-            </div>
-
-            <h4 style={{ fontSize: 14, marginTop: 16, marginBottom: 8 }}>{t('winStepsTitle')}</h4>
-            <ol style={{ fontSize: 12, color: '#475569', lineHeight: 1.7, paddingLeft: 20, margin: 0 }}>
-              <li>{t('winStep1')}</li>
-              <li>{t('winStep2')}</li>
-              <li>{t('winStep3a')}<code>autounattend.xml</code>{t('winStep3b')}</li>
-              <li>{t('winStep4')}</li>
-              <li>{t('winStep5')}</li>
-              <li>{t('winStep6')}</li>
-              <li>{t('winStep7')}</li>
-              <li>{t('winStep8a')}<code>nodekpt-windows-2022</code></li>
-            </ol>
-
-            <h4 style={{ fontSize: 14, marginTop: 16, marginBottom: 8 }}>{t('howToRun')}</h4>
-            <p style={{ fontSize: 12, color: '#475569', marginTop: 0 }}>
-              {t.rich('howToRunDesc', { b: (c) => <strong>{c}</strong> })}
-            </p>
-
-            <div style={{
-              padding: 12, background: '#0f172a', borderRadius: 8,
-              fontFamily: 'var(--font-mono)', fontSize: 12, color: '#fff',
-              position: 'relative', marginTop: 8,
-            }}>
-              <code style={{ wordBreak: 'break-all' }}>
-                curl -fsSL https://nodekpt.com/api/public/seller-windows-2022-setup.sh | bash
-              </code>
-              <button onClick={() => {
-                navigator.clipboard?.writeText('curl -fsSL https://nodekpt.com/api/public/seller-windows-2022-setup.sh | bash');
-                addToast(t('cmdCopied'), 'success');
-              }} style={{
-                position: 'absolute', top: 8, right: 8,
-                background: '#334155', color: '#fff', border: 'none',
-                padding: '4px 8px', borderRadius: 4, cursor: 'pointer',
-                display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 11,
-              }}>
-                <Copy size={10} /> Copy
-              </button>
-            </div>
-
-            <h4 style={{ fontSize: 14, marginTop: 16, marginBottom: 8 }}>{t('customization')}</h4>
-            <p style={{ fontSize: 12, color: '#475569', marginTop: 0, marginBottom: 6 }}>
-              {t('customizationDesc')}
-            </p>
-            <pre style={{
-              fontSize: 11, background: '#f1f5f9', padding: 8, borderRadius: 6,
-              overflowX: 'auto', margin: 0,
-            }}>
-{`# ${t('customStorage')}
-STORAGE=mypool bash <(curl -fsSL https://nodekpt.com/api/public/seller-windows-2022-setup.sh)
-
-# ${t('customDisk')}
-DISK_GB=80 bash <(curl -fsSL https://...)
-
-# ${t('customVmid')}
-TEMPLATE_VMID=9998 bash <(curl -fsSL https://...)`}
-            </pre>
-
-            <h4 style={{ fontSize: 14, marginTop: 16, marginBottom: 8 }}>{t('monitoringTitle')}</h4>
-            <ul style={{ fontSize: 12, color: '#475569', paddingLeft: 20, margin: 0 }}>
-              <li>{t('monStep1')}</li>
-              <li>{t('monStep2a')}<strong>Proxmox VNC console</strong>{t('monStep2b')}</li>
-              <li>{t('monStep3')}</li>
-              <li>{t('monStep4a')}<strong>Re-scan Node</strong>{t('monStep4b')}</li>
-            </ul>
-
-            <div style={{
-              padding: 10, background: '#eff6ff', border: '1px solid #bfdbfe',
-              borderRadius: 8, marginTop: 12, fontSize: 11, color: '#1e40af',
-            }}>
-              💡 <strong>{t('tipLabel')}</strong> {t('tipScreen')}<code>screen</code>{t('tipScreen2')}<code>tmux</code>{t('tipScreen3')}
-              <pre style={{ marginTop: 4, marginBottom: 0, background: 'transparent', padding: 0, overflowX: 'auto' }}>
-{`screen -S winsetup
-bash <(curl -fsSL https://nodekpt.com/api/public/seller-windows-2022-setup.sh)
-# ${t('tipDetach')}`}
-              </pre>
-            </div>
-
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
-              <button onClick={() => setShowWindowsSetup(false)} className="btn btn-sm">{tc('close')}</button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* SSH access form modal */}
       {showSshForm && (

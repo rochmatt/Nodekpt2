@@ -1,5 +1,3 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 /**
  * /install-hypervisor — the public page for dedicated-server owners (InstallHypervisor: the
  * honeycomb carve, the start form, how an install runs, FAQ, close). Server Component: the
@@ -16,13 +14,13 @@ const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-displa
 
 export const revalidate = 300;
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 const FAQ_COUNT = 6;
 
 /** { sellers, locations } or null when the stats could not be loaded. */
 async function getStats() {
   try {
-    const r = await previewFetch(`${API_BASE}/api/marketplace/stats`, { next: { revalidate: 300 } });
+    const r = await fetch(`${API_BASE}/api/marketplace/stats`, { next: { revalidate: 300 } });
     if (!r.ok) return null;
     const d = await r.json();
     const st = d && d.stats;

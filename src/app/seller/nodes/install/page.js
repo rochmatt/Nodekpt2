@@ -24,7 +24,7 @@ import { api } from '../../../lib/api';
 import { useToast } from '../../../components/Toast';
 import HetznerInstallGuide from '../../../components/HetznerInstallGuide';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const WS_BASE = API_BASE.replace(/^http/i, 'ws');
 
 const EMPTY_FORM = {

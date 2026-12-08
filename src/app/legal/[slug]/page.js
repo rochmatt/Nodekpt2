@@ -1,10 +1,8 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import LegalContent from './LegalContent';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 
 // Friendly icons + accent colours per known doc kind. Anything else (custom
 // docs admin publishes) falls back to a neutral file icon.
@@ -19,7 +17,7 @@ const KIND_META = {
 async function fetchDoc(slug, version) {
   try {
     const qs = version ? `?version=${encodeURIComponent(version)}` : '';
-    const res = await previewFetch(`${API_BASE}/api/legal/by-slug/${encodeURIComponent(slug)}${qs}`, {
+    const res = await fetch(`${API_BASE}/api/legal/by-slug/${encodeURIComponent(slug)}${qs}`, {
       next: { revalidate: 30 },
     });
     if (!res.ok) return null;

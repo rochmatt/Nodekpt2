@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Affiliate link capture. On any page opened with ?aff=CODE it stores the first-party cookie
@@ -18,7 +16,7 @@ import { usePathname } from 'next/navigation';
 import { useBranding } from './BrandingContext';
 
 const CODE_RE = /^[A-Za-z0-9]{8}$/;
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 export default function AffiliateTracker() {
   const pathname = usePathname() || '/';
@@ -41,7 +39,7 @@ export default function AffiliateTracker() {
       let seen = false;
       try { seen = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch { /* storage blocked */ }
       if (seen) return;
-      previewFetch(`${API_BASE}/api/affiliate/click`, {
+      fetch(`${API_BASE}/api/affiliate/click`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code, path: window.location.pathname }),

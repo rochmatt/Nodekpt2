@@ -49,7 +49,7 @@ function changeScale(value) {
 export default function HomePageScale({ children }) {
   const scale = useSyncExternalStore(subscribe, readScale, () => defaultScale);
   return <ScaleContext.Provider value={{ scale, changeScale }}>
-    <div className={s.page} data-page-scale={scale} style={{ zoom: `${scale}%`, '--ui-page-scale': scale / 100 }}>{children}</div>
+    <div className={s.page} data-page-scale={scale} style={{ zoom: `${scale}%` }}>{children}</div>
     <PageScaleControls floating />
   </ScaleContext.Provider>;
 }

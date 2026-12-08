@@ -17,7 +17,7 @@ import { SlidersHorizontal, Search, RotateCcw, Check } from 'lucide-react';
 import { RovingGroup } from '../lib/a11yFilters';
 import { regionName } from '../lib/countryFlag';
 
-const TEAL = '#0d9488';
+const TEAL = '#0f766e';
 const DEBOUNCE_MS = 280;
 
 // Country name → ISO alpha-2 for the flag list (mirrors the bare-metal page).
@@ -95,7 +95,7 @@ export default function BareMetalFilters({ filters, facets, onChange, embedded =
           {active > 0 && (
             <>
               <button type="button" onClick={reset}
-                style={{ marginLeft: 'auto', background: 'transparent', border: 'none', color: '#94a3b8', fontSize: 11.5, fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4, padding: 0 }}>
+                style={{ marginLeft: 'auto', background: 'transparent', border: 'none', color: 'var(--text-muted-strong)', fontSize: 11.5, fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4, padding: 0 }}>
                 <RotateCcw size={12} /> {t('reset')}
               </button>
               <span style={{ background: TEAL, color: '#fff', borderRadius: 999, fontSize: 10, padding: '2px 7px', fontWeight: 700, minWidth: 20, textAlign: 'center' }}>{active}</span>
@@ -117,7 +117,7 @@ export default function BareMetalFilters({ filters, facets, onChange, embedded =
               is a comma-separated list; clicking a row toggles that country. */}
           <RovingGroup as="ul" signature={(facets?.countries || []).length} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
             {(facets?.countries || []).length === 0 && (
-              <li style={{ fontSize: 13, color: '#94a3b8', padding: '4px 2px' }}>{t('allCountries')}</li>
+              <li style={{ fontSize: 13, color: 'var(--text-muted-strong)', padding: '4px 2px' }}>{t('allCountries')}</li>
             )}
             {(facets?.countries || []).map((c) => {
               const code = BM_COUNTRY_CODE[c];
@@ -167,14 +167,14 @@ export default function BareMetalFilters({ filters, facets, onChange, embedded =
         </Section>
 
         <Section title={t('ram')}>
-          <RangeSlider min={ramMin} max={ramMax} step={1}
+          <RangeSlider labelMin={`${t('ram')} ${t('min')}`} labelMax={`${t('ram')} ${t('max')}`} min={ramMin} max={ramMax} step={1}
             valueMin={Number(draft.minRam) || ramMin} valueMax={Number(draft.maxRam) || ramMax}
             formatValue={(v) => `${v} GB`}
             onChange={(lo, hi) => set({ minRam: lo === ramMin ? undefined : lo, maxRam: hi === ramMax ? undefined : hi })} />
         </Section>
 
         <Section title={t('disk')}>
-          <RangeSlider min={diskMin} max={diskMax} step={Math.max(1, Math.round((diskMax - diskMin) / 100))}
+          <RangeSlider labelMin={`${t('disk')} ${t('min')}`} labelMax={`${t('disk')} ${t('max')}`} min={diskMin} max={diskMax} step={Math.max(1, Math.round((diskMax - diskMin) / 100))}
             valueMin={Number(draft.minDisk) || diskMin} valueMax={Number(draft.maxDisk) || diskMax}
             formatValue={(v) => (v >= 1000 ? `${(v / 1000).toFixed(v % 1000 ? 1 : 0)} TB` : `${v} GB`)}
             onChange={(lo, hi) => set({ minDisk: lo === diskMin ? undefined : lo, maxDisk: hi === diskMax ? undefined : hi })} />
@@ -191,9 +191,9 @@ export default function BareMetalFilters({ filters, facets, onChange, embedded =
       </div>
 
       <style jsx global>{`
-        .bm-range-input { position:absolute; inset:0; width:100%; height:22px; background:transparent; appearance:none; -webkit-appearance:none; pointer-events:none; margin:0; }
-        .bm-range-input::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:18px; height:18px; background:var(--bg-card); border:2px solid ${TEAL}; border-radius:50%; cursor:grab; pointer-events:auto; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
-        .bm-range-input::-moz-range-thumb { width:18px; height:18px; background:var(--bg-card); border:2px solid ${TEAL}; border-radius:50%; cursor:grab; pointer-events:auto; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
+        .bm-range-input { position:absolute; inset:0; width:100%; height:28px; background:transparent; appearance:none; -webkit-appearance:none; pointer-events:none; margin:0; }
+        .bm-range-input::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:24px; height:24px; background:var(--bg-card); border:2px solid ${TEAL}; border-radius:50%; cursor:grab; pointer-events:auto; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
+        .bm-range-input::-moz-range-thumb { width:24px; height:24px; background:var(--bg-card); border:2px solid ${TEAL}; border-radius:50%; cursor:grab; pointer-events:auto; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
         .bm-range-input::-moz-range-track, .bm-range-input::-webkit-slider-runnable-track { background:transparent; border:none; }
         .bm-num::-webkit-outer-spin-button, .bm-num::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
       `}</style>
@@ -247,14 +247,14 @@ function Chip({ active, onClick, children }) {
 function MoneyInput({ value, onChange, placeholder }) {
   return (
     <div style={{ position: 'relative', flex: 1 }}>
-      <span style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', fontSize: 11, color: '#94a3b8', fontWeight: 600, pointerEvents: 'none' }}>Rp</span>
+      <span style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', fontSize: 11, color: 'var(--text-muted-strong)', fontWeight: 600, pointerEvents: 'none' }}>Rp</span>
       <input type="number" placeholder={placeholder} value={value || ''} onChange={(e) => onChange(e.target.value || undefined)} className="bm-num"
         style={{ ...inputStyle, padding: '8px 8px 8px 28px', MozAppearance: 'textfield' }} />
     </div>
   );
 }
 
-function RangeSlider({ min, max, step = 1, valueMin, valueMax, formatValue, onChange }) {
+function RangeSlider({ min, max, step = 1, valueMin, valueMax, formatValue, labelMin, labelMax, onChange }) {
   const lo = Math.min(valueMin, valueMax);
   const hi = Math.max(valueMin, valueMax);
   const span = max - min || 1;
@@ -267,11 +267,11 @@ function RangeSlider({ min, max, step = 1, valueMin, valueMax, formatValue, onCh
         <span style={{ color: 'var(--border-color-hover)' }}>—</span>
         <span>{formatValue(hi)}</span>
       </div>
-      <div style={{ position: 'relative', height: 22 }}>
+      <div style={{ position: 'relative', height: 28 }}>
         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 4, marginTop: -2, background: 'var(--bg-tertiary)', borderRadius: 999 }} />
         <div style={{ position: 'absolute', top: '50%', left: `${pctLo}%`, right: `${100 - pctHi}%`, height: 4, marginTop: -2, background: TEAL, borderRadius: 999 }} />
-        <input type="range" min={min} max={max} step={step} value={lo} onChange={(e) => onChange(Math.min(Number(e.target.value), hi), hi)} className="bm-range-input" style={{ zIndex: lo > max - hi ? 3 : 2 }} />
-        <input type="range" min={min} max={max} step={step} value={hi} onChange={(e) => onChange(lo, Math.max(Number(e.target.value), lo))} className="bm-range-input" style={{ zIndex: 3 }} />
+        <input type="range" min={min} max={max} step={step} value={lo} aria-label={labelMin} aria-valuetext={formatValue(lo)} onChange={(e) => onChange(Math.min(Number(e.target.value), hi), hi)} className="bm-range-input" style={{ zIndex: lo > max - hi ? 3 : 2 }} />
+        <input type="range" min={min} max={max} step={step} value={hi} aria-label={labelMax} aria-valuetext={formatValue(hi)} onChange={(e) => onChange(lo, Math.max(Number(e.target.value), lo))} className="bm-range-input" style={{ zIndex: 3 }} />
       </div>
     </div>
   );

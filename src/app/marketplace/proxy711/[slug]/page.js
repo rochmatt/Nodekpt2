@@ -26,7 +26,7 @@ import { PromoBanner, VoucherChips, usePromoErrorText } from '../../../component
 
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(n || 0));
 const TEAL = 'var(--accent-primary)';
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 
 export default function Proxy711DetailPage() {

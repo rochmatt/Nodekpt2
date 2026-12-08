@@ -5,14 +5,13 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   Cpu, MemoryStick, HardDrive, MapPin, Copy, Check, FileText, Wallet,
-  Scale, KeyRound, Globe, Clock, X, AlertTriangle, Package, ArrowLeft,
+  Scale, KeyRound, Globe, Clock, X, AlertTriangle, Package,
   CheckCircle2, XCircle, Hourglass, Loader, ShieldCheck, Sparkles,
   Download, Smartphone, Monitor, Apple, Terminal, Video, Tag,
   Server, ArrowUpRight, Receipt, History, Info, Gift, RotateCw,
 } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import { api } from '../../../lib/api';
-import { previewData } from '@/preview/api.mjs';
 import { useToast } from '../../../components/Toast';
 import { StatusBadge as DisputeStatusBadge, ReasonChip } from '../../../components/disputeUtil';
 import styles from '../../../components/dashboard.module.css';
@@ -31,6 +30,7 @@ import { paymentMethodLabel } from '../../../lib/paymentMethod';
 import useStatusLabel from '../../../lib/useStatusLabel';
 import EscapeToClose from '../../../components/EscapeToClose';
 import { PageSkeleton } from '../../../components/Skeleton';
+import { useBreadcrumbTitle } from '../../../components/Breadcrumbs';
 import { bonusText, usePromoErrorText } from '../../../components/promo/PromoBits';
 import { StopRentalCard } from '../../../components/StopRentalModal';
 
@@ -38,7 +38,7 @@ import { StopRentalCard } from '../../../components/StopRentalModal';
 // an uploaded/direct file → native <video>. Renders nothing without a URL.
 function VideoEmbed({ url }) {
   if (!url) return null;
-  const API = '';
+  const API = process.env.NEXT_PUBLIC_API_URL || '';
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (yt || vm) {
@@ -309,21 +309,21 @@ function AccessSummary({ vps, t }) {
 
 export default function OrderDetailPage() {
   const { id } = useParams();
-  const [order, setOrder] = useState(() => previewData(`/api/buyer/orders/${id || 'demo-order'}`, { role: 'BUYER' })?.order || null);
+  const [order, setOrder] = useState(null);
   const [manualDelivery, setManualDelivery] = useState(null);
   const [proxyDelivery, setProxyDelivery] = useState(null);
   const [proxy711, setProxy711] = useState(null);
   const [bareMetalSpec, setBareMetalSpec] = useState(null);
   const [proxyApps, setProxyApps] = useState([]); // downloadable proxy client apps (.exe/.apk)
   const [tutorialVideoUrl, setTutorialVideoUrl] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [gateways, setGateways] = useState([]);
   const [gateway, setGateway] = useState('');
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState('');
   const [qr, setQr] = useState(null); // in-app QRIS/VA modal for gateway payment
   const [channel, setChannel] = useState('qris'); // iPaymu sub-channel (qris | va-*)
-  const [walletBalance, setWalletBalance] = useState(() => previewData('/api/buyer/wallet', { role: 'BUYER' })?.spendableBalance || 250000);
+  const [walletBalance, setWalletBalance] = useState(0);
   const [payingWallet, setPayingWallet] = useState(false);
   const [confirmingFree, setConfirmingFree] = useState(false);
   const [showWalletConfirm, setShowWalletConfirm] = useState(false);
@@ -445,9 +445,9 @@ export default function OrderDetailPage() {
       const data = await api.post(`/api/buyer/orders/${id}/pay`, { gateway, channel });
       const remaining = Number(order?.amount || 0) - Number(order?.walletApplied || 0);
       if (data.qrImage) {
-        setQr({ image: data.qrImage, amount: remaining, paymentUrl: data.invoiceUrl });
+        setQr({ image: data.qrImage, amount: data.chargeAmount ?? remaining, paymentUrl: data.invoiceUrl });
       } else if (data.vaNumber) {
-        setQr({ vaNumber: data.vaNumber, vaBank: data.vaBank, amount: remaining });
+        setQr({ vaNumber: data.vaNumber, vaBank: data.vaBank, amount: data.chargeAmount ?? remaining });
       } else if (data.invoiceUrl) {
         window.location.href = data.invoiceUrl; // gateway without in-app QR → redirect
       }
@@ -600,6 +600,7 @@ export default function OrderDetailPage() {
     }
   }
 
+  useBreadcrumbTitle(order?.orderNumber);
   if (loading) return <PageSkeleton />;
   if (!order) return (
     <div className={styles.card}>
@@ -708,8 +709,6 @@ export default function OrderDetailPage() {
           onConfirm={confirmCancel} onRetry={loadCancelDialog}
           onClose={() => { if (!cancelling) setCancelDlg(null); }} />
       )}
-
-      <Link href="/buyer/orders" className={od.back}><ArrowLeft size={15} /> {t('backToOrders')}</Link>
 
       {/* Header: order number + status, what was bought from whom, and the two actions a
           buyer reaches for on any order (talk to the seller, get the invoice). */}
@@ -1031,6 +1030,12 @@ export default function OrderDetailPage() {
               hourly rental: nothing is held, and the API refuses it (HOURLY_NOT_COMPLETABLE). */}
           {order.status === 'ACTIVE' && !liveDisputeOpen && order.billingMode !== 'HOURLY' && (
             <CompleteOrderCard onComplete={handleComplete} completing={completing} />
+          )}
+          {['ACTIVE', 'SUSPENDED'].includes(order.status) && !liveDisputeOpen && order.billingMode === 'HOURLY' && vps && (
+            <section className={od.card}><div className={od.cardBody}>
+              <p>{t('hourlyStopHint')}</p>
+              <Link className="btn btn-danger" href={`/buyer/vps/${order.orderNumber || vps.id}#billing`}>{t('endHourlyRental')}</Link>
+            </div></section>
           )}
           {/* An hourly bare-metal rental ends here instead: final settle, access removed, box released. */}
           {order.status === 'ACTIVE' && !liveDisputeOpen && order.billingMode === 'HOURLY' && isBareMetal && (

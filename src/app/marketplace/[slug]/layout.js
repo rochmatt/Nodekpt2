@@ -1,5 +1,3 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 /**
  * Server layout for a single product page. Fetches the package by slug from
  * the public marketplace API and emits:
@@ -23,7 +21,7 @@ import {
   breadcrumbJsonLd,
 } from '../../lib/seo';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 
 /**
  * Best-effort fetch. Returns:
@@ -34,7 +32,7 @@ const API_BASE = '';
  */
 async function fetchPackage(slug) {
   try {
-    const r = await previewFetch(`${API_BASE}/api/marketplace/packages/${encodeURIComponent(slug)}`, {
+    const r = await fetch(`${API_BASE}/api/marketplace/packages/${encodeURIComponent(slug)}`, {
       next: { revalidate: 300 }, // 5-minute cache
     });
     if (r.status === 404) return 'GONE';

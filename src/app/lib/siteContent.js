@@ -1,7 +1,8 @@
 /**
  * Frontend fallback defaults for the editable header/footer (site.* settings).
  * These mirror the backend schema defaults so the landing renders correctly
- * even before /api/public/branding resolves (or if a key is unset/empty).
+ * even before /api/public/branding resolves (or if a key is unset).
+ * Explicitly cleared contact fields stay empty instead of using defaults.
  *
  * Helpers read from the branding map (all public settings) and coerce to a
  * usable shape, falling back to these defaults.
@@ -99,6 +100,9 @@ export const DEFAULT_COPYRIGHT = '© 2026 NodeKPT. All rights reserved.';
 // A list/value is "usable" only when it's a non-empty array / non-blank string.
 const arr = (v, fallback) => (Array.isArray(v) && v.length ? v : fallback);
 const str = (v, fallback) => (typeof v === 'string' && v.trim() ? v : fallback);
+// The settings API returns null when an admin clears a field. Only a missing
+// contact setting uses its default; null, empty and whitespace hide the row.
+const contactStr = (v, fallback) => (v === undefined ? fallback : typeof v === 'string' ? v.trim() : '');
 // `hide`: sections that currently have nothing to show (e.g. ['/blog'] while no post is published) —
 // their links are left out instead of leading visitors to an empty page.
 const hidden = (href, hide) => hide.some((h) => href === h || href.startsWith(`${h}/`) || href.startsWith(`${h}?`));
@@ -154,9 +158,9 @@ export function getFooterDesc(branding, locale = 'id') {
 
 export function getContact(branding) {
   return {
-    email: str(branding?.['site.contactEmail'], DEFAULT_CONTACT.email),
-    phone: str(branding?.['site.contactPhone'], DEFAULT_CONTACT.phone),
-    address: str(branding?.['site.contactAddress'], DEFAULT_CONTACT.address),
+    email: contactStr(branding?.['site.contactEmail'], DEFAULT_CONTACT.email),
+    phone: contactStr(branding?.['site.contactPhone'], DEFAULT_CONTACT.phone),
+    address: contactStr(branding?.['site.contactAddress'], DEFAULT_CONTACT.address),
   };
 }
 

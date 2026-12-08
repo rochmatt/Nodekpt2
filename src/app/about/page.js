@@ -1,5 +1,3 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import {
@@ -18,11 +16,11 @@ import s from './about.module.css';
  * address, email and phone as the footer and /contact — one source, so they always match.
  */
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 
 async function fetchBranding() {
   try {
-    const res = await previewFetch(`${API_BASE}/api/public/branding`, { next: { revalidate: 30 } });
+    const res = await fetch(`${API_BASE}/api/public/branding`, { next: { revalidate: 30 } });
     if (!res.ok) return {};
     return (await res.json()).branding || {};
   } catch {

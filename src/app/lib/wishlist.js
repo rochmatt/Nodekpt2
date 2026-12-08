@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Wishlist hook. Hybrid storage:
@@ -24,7 +22,7 @@ import { createContext, useContext, useState, useEffect, useCallback, useMemo, u
 
 const WishlistContext = createContext(null);
 const STORAGE_KEY = 'nodekpt_wishlist_v1';
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 function readLocal() {
   if (typeof window === 'undefined') return [];
@@ -67,7 +65,7 @@ function normalize(p) {
 
 async function authedFetch(path, opts = {}) {
   const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-  return previewFetch(`${API_BASE}${path}`, {
+  return fetch(`${API_BASE}${path}`, {
     ...opts,
     credentials: 'include',
     headers: {

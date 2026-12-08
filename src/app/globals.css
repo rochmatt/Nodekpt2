@@ -3,7 +3,6 @@
    Clean light theme inspired by joinbareng.com
    ============================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* ============================================================================
    Design Tokens (Light theme)
@@ -19,7 +18,8 @@
   --bg-glass-hover: rgba(255, 255, 255, 0.95);
 
   /* Accent — modern teal */
-  --accent-primary: #0d9488;          /* teal-600 */
+  --accent-primary: #0f766e;          /* teal-700: readable white button text */
+  --accent-link: #0f766e;
   --accent-primary-light: #14b8a6;    /* teal-500 */
   --accent-primary-dark: #0f766e;     /* teal-700 */
   --accent-secondary: #0ea5e9;        /* sky-500  — secondary blue */
@@ -43,13 +43,13 @@
   /* Text */
   --text-primary: #020617;       /* slate-950 — deep, sharp headings */
   --text-secondary: #334155;     /* slate-700 — higher contrast body text */
-  --text-tertiary: #64748b;      /* slate-500 — muted */
-  --text-muted: #64748b;
+  --text-tertiary: #475569;      /* slate-500 — muted */
+  --text-muted: #475569;
   --text-muted-strong: #475569;  /* slate-600 muted; dark variant lifts for readability */
   --text-inverse: #ffffff;
 
   /* Aliases */
-  --primary: #0d9488;
+  --primary: #0f766e;
   --primary-hsl: 174, 84%, 32%;
   --border: #e2e8f0;
 
@@ -68,8 +68,8 @@
   --shadow-glow-sm: 0 12px 24px -6px rgba(13, 148, 136, 0.3), 0 6px 12px -3px rgba(13, 148, 136, 0.15);
 
   /* Typography */
-  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', 'Fira Code', monospace;
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -107,6 +107,7 @@
 :root[data-theme="dark"] {
   /* native controls (unstyled inputs/textareas, scrollbars) follow the theme */
   color-scheme: dark;
+  --accent-link: #5eead4;
   --bg-primary: #020617;
   --bg-secondary: #0f172a;
   --bg-tertiary: #1e293b;
@@ -117,8 +118,8 @@
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-tertiary: #64748b;
-  --text-muted: #64748b;
+  --text-tertiary: #94a3b8;
+  --text-muted: #94a3b8;
   --text-muted-strong: #94a3b8;  /* dark: lift slate-600 muted text for contrast */
 
   --border-color: #1e293b;
@@ -234,7 +235,7 @@ select { color-scheme: light; max-width: 100%; }
 }
 
 a {
-  color: var(--accent-primary);
+  color: var(--accent-link);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
@@ -350,7 +351,7 @@ img {
 }
 
 .btn-primary:hover {
-  background: var(--accent-primary-light);
+  background: var(--accent-primary-dark);
   transform: translateY(-1px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--shadow-glow);
   color: #fff;
@@ -704,13 +705,18 @@ optgroup {
 
 @media (max-width: 768px) {
   :root {
-    --space-lg: 1rem;
-    --space-xl: 1.5rem;
-    --space-2xl: 2rem;
-    --space-3xl: 2.5rem;
-    --space-4xl: 3rem;
+    --header-height: 52px;
+    --space-lg: 0.875rem;
+    --space-xl: 1.15rem;
+    --space-2xl: 1.5rem;
+    --space-3xl: 2rem;
+    --space-4xl: 2.5rem;
   }
   .container { padding: 0 var(--space-md); }
+  .card {
+    padding: 1.15rem;
+    border-radius: var(--radius-md);
+  }
   /* Clear the global floating bottom bar (MobileBottomBar) so page content
      never hides behind it on phones. */
   body { padding-bottom: var(--mobile-bottom-inset, 0px); }
@@ -1001,142 +1007,18 @@ optgroup {
   color: var(--text-primary);
 }
 
-@media (max-width: 768px) { [data-mobile-action-bar] { --compare-bottom-offset: 8px; } }
-
-/* ============================================================================
-   Obsidian Dark Slate Scope (/buyer/vps and /buyer/vps/*)
-   ============================================================================ */
-body:has([data-vps-obsidian="true"]),
-[data-vps-obsidian="true"] {
-  color-scheme: dark;
-  --bg-primary: #0f1318;
-  --bg-card: #161B22;
-  --bg-card-hover: #1F242D;
-  --bg-secondary: #1F242D;
-  --bg-tertiary: #262C36;
-  --bg-glass: rgba(22, 27, 34, 0.85);
-  --bg-glass-hover: rgba(31, 36, 45, 0.95);
-
-  --border: #262C36;
-  --border-color: #262C36;
-  --border-color-hover: #30363D;
-  --border-accent: #10B981;
-
-  --accent-primary: #10B981;
-  --accent-primary-light: #34D399;
-  --accent-primary-dark: #059669;
-  --primary: #10B981;
-  --accent-warning: #F59E0B;
-  --accent-danger: #EF4444;
-  --accent-success: #10B981;
-
-  --text-primary: #F0F6FC;
-  --text-secondary: #9CA3AF;
-  --text-tertiary: #6E7681;
-  --text-muted: #8B949E;
-  --text-muted-strong: #C9D1D9;
-  --text-inverse: #FFFFFF;
-
-  --tint-accent-fg: #34D399;
-  --tint-accent-bg: rgba(16, 185, 129, 0.12);
-  --tint-accent-bd: rgba(16, 185, 129, 0.30);
-  --tint-accent-line: rgba(16, 185, 129, 0.35);
-  --tint-accent-fg-strong: #6EE7B7;
-  --tint-accent-fg-soft: #10B981;
-
-  --shadow-xs: none;
-  --shadow-sm: none;
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.55);
-
-  --tw-amber-50: rgba(245, 158, 11, 0.10);
-  --tw-amber-100: rgba(245, 158, 11, 0.16);
-  --tw-amber-200: rgba(245, 158, 11, 0.32);
-  --tw-amber-700: #F59E0B;
-  --tw-amber-800: #FBBF24;
-  --tw-amber-900: #FDE68A;
-  --tw-red-50: rgba(239, 68, 68, 0.10);
-  --tw-red-100: rgba(239, 68, 68, 0.16);
-  --tw-red-200: rgba(239, 68, 68, 0.32);
-  --tw-red-600: #EF4444;
-  --tw-red-700: #F87171;
-  --tw-red-800: #FCA5A5;
-  --tw-red-900: #FECACA;
-  --tw-emerald-50: rgba(16, 185, 129, 0.10);
-  --tw-emerald-100: rgba(16, 185, 129, 0.16);
-  --tw-emerald-200: rgba(16, 185, 129, 0.32);
-  --tw-emerald-700: #10B981;
-  --tw-emerald-800: #34D399;
-  --tw-emerald-900: #6EE7B7;
-  --tw-green-50: rgba(16, 185, 129, 0.10);
-  --tw-green-100: rgba(16, 185, 129, 0.16);
-  --tw-green-200: rgba(16, 185, 129, 0.32);
-  --tw-green-700: #10B981;
-  --tw-green-800: #34D399;
-  --tw-green-900: #6EE7B7;
-  --tw-blue-50: rgba(59, 130, 246, 0.10);
-  --tw-blue-100: rgba(59, 130, 246, 0.16);
-  --tw-blue-200: rgba(59, 130, 246, 0.32);
-  --tw-blue-700: #60A5FA;
-  --tw-blue-800: #93C5FD;
-  --tw-sky-50: rgba(14, 165, 233, 0.08);
-  --tw-sky-100: rgba(14, 165, 233, 0.16);
-  --tw-sky-200: rgba(14, 165, 233, 0.28);
-  --tw-sky-700: #38BDF8;
-  --tw-sky-800: #7DD3FC;
-  --tw-slate-100: #262C36;
-  --tw-slate-600: #9CA3AF;
-  --tw-slate-700: #C9D1D9;
-  --tw-slate-800: #E5E7EB;
-  --tw-slate-900: #F0F6FC;
-  --skel-base: #1F242D;
-  --skel-hi: #262C36;
+@media (max-width: 768px) {
+  [data-mobile-action-bar] { --compare-bottom-offset: 8px; }
+  .nodekpt-desktop-catalog { display: none !important; }
+  div:has(> main [data-mobile-marketplace-header="compact"]) > .ps-header { display: none !important; }
+  main:has(> [data-mobile-marketplace="true"]) { padding: 0 !important; }
+  .nodekpt-repository-update[data-update-theme="dark"] {
+    --bg-primary: #0a1628; --bg-card: #0f2341; --bg-secondary: #132a4a; --text-primary: #e2e8f0; --border-color: #243f60;
+  }
+  .nodekpt-repository-update[data-update-theme="light"] {
+    --bg-primary: #f5f9fc; --bg-card: #fff; --bg-secondary: #f0f6fc; --text-primary: #16304f; --border-color: #d6e2f1;
+  }
 }
 
-body:has([data-vps-obsidian="true"]) {
-  background-color: #0f1318;
-  color: #F0F6FC;
-}
-
-body:has([data-vps-obsidian="true"]) .hdr-icon-btn {
-  color: #9CA3AF;
-}
-body:has([data-vps-obsidian="true"]) .hdr-icon-btn:hover {
-  background: #1F242D;
-  color: #F0F6FC;
-}
-body:has([data-vps-obsidian="true"]) select,
-body:has([data-vps-obsidian="true"]) input,
-body:has([data-vps-obsidian="true"]) textarea {
-  color-scheme: dark;
-}
-body:has([data-vps-obsidian="true"]) :where(.form-input, .form-select, .form-textarea, input.input) {
-  background-color: #0D1117;
-  border-color: #262C36;
-  color: #F0F6FC;
-}
-body:has([data-vps-obsidian="true"]) :where(.form-input, .form-select, .form-textarea, input.input):focus {
-  border-color: #10B981;
-  box-shadow: 0 0 0 1px #10B981;
-}
-body:has([data-vps-obsidian="true"]) .btn-secondary {
-  background-color: #161B22;
-  border-color: #262C36;
-  color: #F0F6FC;
-  box-shadow: none;
-}
-body:has([data-vps-obsidian="true"]) .btn-secondary:hover {
-  background-color: #1F242D;
-  border-color: #30363D;
-}
-body:has([data-vps-obsidian="true"]) .btn-primary {
-  background: #10B981;
-  color: #FFFFFF;
-  box-shadow: none;
-}
-body:has([data-vps-obsidian="true"]) .btn-primary:hover {
-  background: #059669;
-  box-shadow: none;
-  transform: none;
-}
-
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 3000; padding: 12px 16px; color: var(--text-inverse); background: var(--accent-primary); border-radius: 8px; transform: translateY(-180%); }
+.skip-link:focus { transform: none; outline: 2px solid currentColor; outline-offset: 2px; }

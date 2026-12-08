@@ -1,6 +1,6 @@
 .root { display: none; min-width: 0; }
 .controls { padding: 8px 12px 18px; }
-.progress { margin: 4px 0 12px; color: var(--h-ink-3, #64748b); font-size: 12px; text-align: center; }
+.progress { margin: 4px 0 12px; color: var(--text-muted-strong, #475569); font-size: 12px; text-align: center; }
 .action, .pagination button {
   display: flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px; border: 1px solid var(--h-line, #dce6f0); border-radius: 12px;

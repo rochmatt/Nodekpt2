@@ -3,6 +3,7 @@
 /**
  * Buyer-facing building blocks for seller promotions (Pusat Promosi):
  *   useNow()        one shared 1-second clock (no setState in effects; hydration-safe)
+ *   useDealEndNow() clock that only moves when a deal ends (cards and lists)
  *   Countdown       "Ends in 2d 03:04:05"
  *   DealBadge       card pill: Flash Sale -50% / -20% / Bonus time
  *   DealPrice       strike-through "from" price for cards
@@ -10,10 +11,10 @@
  *   VoucherChips    public store vouchers with Use / Copy
  * Colours come from theme tokens so every piece works in light and dark mode.
  */
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Zap, Tag, Gift, Clock, Ticket, Copy, Package } from 'lucide-react';
-import { countdownText, isLive, dealPriceAfter } from '../../lib/promo';
+import { countdownText, isLive, dealPriceAfter, dealEndClock } from '../../lib/promo';
 
 // ---------------------------------------------------------------------------
 // Shared clock
@@ -65,7 +66,7 @@ export function Countdown({ endsAt, style }) {
 /** deal = { kind, label, endsAt, quotaLeft, fromPrice, fromPriceAfter, bonus } from the card feed. */
 export function DealBadge({ deal, style }) {
   const t = useTranslations('promo');
-  const now = useNow();
+  const now = useDealEndNow([deal, deal?.bonus]);
   if (!deal) return null;
   const priceLive = deal.label && (!now || isLive(deal, now));
   const bonusLive = deal.bonus && (!now || !deal.bonus.endsAt || new Date(deal.bonus.endsAt).getTime() > now);
@@ -96,7 +97,7 @@ export function DealBadge({ deal, style }) {
 
 /** "Rp 100.000 → Rp 80.000" for a card's starting price (monthly), or null when no live price deal. */
 export function DealPrice({ deal, perLabel, style }) {
-  const now = useNow();
+  const now = useDealEndNow(deal);
   if (!deal || !deal.fromPriceAfter || !(deal.fromPrice > deal.fromPriceAfter)) return null;
   if (now && !isLive(deal, now)) return null;
   return (
@@ -112,17 +113,32 @@ export function DealPrice({ deal, perLabel, style }) {
  * otherwise `children` (the normal price). Keeps the ticking clock out of the card itself.
  */
 export function DealSwitch({ deal, render, children }) {
-  const now = useNow();
+  const now = useDealEndNow(deal);
   return dealPriceAfter(deal, now) != null ? render(deal) : (children ?? null);
 }
 
 const noSubscribe = () => () => {};
 /**
- * useNow() for a list that only needs the clock while some card has a deal: ticks every
- * second when `active`, otherwise never subscribes (returns 0 = "unknown", trust the server).
+ * useNow() for a visible per-second countdown that only runs while `active`; otherwise never
+ * subscribes (returns 0 = "unknown", trust the server).
  */
 export function useDealNow(active) {
   return useSyncExternalStore(active ? subscribe : noSubscribe, active ? getSnapshot : getServerSnapshot, getServerSnapshot);
+}
+
+/**
+ * Clock for "is this deal still live?" checks on cards and card lists (pass the deals). It is a
+ * real time after hydration (0 before = trust the server) and then only moves when one of the
+ * deals ends, so isLive() answers exactly as with a per-second clock but nothing re-renders in
+ * between. Re-rendering the home product grid every second was a 25-230 ms long task each
+ * second that made scrolling stutter (2026-12-05).
+ */
+export function useDealEndNow(deals) {
+  const list = [deals].flat().filter(Boolean);
+  // No deal at all: never subscribe (0), like the old useDealNow(false), so a deal-less list skips the post-hydration render.
+  const key = list.length ? list.map((d) => Date.parse(d.endsAt)).filter(Number.isFinite).sort((a, b) => a - b).join(',') : null;
+  const [sub, snap] = useMemo(() => (key == null ? [noSubscribe, getServerSnapshot] : dealEndClock(key)), [key]);
+  return useSyncExternalStore(sub, snap, getServerSnapshot);
 }
 
 // ---------------------------------------------------------------------------

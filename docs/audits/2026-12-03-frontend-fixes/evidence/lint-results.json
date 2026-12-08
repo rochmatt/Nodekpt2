@@ -1,0 +1,200 @@
+[
+  {
+    "file": "src/app/HomeV2.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/admin/PortalClient.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/admin/layout.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/auth/forgot-password/page.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/auth/login/page.js",
+    "errors": 1,
+    "warnings": 1,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/auth/register/page.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/buyer/PortalClient.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/buyer/layout.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/cart/page.js",
+    "errors": 0,
+    "warnings": 4,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/AuthShell.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/BareMetalFilters.js",
+    "errors": 0,
+    "warnings": 1,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/CategoryTabs.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/LanguageSwitcher.js",
+    "errors": 0,
+    "warnings": 1,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/MarketplaceFilters.js",
+    "errors": 1,
+    "warnings": 1,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/PortalMessages.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/PublicShell.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/ReinstallModal.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/ServerQuickActions.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/design/CatalogImage.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/design/MobileCatalog.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/design/RepositoryCatalog.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/design/RepositoryPromo.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/design/repository/cards/RyusanCard.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/components/design/repository/mobile/MobileBentoCard.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/contact/page.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/docs/DocsShell.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/docs/page.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/layout.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/lib/clientNamespaces.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/marketplace/page.js",
+    "errors": 3,
+    "warnings": 5,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/seller/PortalClient.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/seller/layout.js",
+    "errors": 0,
+    "warnings": 0,
+    "newIssues": []
+  },
+  {
+    "file": "src/app/status/page.js",
+    "errors": 1,
+    "warnings": 0,
+    "newIssues": []
+  }
+]

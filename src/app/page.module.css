@@ -56,6 +56,14 @@
   color: #0ea5e9;
 }
 
+.logoImg {
+  height: 44px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -1855,6 +1863,26 @@
 }
 
 @media (max-width: 768px) {
+  .header {
+    padding: 0.5rem 0;
+    background: var(--glass-96, rgba(255, 255, 255, 0.96));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .headerScrolled {
+    padding: 0.4rem 0;
+  }
+  .logoImg {
+    height: 30px !important;
+  }
+  .logoIcon {
+    font-size: 1.3rem;
+  }
+  .logoText {
+    font-size: 1.15rem;
+  }
+
   /* The inline nav + auth row both collapse on mobile; everything moves
      into the slide-down panel rendered below the header. */
   .nav,
@@ -2417,7 +2445,3 @@
 /* (Removed leftover ≤600px overrides from the old card layout: a .pkgCard
    padding that inset the full-bleed thumbnail, plus oversized name/price.
    The image-header card has no padding; the body carries its own.) */
-
-/* Shared NodeKPT control geometry on the public home header. */
-.header { box-shadow: none; border-bottom-color: var(--border-color); }
-.headerSearch { border-radius: var(--ui-control-radius); }

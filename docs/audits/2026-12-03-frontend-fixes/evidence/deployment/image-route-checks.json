@@ -1,0 +1,86 @@
+[
+  {
+    "name": "catalog image",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "name": "design fallback",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "name": "custom Site Design image",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "name": "remote URL",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "other local path",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "SVG",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "unsupported width",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "unsupported quality",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "extra query",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "double encoding",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "path traversal",
+    "status": 404,
+    "expected": 404,
+    "passed": true
+  },
+  {
+    "name": "public catalog image",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "name": "public design fallback",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  },
+  {
+    "name": "public custom Site Design image",
+    "status": 200,
+    "expected": 200,
+    "passed": true
+  }
+]

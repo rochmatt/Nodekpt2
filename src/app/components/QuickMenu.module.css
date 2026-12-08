@@ -10,7 +10,26 @@
   background: var(--bg-primary);
 }
 @media (max-width: 768px) {
-  .wrap { display: block; }
+  .wrap {
+    display: block;
+    padding: 0.35rem 0;
+  }
+  .trigger {
+    padding: 0.45rem 0.75rem;
+    border-radius: 12px;
+    gap: 0.5rem;
+  }
+  .triggerIcon {
+    height: 28px;
+    width: 28px;
+    border-radius: 8px;
+  }
+  .triggerLeft {
+    gap: 0.5rem;
+  }
+  .triggerLabel {
+    font-size: 0.8rem;
+  }
 }
 /* While the sheet is open, lift the whole stacking context above the fixed
    bottom bar (z 200) so the sheet + overlay actually cover it. Body scroll is

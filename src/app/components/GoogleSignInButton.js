@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * "Sign in with Google" button (Google Identity Services / ID-token flow).
@@ -22,7 +20,7 @@ import { useTranslations } from 'next-intl';
 import { api } from '../lib/api';
 
 const BUILD_TIME_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const GIS_SRC = 'https://accounts.google.com/gsi/client';
 
 export default function GoogleSignInButton({ onSuccess, onError, text = 'signin_with' }) {
@@ -52,7 +50,7 @@ export default function GoogleSignInButton({ onSuccess, onError, text = 'signin_
     try {
       // Login failures must stay here so a wrong factor can be retried. The
       // authenticated API client redirects every 401 as an expired session.
-      const res = await previewFetch(`${API_BASE}/api/auth/google`, {
+      const res = await fetch(`${API_BASE}/api/auth/google`, {
         method: 'POST', credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ credential, ...(totp ? { totp } : {}) }),
@@ -164,6 +162,7 @@ export default function GoogleSignInButton({ onSuccess, onError, text = 'signin_
         autoFocus maxLength={32} aria-describedby={`${factorId}-hint`}
         onChange={(e) => setFactor(e.target.value)}
         onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing || e.keyCode === 229) return; // IME still composing (keyCode 229 covers Safari)
           if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); submitFactor(); }
         }} />
       <button type="button" className="btn btn-primary" style={{ width: '100%' }} disabled={busy || !factor.trim()} onClick={submitFactor}>

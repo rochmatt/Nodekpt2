@@ -1,0 +1,21 @@
+{
+  "repository": "rochmatt/nodekpt-test-desain",
+  "commit": "de8cc29c9d9d058a793ec73c8eb738a71376b48f",
+  "sourceSha256": {
+    "src/App.tsx": "2ea1dbcb2e5e1f687c1e45150b7273219df0950ad4f17e4290bbd3ddeb7ab93c",
+    "src/components/NodeKPTExtendedSectionsShowcase.tsx": "9656473e52ddca013878c6542f4968ca578e554e2fa5efe43730f286bc108d68",
+    "src/components/ProxyMarketplacePage.tsx": "3f7ff921a4d9970f24554a44ddaa7247d6e9f0fa99bcc23ed2cea7a75f9e6b1c",
+    "src/components/HeroBottomDivider.tsx": "de83ab6ec3ce4178843f9dab32b6e7706e566a8b53d5beaac962681efc242962",
+    "src/components/OrderModal.tsx": "3cc82498110852f2ec4815351ea530f511bfef5cb1deecdd88675dc3ab5e999d",
+    "src/components/BelowCatalogAndFooterShowcase.tsx": "58cec33c82c34964ce1192270bc071add9f982e01ae190c06732eef471784acf",
+    "src/components/cards/ProductDiscountOverlay.tsx": "5b7a71807880edba57df8968318c857e7074d13f49619a38793aa3b630340a16",
+    "src/components/cards/RyusanCard.tsx": "15baf2f7b6caf4994f2e193a4d085bdd462f1d8909d1ea18aee80c6e09b736eb",
+    "src/components/cards/proxy/ProxyCards.tsx": "19726cbc79c03024a810f56275ab1e27e9613b9b14554d0c761ae289fa6c9dea"
+  },
+  "adaptations": [
+    "Visual options controlled by the existing authenticated draft and publish workflow",
+    "Catalog prices, promotions, availability, links and footer content use production data",
+    "Demo vouchers, financial promises, benchmark results, reviews and order fulfillment are excluded",
+    "Interactive controls do not create orders or change provider resources"
+  ]
+}

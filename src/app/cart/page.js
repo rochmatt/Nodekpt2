@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Shopping cart page.
@@ -27,7 +25,7 @@ import { ListSkeleton } from '../components/Skeleton';
 import QrPayModal from '../components/QrPayModal';
 import { trackInitiateCheckout } from '../lib/adEvents';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(p || 0);
 
@@ -46,7 +44,7 @@ export default function CartPage() {
 
   useEffect(() => {
     let active = true;
-    previewFetch(`${API_BASE}/api/auth/me`, { credentials: 'include' })
+    fetch(`${API_BASE}/api/auth/me`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!active) return;
@@ -55,7 +53,7 @@ export default function CartPage() {
         if (d?.csrfToken) { try { sessionStorage.setItem('_csrf', d.csrfToken); } catch { /* ignore */ } }
         // Load configured payment gateways for the combined-checkout selector.
         if (d?.user) {
-          previewFetch(`${API_BASE}/api/buyer/payment/gateways`, { credentials: 'include' })
+          fetch(`${API_BASE}/api/buyer/payment/gateways`, { credentials: 'include' })
             .then((r) => (r.ok ? r.json() : null))
             .then((g) => {
               if (active && Array.isArray(g?.gateways)) {
@@ -166,7 +164,7 @@ export default function CartPage() {
         const pay = await api.post('/api/buyer/orders/pay-group', { orderIds: createdIds, gateway });
         clear();
         if (pay.qrImage) {
-          setQr({ image: pay.qrImage, amount: pay.total, groupId: pay.groupId, paymentUrl: pay.invoiceUrl });
+          setQr({ image: pay.qrImage, amount: pay.chargeAmount ?? pay.total, groupId: pay.groupId, paymentUrl: pay.invoiceUrl });
           setCheckingOut(false);
         } else {
           window.location.href = pay.invoiceUrl || '/buyer/orders'; // gateway without in-app QR → redirect
@@ -186,11 +184,11 @@ export default function CartPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
+    <main style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       {/* Top bar */}
       <div style={{ background: 'var(--bg-card)', borderBottom: '1px solid var(--border-color)' }}>
         <div style={{ maxWidth: 1000, margin: '0 auto', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Link href="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--accent-primary)', textDecoration: 'none', fontSize: 14, fontWeight: 600 }}>
+          <Link href="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--accent-link)', textDecoration: 'none', fontSize: 14, fontWeight: 600 }}>
             <ArrowLeft size={16} /> {t('cartContinueShopping')}
           </Link>
           <h1 style={{ margin: 0, marginLeft: 'auto', fontSize: 20, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
@@ -253,7 +251,7 @@ export default function CartPage() {
                       <Link href={`/marketplace/${it.slug || it.packageId}`} style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', textDecoration: 'none' }}>
                         {it.name}
                       </Link>
-                      {it.sellerName && <div style={{ fontSize: 12, color: '#94a3b8' }}>{it.sellerName}</div>}
+                      {it.sellerName && <div style={{ fontSize: 12, color: 'var(--text-muted-strong)' }}>{it.sellerName}</div>}
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
                         {it.variantName && <span style={chip}>{it.variantName}</span>}
                         {(it.subLocationLabel || it.subLocation) && <span style={chip}>📍 {it.subLocationLabel || it.subLocation}</span>}
@@ -279,7 +277,7 @@ export default function CartPage() {
                         <span style={{ minWidth: 20, textAlign: 'center', fontSize: 13, fontWeight: 600 }}>{qty}</span>
                         <button type="button" onClick={() => updateQty(k, qty + 1)} aria-label={`${tc('increaseQty')}: ${it.name}`} style={qtyBtn(false)}><Plus size={13} /></button>
                       </div>
-                      <div className="cartItemPrice" style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-primary)', whiteSpace: 'nowrap' }}>{formatPrice((it.unitPrice || 0) * qty)}</div>
+                      <div className="cartItemPrice" style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-link)', whiteSpace: 'nowrap' }}>{formatPrice((it.unitPrice || 0) * qty)}</div>
                     </div>
                   </div>
                 );
@@ -293,7 +291,7 @@ export default function CartPage() {
 
         {/* Summary column */}
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 14, padding: 18, position: 'sticky', top: 24 }}>
-          <h3 style={{ margin: '0 0 14px', fontSize: 16, fontWeight: 800, color: 'var(--text-primary)' }}>{t('cartSummary')}</h3>
+          <h2 style={{ margin: '0 0 14px', fontSize: 16, fontWeight: 800, color: 'var(--text-primary)' }}>{t('cartSummary')}</h2>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, color: 'var(--text-muted-strong)', marginBottom: 8 }}>
             <span>{t('cartItems')}</span><span>{count}</span>
           </div>
@@ -304,7 +302,7 @@ export default function CartPage() {
           {/* Payment method — one invoice covers the whole cart. */}
           {user && gateways.length > 0 && (
             <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
+              <div style={{ fontSize: 11, color: 'var(--text-muted-strong)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
                 {t('cartPaymentMethod')}
               </div>
               <select className="form-input" value={gateway} onChange={(e) => setGateway(e.target.value)} style={{ width: '100%' }}>
@@ -332,7 +330,7 @@ export default function CartPage() {
             >
               {checkingOut ? t('cartCheckoutProcessing') : !authChecked ? '…' : user ? t('cartCheckout') : t('cartCheckoutLogin')}
             </button>
-            <p style={{ fontSize: 11, color: '#94a3b8', marginTop: 10, marginBottom: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: 11, color: 'var(--text-muted-strong)', marginTop: 10, marginBottom: 0, lineHeight: 1.5 }}>
               {t('cartCheckoutNote')}<br />{t('cartAutoRenewDefault')}
             </p>
             {error && (
@@ -353,7 +351,7 @@ export default function CartPage() {
         paidText={t('cartQrPaid')}
         onClose={() => { window.location.href = '/buyer/orders'; }}
       />
-    </div>
+    </main>
   );
 }
 

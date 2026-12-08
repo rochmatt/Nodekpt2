@@ -25,7 +25,7 @@ export default function DocsShell({ children }) {
       }}>
         <Link href="/" style={{
           display: 'inline-flex', alignItems: 'center', gap: 4,
-          color: '#64748b', fontSize: 13, textDecoration: 'none',
+          color: 'var(--text-muted-strong)', fontSize: 13, textDecoration: 'none',
         }}>
           <ArrowLeft size={14} /> NodeKPT
         </Link>
@@ -93,7 +93,7 @@ export default function DocsShell({ children }) {
                     display: 'flex', alignItems: 'center', gap: 8,
                     padding: '8px 12px', borderRadius: 8,
                     background: active ? 'var(--tint-accent-bg)' : 'transparent',
-                    color: active ? '#0d9488' : 'var(--tw-slate-600)',
+                    color: active ? 'var(--accent-link)' : 'var(--tw-slate-600)',
                     fontWeight: active ? 600 : 500, fontSize: 13,
                     textDecoration: 'none',
                   }}>
@@ -108,7 +108,7 @@ export default function DocsShell({ children }) {
             borderRadius: 8, fontSize: 11, color: 'var(--tint-accent-fg)',
           }}>
             💡 Butuh bantuan lebih?<br/>
-            <Link href="/buyer/support" style={{ color: '#0d9488', textDecoration: 'underline' }}>
+            <Link href="/buyer/support" style={{ color: 'var(--accent-link)', textDecoration: 'underline' }}>
               Buka Support Ticket
             </Link>
           </div>

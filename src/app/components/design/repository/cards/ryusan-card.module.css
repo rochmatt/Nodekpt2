@@ -10,12 +10,3 @@
 .metadata.metadata.metadata > span { display: inline-flex; align-items: center; gap: 3px; }
 
 .metadata.metadata.metadata > span:not(:last-child) { border-right: 1px solid currentColor; padding-right: 6px; }
-
-/* Keep the selected layout while sharing NodeKPT's current surface tokens. */
-.card.card.card { border-radius: var(--ui-radius); border-color: var(--border-color); box-shadow: var(--shadow-xs); background: var(--bg-card); color: var(--text-primary); }
-.card.card.card:hover { transform: none; border-color: var(--border-color-hover); box-shadow: var(--shadow-sm); }
-.title.title.title { color: var(--text-primary); font-weight: 650; }
-.spec.spec.spec { background: var(--bg-secondary); border-color: var(--border-color); color: var(--text-secondary); border-radius: var(--ui-control-radius); }
-.card.card.card :global(.text-ryusan-blue) { color: var(--tint-accent-fg); }
-.card.card.card :global(.bg-ryusan-blue) { background-color: var(--ui-primary); }
-.serviceInfo { color: var(--tint-accent-fg); }

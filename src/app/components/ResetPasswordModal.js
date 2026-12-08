@@ -113,7 +113,7 @@ export default function ResetPasswordModal({ open, endpoint, windows = false, us
       <div onClick={(e) => e.stopPropagation()} style={{ background: 'var(--bg-card)', borderRadius: 12, padding: 24, maxWidth: 480, width: '100%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <KeyRound size={20} color="#0d9488" />
+            <KeyRound size={20} color="var(--accent-primary)" />
             <h3 style={{ margin: 0, fontSize: 18 }}>{unlockMode ? t('titleUnlock') : t('titleReset')}</h3>
           </div>
           {phase !== 'running' && (
@@ -125,7 +125,7 @@ export default function ResetPasswordModal({ open, endpoint, windows = false, us
         {phase === 'form' && (
           <>
             <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: 10, background: 'var(--tint-accent-bg)', border: '1px solid var(--tint-accent-line)', borderRadius: 8, marginBottom: 14 }}>
-              <ShieldCheck size={18} color="#0d9488" style={{ flexShrink: 0, marginTop: 1 }} />
+              <ShieldCheck size={18} color="var(--accent-primary)" style={{ flexShrink: 0, marginTop: 1 }} />
               <div style={{ fontSize: 12.5, color: 'var(--tint-accent-fg)', lineHeight: 1.5 }}>{t('infoLive')}</div>
             </div>
 
@@ -187,7 +187,7 @@ export default function ResetPasswordModal({ open, endpoint, windows = false, us
         {/* ============ Phase: running ============ */}
         {phase === 'running' && (
           <div style={{ padding: 24, textAlign: 'center' }}>
-            <Loader2 size={38} className="spin" color="#0d9488" />
+            <Loader2 size={38} className="spin" color="var(--accent-primary)" />
             <div style={{ marginTop: 14, fontWeight: 600, fontSize: 14 }}>
               {unlockMode ? t('runningUnlock') : t('runningReset')}
             </div>

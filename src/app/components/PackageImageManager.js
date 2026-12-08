@@ -16,8 +16,9 @@ import { useTranslations } from 'next-intl';
 import { ImagePlus, Trash2, ChevronLeft, ChevronRight, Star, AlertCircle, Info } from 'lucide-react';
 import { api } from '../lib/api';
 import { PRODUCT_IMAGE_ASPECT_RATIO, PRODUCT_IMAGE_RECOMMENDED_SIZE } from '../lib/productImages';
+import { useImageCrop } from './ImageCropDialog';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 // 10 MB — server auto-resizes + re-encodes as WEBP, so sellers can upload
 // full-res originals and the pipeline downsizes them server-side.
@@ -30,6 +31,7 @@ function absUrl(url) {
 export default function PackageImageManager({ packageId, required = false }) {
   const t = useTranslations('packageImages');
   const inputRef = useRef(null);
+  const [cropDialog, cropFile] = useImageCrop();
   const [images, setImages] = useState([]);
   const [max, setMax] = useState(10);
   const [loading, setLoading] = useState(true);
@@ -77,17 +79,26 @@ export default function PackageImageManager({ packageId, required = false }) {
       return;
     }
 
+    const input = e.target;
+    // One crop dialog at a time; a cancelled file is skipped, the rest still upload.
+    const ready = [];
+    for (const f of files) {
+      const out = await cropFile(f);
+      if (out) ready.push(out);
+    }
+    if (ready.length === 0) { input.value = ''; return; }
+
     setUploading(true);
     try {
       const fd = new FormData();
-      for (const f of files) fd.append('files', f, f.name);
+      for (const f of ready) fd.append('files', f, f.name);
       const r = await api.post(`/api/seller/packages/${packageId}/images`, fd);
       setImages(r.images || []);
     } catch (err) {
       setError(err.message || t('uploadFailed'));
     } finally {
       setUploading(false);
-      e.target.value = '';
+      input.value = '';
     }
   }
 
@@ -138,6 +149,7 @@ export default function PackageImageManager({ packageId, required = false }) {
       border: `1px solid ${missing ? '#fca5a5' : '#e2e8f0'}`,
       padding: 12,
     }}>
+      {cropDialog}
       {/* Required-state callout — only shown when no image is uploaded yet
           and the consumer flagged this field as required. */}
       {missing && (

@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
@@ -42,7 +40,7 @@ function BanAppealPanel({ api, email, password, ban, onBack, t }) {
     if (reason.trim().length < 10) { setErr(t('appealReasonMin')); return; }
     setBusy(true);
     try {
-      const res = await previewFetch(`${api}/api/auth/appeal`, {
+      const res = await fetch(`${api}/api/auth/appeal`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, reason }),
@@ -156,7 +154,7 @@ function LoginForm() {
   const t = useTranslations('auth');
   // Captured at first render so a re-render mid-submit can't drop the param.
   const nextUrl = safeNext(searchParams.get('next'));
-  const API = '';
+  const API = process.env.NEXT_PUBLIC_API_URL || '';
   const [form, setForm] = useState({ email: '', password: '', totp: '' });
   // "Ingat email" is a SEPARATE thing from "Ingat saya": it prefills a text field and stores nothing
   // else, while "Ingat saya" lengthens the session and is granted to BUYER accounts only. Conflating
@@ -206,7 +204,7 @@ function LoginForm() {
   // Config is fetched only once the challenge fires — no needless request on a clean login.
   useEffect(() => {
     if (!captchaNeeded || captcha.siteKey) return;
-    previewFetch(`${API}/api/public/captcha`)
+    fetch(`${API}/api/public/captcha`)
       .then((r) => (r.ok ? r.json() : { turnstile: {} }))
       .then((d) => setCaptcha(d.turnstile || { enabled: false, siteKey: '' }))
       .catch(() => {});
@@ -275,7 +273,7 @@ function LoginForm() {
   // triggering the client's global login-redirect.
   useEffect(() => {
     let active = true;
-    previewFetch(`${API}/api/auth/me`, { credentials: 'include' })
+    fetch(`${API}/api/auth/me`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!active) return;
@@ -302,7 +300,7 @@ function LoginForm() {
       const body = needs2fa
         ? { ...form, rememberMe, ...(captchaToken ? { captchaToken } : {}) }
         : { email: form.email, password: form.password, rememberMe, ...(captchaToken ? { captchaToken } : {}) };
-      const res = await previewFetch(`${API}/api/auth/login`, {
+      const res = await fetch(`${API}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -485,7 +483,7 @@ function LoginForm() {
               onChange={(e) => { setRememberEmailOn(e.target.checked); if (!e.target.checked) forgetEmail(); }} />
             <span>
               {t('rememberEmail')}
-              <span style={{ display: 'block', fontSize: 11.5, opacity: 0.75, lineHeight: 1.4 }}>
+              <span style={{ display: 'block', fontSize: 11.5, lineHeight: 1.4 }}>
                 {t('rememberEmailHint')}
               </span>
             </span>

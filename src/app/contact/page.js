@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Public /contact page. Two-column layout: contact info on the left
@@ -9,7 +7,7 @@ import { previewFetch } from '@/preview/api.mjs';
  * the submitter. Honeypot field hidden via CSS catches naive spam bots.
  */
 
-import { useState } from 'react';
+import { Children, cloneElement, isValidElement, useId, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useBranding } from '../components/BrandingContext';
@@ -19,7 +17,7 @@ import {
   Building2, Globe, Shield, HeartHandshake,
 } from 'lucide-react';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 // Labels live in i18n ns `contactPage` (labelKey).
 const CATEGORIES = [
@@ -49,7 +47,7 @@ export default function ContactPage() {
     setSubmitting(true);
     setResult(null);
     try {
-      const res = await previewFetch(`${API_BASE}/api/public/contact`, {
+      const res = await fetch(`${API_BASE}/api/public/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -129,7 +127,7 @@ export default function ContactPage() {
         <aside>
           {/* Primary contact card */}
           <div style={cardStyle}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', letterSpacing: 0.6, marginBottom: 12 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-link)', letterSpacing: 0.6, marginBottom: 12 }}>
               {t('directContact')}
             </div>
             <InfoRow Icon={Mail} label={t('email')} value={contact.email} href={`mailto:${contact.email}`} />
@@ -143,7 +141,7 @@ export default function ContactPage() {
                 <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{t('weekend')}</span>
               </>}
             />
-            <Link href="/about" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, fontWeight: 600, color: 'var(--accent-primary)', textDecoration: 'none' }}>
+            <Link href="/about" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, fontWeight: 600, color: 'var(--accent-link)', textDecoration: 'none' }}>
               <Building2 size={14} /> {t('aboutLink')}
             </Link>
           </div>
@@ -282,7 +280,7 @@ export default function ContactPage() {
                     rows={6}
                   />
                   <div style={{
-                    textAlign: 'right', fontSize: 11, color: '#94a3b8',
+                    textAlign: 'right', fontSize: 11, color: 'var(--text-muted-strong)',
                     marginTop: 4,
                   }}>{form.message.length}/4000</div>
                 </Field>
@@ -309,9 +307,9 @@ export default function ContactPage() {
                 {submitting ? t('sending') : t('send')}
               </button>
 
-              <p style={{ fontSize: 11, color: '#94a3b8', margin: '14px 0 0', lineHeight: 1.5 }}>
+              <p style={{ fontSize: 11, color: 'var(--text-muted-strong)', margin: '14px 0 0', lineHeight: 1.5 }}>
                 {t.rich('consent', {
-                  a: (c) => <Link href="/legal/privacy" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>{c}</Link>,
+                  a: (c) => <Link href="/legal/privacy" style={{ color: 'var(--accent-link)', textDecoration: 'underline' }}>{c}</Link>,
                 })}
               </p>
             </form>
@@ -384,7 +382,7 @@ function QuickCard({ Icon, title, body, cta }) {
         <Link href={cta.href} style={{
           display: 'inline-block', marginTop: 10,
           fontSize: 12, fontWeight: 600,
-          color: 'var(--accent-primary)', textDecoration: 'none',
+          color: 'var(--accent-link)', textDecoration: 'none',
         }}>
           {cta.label}
         </Link>
@@ -394,16 +392,20 @@ function QuickCard({ Icon, title, body, cta }) {
 }
 
 function Field({ label, required, children }) {
+  const generatedId = useId();
+  const controls = ['input', 'select', 'textarea'];
+  const control = Children.toArray(children).find(child => isValidElement(child) && controls.includes(child.type));
+  const id = control?.props.id || generatedId;
   return (
     <div>
-      <label style={{
+      <label htmlFor={id} style={{
         display: 'block',
         fontSize: 12, fontWeight: 600,
         color: 'var(--text-muted-strong)', marginBottom: 6,
       }}>
         {label} {required && <span style={{ color: 'var(--tw-red-600)' }}>*</span>}
       </label>
-      {children}
+      {Children.map(children, child => isValidElement(child) && controls.includes(child.type) ? cloneElement(child, { id }) : child)}
     </div>
   );
 }

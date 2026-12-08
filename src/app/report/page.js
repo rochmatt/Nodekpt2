@@ -1,13 +1,11 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ShieldAlert, Upload, Check, AlertTriangle, Copy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 // Labels live in i18n ns `reportPage` as cat_<CODE> / tgt_<CODE>.
 const CATEGORY_CODES = ['SPAM', 'MALWARE', 'PHISHING', 'COPYRIGHT_DMCA', 'FRAUD', 'NETWORK_ABUSE', 'CSAM', 'OTHER'];
@@ -29,7 +27,7 @@ export default function ReportPage() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    previewFetch(`${API_BASE}/api/abuse/info`).then((r) => r.json()).then(setInfo).catch(() => setInfo({ intakeEnabled: true, categories: CATEGORY_CODES, targetTypes: TARGET_CODES, dmca: {} }));
+    fetch(`${API_BASE}/api/abuse/info`).then((r) => r.json()).then(setInfo).catch(() => setInfo({ intakeEnabled: true, categories: CATEGORY_CODES, targetTypes: TARGET_CODES, dmca: {} }));
     // Pre-select category from ?category= (e.g. DMCA footer link).
     try {
       const cat = new URLSearchParams(window.location.search).get('category');
@@ -68,7 +66,7 @@ export default function ReportPage() {
       }
       for (const f of files) fd.append('files', f);
 
-      const res = await previewFetch(`${API_BASE}/api/abuse/reports`, { method: 'POST', body: fd });
+      const res = await fetch(`${API_BASE}/api/abuse/reports`, { method: 'POST', body: fd });
       const data = await res.json();
       if (!res.ok) { setError(data.error || t('sendFailed')); return; }
       setResult(data);

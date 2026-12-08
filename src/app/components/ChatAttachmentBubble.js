@@ -21,7 +21,7 @@ import Link from 'next/link';
 import { ExternalLink, Package as PackageIcon, ShoppingBag, X, Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (u) => (u ? (u.startsWith('http') ? u : `${API_BASE}${u}`) : null);
 
 // Order-status pill labels live in i18n ns `chat` as st_<STATUS>.

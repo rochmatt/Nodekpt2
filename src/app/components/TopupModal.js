@@ -61,7 +61,7 @@ export default function TopupModal({ open, vpsId, onClose }) {
         gateway,
       });
       if (r.qrImage) {
-        setQr({ image: r.qrImage, amount: r.amount, orderId: r.orderId, paymentUrl: r.paymentUrl });
+        setQr({ image: r.qrImage, amount: r.chargeAmount ?? r.amount, orderId: r.orderId, paymentUrl: r.paymentUrl });
         setSubmitting(false);
       } else if (r.paymentUrl) {
         window.location.href = r.paymentUrl; // gateway without in-app QR → redirect

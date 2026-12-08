@@ -1,5 +1,3 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 /**
  * /sitemap.xml — dynamic. Streams:
  *   - Curated static pages (home, marketplace, proxy catalog, install, docs, legal)
@@ -17,7 +15,7 @@ import { previewFetch } from '@/preview/api.mjs';
  */
 import { SITE_URL } from './lib/seo';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 
 export const revalidate = 3600; // 1 hour
 
@@ -43,7 +41,7 @@ const STATIC_PAGES = [
 
 async function safeFetch(path) {
   try {
-    const r = await previewFetch(`${API_BASE}${path}`, { next: { revalidate } });
+    const r = await fetch(`${API_BASE}${path}`, { next: { revalidate } });
     if (!r.ok) return null;
     return await r.json();
   } catch { return null; }

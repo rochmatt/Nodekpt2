@@ -1,0 +1,14 @@
+{
+  "timestampUtc": "2026-12-03T00:06:32.994768+00:00",
+  "workspace": "/www/wwwroot/nodekpt.com/frontend",
+  "candidate": "/root/nodekpt-releases/20261203-frontend-audit-fixes/frontend",
+  "activeBuildSymlink": "/root/nodekpt-releases/20261202-reinstall-blocked/frontend/.next",
+  "activeBuildId": "jurxNdhj-34ZKB5cpchSS",
+  "candidateBuildId": "V23KjYaWagM9bnJUsef85",
+  "gitHead": "8b031b52d208947074ca74e893ca248faec28c60",
+  "browser": "Chromium 156.0.8078.4",
+  "nextVersion": "16.4.6",
+  "writesBlocked": true,
+  "deploymentPerformed": false,
+  "sourceFileCount": 50
+}

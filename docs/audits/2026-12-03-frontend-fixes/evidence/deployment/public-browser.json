@@ -1,0 +1,101 @@
+{
+  "base": "https://nodekpt.com",
+  "results": [
+    {
+      "name": "public home serves the new build",
+      "passed": true
+    },
+    {
+      "name": "public home fits mobile",
+      "passed": true
+    },
+    {
+      "name": "public optimized product image loads",
+      "passed": true
+    },
+    {
+      "name": "public closed menu is inert",
+      "passed": true
+    },
+    {
+      "name": "public menu focuses and Escape restores focus",
+      "passed": true
+    },
+    {
+      "name": "public mobile filter has correct visibility",
+      "passed": true
+    },
+    {
+      "name": "public product card navigates through native link",
+      "passed": true
+    },
+    {
+      "name": "public catalog reflows at 320",
+      "passed": true
+    },
+    {
+      "name": "public catalog reflows at 390",
+      "passed": true
+    },
+    {
+      "name": "public catalog reflows at 1440",
+      "passed": true
+    },
+    {
+      "name": "public desktop filter labels survive production",
+      "passed": true
+    },
+    {
+      "name": "public contact controls have labels",
+      "passed": true
+    },
+    {
+      "name": "public status has one main",
+      "passed": true
+    },
+    {
+      "name": "public build assets have no HTTP errors",
+      "passed": true
+    },
+    {
+      "name": "public pages have no uncaught browser exceptions",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "writesIntercepted": [
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    }
+  ],
+  "failedResources": []
+}

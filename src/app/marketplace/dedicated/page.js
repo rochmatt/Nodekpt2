@@ -1,5 +1,3 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 /**
  * /marketplace/dedicated — seller-owned dedicated servers as a price ladder
  * (DedicatedLadder). Server Component: the catalog is fetched here so the list arrives
@@ -15,13 +13,13 @@ import { dealPriceAfter } from '../../lib/promo';
 
 export const revalidate = 120;
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 const FAQ_COUNT = 4;
 
 /** null = the catalog could not be loaded (shown as an error, not as "no servers"). */
 async function getServers() {
   try {
-    const r = await previewFetch(`${API_BASE}/api/marketplace/dedicated`, { next: { revalidate: 120 } });
+    const r = await fetch(`${API_BASE}/api/marketplace/dedicated`, { next: { revalidate: 120 } });
     if (!r.ok) return null;
     const d = await r.json();
     return Array.isArray(d.servers) ? d.servers : [];

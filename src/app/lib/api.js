@@ -1,9 +1,7 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 import { clearPerUserClientState } from './rememberedEmail';
 // Browser requests default to this site's /api proxy. A missing build-time
 // variable must never send authenticated requests to the visitor's localhost.
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 /**
  * Secure API client for NodeKPT.
@@ -25,7 +23,7 @@ export async function apiFetch(endpoint, options = {}) {
     ...(options.headers || {}),
   };
 
-  const res = await previewFetch(url, {
+  const res = await fetch(url, {
     ...options,
     headers,
     credentials: 'include',

@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { api } from '../../lib/api';
-import { previewData } from '@/preview/api.mjs';
 import { StatusBadge, ReasonChip, STATUS_BADGE } from '../../components/disputeUtil';
 import { providerTag } from '../../lib/providerLabel';
 import ResponsiveTable from '../../components/ResponsiveTable';
@@ -23,8 +22,8 @@ const STATUS_FILTERS = [
 ];
 
 export default function AdminDisputesPage() {
-  const [disputes, setDisputes] = useState(() => previewData('/api/admin/disputes', { role: 'ADMIN' })?.disputes || []);
-  const [loading, setLoading] = useState(false);
+  const [disputes, setDisputes] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('');
 
   async function load(status = '') {

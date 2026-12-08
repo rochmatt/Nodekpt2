@@ -1,0 +1,8 @@
+/* Manage VPS → Console → Rescue mode (2026-12-04). Buttons/panel come from vpsDashboard.module.css. */
+.on { margin: 0 0 8px; font-weight: 600; color: var(--text-primary); }
+.tips { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; color: var(--text-secondary); }
+.check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 0; font-size: 14px; line-height: 1.5; color: var(--text-primary); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--accent-primary); }
+.error { margin: 0 0 8px; color: var(--tw-red-700); font-size: 13px; line-height: 1.5; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.tall.tall { min-height: 44px; } /* doubled: must beat .button (38px) whatever order the two modules load in */

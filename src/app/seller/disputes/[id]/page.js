@@ -11,6 +11,7 @@ import { MessageThread } from '../../../buyer/disputes/[id]/page';
 import DisputeUploader from '../../../components/DisputeUploader';
 import styles from '../../../components/dashboard.module.css';
 import { PageSkeleton } from '../../../components/Skeleton';
+import { useBreadcrumbTitle } from '../../../components/Breadcrumbs';
 
 export default function SellerDisputeDetailPage({ params }) {
   const { id } = use(params);
@@ -64,6 +65,7 @@ export default function SellerDisputeDetailPage({ params }) {
     finally { setSending(false); }
   }
 
+  useBreadcrumbTitle(dispute?.order?.orderNumber);
   if (loading) return <PageSkeleton />;
   if (!dispute) return <p>{t('notFoundShort')}</p>;
 

@@ -16,8 +16,9 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Upload, ImageOff, Loader2, Sparkles } from 'lucide-react';
 import { api } from '../lib/api';
+import { useImageCrop } from './ImageCropDialog';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (u) => (!u ? null : u.startsWith('http') ? u : `${API_BASE}${u}`);
 const ACCEPT = 'image/jpeg,image/png,image/webp,image/gif';
 
@@ -25,6 +26,7 @@ export default function PackageCoverGrid({ basePath, title = 'Cover Produk', hin
   const [items, setItems] = useState(null);
   const [busy, setBusy] = useState(null);
   const [msg, setMsg] = useState(null);
+  const [cropDialog, cropFile] = useImageCrop();
 
   const load = useCallback(() => {
     api.get(`${basePath}/packages`)
@@ -34,11 +36,13 @@ export default function PackageCoverGrid({ basePath, title = 'Cover Produk', hin
 
   useEffect(() => { load(); }, [load]);
 
-  async function upload(pkg, file) {
-    if (file.size > 10 * 1024 * 1024) {
-      setMsg({ type: 'err', text: `${file.name} lebih dari 10 MB.` });
+  async function upload(pkg, picked) {
+    if (picked.size > 10 * 1024 * 1024) {
+      setMsg({ type: 'err', text: `${picked.name} lebih dari 10 MB.` });
       return;
     }
+    const file = await cropFile(picked);
+    if (!file) return;
     setBusy(pkg.id); setMsg(null);
     try {
       const fd = new FormData();
@@ -70,6 +74,7 @@ export default function PackageCoverGrid({ basePath, title = 'Cover Produk', hin
 
   return (
     <section style={{ background: '#fff', border: '1px solid #e8edf2', borderRadius: 14, padding: 18, marginTop: 20 }}>
+      {cropDialog}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 4 }}>
         <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#0f172a' }}>{title}</h2>
         {pending > 0 && (

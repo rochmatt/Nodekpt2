@@ -1,14 +1,14 @@
 'use client';
-/* eslint-disable -- Generated original repository card with production catalog bindings. */
 import React from 'react';
+import CatalogImage from '../../CatalogImage';
 import s from './ryusan-card.module.css';
 import { BadgeCheck, Star, Cpu, Server, } from 'lucide-react';
 import RepositoryPromo from '../../RepositoryPromo';
 import RyusanPrice from '../../RyusanPrice';
 import { catalogDiscount } from '../../../../lib/repositoryUpdate';
-import { useNow } from '../../../promo/PromoBits';
+import { useDealEndNow } from '../../../promo/PromoBits';
 export const RyusanCard = ({ product, billingPeriod, currency, onOrder, showOrderButton = true, variant = 'light', discountStyle = 'none', compactPromo = false, }) => {
-    const now = useNow();
+    const now = useDealEndNow(product.deal);
     const promo = catalogDiscount(product, now);
     const isLight = variant === 'light';
     if (!promo)
@@ -19,7 +19,7 @@ export const RyusanCard = ({ product, billingPeriod, currency, onOrder, showOrde
       {/* Uniform thumbnail frame preserves the original image without cropping */}
       <div>
         <div data-mobile-thumbnail="header" style={{ aspectRatio: 'var(--design-ratio, 16 / 10)' }} className={`relative overflow-hidden ${isLight ? 'bg-ryusan-blue-pale' : 'bg-[#0a1628]'}`}>
-          <img data-product-thumbnail src={product.image} alt={product.name} referrerPolicy="no-referrer" className="absolute inset-0 block w-full h-full" style={{ objectFit: 'contain' }}/>
+          <CatalogImage data-product-thumbnail src={product.image} alt={product.name} referrerPolicy="no-referrer" className="absolute inset-0 block w-full h-full" style={{ objectFit: 'contain' }}/>
           <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15"/>
 
           {/* Top Left Category Pill (ryusan.id style) */}
@@ -32,7 +32,7 @@ export const RyusanCard = ({ product, billingPeriod, currency, onOrder, showOrde
           {/* Top Right Condition / Promo Pill (ryusan.id Blue or Orange) */}
           <div className="absolute top-3 right-3">
             <span className={`text-xs font-semibold px-3 py-1 rounded-full shadow-sm ${product.popular
-            ? 'bg-ryusan-orange text-white'
+            ? 'bg-ryusan-orange text-ryusan-dark'
             : 'bg-ryusan-blue text-white'}`}>
               {product.statusLabel ?? "Lihat detail"}
             </span>
@@ -94,7 +94,7 @@ export const RyusanCard = ({ product, billingPeriod, currency, onOrder, showOrde
               <div className={`${s.metadata} ${isLight ? 'text-ryusan-gray' : 'text-slate-400'}`} data-ryusan-seller-details>
                 <span><Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"/>{product.ratingLabel ?? '\u2014'}</span>
                 <span>{product.soldCount ?? 0} terjual</span>
-                <span className={s.serviceInfo}>{product.slaLabel || 'Info layanan'}</span>
+                <span className="text-emerald-700 dark:text-emerald-400">{product.slaLabel || 'Info layanan'}</span>
               </div>
             </div>
           </div>

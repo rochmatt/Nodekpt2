@@ -146,7 +146,7 @@
 }
 
 .authLink {
-  color: var(--accent-primary-light);
+  color: var(--accent-link);
   font-weight: 600;
 }
 
@@ -515,3 +515,6 @@
 }
 .brandFeatureTitle { font-size: 0.875rem; font-weight: 600; }
 .brandFeatureDesc { margin-top: 0.1rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.8); }
+
+/* Enlarge the checkbox's label, preserving its native semantics. */
+.authRemember { min-height: 44px; }

@@ -937,7 +937,7 @@ export default function MyBareMetalPage() {
         {vultrServers.length > 0 && (
           <div style={{ marginTop: (servers.length > 0 || kimsufiServers.length > 0) ? 26 : 0 }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-muted-strong)', margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Server size={16} color={TEAL} /> Vultr Bare Metal
+              <Server size={16} color={TEAL} /> Cloud Bare Metal
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>{vultrServers.map(renderVultrCard)}</div>
           </div>

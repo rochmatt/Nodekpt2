@@ -20,7 +20,7 @@ export default function DocsLandingPage() {
           icon={ShoppingCart}
           title="Panduan Buyer"
           description="Cara membeli VPS, mengelola server, reinstall OS, backup, top-up bandwidth, dan lainnya."
-          color="#0d9488"
+          color="var(--accent-link)"
           items={[
             'Registrasi & beli VPS',
             'Kontrol VPS (start/stop/restart)',
@@ -103,18 +103,18 @@ function CategoryCard({ href, icon: Icon, title, description, color, items }) {
           <Icon size={24} />
         </div>
         <div>
-          <h3 style={{ margin: 0, fontSize: 17, color }}>{title}</h3>
-          <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>{items.length} topik</div>
+          <h2 style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>{title}</h2>
+          <div style={{ fontSize: 11, color: 'var(--text-muted-strong)', marginTop: 2 }}>{items.length} topik</div>
         </div>
       </div>
       <p style={{ fontSize: 13, color: 'var(--text-muted-strong)', marginTop: 0 }}>{description}</p>
       <ul style={{ fontSize: 12, color: 'var(--text-tertiary)', paddingLeft: 18, margin: '12px 0' }}>
         {items.slice(0, 5).map((it) => <li key={it}>{it}</li>)}
-        {items.length > 5 && <li style={{ color: '#94a3b8', fontStyle: 'italic' }}>+ {items.length - 5} lainnya</li>}
+        {items.length > 5 && <li style={{ color: 'var(--text-muted-strong)', fontStyle: 'italic' }}>+ {items.length - 5} lainnya</li>}
       </ul>
       <div style={{
         display: 'inline-flex', alignItems: 'center', gap: 4,
-        color, fontWeight: 600, fontSize: 13, marginTop: 8,
+        color: 'var(--accent-link)', fontWeight: 600, fontSize: 13, marginTop: 8,
       }}>
         Baca panduan <ArrowRight size={14} />
       </div>
@@ -128,7 +128,7 @@ function FeatureTile({ icon: Icon, label, desc }) {
       padding: 12, background: 'var(--bg-card)', borderRadius: 10,
       border: '1px solid var(--border-color)',
     }}>
-      <Icon size={20} color="#0d9488" />
+      <Icon size={20} color="var(--accent-link)" />
       <div style={{ fontWeight: 600, fontSize: 13, marginTop: 6 }}>{label}</div>
       <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 2 }}>{desc}</div>
     </div>

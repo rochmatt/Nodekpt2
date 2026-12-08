@@ -15,7 +15,7 @@ import HeroContent, { isHeroContentModel } from './HeroContent';
 import s from './design.module.css';
 import ServiceNavigation from './ServiceNavigation';
 import { SERVICE_HUB_MODELS } from '../../lib/serviceHub';
-import StorefrontHero from '../refresh/StorefrontHero';
+import StorefrontHome from '../home/StorefrontHome';
 
 function Divider({ pattern }) {
   if (pattern === 'none') return null;
@@ -110,8 +110,9 @@ function ServiceHub({ kinds }) {
 }
 
 export default function DesignedHome({ config, stats, locations, kinds, products, onFilterChange, sections }) {
+  if (config.heroModel === 'classic_ryusan') return <StorefrontHome config={config} stats={stats} locations={locations} kinds={kinds} products={products} sections={sections} />;
   return <main className={s.home}>
-    {config.heroModel === 'classic_ryusan' ? <StorefrontHero config={config} stats={stats} kinds={kinds} catalogAnchor="#katalog-produk" /> : <Hero config={config} stats={stats} locations={locations} onFilterChange={onFilterChange} />}
+    <Hero config={config} stats={stats} locations={locations} onFilterChange={onFilterChange} />
     {config.sections.map(key => key === 'categories'
       ? (SERVICE_HUB_MODELS.includes(config.serviceHubModel) ? <ServiceNavigation key={key} config={config} products={products} kinds={kinds} /> : <ServiceHub key={key} kinds={kinds} />)
       : <div key={key} className={s.section} data-section={key}>{['benefits', 'steps', 'uses', 'payments', 'sellers'].includes(key) ? <RepositorySection config={config} section={key}>{sections[key]}</RepositorySection> : sections[key]}{key === 'products' && <RepositoryBelowCatalog config={config} products={products} locations={locations} stats={stats} />}</div>)}

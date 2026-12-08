@@ -14,7 +14,7 @@ import g from '../marketplace/marketplaceGrid.module.css';
 import { DealSwitch, DealBadge } from './promo/PromoBits';
 import { useSiteDesign } from './design/SiteDesignContext';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(n) || 0);
 const GRADIENT = {

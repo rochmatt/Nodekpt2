@@ -8,8 +8,11 @@
  *   3. https://nodekpt.com  (last resort so build never crashes)
  */
 
-// Preview metadata never points at the live storefront.
-export const SITE_URL = 'https://nodekpt-preview.invalid';
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL
+  || process.env.NEXT_PUBLIC_API_URL
+  || 'https://nodekpt.com'
+).replace(/\/+$/, '');
 
 export const SITE_NAME = 'NodeKPT';
 export const SITE_DEFAULT_TITLE = 'NodeKPT — Cloud, Bare Metal & Proxy Marketplace';

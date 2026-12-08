@@ -2,29 +2,45 @@
 
 import { use, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { ArrowLeft, RefreshCw, Server, UserPlus, UserMinus, Loader2, Clock, X, ArrowRightLeft, Check, ShieldAlert, SlidersHorizontal } from 'lucide-react';
+import { RefreshCw, Server, UserPlus, UserMinus, Loader2, Clock, X, ArrowRightLeft, Check, Copy, ShieldAlert, SlidersHorizontal, Plus, Search, Trash2 } from 'lucide-react';
 import { api } from '../../../../lib/api';
+import { inventoryVmAddress } from '../../../../lib/vmAddress.mjs';
+import { osLabel } from '../../../../lib/osIcon';
 import { useToast } from '../../../../components/Toast';
 import styles from '../../../../components/dashboard.module.css';
 import EscapeToClose from '../../../../components/EscapeToClose';
 import SellerVmCreate from '../../../../components/SellerVmCreate';
-import vmStyles from '../../../../components/sellerVmCreate.module.css';
-import ResponsiveTable from '../../../../components/ResponsiveTable';
+import SellerVmResizeModal from '../../../../components/SellerVmResizeModal';
+import AssignModal from '../../../../components/SellerVmAssignModal';
+import SellerVmTerminateModal from '../../../../components/SellerVmTerminateModal';
 import ServerQuickActions from '../../../../components/ServerQuickActions';
 import useStatusLabel from '../../../../lib/useStatusLabel';
+import v from '../../../../buyer/vps/vpsList.module.css';
+import ds from '../../../../components/vpsDashboard.module.css';
+
+// Same dot/badge tones as the buyer's My VPS list.
+const TONE = { RUNNING: 'ok', CREATING: 'warn', PAUSED: 'warn', STOPPED: 'bad', ERROR: 'bad' };
 
 export default function SellerNodeVmsPage({ params }) {
   const { id: nodeId } = use(params);
   const t = useTranslations('sellerNodeVms');
   const tc = useTranslations('common');
+  const tb = useTranslations('buyerVps');
   const tVm = useTranslations('sellerVmCreate');
+  const td = useTranslations('vpsDashboard');
+  const tt = useTranslations('sellerVmTerminate');
+  const [terminateVm,setTerminateVm]=useState(null);
   const sl = useStatusLabel();
+  const router = useRouter();
   const [vms, setVms] = useState([]);
   const [schedules, setSchedules] = useState({}); // vmId → pending/recent scheduled assign
   const [packages, setPackages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [query, setQuery] = useState('');
+  const [copied, setCopied] = useState(null);
   const [assignVm, setAssignVm] = useState(null); // VM row being assigned
   const [unassigning, setUnassigning] = useState(null); // vmId currently being unassigned
   const [transferVm, setTransferVm] = useState(null); // managed VM row being transferred
@@ -47,11 +63,11 @@ export default function SellerNodeVmsPage({ params }) {
 
   // Release an adopted VM from its buyer (undo a mis-assignment). The VM keeps
   // running on the node — only the buyer link, NAT, and order are dropped.
-  async function unassign(v) {
-    if (!confirm(t('unassignConfirm', { buyer: v.managedBy?.buyer || 'buyer' }))) return;
-    setUnassigning(v.vmId);
+  async function unassign(vm) {
+    if (!confirm(t('unassignConfirm', { buyer: vm.managedBy?.buyer || 'buyer' }))) return;
+    setUnassigning(vm.vmId);
     try {
-      const r = await api.post(`/api/seller/nodes/${nodeId}/vms/${v.vmId}/unassign`, { confirm: true });
+      const r = await api.post(`/api/seller/nodes/${nodeId}/vms/${vm.vmId}/unassign`, { confirm: true });
       addToast(r.message || t('unassignSuccess'), 'success');
       await load();
     } catch (e) {
@@ -59,117 +75,150 @@ export default function SellerNodeVmsPage({ params }) {
     } finally { setUnassigning(null); }
   }
 
-  async function cancelSchedule(v) {
+  async function cancelSchedule(vm) {
     if (!confirm(t('schedCancelConfirm'))) return;
     try {
-      const r = await api.post(`/api/seller/nodes/${nodeId}/vms/${v.vmId}/schedule-assign/cancel`);
+      const r = await api.post(`/api/seller/nodes/${nodeId}/vms/${vm.vmId}/schedule-assign/cancel`);
       addToast(r.message || t('schedCancelled'), 'success');
       await load();
     } catch (e) { addToast(e.message, 'error'); }
   }
 
-  const unmanaged = vms.filter((v) => !v.managed).length;
+  async function copyIp(ip, key) {
+    try { await navigator.clipboard.writeText(ip); setCopied(key); setTimeout(() => setCopied((c) => (c === key ? null : c)), 1500); }
+    catch { addToast(td('copyError'), 'error'); }
+  }
+
+  // Row click opens the VM, unless the click was on a control or ended a text selection (as on the buyer list).
+  const openRow = (e, href) => {
+    if (e.target.closest('a, button, input, label')) return;
+    if (window.getSelection?.().toString()) return;
+    router.push(href);
+  };
+
+  const unmanaged = vms.filter((vm) => !vm.managed).length;
   const fmtSched = (d) => new Date(d).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const ipOf = inventoryVmAddress;
+  const q = query.trim().toLowerCase();
+  const shown = q ? vms.filter((vm) => [vm.name, vm.vmId, ipOf(vm), vm.managedBy?.buyer].some((x) => String(x || '').toLowerCase().includes(q))) : vms;
 
   return (
-    <div>
-      <div className={styles.pageHeader}>
+    <div className={ds.theme}>
+      <div className={v.head}>
         <div>
           <h1 className={styles.pageTitle} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Server size={22} /> {t('vmsAtNode')}
           </h1>
           <p className={styles.pageSubtitle}>
-            <Link href="/seller/nodes" style={{ color: 'var(--text-muted)' }}><ArrowLeft size={13} style={{ verticalAlign: 'middle' }} /> {t('manageNode')}</Link>
-            {' · '}{t('subtitle', { total: vms.length, unassigned: unmanaged })}
+            {t('subtitle', { total: vms.length, unassigned: unmanaged })}
           </p>
         </div>
-        <button className="btn btn-secondary btn-sm" onClick={load} disabled={loading} style={{ gap: 4 }}>
-          <RefreshCw size={14} className={loading ? 'spin' : ''} /> {tc('refresh')}
-        </button>
+        <div className={v.tools}>
+          {vms.length > 0 && (
+            <div className={v.search}>
+              <Search size={15} className={v.searchIcon} aria-hidden="true" />
+              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tb('searchPlaceholder')} aria-label={tb('searchPlaceholder')} />
+              {query && <button type="button" className={v.searchClear} onClick={() => setQuery('')} aria-label={tb('searchClear')}><X size={13} /></button>}
+            </div>
+          )}
+          <button type="button" className={ds.iconButton} onClick={load} disabled={loading} aria-label={tc('refresh')} title={tc('refresh')}>
+            <RefreshCw size={16} className={loading ? 'spin' : ''} aria-hidden="true" />
+          </button>
+          <Link className={v.deploy} href={`/seller/nodes/${nodeId}/vms/create`}>
+            <Plus size={16} strokeWidth={2.3} aria-hidden="true" />{tVm('title')}
+          </Link>
+        </div>
       </div>
 
+      {terminateVm && <SellerVmTerminateModal nodeId={nodeId} vmId={terminateVm.vmId} hostname={terminateVm.sellerVm?.hostname || terminateVm.name} onClose={()=>setTerminateVm(null)} onDone={()=>{setTerminateVm(null);addToast(tt('accepted'),'success');load();}} />}
       <SellerVmCreate key={nodeId} nodeId={nodeId} onInventoryChange={load} />
 
-      {error && <div className={styles.card} style={{ borderColor: '#fecaca', background: '#fef2f2', color: '#991b1b' }}>{error}</div>}
+      {error && <p role="alert" className={`${v.strip} ${v.red}`} style={{ margin: '0 0 10px' }}>{error}</p>}
 
-      <div className={vmStyles.inventoryHeading}><h2>{tVm('inventoryTitle')}</h2><p>{tVm('inventoryIntro')}</p></div>
-
-      {/* Table on desktop, one card per VM on phones (six columns squeezed the VM names
-          letter by letter). */}
-      {loading && !vms.length ? (
-        <div className={styles.card} style={{ textAlign: 'center', padding: 24, color: '#94a3b8' }}><Loader2 size={16} className="spin" /> {tc('loading')}</div>
-      ) : (
-        <ResponsiveTable
-          data={vms}
-          rowKey={(v) => v.vmId}
-          empty={<div style={{ textAlign: 'center', padding: 24, color: '#94a3b8' }}>{t('noVms')}</div>}
-          columns={[
-            { key: 'name', header: t('colName'), primary: true, cellStyle: { fontWeight: 600, whiteSpace: 'nowrap' }, render: (v) => <Link href={`/seller/nodes/${nodeId}/vms/${v.vmId}`} style={{ overflowWrap: 'anywhere', color: 'var(--accent-primary)' }}>{v.name}</Link> },
-            { key: 'vmid', header: 'VMID', headerStyle: { width: 60 }, render: (v) => <span style={{ fontFamily: 'var(--font-mono)' }}>{v.vmId}</span> },
-            {
-              key: 'status', header: t('colStatus'), mobileHeader: true,
-              render: (v) => (
-                <span className={styles.statusBadge} style={{ background: v.status === 'RUNNING' ? '#f0fdf4' : '#f1f5f9', color: v.status === 'RUNNING' ? '#166534' : '#64748b', whiteSpace: 'nowrap' }}>
-                  {v.status === 'RUNNING' ? `● ${sl('RUNNING')}` : sl(v.status)}
-                </span>
-              ),
-            },
-            { key: 'spec', header: t('colSpec'), cellStyle: { whiteSpace: 'nowrap' }, render: (v) => <span style={{ fontSize: 12, color: '#64748b' }}>{v.cores || '?'}c · {v.ramMb ? Math.round(v.ramMb / 1024) + 'G' : '?'} · {v.diskGb || '?'}G</span> },
-            {
-              key: 'nodekpt', header: t('colNodekptStatus'),
-              render: (v) => (v.managed ? (
-                <span style={{ fontSize: 12, color: '#0d9488' }}>✓ {v.managedBy?.buyer || t('managed')}</span>
-              ) : schedules[v.vmId] && ['PENDING', 'RUNNING'].includes(schedules[v.vmId].status) ? (
-                <span style={{ fontSize: 12, color: '#b45309', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                  <Clock size={12} />
-                  {schedules[v.vmId].status === 'RUNNING'
-                    ? t('schedRunning')
-                    : `${t('schedFor', { buyer: schedules[v.vmId].buyerEmail })} · ${fmtSched(schedules[v.vmId].runAt)}`}
-                </span>
-              ) : schedules[v.vmId]?.status === 'FAILED' ? (
-                <span style={{ fontSize: 12, color: '#dc2626' }} title={schedules[v.vmId].lastError || ''}>⚠ {t('schedFailed')}</span>
-              ) : (
-                <span style={{ fontSize: 12, color: '#94a3b8' }}>{t('notAssigned')}</span>
-              )),
-            },
-            {
-              key: 'action', header: t('colAction'), align: 'right', mobileFullWidth: true,
-              render: (v) => (!v.managed ? (
-                <span style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap' }}>
-                  {schedules[v.vmId]?.status === 'PENDING' && (
-                    <button className={styles.actionBtn} onClick={() => cancelSchedule(v)} style={{ gap: 4 }}>
-                      <X size={13} /> {t('schedCancel')}
-                    </button>
-                  )}
-                  <button className={styles.actionBtn} onClick={() => setResizeVm(v)} style={{ gap: 4 }}>
-                    <SlidersHorizontal size={13} /> {t('resize')}
-                  </button>
-                  <button className={`${styles.actionBtn} ${styles.actionBtnSuccess}`} onClick={() => setAssignVm(v)} disabled={v.sellerVm && !v.sellerVm.canAssign} style={{ gap: 4 }}>
-                    <UserPlus size={13} /> {t('assignToBuyer')}
-                  </button>
-                </span>
-              ) : (
-                <span style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap' }}>
-                  <button className={styles.actionBtn} onClick={() => setResizeVm(v)} style={{ gap: 4 }}>
-                    <SlidersHorizontal size={13} /> {t('resize')}
-                  </button>
-                  {v.managedBy?.vpsId && (
-                    <button className={styles.actionBtn} onClick={() => setTransferVm(v)} style={{ gap: 4 }}>
-                      <ArrowRightLeft size={13} /> {t('transfer')}
-                    </button>
-                  )}
-                  {v.managedBy?.adopted && (
-                    <button className={`${styles.actionBtn} ${styles.actionBtnDanger}`} onClick={() => unassign(v)} disabled={unassigning === v.vmId} style={{ gap: 4 }}>
-                      {unassigning === v.vmId ? <Loader2 size={13} className="spin" /> : <UserMinus size={13} />} {t('unassign')}
-                    </button>
-                  )}
-                </span>
-              )),
-            },
-            { key: 'quickActions', header: '', align: 'right', render: v => <ServerQuickActions endpoint={`/api/seller/nodes/${nodeId}/vms/${v.vmId}/action`} status={v.status} capabilities={v.powerCapabilities || {}} hostname={v.name} onRefresh={load} /> },
-          ]}
-        />
-      )}
+      <div className={v.wrap}>
+        <div className={v.table}>
+          <div className={v.cols} aria-hidden="true">
+            <span>{tb('colServer')}</span>
+            <span>{t('colNetwork')}</span>
+            <span>{t('colNodekptStatus')}</span>
+            <span>{t('colAction')}</span>
+          </div>
+          {loading && !vms.length ? (
+            <div className={v.empty} role="status"><Loader2 size={22} className="spin" aria-hidden="true" />{tc('loading')}</div>
+          ) : !vms.length ? (
+            <div className={v.empty}><Server size={28} aria-hidden="true" /><strong>{t('noVms')}</strong></div>
+          ) : !shown.length ? (
+            <div className={v.empty}><Search size={28} aria-hidden="true" /><strong>{tb('noMatchTitle')}</strong><span>{tb('noMatch', { q: query.trim() })}</span></div>
+          ) : shown.map((vm) => {
+            const href = `/seller/nodes/${nodeId}/vms/${vm.vmId}`;
+            const tone = TONE[vm.status] || '';
+            const ip = ipOf(vm);
+            const sched = schedules[vm.vmId];
+            const spec = [vm.cores ? `${vm.cores} vCPU` : null, vm.ramMb ? `${Math.round((vm.ramMb / 1024) * 10) / 10} GB RAM` : null, vm.diskGb ? `${vm.diskGb} GB` : null, `VMID ${vm.vmId}`, vm.sellerVm?.osTemplate ? osLabel(vm.sellerVm.osTemplate) : null].filter(Boolean).join(' · ');
+            const items = [
+              !vm.managed && vm.sellerVm?.canAssign && {key:'terminate',label:tt('title'),Icon:Trash2,danger:true,onClick:()=>setTerminateVm(vm)},
+              { key: 'resize', label: t('resize'), Icon: SlidersHorizontal, onClick: () => setResizeVm(vm) },
+              vm.managed && vm.managedBy?.vpsId && { key: 'transfer', label: t('transfer'), Icon: ArrowRightLeft, onClick: () => setTransferVm(vm) },
+              !vm.managed && sched?.status === 'PENDING' && { key: 'schedCancel', label: t('schedCancel'), Icon: X, onClick: () => cancelSchedule(vm) },
+              vm.managed && vm.managedBy?.adopted && { key: 'unassign', label: t('unassign'), Icon: UserMinus, danger: true, disabled: unassigning === vm.vmId, onClick: () => unassign(vm) },
+            ].filter(Boolean);
+            return (
+              <div key={vm.vmId} className={v.item}>
+                <div className={`${v.row} ${v.clickable}`} onClick={(e) => openRow(e, href)}>
+                  <div className={v.server}>
+                    <span className={v.dotWrap} title={sl(vm.status)}><span className={`${v.dot} ${v[tone] || ''}`} /></span>
+                    <div className={v.ident}>
+                      <div className={v.title}>
+                        <Link href={href} className={v.host}>{vm.name}</Link>
+                        <span className={`${v.badge} ${v[tone] || ''}`}>{sl(vm.status)}</span>
+                      </div>
+                      <div className={v.spec} title={spec}>{spec}</div>
+                    </div>
+                  </div>
+                  <div className={v.net}>
+                    <div className={v.ipLine}>
+                      <span className={`${v.ip} ${ip ? '' : v.muted}`}>{ip || '—'}</span>
+                      {ip && (
+                        <button type="button" className={v.iconBtn} onClick={() => copyIp(ip, vm.vmId)} aria-label={tb('copyLabel', { label: 'IP' })} title={tb('copyLabel', { label: 'IP' })}>
+                          {copied === vm.vmId ? <Check size={13} className={v.copied} /> : <Copy size={13} />}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className={v.assign}>
+                    {vm.managed ? (
+                      <>
+                        <span className={`${v.badge} ${v.ok}`} style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}><Check size={12} aria-hidden="true" />{vm.managedBy?.buyer || t('managed')}</span>
+                        {vm.managedBy?.orderNumber && <Link href={`/seller/orders/${vm.managedBy.orderNumber}`} className={v.link}>{vm.managedBy.orderNumber}</Link>}
+                      </>
+                    ) : sched && ['PENDING', 'RUNNING'].includes(sched.status) ? (
+                      <span className={v.ends} style={{ whiteSpace: 'normal' }}>
+                        <Clock size={12} aria-hidden="true" />
+                        {sched.status === 'RUNNING' ? t('schedRunning') : `${t('schedFor', { buyer: sched.buyerEmail })} · ${fmtSched(sched.runAt)}`}
+                      </span>
+                    ) : sched?.status === 'FAILED' ? (
+                      <span className={`${v.badge} ${v.bad}`} title={sched.lastError || ''}><ShieldAlert size={12} aria-hidden="true" />{t('schedFailed')}</span>
+                    ) : (
+                      <span className={v.price}>{t('notAssigned')}</span>
+                    )}
+                  </div>
+                  <div className={v.colActions}>
+                    {!vm.managed && (
+                      <button type="button" className={v.btnPrimary} onClick={() => setAssignVm(vm)} disabled={vm.sellerVm && !vm.sellerVm.canAssign}>
+                        <UserPlus size={13} aria-hidden="true" />{t('assignToBuyer')}
+                      </button>
+                    )}
+                    {/* stopPropagation: the menu and its confirm dialog are portals, and React still bubbles their clicks to the row. */}
+                    <div className={v.kebab} onClick={(e) => e.stopPropagation()}>
+                      <ServerQuickActions endpoint={`/api/seller/nodes/${nodeId}/vms/${vm.vmId}/action`} status={vm.status} capabilities={vm.powerCapabilities || {}} hostname={vm.name} onRefresh={load} items={items} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
 
       {assignVm && (
         <AssignModal
@@ -193,7 +242,7 @@ export default function SellerNodeVmsPage({ params }) {
       )}
 
       {resizeVm && (
-        <ResizeModal
+        <SellerVmResizeModal
           vm={resizeVm}
           nodeId={nodeId}
           onClose={() => setResizeVm(null)}
@@ -201,102 +250,6 @@ export default function SellerNodeVmsPage({ params }) {
           addToast={addToast}
         />
       )}
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// ResizeModal — set the VM's vCPU/RAM (up OR down) and grow the disk. A node
-// management tool: applies straight to the hypervisor, never touches buyer
-// billing (the paid path is the buyer's add-on store). Disk can't shrink.
-function ResizeModal({ vm, nodeId, onClose, onDone, addToast }) {
-  const t = useTranslations('sellerNodeVms');
-  const tc = useTranslations('common');
-  const curRamGb = vm.ramMb ? Math.round((vm.ramMb / 1024) * 10) / 10 : 1;
-  const [form, setForm] = useState({ vcpu: vm.cores || 1, ramGb: curRamGb, diskGb: vm.diskGb || '', restartNow: false });
-  const [busy, setBusy] = useState(false);
-  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
-
-  const down = Number(form.vcpu) < (vm.cores || 0) || Number(form.ramGb) < curRamGb;
-  const running = vm.status === 'RUNNING';
-
-  async function submit(e) {
-    e.preventDefault();
-    setBusy(true);
-    try {
-      const body = { vcpu: Number(form.vcpu), ramGb: Number(form.ramGb), restartNow: running && form.restartNow };
-      if (form.diskGb !== '' && Number(form.diskGb) !== (vm.diskGb || 0)) body.diskGb = Number(form.diskGb);
-      const r = await api.post(`/api/seller/nodes/${nodeId}/vms/${vm.vmId}/resize`, body);
-      addToast(r.message || t('resizeSuccess'), 'success');
-      if (r.restarted) addToast(t('resizeRestarted'), 'info');
-      else if (r.restartError) addToast(t('resizeRestartFailed', { error: r.restartError }), 'error');
-      else if (r.restartNeeded && running) addToast(t('resizeRestartNote'), 'info');
-      onDone();
-    } catch (err) {
-      addToast(err.message || t('resizeError'), 'error');
-      setBusy(false);
-    }
-  }
-
-  const inp = { width: '100%', padding: '8px 10px', borderRadius: 7, border: '1px solid var(--border)', fontSize: 14, marginTop: 4 };
-  const lbl = { fontSize: 13, fontWeight: 600, color: 'var(--text)', display: 'block', marginTop: 12 };
-
-  return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16 }}>
-      <EscapeToClose onClose={() => !busy && onClose()} />
-      <form onClick={(e) => e.stopPropagation()} onSubmit={submit} style={{ background: '#fff', borderRadius: 12, maxWidth: 420, width: '100%', padding: 24, boxShadow: '0 20px 60px rgba(0,0,0,0.25)' }}>
-        <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <SlidersHorizontal size={17} color="#0d9488" /> {t('resizeTitle')} — <span style={{ fontFamily: 'var(--font-mono)' }}>{vm.vmId}</span>
-        </h3>
-        <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--text-muted)' }}>
-          {t('resizeDesc', { spec: `${vm.cores || '?'}c · ${curRamGb}G · ${vm.diskGb || '?'}G` })}
-        </p>
-
-        <div style={{ display: 'flex', gap: 10 }}>
-          <div style={{ flex: 1 }}>
-            <label style={lbl}>vCPU</label>
-            <input style={inp} type="number" min={1} max={128} step={1} value={form.vcpu} onChange={(e) => set('vcpu', e.target.value)} required />
-          </div>
-          <div style={{ flex: 1 }}>
-            <label style={lbl}>RAM (GB)</label>
-            <input style={inp} type="number" min={0.5} max={1024} step={0.5} value={form.ramGb} onChange={(e) => set('ramGb', e.target.value)} required />
-          </div>
-        </div>
-
-        <label style={lbl}>{t('resizeDiskLabel')}</label>
-        <input style={inp} type="number" min={vm.diskGb || 1} step={1} value={form.diskGb} onChange={(e) => set('diskGb', e.target.value)}
-          placeholder={vm.diskGb ? `${vm.diskGb}` : '—'} />
-        <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '4px 0 0' }}>{t('resizeDiskNote', { current: vm.diskGb || '?' })}</p>
-
-        {down && !form.restartNow && (
-          <p style={{ fontSize: 12, color: '#b45309', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 7, padding: '8px 10px', margin: '12px 0 0', lineHeight: 1.5 }}>
-            {t('resizeDownWarn')}
-          </p>
-        )}
-
-        {running && (
-          <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 12, cursor: 'pointer' }}>
-            <input type="checkbox" checked={form.restartNow} onChange={(e) => set('restartNow', e.target.checked)}
-              style={{ width: 16, height: 16, accentColor: '#0d9488', marginTop: 2 }} />
-            <span style={{ fontSize: 13 }}>
-              <span style={{ fontWeight: 600, color: 'var(--text)' }}>{t('resizeRestartNow')}</span>
-              <span style={{ display: 'block', fontSize: 11.5, color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.5 }}>{t('resizeRestartNowHint')}</span>
-            </span>
-          </label>
-        )}
-        {vm.managed && (
-          <p style={{ fontSize: 11.5, color: '#0f766e', background: '#f0fdfa', border: '1px solid #ccfbf1', borderRadius: 7, padding: '8px 10px', margin: '10px 0 0', lineHeight: 1.5 }}>
-            {t('resizeManagedNote', { buyer: vm.managedBy?.buyer || 'buyer' })}
-          </p>
-        )}
-
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 16 }}>
-          <button type="button" onClick={onClose} disabled={busy} className="btn btn-secondary btn-sm">{tc('cancel')}</button>
-          <button type="submit" disabled={busy} className="btn btn-primary btn-sm" style={{ gap: 5 }}>
-            {busy ? <><Loader2 size={13} className="spin" /> {t('resizing')}</> : <><SlidersHorizontal size={13} /> {t('resizeApply')}</>}
-          </button>
-        </div>
-      </form>
     </div>
   );
 }
@@ -412,153 +365,6 @@ function TransferModal({ vm, nodeId, onClose, onDone, addToast }) {
           </div>
         )}
       </div>
-    </div>
-  );
-}
-
-function AssignModal({ vm, nodeId, packages, onClose, onDone, addToast }) {
-  const ts = useTranslations('sellerVmCreate');
-  const owned = vm.sellerVm;
-  const t = useTranslations('sellerNodeVms');
-  const tc = useTranslations('common');
-  const [form, setForm] = useState({
-    buyerEmail: '', packageId: packages[0]?.id || '', privateIp: owned?.ipAddress || '',
-    username: owned?.loginUsername || 'root', credentialMode: owned ? 'stored' : 'input', password: '', hostname: owned?.hostname || vm.name, durationDays: 30,
-    osTemplate: owned?.osTemplate || '', // drives the default login port (Windows→RDP, Linux→SSH) + username
-    monthlyPriceIdr: '', // >0 = auto-billing subscription from period end; empty/0 = manual billing
-    runAt: '', // datetime-local; empty = assign immediately
-  });
-  const [submitting, setSubmitting] = useState(false);
-  const [osImages, setOsImages] = useState([]);
-  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
-
-  useEffect(() => {
-    api.get(`/api/seller/nodes/${nodeId}/os-images`).then((d) => setOsImages(d.items || [])).catch(() => {});
-  }, [nodeId]);
-
-  // Picking the OS also flips the login user to the OS convention so the buyer
-  // sees the right one (Administrator for Windows, root for Linux).
-  function pickOs(slug) {
-    const fam = osImages.find((o) => o.slug === slug)?.family || '';
-    setForm((f) => ({ ...f, osTemplate: slug, username: fam === 'windows' ? 'Administrator' : (fam ? 'root' : f.username) }));
-  }
-
-  async function submit(e) {
-    e.preventDefault();
-    if (!form.buyerEmail || !form.packageId || (!['keep','stored'].includes(form.credentialMode) && !form.password)) { addToast(t('assignFieldsRequired'), 'error'); return; }
-    setSubmitting(true);
-    try {
-      if (form.runAt) {
-        const { runAt, ...rest } = form;
-        const r = await api.post(`/api/seller/nodes/${nodeId}/vms/${vm.vmId}/schedule-assign`, {
-          ...rest, runAt: new Date(runAt).toISOString(),
-        });
-        addToast(r.message || t('scheduleAssign'), 'success');
-      } else {
-        const r = await api.post(`/api/seller/nodes/${nodeId}/vms/${vm.vmId}/assign`, form);
-        addToast(`${r.message}${r.nat?.allocated ? ` · ${r.nat.allocated} port NAT` : ''}`, 'success');
-        if (r.note) addToast(r.note, 'info');
-      }
-      onDone();
-    } catch (err) {
-      addToast(err.message || t('assignError'), 'error');
-    } finally { setSubmitting(false); }
-  }
-
-  const inp = { width: '100%', padding: '8px 10px', borderRadius: 7, border: '1px solid var(--border)', fontSize: 14, marginTop: 4 };
-  const lbl = { fontSize: 13, fontWeight: 600, color: 'var(--text)', display: 'block', marginTop: 12 };
-
-  return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16 }}>
-      <EscapeToClose onClose={() => !submitting && onClose()} />
-      <form onClick={(e) => e.stopPropagation()} onSubmit={submit} style={{ background: '#fff', borderRadius: 12, maxWidth: 460, width: '100%', padding: 24, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.25)' }}>
-        <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600 }}>{t('assignVmPrefix')} <span style={{ fontFamily: 'var(--font-mono)' }}>{vm.vmId}</span> ({vm.name})</h3>
-        <p style={{ margin: '6px 0 4px', fontSize: 13, color: 'var(--text-muted)' }}>{t('assignDesc')}</p>
-
-        <label style={lbl}>{t('buyerEmail')}</label>
-        <input style={inp} type="email" value={form.buyerEmail} onChange={(e) => set('buyerEmail', e.target.value)} placeholder="buyer@email.com" required />
-
-        <label style={lbl}>{t('packageRef')}</label>
-        <select style={inp} value={form.packageId} onChange={(e) => set('packageId', e.target.value)} required>
-          <option value="">{t('selectPackage')}</option>
-          {packages.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-        </select>
-        <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '4px 0 0' }}>
-          {t('specNote', { spec: `${vm.cores}c · ${vm.ramMb ? Math.round(vm.ramMb / 1024) + 'G' : '?'} · ${vm.diskGb || '?'}G` })}
-        </p>
-
-        <label style={lbl}>{t('osLabel')}</label>
-        <select style={inp} value={form.osTemplate} onChange={(e) => pickOs(e.target.value)}>
-          <option value="">{t('osUnknown')}</option>
-          {osImages.map((o) => <option key={o.slug} value={o.slug}>{o.name}{o.family === 'windows' ? ' · RDP' : ''}</option>)}
-        </select>
-        <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '4px 0 0' }}>{t('osHint')}</p>
-
-        <label style={lbl}>{t('privateIp')}</label>
-        <input style={inp} value={form.privateIp} onChange={(e) => set('privateIp', e.target.value)} placeholder={t('privateIpPlaceholder')} />
-
-        <div style={{ display: 'flex', gap: 10 }}>
-          <div style={{ flex: 1 }}>
-            <label style={lbl}>{t('userLogin')}</label>
-            <input style={inp} value={form.username} onChange={(e) => set('username', e.target.value)} placeholder="root / Administrator" />
-            <div style={{ display: 'flex', gap: 6, marginTop: 5 }}>
-              <button type="button" onClick={() => set('username', 'root')} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border)', background: form.username === 'root' ? '#eef2ff' : '#fff', cursor: 'pointer' }}>root (Linux)</button>
-              <button type="button" onClick={() => set('username', 'Administrator')} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 6, border: '1px solid var(--border)', background: form.username === 'Administrator' ? '#eef2ff' : '#fff', cursor: 'pointer' }}>Administrator (Windows)</button>
-            </div>
-          </div>
-          <div style={{ width: 120 }}>
-            <label style={lbl}>{t('validDays')}</label>
-            <input style={inp} type="number" min={1} value={form.durationDays} onChange={(e) => set('durationDays', e.target.value)} />
-          </div>
-        </div>
-
-        <label style={lbl}>{t('monthlyPriceLabel')}</label>
-        <input style={inp} type="number" min={0} step={1000} value={form.monthlyPriceIdr}
-          onChange={(e) => set('monthlyPriceIdr', e.target.value)} placeholder="0" />
-        <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '4px 0 0' }}>{t('monthlyPriceHint')}</p>
-
-        <label style={lbl}>{t('credential')}</label>
-        {owned ? <p style={{ fontSize: 13 }}>{ts('storedCredential')}<br /><small>{ts('storedCredentialNote')}</small></p> : <>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 14px', marginTop: 6, fontSize: 13 }}>
-          <label style={{ display: 'flex', gap: 5, cursor: 'pointer' }}>
-            <input type="radio" checked={form.credentialMode === 'keep'} onChange={() => set('credentialMode', 'keep')} /> {t('credKeep')}
-          </label>
-          <label style={{ display: 'flex', gap: 5, cursor: 'pointer' }}>
-            <input type="radio" checked={form.credentialMode === 'input'} onChange={() => set('credentialMode', 'input')} /> {t('credInput')}
-          </label>
-          <label style={{ display: 'flex', gap: 5, cursor: 'pointer' }}>
-            <input type="radio" checked={form.credentialMode === 'reset'} onChange={() => set('credentialMode', 'reset')} /> {t('credReset')}
-          </label>
-        </div>
-        {form.credentialMode === 'keep' ? (
-          <p style={{ fontSize: 11, color: '#0d9488', margin: '6px 0 0', lineHeight: 1.5 }}>
-            {t('credKeepNote')}
-          </p>
-        ) : (
-          <>
-            <input style={inp} type="text" value={form.password} onChange={(e) => set('password', e.target.value)}
-              placeholder={form.credentialMode === 'input' ? t('pwInputPlaceholder') : t('pwResetPlaceholder')} required />
-            {form.credentialMode === 'reset' && (
-              <p style={{ fontSize: 11, color: '#b45309', margin: '4px 0 0' }}>{t('resetNote')}</p>
-            )}
-          </>
-        )}
-
-        </>}
-        <label style={lbl}>{t('schedLabel')}</label>
-        <input style={inp} type="datetime-local" value={form.runAt} onChange={(e) => set('runAt', e.target.value)}
-          min={new Date(Date.now() + 5 * 60_000 - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 16)} />
-        <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: '4px 0 0' }}>{t('schedHint')}</p>
-
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 18 }}>
-          <button type="button" onClick={onClose} disabled={submitting} className="btn btn-secondary btn-sm">{tc('cancel')}</button>
-          <button type="submit" disabled={submitting} className="btn btn-primary btn-sm" style={{ gap: 4 }}>
-            {submitting
-              ? <><Loader2 size={14} className="spin" /> {form.runAt ? t('scheduling') : t('assigning')}</>
-              : (form.runAt ? <><Clock size={14} /> {t('scheduleAssign')}</> : t('assignToBuyer'))}
-          </button>
-        </div>
-      </form>
     </div>
   );
 }

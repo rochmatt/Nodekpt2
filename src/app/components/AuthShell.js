@@ -24,7 +24,7 @@ export default function AuthShell({ title, subtitle, children, wide = false }) {
     <div className={styles.authSplit}>
       <div className={styles.authSplitInner}>
       {/* Form side */}
-      <div className={styles.authFormSide}>
+      <main className={styles.authFormSide}>
         <div className={`${styles.authFormInner} ${wide ? styles.authFormInnerWide : ''}`}>
           <Link href="/" className={styles.authLogo2} aria-label="NodeKPT home">
             <BrandLogo size={40} />
@@ -42,7 +42,7 @@ export default function AuthShell({ title, subtitle, children, wide = false }) {
             })}
           </p>
         </div>
-      </div>
+      </main>
 
       {/* Brand side — desktop only */}
       <aside className={styles.authBrandSide}>

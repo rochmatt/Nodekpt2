@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { PRODUCT_IMAGE_ASPECT_RATIO } from '../../lib/productImages';
 import s from './detail.module.css';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 const SWIPE_PX = 40;
 

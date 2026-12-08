@@ -1,11 +1,11 @@
 'use client';
 
 import { use, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { api } from '../../../lib/api';
 import { useToast } from '../../../components/Toast';
 import styles from '../../../components/dashboard.module.css';
+import { useBreadcrumbTitle } from '../../../components/Breadcrumbs';
 
 function statusClass(status) {
   return {
@@ -55,6 +55,7 @@ export default function BuyerTicketDetailPage({ params }) {
     }
   }
 
+  useBreadcrumbTitle(ticket?.subject);
   if (loading) return <div className={styles.card}>{tc('loading')}</div>;
   if (!ticket) return <div className={styles.card}>{t('notFound')}</div>;
 
@@ -66,8 +67,6 @@ export default function BuyerTicketDetailPage({ params }) {
         <div>
           <h1 className={styles.pageTitle}>{ticket.subject}</h1>
           <p className={styles.pageSubtitle}>
-            <Link href="/buyer/support" style={{ color: 'var(--text-muted)' }}>{t('backToList')}</Link>
-            {'  ·  '}
             <span className={`${styles.statusBadge} ${statusClass(ticket.status)}`}>{ticket.status.replace(/_/g, ' ')}</span>
             {'  ·  '}{t('priority')} <strong>{ticket.priority}</strong>
           </p>

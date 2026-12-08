@@ -20,7 +20,7 @@ import { api } from '../lib/api';
 
 const TINYMCE_VERSION = '7.6.0';
 const TINYMCE_SRC = `https://cdn.jsdelivr.net/npm/tinymce@${TINYMCE_VERSION}/tinymce.min.js`;
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 // Single shared loader so the ~500KB script is fetched once per page.
 let _loaderPromise = null;

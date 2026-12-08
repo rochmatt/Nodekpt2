@@ -1,5 +1,3 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 /**
  * Homepage route — a Server Component so the hero copy, the product grid and its
  * product links are in the initial HTML for SEO (crawlable without JS). It
@@ -31,11 +29,11 @@ const display = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-displa
 // `Cache-Control: s-maxage=300` on these marketplace endpoints.
 export const revalidate = 300;
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 
 async function getJson(path) {
   try {
-    const r = await previewFetch(`${API_BASE}${path}`, { next: { revalidate: 300 } });
+    const r = await fetch(`${API_BASE}${path}`, { next: { revalidate: 300 } });
     return r.ok ? await r.json() : null;
   } catch {
     return null;
@@ -44,7 +42,7 @@ async function getJson(path) {
 
 async function publishedDesign() {
   try {
-    const r = await previewFetch(`${API_BASE}/api/public/site-design`, { cache: 'no-store' });
+    const r = await fetch(`${API_BASE}/api/public/site-design`, { cache: 'no-store' });
     const { config } = r.ok ? await r.json() : {};
     return config || null;
   } catch { return null; }
@@ -118,7 +116,8 @@ export default async function Page({ mobileCatalogPreview = false } = {}) {
   const countries = (feedR?.facets?.locations || []).map((l) => ({ name: l.name, count: l.count, label: label(l.name) }));
 
   // ItemList = exactly the cards the server renders (the grid's "all" tab).
-  const itemList = products.length ? itemListJsonLd(products.slice(0, GRID_CARDS)) : null;
+  const previewCount = config?.template === 'studio' && config.heroModel === 'classic_ryusan' ? 8 : GRID_CARDS;
+  const itemList = products.length ? itemListJsonLd(products.slice(0, previewCount)) : null;
 
   const t = await getTranslations('homeV2');
   const faq = {

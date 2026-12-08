@@ -15,6 +15,7 @@ import { AlertCircle, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { api } from '../lib/api';
 import { useAuth } from './AuthProvider';
+import { useBannerTurn } from './BannerQueue';
 
 const DISMISS_KEY = 'nodekpt:profileCompletionDismissed';
 
@@ -42,7 +43,8 @@ export default function ProfileCompletionBanner() {
       .catch(() => setState(null));
   }, [user]);
 
-  if (!user || !state || state.complete || dismissed) return null;
+  const myTurn = useBannerTurn('profile', !!user && !!state && !state.complete && !dismissed);
+  if (!myTurn) return null;
 
   const profileLink = user.role === 'SELLER' ? '/seller/profile' : '/buyer/profile';
   const missingLabels = state.missing.map((m) => (LABEL_KEY[m] ? t(LABEL_KEY[m]) : m)).join(', ');
@@ -53,7 +55,7 @@ export default function ProfileCompletionBanner() {
   }
 
   return (
-    <div style={{
+    <div data-shell-banner="profile" style={{
       background: 'var(--tw-amber-100)', border: '1px solid var(--tw-amber-200)', borderRadius: 9,
       padding: '12px 16px', margin: '0 0 16px',
       display: 'flex', alignItems: 'center', gap: 12,
@@ -69,6 +71,7 @@ export default function ProfileCompletionBanner() {
       <button
         type="button"
         onClick={close}
+        data-banner-close
         aria-label={tc('close')}
         style={{ border: 'none', background: 'transparent', color: 'var(--tw-amber-800)', cursor: 'pointer', display: 'inline-flex' }}
       >

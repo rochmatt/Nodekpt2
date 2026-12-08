@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Dedicated package editor PAGE (create + edit). Replaces the old inline
@@ -24,14 +22,16 @@ import { previewFetch } from '@/preview/api.mjs';
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { ArrowLeft, Server, HardDrive, ExternalLink, Cpu, Database, Network, MapPin, Image as ImageIcon, Save, Globe, Router, Wifi, Copy, Trash2, Plus, Settings, ChevronDown, ChevronUp } from 'lucide-react';
+import { Server, HardDrive, ExternalLink, Cpu, Database, Network, MapPin, Image as ImageIcon, Save, Globe, Router, Wifi, Copy, Trash2, Plus, Settings, ChevronDown, ChevronUp } from 'lucide-react';
 import { api } from '../../../../lib/api';
 import { useToast } from '../../../../components/Toast';
 import PackageImageManager from '../../../../components/PackageImageManager';
 import styles from '../../../../components/dashboard.module.css';
 import ve from './variantEditor.module.css';
 import { PageSkeleton } from '../../../../components/Skeleton';
+import { useBreadcrumbTitle } from '../../../../components/Breadcrumbs';
 import { toEmbedUrl, isEmbeddableOrEmpty } from '../../../../lib/videoEmbed';
+import UpgradeTargets from './UpgradeTargets';
 
 const FAMILY_EMOJI = {
   ubuntu: '🟧', debian: '🌀', alma: '🐂', centos: '🌐', rocky: '🪨', windows: '🪟', custom: '💿',
@@ -50,7 +50,7 @@ function makeEmptyForm() {
     videoUrl: '',
     vcpu: 1, ramMb: 1024, diskGb: 20, bandwidthGb: '', bandwidthMbps: '',
     location: '',
-    ipMode: 'NAT', publicIpSurchargeMonthly: '', publicIpSetupFee: '',
+    ipMode: 'NAT', publicIpSurchargeMonthly: '', publicIpSetupFee: '', publicIpFreeMinRamGb: '',
     priceMonthly: '', priceQuarterly: '', priceSemiannual: '', priceYearly: '', priceBiennial: '',
     hourlyBillingEnabled: false, priceHourly: '',
     osTemplates: [], stock: 10, features: { ...defaultFeatures },
@@ -111,6 +111,7 @@ function formFromPackage(pkg) {
     ipMode: pkg.ipMode || 'NAT',
     publicIpSurchargeMonthly: pkg.publicIpSurchargeMonthly != null ? Number(pkg.publicIpSurchargeMonthly) : '',
     publicIpSetupFee: pkg.publicIpSetupFee != null ? Number(pkg.publicIpSetupFee) : '',
+    publicIpFreeMinRamGb: pkg.publicIpFreeMinRamGb ?? '',
     priceMonthly: Number(pkg.priceMonthly),
     priceQuarterly: pkg.priceQuarterly ? Number(pkg.priceQuarterly) : '',
     priceSemiannual: pkg.priceSemiannual ? Number(pkg.priceSemiannual) : '',
@@ -177,7 +178,7 @@ export default function PackageEditorPage() {
     try {
       const [nodeData, osData] = await Promise.all([
         api.get('/api/seller/nodes').catch(() => ({ nodes: [] })),
-        previewFetch('/api/public/os-images.json').then((r) => r.json()).catch(() => ({ images: [] })),
+        fetch('/api/public/os-images.json').then((r) => r.json()).catch(() => ({ images: [] })),
       ]);
       setNodes(nodeData.nodes || []);
       setOsCatalog(osData.images || []);
@@ -283,6 +284,8 @@ export default function PackageEditorPage() {
           ? parseFloat(form.publicIpSurchargeMonthly) : null,
         publicIpSetupFee: (ipMode !== 'NAT' && form.publicIpSetupFee !== '')
           ? parseFloat(form.publicIpSetupFee) : null,
+        publicIpFreeMinRamGb: (ipMode !== 'NAT' && Number(form.publicIpFreeMinRamGb) >= 1)
+          ? Math.floor(Number(form.publicIpFreeMinRamGb)) : null,
         hourlyBillingEnabled: !isManual && !!form.hourlyBillingEnabled,
         priceHourly: (!isManual && form.hourlyBillingEnabled && !isVariant && form.priceHourly !== '')
           ? parseFloat(form.priceHourly) : null,
@@ -345,14 +348,8 @@ export default function PackageEditorPage() {
     } finally { setSaving(false); }
   }
 
+  useBreadcrumbTitle(isNew ? t('newPackageTitle') : pkg?.name);
   if (loading) return <PageSkeleton />;
-
-  const backLink = (
-    <button type="button" onClick={() => router.push('/seller/packages')}
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: 'none', background: 'none', color: '#0d9488', fontSize: 13, fontWeight: 600, cursor: 'pointer', padding: 0, marginBottom: 12 }}>
-      <ArrowLeft size={15} /> {t('editorBack')}
-    </button>
-  );
 
   const heading = isNew ? t('newPackageTitle') : (isBareMetal ? t('editBareMetalListing') : t('editPackage'));
   // Pool listings have no single bound box to PATCH here — they're managed on the
@@ -362,8 +359,6 @@ export default function PackageEditorPage() {
 
   return (
     <div style={{ maxWidth: 1180, margin: '0 auto' }}>
-      {backLink}
-
       {/* Header banner — a bit of colour so the page doesn't read flat. */}
       <div style={{
         borderRadius: 16, padding: '20px 22px', marginBottom: 22, color: '#fff',
@@ -402,6 +397,7 @@ export default function PackageEditorPage() {
               {isBareMetal
                 ? <BareMetalListingFields form={form} setForm={setForm} box={box} t={t} tb={tb} />
                 : <VpsFields form={form} setForm={setForm} nodes={nodes} osCatalog={osCatalog} nodeOsMap={nodeOsMap} nodeOsNeeds={nodeOsNeeds} t={t} />}
+              {!isBareMetal && savedId && pkg?.fulfillmentType === 'AUTO' && <UpgradeTargets packageId={savedId} />}
             </div>
 
             {/* ── RIGHT: media + sticky save rail ── */}
@@ -802,6 +798,23 @@ function VpsFields({ form, setForm, nodes, osCatalog, nodeOsMap, nodeOsNeeds = {
                   <input id="pkg-ipsetup" className="form-input" type="number" min={0} step="1000" placeholder={t('freePh')}
                     value={form.publicIpSetupFee} onChange={(e) => setForm({ ...form, publicIpSetupFee: e.target.value })} />
                   <p style={{ fontSize: 11, color: 'var(--text-tertiary)', margin: '4px 0 0' }}>{t('ipSetupHint')}</p>
+                </div>
+                <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+                  <label className="form-label" htmlFor="pkg-ipfree">{t('ipFreeMinRamLabel')}</label>
+                  <input id="pkg-ipfree" className="form-input" type="number" min={1} step="1" placeholder={t('ipFreeMinRamPh')}
+                    value={form.publicIpFreeMinRamGb} onChange={(e) => setForm({ ...form, publicIpFreeMinRamGb: e.target.value })} />
+                  <p style={{ fontSize: 11, color: 'var(--text-tertiary)', margin: '4px 0 0' }}>{t('ipFreeMinRamHint')}</p>
+                  {Number(form.publicIpFreeMinRamGb) >= 1 && (() => {
+                    // Same rounding as backend services/publicIpFree.js (GB to one decimal).
+                    const gbOf = (mb) => Math.round(Number(mb) / 102.4) / 10;
+                    const plans = form.productType === 'VARIANT' ? form.variants : [form];
+                    const free = [...new Set(plans.map((p) => gbOf(p.ramMb)).filter((g) => g >= Number(form.publicIpFreeMinRamGb)))].sort((a, b) => a - b);
+                    return (
+                      <p style={{ fontSize: 12, fontWeight: 600, color: free.length ? 'var(--accent-strong)' : 'var(--text-tertiary)', margin: '4px 0 0' }}>
+                        {free.length ? t('ipFreeMinRamPlans', { list: free.map((g) => `${g} GB`).join(', ') }) : t('ipFreeMinRamNone')}
+                      </p>
+                    );
+                  })()}
                 </div>
               </div>
             )}

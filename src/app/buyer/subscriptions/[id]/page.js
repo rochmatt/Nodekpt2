@@ -2,12 +2,13 @@
 
 import { use, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
+import { CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { api } from '../../../lib/api';
 import useStatusLabel from '../../../lib/useStatusLabel';
 import { useToast } from '../../../components/Toast';
 import styles from '../../../components/dashboard.module.css';
+import { useBreadcrumbTitle } from '../../../components/Breadcrumbs';
 
 const rupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
@@ -22,7 +23,6 @@ const RENEWAL_STATUS = {
 export default function SubscriptionDetailPage({ params }) {
   const { id } = use(params);
   const t = useTranslations('buyerSubscriptionDetail');
-  const tc = useTranslations('common');
   const tl = useTranslations('buyerSubsList'); // status labels shared with the list page
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
   const [sub, setSub] = useState(null);
@@ -36,14 +36,12 @@ export default function SubscriptionDetailPage({ params }) {
       .finally(() => setLoading(false));
   }, [id]);
 
+  useBreadcrumbTitle(sub?.package?.name);
   if (loading) return <div className="spinner" />;
   if (!sub) return <div className={styles.card}>{t('notFound')}</div>;
 
   return (
     <>
-      <Link href="/buyer/subscriptions" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, color: '#3b82f6', marginBottom: 12 }}>
-        <ArrowLeft size={14} /> {tc('back')}
-      </Link>
 
       <div className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>{sub.package?.name}</h1>

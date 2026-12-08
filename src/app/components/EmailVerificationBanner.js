@@ -16,6 +16,7 @@ import { useTranslations } from 'next-intl';
 import { useAuth } from './AuthProvider';
 import { useToast } from './Toast';
 import { api } from '../lib/api';
+import { useBannerTurn } from './BannerQueue';
 
 export default function EmailVerificationBanner() {
   const { user } = useAuth();
@@ -72,13 +73,12 @@ export default function EmailVerificationBanner() {
     }
   }
 
-  // Render gates — hide when nothing to show, already verified, or dismissed.
-  if (!user) return null;
-  if (user.isVerified) return null;
-  if (dismissed) return null;
+  // Render gates — hide when nothing to show, already verified, or dismissed; then wait for the shared slot.
+  const myTurn = useBannerTurn('verify', !!user && !user.isVerified && !dismissed);
+  if (!myTurn) return null;
 
   return (
-    <div ref={bannerRef} style={{
+    <div ref={bannerRef} data-shell-banner="verify" style={{
       background: 'linear-gradient(135deg, var(--tw-amber-100) 0%, var(--tw-yellow-100) 100%)',
       borderBottom: '1px solid var(--tw-amber-200)',
       padding: '10px 18px',
@@ -125,6 +125,7 @@ export default function EmailVerificationBanner() {
         </button>
         <button
           onClick={dismiss}
+          data-banner-close
           aria-label={t('verifyCloseAria')}
           title={t('verifyCloseTitle')}
           style={{

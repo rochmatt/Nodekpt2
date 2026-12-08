@@ -1,0 +1,71 @@
+/* The catalog wrapper ships a scoped Tailwind preflight (`.nodekpt-repository-mobile.nodekpt-repository-mobile *`,
+   0,2,0 and 0,2,1 for h3/a/small) that zeroes padding and resets colours. Doubled/tripled classes outrank it. */
+.card.card.card {
+  --c-bg: #fff; --c-line: #e3eaf2; --c-text: #0a1628; --c-muted: #687176; --c-link: #0064d2;
+  --c-price: #0064d2; --c-chip: #0064d2e6; --c-star: #f59e0b; --c-star-off: #b6bec9;
+  --c-low: #c2410c; --c-out: #b91c1c; --c-promo: #dc2626; --c-strike: #475569; --c-thumb: #e2e8f0;
+  position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-line); border-radius: 12px;
+  cursor: pointer; touch-action: manipulation; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.4;
+  transition: border-color .15s, transform .15s;
+}
+.card.card.card[data-variant="dark"] {
+  --c-bg: #0f2341; --c-line: #ffffff1a; --c-text: #f1f5f9; --c-muted: #94a3b8; --c-link: #60a5fa;
+  --c-price: #60a5fa; --c-star-off: #64748b; --c-low: #fb923c; --c-out: #f87171; --c-promo: #f87171; --c-strike: #94a3b8; --c-thumb: #0a1628;
+}
+.card.card.card:active { transform: scale(.99); }
+@media (hover: hover) { .card.card.card:hover { border-color: color-mix(in srgb, var(--c-link) 45%, var(--c-line)); } }
+
+.card.card .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--c-thumb); overflow: hidden; }
+.card.card .thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; display: block; }
+.card.card .category {
+  position: absolute; top: 8px; left: 8px; padding: 2px 7px; border-radius: 6px; background: var(--c-chip);
+  color: #fff; font-size: 9.5px; font-weight: 800; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase;
+}
+
+.card.card .body { display: flex; flex-direction: column; gap: 4px; padding: 9px 11px 10px; min-width: 0; }
+.card.card .seller { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 11.5px; color: var(--c-muted); white-space: nowrap; }
+.card.card .seller svg { display: inline-block; width: 12px; height: 12px; flex: none; }
+.card.card .store {
+  display: inline-flex; align-items: center; gap: 1px; min-width: 0; color: var(--c-link); font-weight: 700; text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; padding: 3px 0; margin: -3px 0;
+}
+.card.card .store:focus-visible { outline: 2px solid var(--c-link); outline-offset: 2px; border-radius: 4px; }
+.card.card .store svg { width: 11px; height: 11px; }
+.card.card .storeName { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--c-text); font-weight: 600; }
+.card.card .dot { opacity: .45; margin: 0 1px; }
+.card.card .country { overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; }
+
+.card.card .title {
+  margin: 0; color: var(--c-text); font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+
+.card.card .rating { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--c-text); }
+.card.card .rating b { font-weight: 700; }
+.card.card .count { color: var(--c-muted); }
+.card.card .stars { position: relative; display: inline-flex; flex: none; }
+.card.card .empty, .card.card .full { display: inline-flex; gap: 1px; }
+.card.card .empty svg { display: block; width: 14px; height: 14px; fill: none; stroke: var(--c-star-off); stroke-width: 1.6; }
+.card.card .full svg { display: block; width: 14px; height: 14px; flex: none; fill: var(--c-star); stroke: var(--c-star); stroke-width: 1.2; }
+.card.card .filled { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; }
+
+.card.card .priceRow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.card.card .price { font: 700 16px var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace; color: var(--c-price); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.card.card .price small { margin-left: 3px; font: 500 11px 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--c-muted); }
+.card.card .sold { font-size: 11.5px; color: var(--c-muted); white-space: nowrap; }
+.card.card .low { font-size: 11.5px; font-weight: 700; color: var(--c-low); white-space: nowrap; }
+.card.card .soldOut { font-size: 11.5px; font-weight: 700; color: var(--c-out); white-space: nowrap; }
+
+.card.card .promo { font-size: 11px; font-weight: 600; color: var(--c-promo); overflow-wrap: anywhere; }
+.card.card .promo s { margin-right: 5px; font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; color: var(--c-strike); }
+
+.card.card .order {
+  margin-top: 4px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border: 0; border-radius: 7px; background: var(--color-ryusan-blue, #0064d2); color: #fff; font: 700 12.5px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer;
+}
+.card.card .order svg { width: 14px; height: 14px; }
+.card.card .order:focus-visible { outline: 2px solid var(--color-ryusan-blue, #0064d2); outline-offset: 2px; }
+
+.card.card .store { min-height: 44px; }
+.card.card .order { min-height: 44px; }

@@ -1,8 +1,4 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 import './globals.css';
-import './ui-system.css';
-import PreviewToolbar from '@/preview/PreviewToolbar';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import { BrandingProvider } from './components/BrandingContext';
@@ -19,13 +15,17 @@ import AffiliateTracker from './components/AffiliateTracker';
 import ThemeManager from './components/ThemeManager';
 import ClientErrorReporter from './components/ClientErrorReporter';
 import { SITE_URL, SITE_NAME, SITE_DEFAULT_DESCRIPTION, organizationJsonLd, websiteJsonLd, absoluteUrl } from './lib/seo';
-import { ADMIN_ONLY_NAMESPACES, ROUTE_ONLY_NAMESPACES } from './lib/clientNamespaces';
+import { publicClientMessages } from './lib/clientNamespaces';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 
-const API_BASE = '';
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap', preload: false });
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 
 async function fetchBranding() {
   try {
-    const res = await previewFetch(`${API_BASE}/api/public/branding`, {
+    const res = await fetch(`${API_BASE}/api/public/branding`, {
       next: { revalidate: 30 }, // cache 30s — admin changes propagate quickly
     });
     if (!res.ok) return {};
@@ -38,7 +38,7 @@ async function fetchBranding() {
 
 async function fetchSiteDesign() {
   try {
-    const res = await previewFetch(`${API_BASE}/api/public/site-design`, { cache: 'no-store' });
+    const res = await fetch(`${API_BASE}/api/public/site-design`, { cache: 'no-store' });
     return res.ok ? (await res.json()).config : null;
   } catch { return null; }
 }
@@ -152,8 +152,7 @@ export async function generateMetadata() {
   };
 }
 
-// i18n namespaces kept out of the global payload (admin-only + single-route content).
-const LOCAL_NAMESPACES = [...ADMIN_ONLY_NAMESPACES, ...ROUTE_ONLY_NAMESPACES];
+
 
 export default async function RootLayout({ children }) {
   // Fetch branding server-side and seed it into every client component via
@@ -165,11 +164,9 @@ export default async function RootLayout({ children }) {
   // client component can call useTranslations() without a per-page setup.
   const locale = await getLocale();
   const messages = await getMessages();
-  // Admin-only namespaces stay out of this global payload: every page serializes the messages it
-  // is given (view-source), and these name the upstream supplier, which only admins may see
-  // (white-label). Their admin pages re-provide the full set — see admin/sales/layout.js.
-  // Single-route content (the VirtFusion guide) is likewise left to its own route layout.
-  const clientMessages = Object.fromEntries(Object.entries(messages).filter(([ns]) => !LOCAL_NAMESPACES.includes(ns)));
+  // Shared public namespaces stay available across client navigation. Each protected
+  // portal has a server provider for its larger, route-specific message set.
+  const clientMessages = publicClientMessages(messages);
   // Combined JSON-LD graph — Organization + WebSite — surfaced on every page
   // so search engines have a single canonical record of who we are and how to
   // search the site. Per-page Product / BreadcrumbList JSON-LD lives in those
@@ -192,9 +189,8 @@ export default async function RootLayout({ children }) {
     websiteJsonLd({ siteName, locale }),
   ];
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${inter.variable} ${mono.variable}`}>
       <body>
-        <PreviewToolbar />
         {/* Pre-paint theme guard: stamps data-theme on <html> before first
             paint (no FOUC). Dark applies ONLY on allowlisted, tokenized routes
             and never on /admin or /seller. Keep the R=[] allowlist in sync with

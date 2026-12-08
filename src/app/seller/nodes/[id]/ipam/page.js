@@ -1,16 +1,16 @@
 'use client';
 
 import { use, useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import {
-  ArrowLeft, Plus, Trash2, Network, Lock, AlertCircle,
+  Plus, Trash2, Network, Lock, AlertCircle,
   RefreshCw, X, Search, Pencil,
 } from 'lucide-react';
 import { api } from '../../../../lib/api';
 import useStatusLabel from '../../../../lib/useStatusLabel';
 import { useToast } from '../../../../components/Toast';
 import styles from '../../../../components/dashboard.module.css';
+import GatewayIpv4 from '../../../../components/GatewayIpv4';
 import { PageSkeleton } from '../../../../components/Skeleton';
 
 // Labels: sellerNodeIpam.st_<STATUS>.
@@ -71,7 +71,6 @@ export default function SellerNodeIpamPage({ params }) {
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
   const tc = useTranslations('common');
   const [blocks, setBlocks] = useState([]);
-  const [nodeBridges, setNodeBridges] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [selectedBlockId, setSelectedBlockId] = useState(null);
@@ -82,7 +81,6 @@ export default function SellerNodeIpamPage({ params }) {
     try {
       const data = await api.get(`/api/seller/nodes/${nodeId}/ipblocks`);
       setBlocks(data.blocks || []);
-      setNodeBridges(data.bridges || []);
       if (!selectedBlockId && data.blocks?.length > 0) setSelectedBlockId(data.blocks[0].id);
     } catch (e) {
       addToast(e.message || t('loadBlockError'), 'error');
@@ -109,15 +107,6 @@ export default function SellerNodeIpamPage({ params }) {
 
   return (
     <>
-      <div style={{ marginBottom: 16 }}>
-        <Link href="/seller/nodes" style={{
-          display: 'inline-flex', gap: 4, alignItems: 'center',
-          color: 'var(--text-tertiary)', fontSize: 13,
-        }}>
-          <ArrowLeft size={14} /> {t('manageNode')}
-        </Link>
-      </div>
-
       <style>{`@media (max-width: 768px) { .ipamLayout { grid-template-columns: minmax(0, 1fr) !important; } }`}</style>
 
       <div className={styles.pageHeader}>
@@ -132,9 +121,10 @@ export default function SellerNodeIpamPage({ params }) {
         </button>
       </div>
 
+      <GatewayIpv4 nodeId={nodeId} blocks={blocks} onReady={load} />
+
       {showForm && (
         <NewBlockForm
-          nodeBridges={nodeBridges}
           nodeId={nodeId}
           onCancel={() => setShowForm(false)}
           onSaved={() => { setShowForm(false); load(); }}
@@ -189,7 +179,7 @@ export default function SellerNodeIpamPage({ params }) {
                   </div>
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 2 }}>
-                  GW: {b.gateway} · {b.bridge || 'vmbr0'}{b.vlanTag ? ` · VLAN ${b.vlanTag}` : ''}
+                  GW: {b.gateway} · {b.bridge}{b.vlanTag ? ` · VLAN ${b.vlanTag}` : ''}
                 </div>
                 {b.description && (
                   <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 2 }}>{b.description}</div>
@@ -225,15 +215,46 @@ export default function SellerNodeIpamPage({ params }) {
 // ============================================================================
 // NewBlockForm
 // ============================================================================
-function NewBlockForm({ nodeId, onCancel, onSaved, nodeBridges = [] }) {
+// One-line summary of a detected bridge: address, gateway, ports, who uses it.
+function bridgeFacts(b, t) {
+  const f = [b.cidr ? t(b.private ? 'bf_private' : 'bf_public', { cidr: b.cidr }) : t('bf_noIp')];
+  if (b.gateway) f.push(t('bf_gateway', { gw: b.gateway }));
+  f.push(b.ports.length ? t('bf_ports', { ports: b.ports.join(', ') }) : t('bf_noPort'));
+  if (b.routers.length) f.push(t('bf_router', { names: b.routers.join(', ') }));
+  if (b.blocks.length) f.push(t('bf_blocks', { list: b.blocks.join(', ') }));
+  if (!b.active) f.push(t('bf_inactive'));
+  if (b.comment) f.push(`"${b.comment}"`);
+  return f.join(' · ');
+}
+
+function NewBlockForm({ nodeId, onCancel, onSaved }) {
   const t = useTranslations('sellerNodeIpam');
   const tc = useTranslations('common');
   const [form, setForm] = useState({
     cidr: '', gateway: '', vlanTag: '', dnsServers: '8.8.8.8,1.1.1.1', description: '',
-    kind: 'NAT', bridge: 'vmbr1',
+    kind: 'NAT', bridge: '',
   });
+  // Live bridge read from the node's hypervisor; null while loading.
+  const [det, setDet] = useState(null);
   const [busy, setBusy] = useState(false);
   const { addToast } = useToast();
+
+  const detect = useCallback(async () => {
+    setDet(null);
+    let d;
+    try { d = await api.get(`/api/seller/nodes/${nodeId}/bridges`); }
+    catch (e) { d = { supported: true, live: false, error: e.message || 'request failed', bridges: [], suggested: {} }; }
+    setDet(d);
+    // Only a live read may preselect; otherwise the field stays as the seller left it.
+    if (d.live) setForm((f) => ({ ...f, bridge: d.suggested?.[f.kind]?.name || '' }));
+  }, [nodeId]);
+
+  useEffect(() => { detect(); }, [detect]);
+
+  const pickList = det?.live && det.bridges.length > 0;
+  const selected = pickList ? det.bridges.find((b) => b.name === form.bridge) : null;
+  const suggestion = det?.suggested?.[form.kind];
+  const kindLabel = form.kind === 'PUBLIC' ? 'Public' : 'NAT';
 
   async function submit(e) {
     e.preventDefault();
@@ -243,7 +264,7 @@ function NewBlockForm({ nodeId, onCancel, onSaved, nodeBridges = [] }) {
         cidr: form.cidr.trim(),
         gateway: form.gateway.trim(),
         kind: form.kind,
-        bridge: form.bridge.trim() || (form.kind === 'PUBLIC' ? 'vmbr0' : 'vmbr1'),
+        bridge: form.bridge.trim(),
         dnsServers: form.dnsServers.trim() || null,
         description: form.description.trim() || null,
       };
@@ -271,8 +292,8 @@ function NewBlockForm({ nodeId, onCancel, onSaved, nodeBridges = [] }) {
               value={form.kind}
               onChange={(e) => {
                 const kind = e.target.value;
-                // Auto-suggest the conventional bridge for each kind.
-                setForm({ ...form, kind, bridge: kind === 'PUBLIC' ? 'vmbr0' : 'vmbr1' });
+                // Re-pick from the node's real config; keep a typed value when detection failed.
+                setForm({ ...form, kind, bridge: det?.live ? (det.suggested?.[kind]?.name || '') : form.bridge });
               }}
             >
               <option value="NAT">{t('kindNat')}</option>
@@ -283,23 +304,51 @@ function NewBlockForm({ nodeId, onCancel, onSaved, nodeBridges = [] }) {
             </p>
           </div>
           <div className="form-group">
-            <label className="form-label">Bridge (vmbr)</label>
-            <input
-              className="form-input" placeholder={form.kind === 'PUBLIC' ? 'vmbr0' : 'vmbr1'}
-              style={{ fontFamily: 'var(--font-mono)' }}
-              list="node-bridges"
-              value={form.bridge} onChange={(e) => setForm({ ...form, bridge: e.target.value })}
-            />
-            {Array.isArray(nodeBridges) && nodeBridges.length > 0 && (
-              <datalist id="node-bridges">
-                {nodeBridges.map((b) => <option key={b.name} value={b.name} />)}
-              </datalist>
+            <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span>Bridge (vmbr)</span>
+              {det?.supported !== false && (
+                <button type="button" onClick={detect} disabled={!det} title={t('bridgeRedetect')} aria-label={t('bridgeRedetect')}
+                  style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', color: 'var(--text-tertiary)', display: 'inline-flex' }}>
+                  <RefreshCw size={13} />
+                </button>
+              )}
+            </label>
+            {!det ? (
+              <select className="form-input" disabled><option>{t('bridgeDetecting')}</option></select>
+            ) : pickList ? (
+              <select
+                className="form-input" style={{ fontFamily: 'var(--font-mono)' }} required
+                value={form.bridge} onChange={(e) => setForm({ ...form, bridge: e.target.value })}
+              >
+                <option value="">{t('bridgeChoose')}</option>
+                {det.bridges.map((b) => (
+                  <option key={b.name} value={b.name} disabled={!b.active}>{b.name} — {bridgeFacts(b, t)}</option>
+                ))}
+              </select>
+            ) : (
+              <input
+                className="form-input" style={{ fontFamily: 'var(--font-mono)' }} required maxLength={20}
+                value={form.bridge} onChange={(e) => setForm({ ...form, bridge: e.target.value })}
+              />
             )}
-            <p style={{ fontSize: 11, color: 'var(--text-tertiary)', margin: '4px 0 0' }}>
-              {Array.isArray(nodeBridges) && nodeBridges.length > 0
-                ? t('bridgesDetected', { list: nodeBridges.map((b) => b.name).join(', ') })
-                : t('bridgeHint')}
-            </p>
+            {det && (
+              <p style={{ fontSize: 11, color: pickList ? 'var(--text-tertiary)' : '#b45309', margin: '4px 0 0' }}>
+                {det.supported === false ? t('bridgeNotSupported')
+                  : !det.live ? t('bridgeDetectFailed', { error: det.error || '?' })
+                  : !pickList ? t('bridgeNoneReported')
+                  : selected && selected.name !== suggestion?.name ? `${selected.name}: ${bridgeFacts(selected, t)}`
+                  : !suggestion ? t('bridgeNoSuggestion', { kind: kindLabel })
+                  : t('bridgeSuggested', { name: suggestion.name, kind: kindLabel, why: suggestion.reasons.map((r) => t(`br_${r}`)).join(' · ') })}
+              </p>
+            )}
+            {det && !det.live && det.cached?.names?.length > 0 && (
+              <p style={{ fontSize: 11, color: 'var(--text-tertiary)', margin: '2px 0 0' }}>
+                {t('bridgeLastSeen', {
+                  date: det.cached.syncedAt ? new Date(det.cached.syncedAt).toLocaleString() : '?',
+                  list: det.cached.names.join(', '),
+                })}
+              </p>
+            )}
           </div>
           <div className="form-group">
             <label className="form-label">CIDR</label>

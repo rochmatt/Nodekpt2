@@ -1,11 +1,26 @@
 import createNextIntlPlugin from 'next-intl/plugin';
+
+// Cookie-based i18n (no path routing). Request config at src/i18n/request.js.
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.js');
-export default withNextIntl({
-  devIndicators: false,
-  async headers() {
-    return [{ source: '/:path*', headers: [
-      { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
-      { key: 'Content-Security-Policy', value: "connect-src 'self'; form-action 'self'; frame-src 'none'; object-src 'none'; img-src 'self' data: blob: https://flagcdn.com; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' 'unsafe-eval'" },
-    ] }];
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Renamed CMS pages: old links (emails, search engines) land on the new slug. The dedicated-server
+  // terms used to name the supplier in their URL (white-label).
+  async redirects() {
+    return [
+      { source: '/p/terms-hetzner', destination: '/p/terms-dedicated-hourly', permanent: true },
+    ];
   },
-});
+  // Proxy API requests to backend in development
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/api/:path*`,
+      },
+    ];
+  },
+};
+
+export default withNextIntl(nextConfig);

@@ -10,6 +10,7 @@ import { PageSkeleton } from './Skeleton';
 import InvoicePaymentDialog from './InvoicePaymentDialog';
 import { payable, serviceEnded, serviceText, renewalHref, renewalLinkOnly, paidToWallet } from '../lib/invoiceBuyer';
 import InvoiceDocument from './InvoiceDocument';
+import { useBreadcrumbTitle } from './Breadcrumbs';
 import { paymentMethodLabel } from '../lib/paymentMethod';
 
 /**
@@ -47,6 +48,7 @@ export default function ManualInvoiceView({ role }) {
 
   const invalidate = useCallback(() => { requestSeq.current++; }, []);
   useEffect(() => { const timer = setTimeout(load, 0); return () => { clearTimeout(timer); invalidate(); }; }, [load, invalidate]);
+  useBreadcrumbTitle(inv?.invoiceNumber);
   if (loading) return <PageSkeleton />;
 
   if (err || !inv) {
@@ -78,7 +80,6 @@ export default function ManualInvoiceView({ role }) {
 
   return (
     <InvoiceDocument
-      back={{ href: `${base}/invoices` }}
       pdfHref={`/api${base}/invoices/${id}/pdf`}
       number={inv.invoiceNumber}
       status={inv.status === 'UNPAID' && inv.dueAt && new Date(inv.dueAt) < new Date() ? 'OVERDUE' : inv.status}

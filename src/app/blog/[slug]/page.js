@@ -8,7 +8,7 @@ import { api } from '../../lib/api';
 import { renderRichHtml } from '../../lib/richHtml';
 import { useLocale, useTranslations } from 'next-intl';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (u) => (!u ? '' : u.startsWith('http') ? u : `${API_BASE}${u}`);
 const TEAL = 'var(--tint-accent-fg-soft)';
 

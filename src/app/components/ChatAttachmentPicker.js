@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * ChatAttachmentPicker — modal that lets a buyer or seller attach products,
@@ -35,7 +33,7 @@ import { providerTagPublic } from '../lib/providerLabel';
 import { useToast } from './Toast';
 import { useTranslations } from 'next-intl';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (u) => (u ? (u.startsWith('http') ? u : `${API_BASE}${u}`) : null);
 const MAX_ATTACHMENTS = 4;
 
@@ -138,7 +136,7 @@ export default function ChatAttachmentPicker({
       const fd = new FormData();
       slice.forEach((f) => fd.append('files', f));
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-      const res = await previewFetch(`${API_BASE}${rolePrefix}/chat/media`, {
+      const res = await fetch(`${API_BASE}${rolePrefix}/chat/media`, {
         method: 'POST', credentials: 'include',
         headers: csrf ? { 'X-CSRF-Token': csrf } : {},
         body: fd,

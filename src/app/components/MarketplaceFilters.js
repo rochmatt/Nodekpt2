@@ -19,6 +19,7 @@ import { RovingGroup, useFilterSheetA11y } from '../lib/a11yFilters';
 // fed RAW location strings ("Surabaya, Indonesia"), which the old local copy
 // couldn't parse — the shared one splits comma segments itself.
 import { countryCodeFromLocation as ccFromLocation } from '../lib/countryFlag';
+import styles from './MarketplaceFilters.module.css';
 
 // Slider bounds — VPS specs realistically span these ranges in the catalog.
 // Edge values (VCPU_MIN, VCPU_MAX) double as the "no filter" defaults:
@@ -153,7 +154,7 @@ export default function MarketplaceFilters({ filters, locations, onChange, onRes
 
       <Section title={t('filterVcpu')}>
         <RangeSlider
-          label={t('filterVcpu')}
+          labelMin={t('filterCpuMin')} labelMax={t('filterCpuMax')}
           min={VCPU_MIN}
           max={VCPU_MAX}
           step={1}
@@ -169,7 +170,7 @@ export default function MarketplaceFilters({ filters, locations, onChange, onRes
 
       <Section title={t('filterRam')}>
         <RangeSlider
-          label={t('filterRam')}
+          labelMin={t('filterRamMin')} labelMax={t('filterRamMax')}
           min={RAM_MIN_GB}
           max={RAM_MAX_GB}
           step={1}
@@ -269,12 +270,11 @@ export default function MarketplaceFilters({ filters, locations, onChange, onRes
       <button
         ref={triggerRef}
         onClick={() => setOpen(true)}
-        className="mp-filter-mobile-trigger"
+        className={`mp-filter-mobile-trigger ${styles.mobileTrigger}`}
         aria-expanded={open}
         aria-controls="mp-filter-drawer"
         aria-haspopup="dialog"
         style={{
-          display: 'none',
           background: 'var(--bg-card)', border: '1px solid var(--border-color-hover)', borderRadius: 7,
           padding: '8px 12px', fontSize: 13, fontWeight: 600, color: 'var(--text-primary)',
           cursor: 'pointer', alignItems: 'center', gap: 6,
@@ -294,7 +294,7 @@ export default function MarketplaceFilters({ filters, locations, onChange, onRes
       {/* Desktop inline sidebar — no maxHeight/scroll: content flows
           naturally and the column doesn't sprout a second scrollbar. */}
       <aside
-        className="mp-filter-desktop"
+        className={`mp-filter-desktop ${styles.desktop}`}
         style={{
           background: 'var(--bg-card)',
           border: '1px solid var(--border-color)',
@@ -383,10 +383,6 @@ export default function MarketplaceFilters({ filters, locations, onChange, onRes
       )}
 
       <style jsx>{`
-        @media (max-width: 900px) {
-          :global(.mp-filter-mobile-trigger) { display: inline-flex !important; }
-          :global(.mp-filter-desktop) { display: none !important; }
-        }
         /* Strip the WebKit number-input arrows so the price field reads
            as a clean money field — the "Rp" prefix already disambiguates. */
         :global(.mp-price-input::-webkit-outer-spin-button),
@@ -401,7 +397,7 @@ export default function MarketplaceFilters({ filters, locations, onChange, onRes
           position: absolute;
           inset: 0;
           width: 100%;
-          height: 22px;
+          height: 28px;
           background: transparent;
           appearance: none;
           -webkit-appearance: none;
@@ -411,8 +407,8 @@ export default function MarketplaceFilters({ filters, locations, onChange, onRes
         :global(.mp-range-input::-webkit-slider-thumb) {
           -webkit-appearance: none;
           appearance: none;
-          width: 18px;
-          height: 18px;
+          width: 24px;
+          height: 24px;
           background: var(--bg-card);
           border: 2px solid var(--accent-primary);
           border-radius: 50%;
@@ -430,8 +426,8 @@ export default function MarketplaceFilters({ filters, locations, onChange, onRes
           transform: scale(1.15);
         }
         :global(.mp-range-input::-moz-range-thumb) {
-          width: 18px;
-          height: 18px;
+          width: 24px;
+          height: 24px;
           background: var(--bg-card);
           border: 2px solid var(--accent-primary);
           border-radius: 50%;
@@ -688,8 +684,7 @@ function SizeInput({ value, onChange, placeholder }) {
  * Native ranges keep us free of touch-handling code (mouse + touch + keyboard
  * all work for free) — much smaller than rolling our own drag math.
  */
-function RangeSlider({ label, min, max, step = 1, valueMin, valueMax, formatValue, onChange }) {
-  const t = useTranslations('marketplace');
+function RangeSlider({ min, max, step = 1, valueMin, valueMax, formatValue, onChange, labelMin, labelMax }) {
   // Guard against transient invalid states while the user drags one handle
   // past the other; we always emit `lo <= hi`.
   const lo = Math.min(valueMin, valueMax);
@@ -718,7 +713,7 @@ function RangeSlider({ label, min, max, step = 1, valueMin, valueMax, formatValu
         <span>{formatValue(hi)}</span>
       </div>
 
-      <div style={{ position: 'relative', height: 22 }}>
+      <div style={{ position: 'relative', height: 28 }}>
         {/* Track background */}
         <div style={{
           position: 'absolute', top: '50%', left: 0, right: 0,
@@ -738,15 +733,13 @@ function RangeSlider({ label, min, max, step = 1, valueMin, valueMax, formatValu
             on the track itself so the handles get clicks. */}
         <input
           type="range" min={min} max={max} step={step}
-          aria-label={`${label} ${t('filterPriceMin')}`} aria-valuetext={formatValue(lo)}
-          value={lo} onChange={handleLo}
+          value={lo} onChange={handleLo} aria-label={labelMin} aria-valuetext={formatValue(lo)}
           className="mp-range-input"
           style={{ zIndex: lo > max - hi ? 3 : 2 }}
         />
         <input
           type="range" min={min} max={max} step={step}
-          aria-label={`${label} ${t('filterPriceMax')}`} aria-valuetext={formatValue(hi)}
-          value={hi} onChange={handleHi}
+          value={hi} onChange={handleHi} aria-label={labelMax} aria-valuetext={formatValue(hi)}
           className="mp-range-input"
           style={{ zIndex: 3 }}
         />

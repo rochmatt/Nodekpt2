@@ -1,0 +1,258 @@
+/* Buyer dashboard (/buyer) — account status first, WarnaHost-style (2026-12-03).
+   Layout follows the content column's own width (container queries), not the viewport,
+   because the sidebar takes a different share at each breakpoint. */
+
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Hero: date, greeting, status sentence, actions | wallet + amount due tiles */
+.hero {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(13, 148, 136, 0.1), transparent 60%),
+    linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(13, 148, 136, 0.04)),
+    var(--bg-card, #fff);
+}
+.date {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tint-accent-fg, #0f766e);
+}
+.title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.status svg { flex-shrink: 0; margin-top: 0.2rem; }
+.status[data-key='clear'] svg { color: var(--accent-primary, #0d9488); }
+.status[data-key='due'] svg,
+.status[data-key='down'] svg,
+.status[data-key='unknown'] svg { color: #d97706; }
+.status[data-key='renewing'] svg { color: #0284c7; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.actions :global(.btn) { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-card, #fff);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tile:hover { border-color: rgba(13, 148, 136, 0.45); box-shadow: 0 10px 24px -16px rgba(13, 148, 136, 0.45); }
+.tile:focus-visible { outline: 2px solid var(--accent-primary, #0d9488); outline-offset: 2px; }
+.tileLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.tileValue {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; /* last resort only: narrow containers stack the tiles instead */
+}
+@container (max-width: 459px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+}
+.tileFoot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tint-accent-fg, #0f766e);
+}
+.tileFootMuted { color: var(--text-tertiary); font-weight: 500; }
+
+@container (min-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); align-items: center; padding: 1.5rem 1.75rem; }
+  .tiles { padding-left: 1.25rem; border-left: 2px solid rgba(13, 148, 136, 0.35); }
+  .title { font-size: 2rem; }
+}
+
+/* Two cards: services (5) | upcoming payments (7) */
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+@container (min-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card, #fff);
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.cardTitle { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tint-accent-fg, #0f766e);
+  text-decoration: none;
+}
+.cardLink:hover { text-decoration: underline; }
+
+.bigRow { display: flex; align-items: baseline; gap: 0.5rem; }
+.big { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.bigHint { font-size: 0.85rem; color: var(--text-secondary); }
+.meter {
+  display: flex;
+  height: 8px;
+  margin: 0.9rem 0 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-tertiary, #e2e8f0);
+}
+.meter span { display: block; height: 100%; }
+.segRun { background: var(--accent-primary, #0d9488); }
+.segDown { background: #e11d48; }
+.segOther { background: #94a3b8; }
+.legend { margin: 0; padding: 0; list-style: none; }
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.legend li:last-child { border-bottom: 0; }
+.legend b { margin-left: auto; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.dot { width: 10px; height: 10px; flex-shrink: 0; border-radius: 3px; }
+
+/* Upcoming payments list */
+.dueList { margin: 0; padding: 0; list-style: none; }
+.dueRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.dueRow:last-child { border-bottom: 0; }
+.dueIcon {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  background: var(--bg-secondary, #f1f5f9);
+  color: var(--text-secondary);
+}
+.dueIconWarn { background: rgba(217, 119, 6, 0.1); color: #b45309; }
+.dueMain { min-width: 0; }
+.dueName {
+  display: block;
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dueMeta { display: block; margin-top: 0.1rem; font-size: 0.78rem; color: var(--text-tertiary); }
+.dueSide { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+.dueAmount { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.duePay {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 0.6rem;
+  border: 1px solid rgba(13, 148, 136, 0.4);
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tint-accent-fg, #0f766e);
+  text-decoration: none;
+}
+.duePay:hover { background: rgba(13, 148, 136, 0.08); }
+.dueTag { font-size: 0.72rem; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; }
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.5rem 0.5rem;
+  text-align: center;
+}
+.empty svg { color: var(--accent-primary, #0d9488); }
+.emptyTitle { font-weight: 700; color: var(--text-primary); }
+.emptyDesc { font-size: 0.85rem; color: var(--text-secondary); }
+.error { margin: 0; padding: 0.75rem; border-radius: 10px; background: rgba(217, 119, 6, 0.08); color: #92400e; font-size: 0.85rem; }
+
+/* My VPS: each card is one link to its manage page */
+.vpsLink { display: block; min-width: 0; color: inherit; text-decoration: none; border-radius: 14px; }
+.vpsLink > article { height: 100%; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.vpsLink:hover > article { border-color: rgba(13, 148, 136, 0.45); box-shadow: 0 10px 24px -16px rgba(13, 148, 136, 0.45); }
+.vpsLink:focus-visible { outline: 2px solid var(--accent-primary, #0d9488); outline-offset: 2px; }
+.vpsAddress { font-family: var(--font-mono, monospace); font-size: 0.8rem; }
+.vpsAddrRow { grid-column: 1 / -1; } /* host:port needs the full card width on phones */
+.vpsManage { display: inline-flex; align-items: center; gap: 0.2rem; margin-top: 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--tint-accent-fg, #0f766e); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .vpsLink > article { transition: none; }
+}

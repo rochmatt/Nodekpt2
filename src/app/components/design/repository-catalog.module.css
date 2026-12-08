@@ -55,6 +55,11 @@
   .uniformCards [data-ryusan-promo] { margin-top: auto; }
   .uniformCards [data-ryusan-price] { grid-template-rows: auto auto minmax(18px, auto); }
 }
-.item:has([data-catalog-compare]) { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--ui-radius); gap: 0; overflow: hidden; }
-.item:has([data-catalog-compare]) .source > div { border: 0; box-shadow: none; border-radius: 0; }
-.item > [data-catalog-compare] { padding: 8px 12px 12px; border-top: 1px solid var(--border-color); }
+
+.item { position: relative; }
+.cardLink { position: absolute; inset: 0; z-index: 1; border-radius: var(--design-radius, 12px); }
+.cardLink:focus-visible { outline: 3px solid var(--design-accent, #0064d2); outline-offset: 3px; }
+.item :where(button, a:not(.cardLink)) { position: relative; z-index: 2; }
+
+/* Keep nested actions above the native card link during pointer activation. */
+.source > div { transform: none !important; translate: var(--catalog-root-motion, none) !important; scale: var(--catalog-root-motion, none) !important; }

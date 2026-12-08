@@ -1,3 +1,25 @@
+// Packages come from the authenticated seller catalog. These are resource presets,
+// not purchases: marketplace stock and billing do not apply to an internal VM.
+export function sellerVmPlans(packages, nodeId) {
+  return packages.flatMap(pkg => {
+    if (!pkg.isActive || pkg.deletedAt || pkg.fulfillmentType !== 'AUTO') return [];
+    const variants = pkg.productType === 'VARIANT' ? (pkg.variants || []).filter(v => v.isActive) : [null];
+    return variants.flatMap(variant => {
+      const target = pkg.autoSelectNode ? null : (variant?.nodeId || pkg.nodeId);
+      if (target ? target !== nodeId : !pkg.autoSelectNode) return [];
+      const spec = variant || pkg;
+      if (![spec.vcpu,spec.ramMb,spec.diskGb].every(n => Number.isInteger(n) && n > 0)) return [];
+      return [{key:variant ? `${pkg.id}:${variant.id}` : pkg.id,
+        name:variant ? `${pkg.name} · ${variant.name}` : pkg.name,
+        vcpu:spec.vcpu,ramMb:spec.ramMb,diskGb:spec.diskGb}];
+    });
+  });
+}
+
+export function applySellerVmPlan(form, plan) {
+  return {...form,vcpu:plan.vcpu,ramMb:plan.ramMb,diskGb:plan.diskGb};
+}
+
 /** Client-side feedback only. Server must revalidate ownership, capacity and IP availability. */
 export function validateSellerVmForm(form, options) {
   const errors = {};

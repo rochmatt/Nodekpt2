@@ -21,3 +21,16 @@ export function sellerRouteMessages(messages, ownNamespace) {
   return Object.fromEntries(Object.entries(messages).filter(([ns]) =>
     !ADMIN_ONLY_NAMESPACES.includes(ns) && (ns === ownNamespace || !ROUTE_ONLY_NAMESPACES.includes(ns))));
 }
+
+/** Public pages share one stable set across client navigation. Portals re-provide their own set. */
+export function publicClientMessages(messages) {
+  const local = new Set([...ADMIN_ONLY_NAMESPACES, ...ROUTE_ONLY_NAMESPACES,
+    'financeCenter', 'hetznerBilling', 'hetznerInvoiceMail', 'invoiceEditor']);
+  return Object.fromEntries(Object.entries(messages).filter(([name]) =>
+    !local.has(name) && !/^(buyer|seller|admin)/i.test(name)));
+}
+
+export function portalClientMessages(messages) {
+  const local = new Set([...ADMIN_ONLY_NAMESPACES, ...ROUTE_ONLY_NAMESPACES]);
+  return Object.fromEntries(Object.entries(messages).filter(([name]) => !local.has(name)));
+}

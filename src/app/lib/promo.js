@@ -100,3 +100,20 @@ export function affiliateLink(pathOrUrl, code, origin) {
     return `${base}/?aff=${encodeURIComponent(code)}`;
   }
 }
+
+/**
+ * useSyncExternalStore [subscribe, getSnapshot] for a clock that only moves when one of `key`'s
+ * deal ends (sorted ms, comma-joined) passes; it reads the real time on subscribe (PromoBits useDealEndNow).
+ */
+export function dealEndClock(key) {
+  const ends = key ? key.split(',').map(Number) : [];
+  let current = 0;
+  let timer = null;
+  const arm = (cb) => {
+    const next = ends.find((e) => e > Date.now());
+    if (next == null) return;
+    // setTimeout caps at ~24.8 days; an early wake-up just re-arms.
+    timer = setTimeout(() => { current = Date.now(); cb(); arm(cb); }, Math.min(next - Date.now(), 2 ** 31 - 1));
+  };
+  return [(cb) => { current = Date.now(); arm(cb); return () => clearTimeout(timer); }, () => current];
+}

@@ -14,6 +14,7 @@ import {
   CreditCard, Server, Receipt, Clock, Hash, ExternalLink,
 } from 'lucide-react';
 import { api } from '../../../lib/api';
+import AdminPurchaseTransactions, { purchaseCycle, purchaseMoney } from '../../../components/AdminPurchaseTransactions';
 import { osLabel } from '../../../lib/osIcon';
 import { useAuth } from '../../../components/AuthProvider';
 import { PageSkeleton } from '../../../components/Skeleton';
@@ -117,6 +118,8 @@ export default function AdminOrderDetailPage() {
   }
 
   const o = data.order;
+  const billing = o.purchaseSummary;
+  const cycle = billing?.cycle || o.billingMode;
   const hs = o.hetznerServer;
   const vps = o.vpsInstance;
   const bm = data.bareMetalSpec;
@@ -154,7 +157,7 @@ export default function AdminOrderDetailPage() {
         { label: 'Lokasi', value: location },
       ]
     : [
-        { label: 'Harga', value: rupiah(o.amount) },
+        { label: cycle === 'HOURLY' ? 'Tarif / jam' : 'Harga', value: cycle === 'HOURLY' ? purchaseMoney(billing?.hourlyRate) : rupiah(o.amount) },
         { label: 'IP', value: vps?.ipAddress, mono: true },
         { label: 'Status', value: o.status },
         { label: 'Lokasi', value: location },
@@ -221,12 +224,17 @@ export default function AdminOrderDetailPage() {
         </>
       ) : (
         <>
-          <Row label="Harga" value={rupiah(o.amount)} strong />
+          <Row label={cycle === 'HOURLY' ? 'Tarif per jam' : 'Harga'} value={cycle === 'HOURLY' ? purchaseMoney(billing?.hourlyRate) : rupiah(o.amount)} strong />
           {Number(o.walletApplied) > 0 ? <Row label="Dibayar dari wallet" value={rupiah(o.walletApplied)} /> : null}
           {o.couponCode ? <Row label="Kupon" value={`${o.couponCode}${Number(o.discountAmount) > 0 ? ` (−${rupiah(o.discountAmount)})` : ''}`} /> : null}
         </>
       )}
-      <Row label="Metode billing" value={o.billingMode === 'HOURLY' ? 'Per jam' : (o.billingCycle || o.billingMode)} />
+      <Row label="Metode billing" value={purchaseCycle(cycle === 'HOURLY' ? cycle : o.billingCycle)} />
+      {billing && <>
+        <Row label="Total dibayar (pesanan ini)" value={purchaseMoney(billing.totalPaid)} strong />
+        <Row label="Dikembalikan" value={purchaseMoney(billing.totalRefunded)} />
+        <Row label="Setelah refund" value={purchaseMoney(billing.netPaid)} />
+      </>}
       {o.subscription ? <Row label="Periode berakhir" value={dt(o.subscription.currentPeriodEnd)} /> : null}
       {o.subscription?.nextBillingAt ? <Row label="Tagihan berikutnya" value={dt(o.subscription.nextBillingAt)} /> : null}
     </Card>
@@ -326,35 +334,7 @@ export default function AdminOrderDetailPage() {
         </div>
       </div>
 
-      {/* Riwayat pembayaran — full width table (when present) */}
-      {o.transactions?.length > 0 && (
-        <div style={{ marginTop: 16 }}>
-          <Card title="Riwayat Pembayaran" icon={Receipt} tint="emerald">
-            <div style={{ overflowX: 'auto', marginTop: 6 }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, minWidth: 460 }}>
-                <thead>
-                  <tr style={{ color: '#94a3b8', textAlign: 'left', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
-                    <th style={{ padding: '4px 10px 8px', fontWeight: 700 }}>Tanggal</th>
-                    <th style={{ padding: '4px 10px 8px', fontWeight: 700 }}>Jenis</th>
-                    <th style={{ padding: '4px 10px 8px', textAlign: 'right', fontWeight: 700 }}>Jumlah</th>
-                    <th style={{ padding: '4px 10px 8px', fontWeight: 700 }}>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {o.transactions.map((tx) => (
-                    <tr key={tx.id} style={{ borderTop: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '9px 10px', color: '#64748b' }}>{dt(tx.createdAt)}</td>
-                      <td style={{ padding: '9px 10px', color: '#334155' }}>{tx.type}</td>
-                      <td style={{ padding: '9px 10px', textAlign: 'right', fontWeight: 700, color: tx.type === 'REFUND' ? '#dc2626' : '#0f172a' }}>{rupiah(tx.amount)}</td>
-                      <td style={{ padding: '9px 10px', color: '#334155' }}>{tx.status}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Card>
-        </div>
-      )}
+      <AdminPurchaseTransactions key={o.id} endpoint={`/api/admin/orders/${encodeURIComponent(o.id)}/purchase-history`} includeRenewals={Boolean(o.subscriptionId)} />
     </div>
   );
 }

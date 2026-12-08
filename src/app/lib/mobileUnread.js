@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 import { useEffect, useState } from 'react';
 export function countUnread(data, portal) {
   const list = Array.isArray(data) ? data : data?.conversations;
@@ -32,7 +30,7 @@ export function useMobileUnread({ userId, portal, enabled = true }) {
   const [state,setState] = useState({key:null,...unknown});
   useEffect(() => {
     if (!key) return;
-    const poller = createUnreadPoller({portal,request:()=>previewFetch(`${''}/api/${portal}/conversations`,{credentials:'include'}),onChange:value=>setState({key,...value})});
+    const poller = createUnreadPoller({portal,request:()=>fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/${portal}/conversations`,{credentials:'include'}),onChange:value=>setState({key,...value})});
     poller.poll();
     const timer = setInterval(()=>poller.poll(),60_000);
     return () => { clearInterval(timer); poller.stop(); };

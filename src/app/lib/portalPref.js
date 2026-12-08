@@ -10,10 +10,6 @@ const KEY = 'nodekpt:portal';
 
 export function getPortalPref() {
   try {
-    // Each sandbox portal has a synthetic identity selected by the current URL.
-    // A previous preview must not redirect the next portal back to its old role.
-    if (window.location.pathname.startsWith('/seller')) return 'SELLER';
-    if (window.location.pathname.startsWith('/buyer')) return 'BUYER';
     const v = window.localStorage.getItem(KEY);
     return v === 'SELLER' || v === 'BUYER' ? v : null;
   } catch { return null; }

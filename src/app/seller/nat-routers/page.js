@@ -9,6 +9,7 @@ import {
 import { api } from '../../lib/api';
 import { useToast } from '../../components/Toast';
 import NatSetupGuide from '../../components/NatSetupGuide';
+import AdvancedNetworkRouting from '../../components/AdvancedNetworkRouting';
 import styles from '../../components/dashboard.module.css';
 
 function timeAgo(date, t) {
@@ -282,6 +283,7 @@ export default function NatRoutersPage() {
                   </button>
                 </div>
               </div>
+              <AdvancedNetworkRouting routerId={r.id} />
               {r.healthError && (
                 <div style={{ marginTop: 10, padding: '8px 12px', background: '#fef3c7', borderRadius: 8, fontSize: 12, color: '#78350f' }}>
                   <AlertTriangle size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />

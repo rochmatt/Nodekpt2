@@ -106,7 +106,7 @@ export default function QrPayModal({ qr, statusUrl, paidWhen, onPaid, onClose, p
           <div style={{ padding: '32px 8px' }}>
             <CheckCircle2 size={56} color="#0d9488" style={{ marginBottom: 12 }} />
             <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>{paidText || t('qrPaidGeneric')}</div>
-            <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--accent-primary)', marginTop: 6 }}>{rupiah(qr.amount)}</div>
+            <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--accent-primary)', marginTop: 6 }}>{rupiah(qr.creditedAmount ?? qr.amount)}</div>
           </div>
         ) : outcome?.kind === 'credited' ? (
           <div role="status" style={{ padding: '18px 4px 4px' }}>

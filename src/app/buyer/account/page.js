@@ -14,7 +14,7 @@ import { Download, Trash2, AlertTriangle, Shield, Check } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useToast } from '../../components/Toast';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 export default function UserAccountPage() {
   const t = useTranslations('buyerAccount');

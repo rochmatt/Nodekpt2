@@ -3,9 +3,8 @@
 /**
  * Shared pieces for the Seller Promotion Center pages (light dashboard theme, i18n "sellerPromo").
  */
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { ArrowLeft, Tag, Zap, Gift, Ticket, Share2, X } from 'lucide-react';
+import { Tag, Zap, Gift, Ticket, Share2, X } from 'lucide-react';
 import EscapeToClose from '../../../components/EscapeToClose';
 
 export const rupiah = (n) => `Rp ${Math.round(Number(n) || 0).toLocaleString('id-ID')}`;
@@ -61,14 +60,10 @@ export function StatusChip({ status, label }) {
   );
 }
 
-/** Page header with a back link to the hub. */
+/** Page header; the way back to the hub is the breadcrumb. */
 export function ToolHeader({ title, subtitle, action }) {
-  const t = useTranslations('sellerPromo');
   return (
     <div style={{ marginBottom: 16 }}>
-      <Link href="/seller/promotions" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#0d9488', fontWeight: 600, textDecoration: 'none', marginBottom: 10 }}>
-        <ArrowLeft size={14} /> {t('backToHub')}
-      </Link>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
         <div style={{ minWidth: 0 }}>
           <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#0f172a' }}>{title}</h1>

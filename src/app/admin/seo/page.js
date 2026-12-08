@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * SEO panel. Edits the `seo.*` settings that drive the site-wide meta
@@ -22,7 +20,7 @@ import { api } from '../../lib/api';
 import { useToast } from '../../components/Toast';
 import styles from '../../components/dashboard.module.css';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 // Google truncates around here. Not a hard limit — a guide, so the counter
 // warns rather than blocks.
@@ -71,7 +69,7 @@ export default function AdminSeoPage() {
 
   useEffect(() => {
     let alive = true;
-    previewFetch(`${API_BASE}/api/public/branding`)
+    fetch(`${API_BASE}/api/public/branding`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!alive) return;

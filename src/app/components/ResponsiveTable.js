@@ -37,7 +37,6 @@
 
 import Link from 'next/link';
 import styles from './ResponsiveTable.module.css';
-import { Table } from '@/components/ui/table';
 
 function alignClass(align) {
   if (align === 'right') return styles.alignRight;
@@ -63,7 +62,7 @@ export default function ResponsiveTable({ columns, data, rowKey, empty = null, r
       {/* ---- Desktop: real table ---- */}
       <div className={styles.tableView}>
         <div className={styles.scroll}>
-          <Table className={styles.table} style={tableStyle}>
+          <table className={styles.table} style={tableStyle}>
             <thead>
               <tr>
                 {columns.map((c) => (
@@ -88,7 +87,7 @@ export default function ResponsiveTable({ columns, data, rowKey, empty = null, r
                 </tr>
               ))}
             </tbody>
-          </Table>
+          </table>
         </div>
       </div>
 

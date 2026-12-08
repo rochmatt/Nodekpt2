@@ -1,0 +1,302 @@
+[
+  {
+    "file": "messages/en.json",
+    "workspace": "6edb19b52c9074b3b286c71dbdc36169a03b15cf2e12155b3bcd2752815b3f79",
+    "candidate": "a5daa10cce767d7314485e14943396763f3aac0e0273bcafdb0c0bd6656ce817",
+    "identical": false
+  },
+  {
+    "file": "messages/id.json",
+    "workspace": "c4cf5032e8b3c773b95aed115a750c1306d181287a246e2c37260e7c09eb433b",
+    "candidate": "6ca696d1b4109f1c154f9c95270fae5f8b3f105e5240b6d3683875ca41aff1ed",
+    "identical": false
+  },
+  {
+    "file": "src/app/HomeV2.js",
+    "workspace": "130e6a1bdd5e8b4093a0df357a8926bdeebbc59262ee03d89c1ee394f893aec6",
+    "candidate": "130e6a1bdd5e8b4093a0df357a8926bdeebbc59262ee03d89c1ee394f893aec6",
+    "identical": true
+  },
+  {
+    "file": "src/app/admin/PortalClient.js",
+    "workspace": "fb78130ebb0289aa8c71570a2b550c417398b2f0a8153c796b479c1ab4788f94",
+    "candidate": "fb78130ebb0289aa8c71570a2b550c417398b2f0a8153c796b479c1ab4788f94",
+    "identical": true
+  },
+  {
+    "file": "src/app/admin/layout.js",
+    "workspace": "6eebb259b9e14ca43139bf766064618fe227c546df5b2e4f3074a539d3b5247a",
+    "candidate": "6eebb259b9e14ca43139bf766064618fe227c546df5b2e4f3074a539d3b5247a",
+    "identical": true
+  },
+  {
+    "file": "src/app/auth/auth.module.css",
+    "workspace": "f0a6e434f1c6585c9d6ed2633176dd123159febfe44fb78575d28996fc1c2f79",
+    "candidate": "f0a6e434f1c6585c9d6ed2633176dd123159febfe44fb78575d28996fc1c2f79",
+    "identical": true
+  },
+  {
+    "file": "src/app/auth/forgot-password/page.js",
+    "workspace": "878e8172e6ac16d905833c4f40a538ad9c0ac67106640a3b0a1caed09f19aff7",
+    "candidate": "878e8172e6ac16d905833c4f40a538ad9c0ac67106640a3b0a1caed09f19aff7",
+    "identical": true
+  },
+  {
+    "file": "src/app/auth/login/page.js",
+    "workspace": "a740cc9de8eb6f053849f8857b1a50edc1e60b6a3a6357f42500c0ab6ad64628",
+    "candidate": "a740cc9de8eb6f053849f8857b1a50edc1e60b6a3a6357f42500c0ab6ad64628",
+    "identical": true
+  },
+  {
+    "file": "src/app/auth/register/page.js",
+    "workspace": "d449f84f9deb4af7127b4ce1ef5b3e2cf0ad4d6693cfa19a810cd9b8c19d4c69",
+    "candidate": "d449f84f9deb4af7127b4ce1ef5b3e2cf0ad4d6693cfa19a810cd9b8c19d4c69",
+    "identical": true
+  },
+  {
+    "file": "src/app/buyer/PortalClient.js",
+    "workspace": "005ea86a35d434c52841f39dd59e94664c46ff46a60cdd9f0d20fa80ba1f1cdd",
+    "candidate": "005ea86a35d434c52841f39dd59e94664c46ff46a60cdd9f0d20fa80ba1f1cdd",
+    "identical": true
+  },
+  {
+    "file": "src/app/buyer/layout.js",
+    "workspace": "6eebb259b9e14ca43139bf766064618fe227c546df5b2e4f3074a539d3b5247a",
+    "candidate": "6eebb259b9e14ca43139bf766064618fe227c546df5b2e4f3074a539d3b5247a",
+    "identical": true
+  },
+  {
+    "file": "src/app/cart/page.js",
+    "workspace": "13c216e2569bbb43461f1ea42ebe6ae6a32af2bd7aa611c7c099441f6460d7ef",
+    "candidate": "13c216e2569bbb43461f1ea42ebe6ae6a32af2bd7aa611c7c099441f6460d7ef",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/AuthShell.js",
+    "workspace": "9dbafe6b77aff742fc4d3cb1ad5349867ee016a9a3f7eca46dbfa00c58afdd33",
+    "candidate": "9dbafe6b77aff742fc4d3cb1ad5349867ee016a9a3f7eca46dbfa00c58afdd33",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/BareMetalFilters.js",
+    "workspace": "552724a57760989bbe75f0d26a003edea712fce456dc307023f2559ef44bab89",
+    "candidate": "552724a57760989bbe75f0d26a003edea712fce456dc307023f2559ef44bab89",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/CategoryTabs.js",
+    "workspace": "aef880f35769378de352d0b1620f157ee4acd57005c66b8152354047e79eea45",
+    "candidate": "aef880f35769378de352d0b1620f157ee4acd57005c66b8152354047e79eea45",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/LanguageSwitcher.js",
+    "workspace": "3902f1aa88aeb77186ebbba97fdb8c42c460d81365061ce55740bbba2065edc2",
+    "candidate": "3902f1aa88aeb77186ebbba97fdb8c42c460d81365061ce55740bbba2065edc2",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/MarketplaceFilters.js",
+    "workspace": "5241313d5255236feb52611fe36096e989e6a0102091730fdbdfecf15bd95b2c",
+    "candidate": "5241313d5255236feb52611fe36096e989e6a0102091730fdbdfecf15bd95b2c",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/MarketplaceFilters.module.css",
+    "workspace": "025c5c12e32ce764073376b5792147c1dd520c808a51af4370df928db1a0441d",
+    "candidate": "025c5c12e32ce764073376b5792147c1dd520c808a51af4370df928db1a0441d",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/PortalMessages.js",
+    "workspace": "33f02e51d569da1d98cbed706735e962d5313edb57c9b72b8ce733a6294ca65b",
+    "candidate": "33f02e51d569da1d98cbed706735e962d5313edb57c9b72b8ce733a6294ca65b",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/PublicShell.js",
+    "workspace": "97ae19d915b912bf6449297807a120d1636af8a1954c7127f8b00276e9093ffd",
+    "candidate": "97ae19d915b912bf6449297807a120d1636af8a1954c7127f8b00276e9093ffd",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/ReinstallModal.js",
+    "workspace": "a4fce553b4d726d77802522b42340a8a051d2159d7c85d7611f36680ec6d0773",
+    "candidate": "a4fce553b4d726d77802522b42340a8a051d2159d7c85d7611f36680ec6d0773",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/ServerQuickActions.js",
+    "workspace": "edcb025552ec4f1dd416c3e1cc7303555d14e2da8c9cb64c1ef88558aa4dfff8",
+    "candidate": "edcb025552ec4f1dd416c3e1cc7303555d14e2da8c9cb64c1ef88558aa4dfff8",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/CatalogImage.js",
+    "workspace": "0d6122a3398d3e12155c4ffc7df0378385220675fa35c3b30fc2626def3bc714",
+    "candidate": "0d6122a3398d3e12155c4ffc7df0378385220675fa35c3b30fc2626def3bc714",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/MobileCatalog.js",
+    "workspace": "2d2f3e39adba7e10f0d1d973cdbae0832f0c82ab794cf819323daa5932f13905",
+    "candidate": "2d2f3e39adba7e10f0d1d973cdbae0832f0c82ab794cf819323daa5932f13905",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/RepositoryCatalog.js",
+    "workspace": "bf96eed5d542f51555ec9366ea575d3e6eae5655a4baecce738fb7cfd8cfd3f2",
+    "candidate": "bf96eed5d542f51555ec9366ea575d3e6eae5655a4baecce738fb7cfd8cfd3f2",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/RepositoryPromo.js",
+    "workspace": "558880cb94a390f195425a7bfcf24bbdf92de9adbf451061e8a03792eb5b9a8e",
+    "candidate": "558880cb94a390f195425a7bfcf24bbdf92de9adbf451061e8a03792eb5b9a8e",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/below-catalog.module.css",
+    "workspace": "4b9092175412843e4d913a2bd341b658535b764701fcf9271110e6829956f473",
+    "candidate": "4b9092175412843e4d913a2bd341b658535b764701fcf9271110e6829956f473",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/design.module.css",
+    "workspace": "7c9533281ea4ebd1f2394875b3f30abd60f78e314f2d7a98b08dfec19d3c2991",
+    "candidate": "7c9533281ea4ebd1f2394875b3f30abd60f78e314f2d7a98b08dfec19d3c2991",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/mobile-catalog.module.css",
+    "workspace": "ac8f8bcfd0032e292507e09e1ccf65da912fd52e196f9a14c554129778b6aab0",
+    "candidate": "820e7e8630f8e33eb03a96eddcd815966b9bfe0e6d752be1f28de9f8b57a9bc0",
+    "identical": false
+  },
+  {
+    "file": "src/app/components/design/mobile-product-browser.module.css",
+    "workspace": "0047860c2e41acadb140ddb932240b87844d67936a1c7ae0377b01b9c8de7b15",
+    "candidate": "0047860c2e41acadb140ddb932240b87844d67936a1c7ae0377b01b9c8de7b15",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/repository/cards/RyusanCard.js",
+    "workspace": "616c951ef8e733c7bafeda2f817b7ad1753a87fe5c3ed2c39ae05806692d4208",
+    "candidate": "616c951ef8e733c7bafeda2f817b7ad1753a87fe5c3ed2c39ae05806692d4208",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/repository/cards/repository-cards.css",
+    "workspace": "2fa950e59840b86808d5338069e5d2a1367d45d481fd17337339bfdbe307d139",
+    "candidate": "2fa950e59840b86808d5338069e5d2a1367d45d481fd17337339bfdbe307d139",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/repository/mobile/MobileBentoCard.js",
+    "workspace": "dc274db572a6c5f8643d0f6986dd2d53f2d36e4c072e5ee7e936f64be59ba998",
+    "candidate": "dc274db572a6c5f8643d0f6986dd2d53f2d36e4c072e5ee7e936f64be59ba998",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/repository/mobile/MobileBentoCard.module.css",
+    "workspace": "c424184da13d0d269931de085cc4863504a59c2d578b4b9beccdd1449b53013c",
+    "candidate": "c424184da13d0d269931de085cc4863504a59c2d578b4b9beccdd1449b53013c",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/repository/mobile/repository-mobile.css",
+    "workspace": "054c3e0baaffea0274c7a1552e317f23e1c05bd9fdc9f87faba340b45b627c9d",
+    "candidate": "054c3e0baaffea0274c7a1552e317f23e1c05bd9fdc9f87faba340b45b627c9d",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/design/repository-catalog.module.css",
+    "workspace": "091e473d6a72d63bfa7a600672f45a1320592229ec2f7f50c9abd059fa181048",
+    "candidate": "091e473d6a72d63bfa7a600672f45a1320592229ec2f7f50c9abd059fa181048",
+    "identical": true
+  },
+  {
+    "file": "src/app/components/reinstallForm.module.css",
+    "workspace": "65fda7ab6166afa99c7342ca7718abfbf85bef1cd1670ecb8be9ed98d2b826b7",
+    "candidate": "65fda7ab6166afa99c7342ca7718abfbf85bef1cd1670ecb8be9ed98d2b826b7",
+    "identical": true
+  },
+  {
+    "file": "src/app/contact/page.js",
+    "workspace": "ab79b78f39f81a021ff55f7f2129d940dd3f8faf6af93a31a269dd096e99ba9a",
+    "candidate": "ab79b78f39f81a021ff55f7f2129d940dd3f8faf6af93a31a269dd096e99ba9a",
+    "identical": true
+  },
+  {
+    "file": "src/app/docs/DocsShell.js",
+    "workspace": "14c08ede3a6dece5fe9647f3b40a2d57c0d4da65fcee519e233dd6ef91d90d33",
+    "candidate": "14c08ede3a6dece5fe9647f3b40a2d57c0d4da65fcee519e233dd6ef91d90d33",
+    "identical": true
+  },
+  {
+    "file": "src/app/docs/page.js",
+    "workspace": "4ad8ce3ebc7d111d5f3798aa2a9a768a15d4acfc5c8ad03ed0296f013fa16d73",
+    "candidate": "4ad8ce3ebc7d111d5f3798aa2a9a768a15d4acfc5c8ad03ed0296f013fa16d73",
+    "identical": true
+  },
+  {
+    "file": "src/app/globals.css",
+    "workspace": "ee419d4539407869bd7b91de289457bced5c9502a365e8f48c9650e20798cb8d",
+    "candidate": "77d4499a602653e4bbbfff37d63037f734951d44b8cbb99578a4f5e3e5ec6ca3",
+    "identical": false
+  },
+  {
+    "file": "src/app/homeV2.module.css",
+    "workspace": "badd8a33ae4e185e7974ab8265457e2d111fa108f02f0e1fbe90176aa23bf627",
+    "candidate": "badd8a33ae4e185e7974ab8265457e2d111fa108f02f0e1fbe90176aa23bf627",
+    "identical": true
+  },
+  {
+    "file": "src/app/layout.js",
+    "workspace": "836b4fa68d7a3150b7f90efd43803113c8805b6c367223fa47a57c34b9a70507",
+    "candidate": "836b4fa68d7a3150b7f90efd43803113c8805b6c367223fa47a57c34b9a70507",
+    "identical": true
+  },
+  {
+    "file": "src/app/lib/clientNamespaces.js",
+    "workspace": "b9b391f49096f61a1bf88837e5daff68463235d627682feb8ca0c9b5de4af296",
+    "candidate": "b9b391f49096f61a1bf88837e5daff68463235d627682feb8ca0c9b5de4af296",
+    "identical": true
+  },
+  {
+    "file": "src/app/marketplace/dedicated/dedicated.module.css",
+    "workspace": "caa73af39551f4bbc8ad8e004c84f4a0237c3b32d968023daef3b8402b845359",
+    "candidate": "caa73af39551f4bbc8ad8e004c84f4a0237c3b32d968023daef3b8402b845359",
+    "identical": true
+  },
+  {
+    "file": "src/app/marketplace/marketplaceGrid.module.css",
+    "workspace": "d7f42d4b3db335f86a686ba855162d9999ae5c60b79f4577f35632ed40ee4035",
+    "candidate": "d7f42d4b3db335f86a686ba855162d9999ae5c60b79f4577f35632ed40ee4035",
+    "identical": true
+  },
+  {
+    "file": "src/app/marketplace/page.js",
+    "workspace": "fb900f07cd2da0f5be991417051b0959d39b7344dd7c54d56cb77d34aa0c7904",
+    "candidate": "fb900f07cd2da0f5be991417051b0959d39b7344dd7c54d56cb77d34aa0c7904",
+    "identical": true
+  },
+  {
+    "file": "src/app/seller/PortalClient.js",
+    "workspace": "acf3f167f0a8edd2eedf56a1f2964fd04f68dda28b667780e9a31d1f89a4a3a3",
+    "candidate": "acf3f167f0a8edd2eedf56a1f2964fd04f68dda28b667780e9a31d1f89a4a3a3",
+    "identical": true
+  },
+  {
+    "file": "src/app/seller/layout.js",
+    "workspace": "6eebb259b9e14ca43139bf766064618fe227c546df5b2e4f3074a539d3b5247a",
+    "candidate": "6eebb259b9e14ca43139bf766064618fe227c546df5b2e4f3074a539d3b5247a",
+    "identical": true
+  },
+  {
+    "file": "src/app/status/page.js",
+    "workspace": "ef00c50d245a9f1d63115ae3cf6065721986623d9acd90f8504fe5c22f96047f",
+    "candidate": "ef00c50d245a9f1d63115ae3cf6065721986623d9acd90f8504fe5c22f96047f",
+    "identical": true
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "repository": "rochmatt/nodekpt-test-desain",
+  "sourceBlobs": {
+    "MobileTwoGridCards.tsx": "c92506f1fab12399ae834e6c41350b57ed15e49d",
+    "MobileTapRowCard.tsx": "17946cbcfe8528acbe2c03a422067865d424de33",
+    "MobileBentoCard.tsx": "d0cd6162c85a8f5984608edfad86cfaa4fdc5c95",
+    "MobileSwipeCard.tsx": "e157d667ae56a0222a7eefd42be6cdf08827e529",
+    "MobileQuickAddCard.tsx": "277595e033767cc7f515b0489fb99c0a7cd0d6c0",
+    "MobileSimulator.tsx": "edba518a3f4d19a4e356ddb0ff21e1d730aa5c13",
+    "products.ts": "47fb56a4ba85971069191ee29f35d5827cb6e243",
+    "index.css": "96cdd3226bd99a01768aedb8005a45c40e72195b"
+  },
+  "tailwind": "4.3.3",
+  "adaptations": [
+    "TypeScript erased; card markup, spacing, colors and original theme variants retained",
+    "Price/period, ratings, discount, fulfillment and seller demo labels bound to actual catalog data",
+    "CSS scoped and animation/property names isolated",
+    "Layout selection remains in admin; order callbacks open existing product destinations",
+    "Original phone header and category scroller extracted for the mobile storefront; categories bind to live catalog filters, theme toggles only the local mobile view; device chrome and layout demo labels excluded",
+    "Original MobileSimulator intro controls extracted with controlled draft state and accessible selected/disabled buttons; demo viewport and code exporter excluded"
+  ]
+}

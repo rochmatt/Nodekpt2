@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -25,7 +23,7 @@ import { inspectEmail, normalizeEmail } from '../emailHints';
  * would leak account existence (see services/passwordResetStatus.js).
  */
 
-const API = '';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 const POLL_MS = 1200;
 const POLL_TIMEOUT_MS = 45_000;
 const RESEND_COOLDOWN_S = 60;
@@ -67,7 +65,7 @@ export default function ForgotPasswordPage() {
         return;
       }
       try {
-        const res = await previewFetch(`${API}/api/auth/forgot-password/status/${requestId}`);
+        const res = await fetch(`${API}/api/auth/forgot-password/status/${requestId}`);
         if (!res.ok) { stopPolling(); setPhase('done'); setStatus(null); return; }
         const s = await res.json();
         setStatus(s);
@@ -86,7 +84,7 @@ export default function ForgotPasswordPage() {
     setError(''); setDevToken(''); setStatus(null);
     setPhase('submitting');
     try {
-      const res = await previewFetch(`${API}/api/auth/forgot-password`, {
+      const res = await fetch(`${API}/api/auth/forgot-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: normalizeEmail(email) }),
@@ -127,7 +125,7 @@ export default function ForgotPasswordPage() {
         <div className={styles.authOrb1}></div>
         <div className={styles.authOrb2}></div>
       </div>
-      <div className={styles.authContainer}>
+      <main className={styles.authContainer}>
         <Link href="/" className={styles.authLogo}>
           <BrandLogo size={56} />
         </Link>
@@ -252,7 +250,7 @@ export default function ForgotPasswordPage() {
             <p><Link href="/auth/login" className={styles.authLink}>{t('backToLogin')}</Link></p>
           </div>
         </div>
-      </div>
+      </main>
 
       <style jsx>{`
         @keyframes spin { to { transform: rotate(360deg); } }

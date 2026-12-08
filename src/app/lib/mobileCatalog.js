@@ -1,7 +1,8 @@
 import { countryCodeFromLocation } from './countryFlag';
 import { isProxyItem, proxyStorefrontPath } from './proxyLines';
 import { dealPriceAfter } from './promo';
-import { DISCOUNT_STYLES } from './repositoryUpdate';
+import { DISCOUNT_STYLES, catalogDiscount } from './repositoryUpdate';
+import { cardRating } from './cardRating';
 
 export const MOBILE_PRESENTATION_DEFAULTS = { mobileDiscountStyle: 'inherit', mobileImageSource: 'product', mobileThumbnailFit: 'contain', mobileThumbnailRatio: 'landscape' };
 
@@ -67,7 +68,7 @@ export function mobileProduct(item, config, now = 0) {
       cpu = p.minCores ? `${p.minCores} vCPU` : '—'; memory = p.minRamGb ? `${p.minRamGb} GB` : '—';
       break;
     case 'cloudeka':
-      href = '/marketplace/cloudeka'; name = `Cloudeka · ${p.city || 'Jakarta'}`; location = 'Indonesia';
+      href = '/marketplace/cloudeka'; name = `Cloud VPS · ${p.city || 'Jakarta'}`; // never the supplier's name (owner 2026-11-21) location = 'Indonesia';
       price = number(p.fromMonthlyIdr); from = true; cpu = `${p.minCores} vCPU`; memory = `${p.minRamGb} GB`;
       break;
     case 'hostkey':
@@ -113,9 +114,11 @@ export function mobileProduct(item, config, now = 0) {
   const fallbackImage = config.images[kind === 'bare' ? 'bare' : kind === 'proxy' ? 'proxy' : 'vps'];
   const discounted = price < basePrice;
   const availability = disabled ? 'Segera hadir' : stock === 0 ? 'Habis' : stock > 0 || p.inStock === true ? 'Tersedia' : 'Lihat detail';
-  const rating = number(p.averageRating ?? p.rating);
+  const { rating, reviewCount, ratingSource } = cardRating(p);
   const seller = typeof p.seller === 'string' ? p.seller : p.seller?.storeName;
-  return {
+  // Only a real seller record links to a store page; feeds without one (proxy, bare metal) stay NodeKPT.
+  const storeKey = seller && typeof p.seller === 'object' ? p.seller.slug || p.sellerId : null;
+  const product = {
     id: `${item.kind}-${p.id || p.packageId || p.slug || p.location || 'jakarta'}`, name, href, disabled, category: kind === 'bare' ? 'baremetal' : kind,
     categoryLabel: kind === 'bare' ? 'Bare Metal' : kind === 'proxy' ? 'Proxy' : 'Cloud VPS',
     description: p.description || name, image: own && (/^https?:\/\//i.test(own) || own.startsWith('/')) ? own : fallbackImage, fallbackImage,
@@ -124,13 +127,19 @@ export function mobileProduct(item, config, now = 0) {
     pricing: { monthlyIdr: price, yearlyIdr: price * 12, isOneTime: period === 'sekali', strikeMonthlyIdr: discounted ? basePrice : undefined },
     displayPrice: `${from ? 'Mulai ' : ''}${amount(price)}`, periodLabel: period,
     rawPrice: price, stock: stock == null ? '—' : stock > 999 ? '999+' : stock, soldCount: number(p.soldTotal), popular: discounted,
-    ratingLabel: number(p.reviewCount) > 0 && rating > 0 ? rating.toFixed(1) : '—',
+    ratingLabel: rating > 0 ? rating.toFixed(1) : '—',
+    rating, reviewCount, ratingSource,
     sellerLabel: seller || 'NodeKPT', verified: !seller && !['AUTO', 'MANUAL', 'BAREMETAL'].includes(p.fulfillmentType),
+    sellerHref: storeKey ? `/marketplace/store/${encodeURIComponent(storeKey)}` : null,
+    countryLabel: String(location || '').split(',').pop().trim() || 'Global',
     deliveryLabel: p.spec?.mgmtMode === 'FULL_AUTO' || p.fulfillmentType === 'AUTO' ? 'Otomatis' : 'Info layanan',
     protectionLabel: p.spec?.ddosProtection || p.ddosProtection || '—',
     discountLabel: discounted && basePrice > 0 ? `${Math.round(100 * (basePrice - price) / basePrice)}%` : '', statusLabel: availability,
     deal: p.deal,
   };
+  // Same rule as the catalogue's promo notice; the "none" discount style hides it.
+  product.saving = DISCOUNT_STYLES.includes(config.discountStyle) ? catalogDiscount(product, now) : null;
+  return product;
 }
 /** Mobile overrides never mutate desktop settings; older designs inherit them. */
 export function mobileAppearance(config, visitorDark = false) {

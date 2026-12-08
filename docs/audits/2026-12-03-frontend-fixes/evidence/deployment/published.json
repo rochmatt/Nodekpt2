@@ -1,0 +1,11 @@
+{
+  "timestampUtc": "2026-12-03T00:31:06.011373+00:00",
+  "state": "published",
+  "target": "/root/nodekpt-releases/20261203-frontend-audit-fixes/frontend/.next",
+  "health": {
+    "http": 200,
+    "buildId": "V23KjYaWagM9bnJUsef85",
+    "attempt": 1
+  },
+  "retainedOldStaticAssetCount": 246
+}

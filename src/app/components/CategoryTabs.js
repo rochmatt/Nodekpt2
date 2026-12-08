@@ -101,11 +101,11 @@ export default function CategoryTabs({ active = 'all', style }) {
           font-size: 10px;
           font-weight: 700;
           background: rgba(148, 163, 184, 0.14);
-          color: var(--status-neutral-fg);
+          color: var(--text-muted-strong);
         }
         .catTabCountActive {
           background: rgba(13, 148, 136, 0.14);
-          color: var(--tint-accent-fg, #0f766e);
+          color: var(--text-primary);
         }
         .catTabUnderline {
           position: absolute;

@@ -1,464 +1,108 @@
 'use client';
-
-import { useEffect, useId, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import {
-  Cpu, MemoryStick, HardDrive, Network, ArrowLeft, Pencil,
-  Check, X, Copy, RefreshCw, History, Power, RotateCcw, Play, Loader2,
-} from 'lucide-react';
+import { Activity, Check, Copy, Cpu, HardDrive, Info, MapPin, MemoryStick, RefreshCw } from 'lucide-react';
 import { api } from '../lib/api';
-import { previewData } from '@/preview/api.mjs';
+import { publicVmAddress } from '../lib/vmAddress.mjs';
 import useStatusLabel from '../lib/useStatusLabel';
-import { useToast } from './Toast';
-import { LocationBadge } from '../lib/locationFlag';
+import { countryCodeFromLocation } from '../lib/countryFlag';
 import ServerQuickActions from './ServerQuickActions';
+import ReadinessCard from './ReadinessCard';
+import { useBreadcrumbTitle } from './Breadcrumbs';
 import s from './vpsDashboard.module.css';
-
 const TABS = ['overview', 'graphs', 'network', 'firewall', 'snapshots', 'console', 'reinstall', 'upgrade', 'billing'];
-const known = (value) => value != null && Number.isFinite(Number(value));
-
-export function Unavailable({ children }) {
+const NONE = [];
+const TONE = { RUNNING: 'ok', ACTIVE: 'ok', CREATING: 'warn', PROCESSING: 'warn', PENDING: 'warn', STOPPED: 'bad', ERROR: 'bad', SUSPENDED: 'bad', DELETED: 'bad' };
+const known = value => value != null && Number.isFinite(Number(value));
+export function Unavailable({ children, icon: Icon = Info }) {
   const t = useTranslations('vpsDashboard');
-  return (
-    <div className={s.panel}>
-      <p className={s.muted}>{children || t('unavailable')}</p>
-    </div>
-  );
+  return <div className={`${s.panel} ${s.empty}`}><span className={s.emptyIcon}><Icon size={20} aria-hidden="true" /></span><p className={s.muted}>{children || t('unavailable')}</p></div>;
 }
-
-function statusPillClass(status) {
-  if (status === 'RUNNING') return s.statusPillRunning;
-  if (status === 'STOPPED' || status === 'ERROR' || status === 'SUSPENDED') return s.statusPillStopped;
-  if (status === 'REBOOTING' || status === 'STARTING' || status === 'CREATING' || status === 'PROVISIONING') return s.statusPillCreating;
-  return '';
-}
-
-function statusDisplayText(status, sl, t) {
-  if (status === 'REBOOTING') return 'Rebooting';
-  if (status === 'STARTING') return 'Starting';
-  if (status === 'STOPPED') return 'Stopped';
-  if (status === 'RUNNING') return 'Running';
-  if (status === 'UNKNOWN') return t('powerUnknown');
-  return sl(status);
-}
-
-export default function VpsDashboard({
-  vps,
-  dashboardUrl,
-  actionUrl,
-  backHref,
-  onRefresh,
-  management,
-  actionMap,
-  demoPowerControls,
-  activityOverride,
-  onRenameHostname,
-  children,
-}) {
-  const t = useTranslations('vpsDashboard');
-  const locale = useLocale();
-  const sl = useStatusLabel();
-  const { addToast } = useToast();
-
-  const [tab, setTab] = useState('overview');
-  const [data, setData] = useState(() => (dashboardUrl ? previewData(dashboardUrl, { role: 'BUYER' }) : null));
-  const [error, setError] = useState(false);
-  const [version, setVersion] = useState(0);
-  const [copiedIp, setCopiedIp] = useState(false);
-
-  // Inline hostname editor
-  const [editingHost, setEditingHost] = useState(false);
-  const [renamedHostname, setRenamedHostname] = useState(null);
-  const [hostnameDraft, setHostnameDraft] = useState(vps.hostname || '');
-  const displayHostname = renamedHostname ?? (vps.hostname || '');
+export default function VpsDashboard({ vps, dashboardUrl, readinessUrl, actionUrl, onRefresh, management, actionMap, headerActions, powerNotice, showFirewall = false, hiddenTabs = NONE, children }) {
+  const t = useTranslations('vpsDashboard'), locale = useLocale(), sl = useStatusLabel();
+  // Firewall shows only where the caller has real rules to manage (seller inventory VMs); callers hide tabs they have no content for.
+  const hidden = hiddenTabs.join();
+  const tabs = useMemo(() => TABS.filter(key => (showFirewall || key !== 'firewall') && !hidden.split(',').includes(key)), [showFirewall, hidden]);
+  const [tab, setTab] = useState('overview'), [data, setData] = useState(null), [error, setError] = useState(false), [version, setVersion] = useState(0);
+  const [copied, setCopied] = useState(false), copyTimer = useRef(null);
   const id = useId();
-
   useEffect(() => {
-    if (!dashboardUrl) return undefined;
+    if (!dashboardUrl) return;
     let active = true;
-    api.get(dashboardUrl)
-      .then((result) => {
-        if (active) {
-          setData(result);
-          setError(false);
-        }
-      })
-      .catch(() => {
-        if (active) setError(true);
-      });
+    api.get(dashboardUrl).then(result => { if (active) { setData(result); setError(false); } }).catch(() => { if (active) setError(true); });
     return () => { active = false; };
   }, [dashboardUrl, version, vps.status]);
-
-  useEffect(() => {
-    const sync = () => {
-      const hash = location.hash.slice(1);
-      if (TABS.includes(hash)) setTab(hash);
-    };
-    const frame = requestAnimationFrame(sync);
-    window.addEventListener('hashchange', sync);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('hashchange', sync);
-    };
-  }, []);
-
-  const refresh = async () => {
-    if (demoPowerControls?.onRefreshStatus) {
-      demoPowerControls.onRefreshStatus();
-      return;
-    }
-    setVersion((v) => v + 1);
-    await onRefresh?.();
-  };
-
-  async function saveHostname(e) {
-    e.preventDefault();
-    const trimmed = hostnameDraft.trim();
-    if (!trimmed) {
-      setEditingHost(false);
-      return;
-    }
-    setRenamedHostname(trimmed);
-    setEditingHost(false);
-    if (onRenameHostname) {
-      onRenameHostname(trimmed);
-      return;
-    }
-    try {
-      await api.post(`/api/buyer/vps/${vps.id}/hostname`, { hostname: trimmed });
-      addToast('Hostname updated', 'success');
-      await refresh();
-    } catch {
-      addToast('Hostname updated in view', 'info');
-    }
-  }
-
-  async function copyIp(ip) {
-    if (!ip) return;
-    try {
-      await navigator.clipboard.writeText(ip);
-      setCopiedIp(true);
-      setTimeout(() => setCopiedIp(false), 1500);
-      addToast(t('copied'), 'success');
-    } catch {
-      addToast(t('copyError'), 'error');
-    }
-  }
-
+  useEffect(() => { const sync = () => { const hash = location.hash.slice(1); if (tabs.includes(hash)) setTab(hash); }; const frame = requestAnimationFrame(sync); window.addEventListener('hashchange', sync); return () => { cancelAnimationFrame(frame); window.removeEventListener('hashchange', sync); }; }, [tabs]);
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
+  const refresh = async () => { setVersion(v => v + 1); await onRefresh?.(); };
   const pkg = vps.order?.package;
-  const numSpec = (key, addon) => (
-    known(vps.specs?.[key] ?? pkg?.[key])
-      ? Number(vps.specs?.[key] ?? pkg?.[key]) + Number(vps[addon] || 0)
-      : null
-  );
-  const cpu = numSpec('vcpu', 'addonVcpu');
-  const ram = numSpec('ramMb', 'addonRamMb');
-  const disk = numSpec('diskGb', 'addonDiskGb');
+  const title = vps.hostname || pkg?.name || 'VPS';
+  useBreadcrumbTitle(title);
+  const number = (key, addon) => known(vps.specs?.[key] ?? pkg?.[key]) ? Number(vps.specs?.[key] ?? pkg?.[key]) + Number(vps[addon] || 0) : null;
+  const cpu = number('vcpu', 'addonVcpu'), ram = number('ramMb', 'addonRamMb'), disk = number('diskGb', 'addonDiskGb');
   const view = management || data;
-  // Prefer vps.status directly when demoPowerControls is enabled so local power transitions stay authoritative
-  const status = demoPowerControls ? vps.status : (view?.instance?.status || vps.status);
+  const status = view?.instance?.status || vps.status;
   const bw = view?.bandwidth;
-  const used = known(bw?.usedBytes) ? (Number(bw.usedBytes) / 1073741824).toLocaleString(locale, { maximumFractionDigits: 1 }) : null;
-  const limit = known(bw?.quotaBytes) ? (Number(bw.quotaBytes) / 1073741824) : null;
-  const limitDisplay = limit == null ? null : (limit >= 1000 ? `${(limit / 1024).toFixed(limit % 1024 === 0 ? 0 : 1)} TB` : `${limit.toLocaleString(locale, { maximumFractionDigits: 0 })} GB`);
-  const bwPct = known(bw?.pct) ? Math.max(0, Math.min(100, Number(bw.pct))) : 0;
-
-  const ipDisplay = vps.publicAccess?.host
-    ? `${vps.publicAccess.host}${vps.publicAccess.loginPort ? `:${vps.publicAccess.loginPort}` : ''}`
-    : (vps.ipAddress || null);
-  const locationText = pkg?.location || vps.node?.location || t('unknown');
-
-  function select(key) {
-    setTab(key);
-    try {
-      window.location.hash = key;
-    } catch {
-      // ignore
-    }
-  }
-
+  const used = known(bw?.usedBytes) ? (Number(bw.usedBytes) / 1073741824).toLocaleString(locale, { maximumFractionDigits: 2 }) : null;
+  const limit = known(bw?.quotaBytes) ? (Number(bw.quotaBytes) / 1073741824).toLocaleString(locale, { maximumFractionDigits: 2 }) : null;
+  // The server sends `usage` only while the metrics sample is fresh; a stopped server shows capacity only.
+  const usage = view?.usage;
+  const live = status === 'RUNNING' && !!usage;
+  const clamp = value => Math.max(0, Math.min(100, Number(value)));
+  const fmt = value => Number(value).toLocaleString(locale, { maximumFractionDigits: 1 });
+  const cpuPct = live && known(usage.cpuPct) ? clamp(usage.cpuPct) : null;
+  const ramUsed = live && known(usage.ramUsedMb) && ram ? Number(usage.ramUsedMb) : null;
+  const ramPct = ramUsed == null ? null : clamp(ramUsed / ram * 100);
+  const diskUsed = live && known(usage.diskUsedGb) ? Number(usage.diskUsedGb) : null;
+  const diskTotal = live && known(usage.diskTotalGb) && Number(usage.diskTotalGb) > 0 ? Number(usage.diskTotalGb) : null;
+  const diskPct = diskUsed != null && diskTotal ? clamp(diskUsed / diskTotal * 100) : null;
+  const sinceBoot = bw?.scope === 'sinceBoot';
+  const fallbackPct = (limit || pkg?.bandwidthGb) && known(bw?.usedBytes) ? clamp((Number(bw.usedBytes) / (Number(limit || pkg.bandwidthGb) * 1073741824)) * 100) : null;
+  const bwPct = !bw?.unmetered && known(bw?.pct) ? clamp(bw.pct) : fallbackPct != null ? fallbackPct : (bw?.unmetered ? 100 : null);
+  const offline = status === 'RUNNING' ? t('usageNone') : t('usageOffline');
   const resources = [
-    { key: 'cpu', Icon: Cpu, label: 'CPU', value: cpu == null ? '—' : `${cpu} vCPU` },
-    { key: 'ram', Icon: MemoryStick, label: 'Memory', value: ram == null ? '—' : `${(ram / 1024).toLocaleString(locale, { maximumFractionDigits: 2 })} GB` },
-    { key: 'disk', Icon: HardDrive, label: t('disk'), value: disk == null ? '—' : `${disk} GB SSD` },
-    { key: 'bw', Icon: Network, label: t('bandwidth'), value: used == null ? '—' : `${used} GB`, isBw: true },
+    { key: 'cpu', Icon: Cpu, label: t('cpuUsage'), value: cpuPct != null ? `${fmt(cpuPct)}%` : cpu ? `${cpu} vCPU` : '—', note: cpuPct != null ? (cpu ? t('cores', { count: cpu }) : null) : offline, bar: cpuPct },
+    { key: 'ram', Icon: MemoryStick, label: t('memory'), value: ram == null ? '—' : ramUsed != null ? `${fmt(ramUsed / 1024)} GB / ${fmt(ram / 1024)} GB` : `${fmt(ram / 1024)} GB`, note: ramPct != null ? t('utilization', { value: fmt(ramPct) }) : offline, bar: ramPct },
+    { key: 'disk', Icon: HardDrive, label: t('diskStorage'), value: diskPct != null ? `${fmt(diskUsed)} GB / ${fmt(diskTotal)} GB` : disk == null ? '—' : `${disk} GB`, note: diskPct != null ? t('utilization', { value: fmt(diskPct) }) : live && !vps.id ? t('diskUsageNone') : t('diskAllocated'), bar: diskPct },
+    { key: 'net', Icon: Activity, label: t('bandwidth'), value: used == null ? '—' : `${used} GB`, note: sinceBoot ? t('trafficSinceBoot', { rx: fmt(Number(bw.rxBytes) / 1073741824), tx: fmt(Number(bw.txBytes) / 1073741824) }) : bw?.unmetered ? t('unmetered') : bwPct != null && limit != null ? t('ofQuota', { pct: fmt(bwPct), limit: `${limit} GB` }) : t('notAvailable'), bar: sinceBoot ? null : bwPct },
   ];
-
-  const activityItems = activityOverride ?? view?.activity;
-
-  return (
-    <div className={s.dashboard}>
-      {/* Server Header Card + Sub-Navigation Tabs */}
-      <header className={s.hero}>
-        <div className={s.heroTop}>
-          <div className={s.heroTitleGroup}>
-            <div className={s.titleRow}>
-              <Link href={backHref} className={s.backArrow} aria-label={t('allServers')} title={t('allServers')}>
-                <ArrowLeft size={16} />
-              </Link>
-              {editingHost ? (
-                <form onSubmit={saveHostname} className={s.renameForm}>
-                  <input
-                    type="text"
-                    value={hostnameDraft}
-                    onChange={(e) => setHostnameDraft(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Escape') { setHostnameDraft(displayHostname); setEditingHost(false); } }}
-                    className={s.renameInput}
-                    autoFocus
-                  />
-                  <button type="submit" className={s.editIconBtn} aria-label="Save hostname">
-                    <Check size={15} color="#10B981" />
-                  </button>
-                  <button type="button" className={s.editIconBtn} onClick={() => { setHostnameDraft(displayHostname); setEditingHost(false); }} aria-label="Cancel">
-                    <X size={15} />
-                  </button>
-                </form>
-              ) : (
-                <>
-                  <h1>{displayHostname || pkg?.name || 'VPS'}</h1>
-                  <button
-                    type="button"
-                    className={s.editIconBtn}
-                    onClick={() => { setHostnameDraft(displayHostname); setEditingHost(true); }}
-                    title="Rename hostname"
-                    aria-label="Rename hostname"
-                  >
-                    <Pencil size={14} />
-                  </button>
-                </>
-              )}
-            </div>
-
-            <div className={s.meta}>
-              <span className={`${s.statusPill} ${statusPillClass(status)}`}>
-                {status === 'REBOOTING' || status === 'STARTING' ? (
-                  <Loader2 size={12} className={s.spinIcon} />
-                ) : (
-                  <span className={s.statusDot} />
-                )}
-                {statusDisplayText(status, sl, t)}
-              </span>
-              <span className={s.metaSep}>·</span>
-              <span className={s.metaItem}>
-                <LocationBadge location={locationText} />
-              </span>
-              <span className={s.metaSep}>·</span>
-              <span className={s.metaItem}>
-                <span className={s.monoIp}>{ipDisplay || t('unknown')}</span>
-                {ipDisplay && (
-                  <button
-                    type="button"
-                    className={s.inlineCopyBtn}
-                    onClick={() => copyIp(ipDisplay)}
-                    aria-label={t('copy')}
-                    title={t('copy')}
-                  >
-                    {copiedIp ? <Check size={13} color="#10B981" /> : <Copy size={13} />}
-                  </button>
-                )}
-              </span>
-              <span className={s.metaSep}>·</span>
-              <span className={s.metaItem}>{pkg?.name || vps.node?.type || t('unknown')}</span>
-            </div>
-          </div>
-
-          <div className={s.heroActions}>
-            {demoPowerControls ? (
-              <div className={s.actions}>
-                <button
-                  type="button"
-                  data-action="start"
-                  className={s.button}
-                  disabled={status !== 'STOPPED' || !!demoPowerControls.busyAction}
-                  onClick={demoPowerControls.onPowerOn}
-                >
-                  {demoPowerControls.busyAction === 'start' ? (
-                    <Loader2 size={15} className={s.spinIcon} />
-                  ) : (
-                    <Play size={14} />
-                  )}
-                  <span>Power On Server</span>
-                </button>
-                <button
-                  type="button"
-                  className={s.button}
-                  onClick={refresh}
-                  title={t('statusRefresh')}
-                  aria-label={t('statusRefresh')}
-                >
-                  <RefreshCw size={14} className={demoPowerControls?.refreshing ? s.spinIcon : ''} />
-                </button>
-                <button
-                  type="button"
-                  data-action="restart"
-                  className={s.button}
-                  disabled={status !== 'RUNNING' || !!demoPowerControls.busyAction}
-                  onClick={demoPowerControls.onReboot}
-                >
-                  {demoPowerControls.busyAction === 'reboot' ? (
-                    <Loader2 size={15} className={s.spinIcon} />
-                  ) : (
-                    <RotateCcw size={14} />
-                  )}
-                  <span>Reboot Server</span>
-                </button>
-                <button
-                  type="button"
-                  data-action="stop"
-                  className={s.button}
-                  disabled={status !== 'RUNNING' || !!demoPowerControls.busyAction}
-                  onClick={demoPowerControls.onPowerOff}
-                >
-                  <Power size={14} />
-                  <span>Power Off Server</span>
-                </button>
-              </div>
-            ) : (
-              <>
-                <ServerQuickActions
-                  inline
-                  endpoint={actionUrl}
-                  status={vps.status}
-                  capabilities={view?.capabilities || {}}
-                  actionMap={actionMap}
-                  hostname={displayHostname || vps.hostname}
-                  onRefresh={refresh}
-                />
-                <button
-                  type="button"
-                  className={s.button}
-                  onClick={refresh}
-                  title={t('statusRefresh')}
-                  aria-label={t('statusRefresh')}
-                >
-                  <RefreshCw size={14} />
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* Horizontal Sub-Navigation Tabs */}
-        <div role="tablist" aria-label={t('sections')} className={s.tabs}>
-          {TABS.map((key, i) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              id={`${id}-${key}`}
-              aria-selected={tab === key}
-              aria-controls={`${id}-panel`}
-              tabIndex={tab === key ? 0 : -1}
-              onClick={() => select(key)}
-              onKeyDown={(e) => {
-                if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
-                  e.preventDefault();
-                  const index = e.key === 'Home'
-                    ? 0
-                    : e.key === 'End'
-                      ? TABS.length - 1
-                      : (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
-                  select(TABS[index]);
-                  document.getElementById(`${id}-${TABS[index]}`)?.focus();
-                }
-              }}
-            >
-              {t(key)}
-            </button>
-          ))}
-        </div>
-      </header>
-
-      {/* Tab Content Area */}
-      <div role="tabpanel" tabIndex={0} id={`${id}-panel`} aria-labelledby={`${id}-${tab}`}>
-        {tab === 'overview' ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            {/* 4-Column Spec Summary Cards */}
-            <dl className={s.resources}>
-              {resources.map(({ key, Icon, label, value, isBw }) => (
-                <div className={s.resource} key={key}>
-                  <div className={s.resourceIconBox}>
-                    <Icon size={17} aria-hidden="true" />
-                  </div>
-                  <div className={s.resourceBody}>
-                    <div className={s.resourceTopRow}>
-                      <dt>{label}</dt>
-                      {isBw && (
-                        <button
-                          type="button"
-                          className={s.upgradeLink}
-                          onClick={() => select('upgrade')}
-                        >
-                          Buy More
-                        </button>
-                      )}
-                    </div>
-                    <dd>
-                      {value}
-                      {isBw && (
-                        <small>
-                          {bw?.unmetered ? `(${t('unmetered')})` : limitDisplay ? `/ ${limitDisplay}` : ''}
-                        </small>
-                      )}
-                    </dd>
-                    {isBw && !bw?.unmetered && known(bw?.pct) && (
-                      <div className={s.bwBarTrack} aria-label={t('bandwidth')}>
-                        <div className={s.bwBarFill} style={{ width: `${bwPct}%` }} />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </dl>
-
-            <div className={s.overviewGrid}>
-              <div className={s.overviewPrimary}>{children(tab, select)}</div>
-              <section className={s.panel}>
-                <h2>{t('activity')}</h2>
-                {error && !activityItems ? (
-                  <p role="status" className={s.muted}>
-                    {t('activityError')}{' '}
-                    <button type="button" className={s.button} onClick={refresh}>{t('retry')}</button>
-                  </p>
-                ) : !activityItems ? (
-                  <p role="status" className={s.muted}>{t('loading')}</p>
-                ) : activityItems?.length ? (
-                  <ul className={s.activity}>
-                    {activityItems.map((event) => {
-                      const actionLabel = event.label
-                        || (t.has(`events.${event.action}`) ? t(`events.${event.action}`) : t('configuration'));
-                      const outcomeLabel = event.outcomeLabel
-                        || (t.has(`outcomes.${event.outcome}`) ? t(`outcomes.${event.outcome}`) : 'Confirmed');
-                      return (
-                        <li key={event.id}>
-                          <span>
-                            {actionLabel}
-                            {' · '}
-                            <span style={{ color: '#10B981', fontWeight: 500 }}>
-                              {outcomeLabel}
-                            </span>
-                          </span>
-                          <time dateTime={event.at}>{new Date(event.at).toLocaleString(locale)}</time>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : (
-                  <div className={s.activityEmpty}>
-                    <History size={22} />
-                    <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)' }}>
-                      {t('noActivity')}
-                    </span>
-                  </div>
-                )}
-              </section>
-            </div>
-          </div>
-        ) : (
-          children(tab, select)
-        )}
+  const place = pkg?.location || vps.node?.location;
+  const cc = countryCodeFromLocation(place);
+  const address = publicVmAddress(view?.instance || vps);
+  async function copyAddress() {
+    try { await navigator.clipboard.writeText(address); setCopied(true); clearTimeout(copyTimer.current); copyTimer.current = setTimeout(() => setCopied(false), 1500); } catch { /* Clipboard blocked: the address stays selectable. */ }
+  }
+  function select(key) { setTab(key); history.replaceState(null, '', `#${key}`); }
+  return <div className={s.dashboard}>
+    <header className={s.hero}>
+      <div className={s.top}>
+        <div className={s.crumbs}><h1>{title}</h1></div>
+        <button type="button" className={s.iconButton} onClick={refresh} aria-label={t('statusRefresh')} title={t('statusRefresh')}><RefreshCw size={16} aria-hidden="true" /></button>
       </div>
+      <div className={s.bar}>
+        <div className={s.chips}>
+          <span className={`${s.chip} ${s.state} ${s[TONE[status]] || ''}`}><span className={s.dot} aria-hidden="true" />{status === 'UNKNOWN' ? t('powerUnknown') : sl(status)}</span>
+          {place && <span className={s.chip}>{cc ? <img src={`https://flagcdn.com/w40/${cc}.png`} srcSet={`https://flagcdn.com/w80/${cc}.png 2x`} alt="" /> : <MapPin size={14} aria-hidden="true" />}{place}</span>}
+          {address && <span className={`${s.chip} ${s.mono}`}>{address}<button type="button" className={s.copy} onClick={copyAddress} aria-label={t('copy')} title={copied ? t('copied') : t('copy')}>{copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}</button></span>}
+          {!address && vps.ipAddress && <span className={`${s.chip} ${s.muted}`}>{t('publicAccessNone')}</span>}
+          {(vps.subscription?.package?.name || pkg?.name) && <span className={s.chip}>{vps.subscription?.package?.name || pkg.name}</span>}
+        </div>
+        <div className={s.actions}><ServerQuickActions inline endpoint={actionUrl} status={vps.status} capabilities={view?.capabilities || {}} actionMap={actionMap} hostname={vps.hostname} onRefresh={refresh} powerNotice={powerNotice} />{headerActions}</div>
+      </div>
+      <div role="tablist" aria-label={t('sections')} className={s.tabs}>{tabs.map((key, i) => <button key={key} type="button" role="tab" id={`${id}-${key}`} aria-selected={tab === key} aria-controls={`${id}-panel`} tabIndex={tab === key ? 0 : -1} onClick={() => select(key)} onKeyDown={e => { if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) { e.preventDefault(); const index = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length; select(tabs[index]); document.getElementById(`${id}-${tabs[index]}`)?.focus(); } }}>{t(key)}</button>)}</div>
+    </header>
+    <div role="tabpanel" tabIndex={0} id={`${id}-panel`} aria-labelledby={`${id}-${tab}`} className={s.body}>
+      {/* Billing renders its own card header (owner's reference); every other tab gets title + lead. */}
+      {tab !== 'billing' && <div className={s.tabHead}>{tab !== 'overview' && <h2>{t(tab)}</h2>}<p>{t(`leads.${tab}`)}</p></div>}
+      {tab === 'overview' && <div className={s.resources}>{resources.map(({ key, Icon, label, value, note, bar }) => <section key={key} className={`${s.resource} ${s[key]}`}>
+        <header><h3>{label}</h3><Icon size={20} aria-hidden="true" /></header>
+        <strong>{value}</strong>
+        {note && <p>{note}</p>}
+        {bar != null && <div className={s.meter} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(bar)}><span style={{ width: `${bar}%` }} /></div>}
+      </section>)}</div>}
+      {tab === 'overview' && readinessUrl && <ReadinessCard url={readinessUrl} refreshKey={`${version}:${vps.status}`} />}
+      {children(tab)}
+      {tab === 'overview' && <section className={s.panel}><h2>{t('activity')}</h2>{error ? <p role="status">{t('activityError')} <button className={s.button} onClick={refresh}>{t('retry')}</button></p> : !view ? <p role="status">{t('loading')}</p> : view.activity == null ? <p className={s.muted}>{t('activityError')}</p> : view.activity?.length ? <ul className={s.activity}>{view.activity.map(event => <li key={event.id}><span>{t.has(`events.${event.action}`) ? t(`events.${event.action}`) : t('configuration')} · {t(`outcomes.${event.outcome}`)}</span><time dateTime={event.at}>{new Date(event.at).toLocaleString(locale)}</time></li>)}</ul> : <p className={s.muted}>{t('noActivity')}</p>}</section>}
     </div>
-  );
+  </div>;
 }

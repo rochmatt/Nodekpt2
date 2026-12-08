@@ -1,0 +1,46 @@
+{
+  "home": {
+    "before": {
+      "runs": 3,
+      "score": 0.38,
+      "first-contentful-paint": 2949.8715,
+      "largest-contentful-paint": 7489.002,
+      "speed-index": 4977.054114660816,
+      "total-blocking-time": 10693.626999999997,
+      "cumulative-layout-shift": 0.001178619410649945,
+      "total-byte-weight": 2542278
+    },
+    "after": {
+      "runs": 3,
+      "score": 0.49,
+      "first-contentful-paint": 2209.929,
+      "largest-contentful-paint": 4956.2233,
+      "speed-index": 3729.920392989794,
+      "total-blocking-time": 6741.5,
+      "cumulative-layout-shift": 0,
+      "total-byte-weight": 1226350
+    }
+  },
+  "catalog": {
+    "before": {
+      "runs": 3,
+      "score": 0.2,
+      "first-contentful-paint": 2665.1310000000003,
+      "largest-contentful-paint": 12903.934250000002,
+      "speed-index": 6597.834830522793,
+      "total-blocking-time": 7066.2895,
+      "cumulative-layout-shift": 0.2913372811741242,
+      "total-byte-weight": 1644448
+    },
+    "after": {
+      "runs": 3,
+      "score": 0.39,
+      "first-contentful-paint": 1730.775,
+      "largest-contentful-paint": 12051.231999999996,
+      "speed-index": 6141.098035758212,
+      "total-blocking-time": 7957.895999999999,
+      "cumulative-layout-shift": 0.0025693888818310567,
+      "total-byte-weight": 1135573
+    }
+  }
+}

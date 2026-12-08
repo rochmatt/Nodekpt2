@@ -23,6 +23,7 @@ import Link from 'next/link';
 import { ShieldAlert, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from './AuthProvider';
+import { useBannerTurn } from './BannerQueue';
 
 const DISMISS_KEY_PREFIX = 'nodekpt:2fa_banner_dismissed:';
 
@@ -44,14 +45,10 @@ export default function TwoFactorBanner() {
     } catch { /* SSR or storage disabled */ }
   }, [user]);
 
-  if (!user) return null;
-  if (user.role === 'BUYER') return null;
-  if (user.is2faEnabled) return null;
-
-  const isAdmin = user.role === 'ADMIN';
-
-  // Admins can't dismiss. Sellers can, per-day.
-  if (dismissed && !isAdmin) return null;
+  const isAdmin = user?.role === 'ADMIN';
+  // Hidden for buyers and when 2FA is on. Admins can't dismiss; sellers can, per-day.
+  const myTurn = useBannerTurn('twofa', !!user && user.role !== 'BUYER' && !user.is2faEnabled && !(dismissed && !isAdmin));
+  if (!myTurn) return null;
 
   const styles = isAdmin ? {
     bg: 'var(--tw-red-50)', border: 'var(--tw-red-200)', fg: 'var(--tw-red-800)', accent: 'var(--tw-red-600)',
@@ -69,7 +66,7 @@ export default function TwoFactorBanner() {
   return (
     // Wraps on phones: icon + text keep a readable width, the actions drop to
     // their own row instead of squeezing the text into a narrow column.
-    <div style={{
+    <div data-shell-banner="twofa" style={{
       background: styles.bg, border: `1px solid ${styles.border}`,
       borderRadius: 10, padding: '12px 16px', marginBottom: 16,
       display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px 12px',
@@ -92,7 +89,7 @@ export default function TwoFactorBanner() {
           {t('twoFaCta')}
         </Link>
         {!isAdmin && (
-          <button onClick={dismiss} title={t('twoFaDismiss')} aria-label={t('twoFaDismiss')}
+          <button onClick={dismiss} data-banner-close title={t('twoFaDismiss')} aria-label={t('twoFaDismiss')}
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: styles.fg, padding: 4, display: 'inline-flex' }}>
             <X size={16} />
           </button>

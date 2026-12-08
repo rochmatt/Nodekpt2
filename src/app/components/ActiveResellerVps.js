@@ -124,8 +124,23 @@ const HH_CYCLE_LABEL = { monthly: 'bln', quarterly: '3 bln', semiannually: '6 bl
 const perCycle = (up) => `/${HH_CYCLE_LABEL[up?.cycle] || 'bln'}`;
 const upCost = (up) => (up?.recurring != null ? `${money(up.recurring, up.currency)}${perCycle(up)}` : '');
 const NEEDS_PAY = ['due', 'overdue', 'suspended'];
-// Renewal invoice IDs are not supplied by the current HostHatch server API.
+// The renewal invoice is matched by the backend (console API); the list is the fallback, and
+// `invoiceLookup` (services/hosthatch/upstreamBilling.js invoiceInfo) says why there is no direct link.
 const HH_INVOICES_URL = 'https://console.hosthatch.com/billing/invoices/';
+const hhInvoiceHref = (up) => up?.invoice?.url || HH_INVOICES_URL;
+const hhInvoiceLabel = (up) => {
+  if (up?.invoice) return `Invoice HostHatch #${up.invoice.id}`;
+  if (up?.invoiceLookup === 'not_issued') return `Invoice HostHatch belum terbit${up.invoiceExpectedOn ? ` (±${dt(up.invoiceExpectedOn)})` : ''}`;
+  if (up?.invoiceLookup === 'not_found') return 'Invoice server ini tidak ditemukan · daftar invoice HostHatch';
+  return 'Daftar invoice HostHatch';
+};
+const HH_INVOICE_TITLE = {
+  not_issued: 'HostHatch belum menerbitkan invoice perpanjangan server ini (biasanya terbit 14 hari sebelum jatuh tempo). Link ini membuka daftar invoice HostHatch.',
+  not_found: 'Tidak ada invoice HostHatch belum-dibayar yang menyebut server ini, padahal biasanya sudah terbit. Link ini membuka daftar invoice HostHatch: cek manual.',
+};
+const hhInvoiceTitle = (up) => (up?.invoice
+  ? `Buka invoice perpanjangan server ini di HostHatch (#${up.invoice.id})`
+  : HH_INVOICE_TITLE[up?.invoiceLookup] || 'Data invoice HostHatch tidak terbaca, jadi invoice server ini tidak bisa dicari. Link ini membuka daftar invoice HostHatch.');
 
 /** The supplier's side of one row: paid up to when, and what the operator must do. */
 function UpstreamNote({ it, onLink, linking }) {
@@ -134,8 +149,8 @@ function UpstreamNote({ it, onLink, linking }) {
   if (!r) return null;
   const base = { marginTop: 5, display: 'inline-flex', alignItems: 'center', gap: 5, flexWrap: 'wrap', fontSize: 11, fontWeight: 600, borderRadius: 6, padding: '3px 7px', lineHeight: 1.35, whiteSpace: 'normal', maxWidth: 260 };
   const payLink = up?.panelUrl && (
-    <a href={HH_INVOICES_URL} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 3, color: 'inherit', fontWeight: 800, textDecoration: 'underline', textUnderlineOffset: 2 }}>
-      Daftar invoice HostHatch <ExternalLink size={10} />
+    <a href={hhInvoiceHref(up)} title={hhInvoiceTitle(up)} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 3, color: 'inherit', fontWeight: 800, textDecoration: 'underline', textUnderlineOffset: 2 }}>
+      {hhInvoiceLabel(up)} <ExternalLink size={10} />
     </a>
   );
   const linkBtn = up && up.matchedBy !== 'id' && !it.hhServerId && (
@@ -168,6 +183,51 @@ function UpstreamNote({ it, onLink, linking }) {
 }
 
 /** Top-of-list reminder: every box the buyer renewed that HostHatch still waits for. */
+// The box's latest plan upgrade (backend services/hosthatch/upgrade.js): where it stands at HostHatch and the
+// admin's actions. A finished or refunded one stays visible for a week (`visible`, set by the backend).
+const UPGRADE_LABEL = {
+  QUEUED: 'menunggu dipesan ke HostHatch', READY: 'selesai di HostHatch, menunggu buyer reboot', REBOOTING: 'sedang reboot',
+  DONE: 'selesai', REFUNDED: 'dibatalkan, buyer di-refund', ATTENTION: 'perlu dicek admin',
+};
+function UpgradeNote({ it, onDone }) {
+  const { addToast } = useToast();
+  const [busy, setBusy] = useState(false);
+  const u = it.upgrade;
+  if (!u?.visible) return null;
+  async function act(op) {
+    if (op === 'refund' && !window.confirm(`Refund Rp ${Number(u.amount || 0).toLocaleString('id-ID')} ke wallet buyer dan tutup upgrade ini?${u.orderId ? ` Order HostHatch #${u.orderId} jangan dibayar; minta support HostHatch membatalkannya.` : ''}`)) return;
+    setBusy(true);
+    try { await api.post(`/api/admin/hosthatch/${it.id}/upgrade/${op}`, op === 'refund' ? { confirm: true } : {}); addToast('Upgrade diperbarui', 'success'); onDone?.(); }
+    catch (e) { addToast(e.message || 'Gagal', 'error'); }
+    finally { setBusy(false); }
+  }
+  const tone = u.status === 'ATTENTION' || (u.status === 'ORDERED' && u.orderStatus === 'awaiting_payment')
+    ? { color: '#92400e', background: '#fffbeb', border: '1px solid #fde68a' }
+    : { color: '#1e3a8a', background: '#eff6ff', border: '1px solid #bfdbfe' };
+  const label = u.status === 'ORDERED'
+    ? (u.orderStatus === 'awaiting_payment' ? 'menunggu invoice HostHatch dibayar' : `order #${u.orderId}: ${u.orderStatus || 'diproses'}`)
+    : UPGRADE_LABEL[u.status] || u.status;
+  const btn = { fontSize: 11, fontWeight: 700, borderRadius: 6, padding: '2px 7px', cursor: busy ? 'default' : 'pointer', background: '#fff', border: '1px solid #cbd5e1', color: '#0f172a' };
+  return (
+    <div style={{ marginTop: 5, display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start', minWidth: 220, maxWidth: 300, whiteSpace: 'normal', fontSize: 11, fontWeight: 600, lineHeight: 1.35, borderRadius: 6, padding: '4px 7px', ...tone }}>
+      <span>Upgrade {u.fromName} → {u.toName} ({u.invoiceNumber}, Rp {Number(u.amount || 0).toLocaleString('id-ID')}): {label}</span>
+      {u.hhInvoice?.url && u.status === 'ORDERED' && (
+        <a href={u.hhInvoice.url} target="_blank" rel="noreferrer" style={{ color: 'inherit', fontWeight: 800, textDecoration: 'underline', textUnderlineOffset: 2 }}>
+          Invoice HostHatch #{u.hhInvoice.id}{u.hhInvoice.total ? ` (${u.hhInvoice.total} ${u.hhInvoice.currency || ''})` : ''} <ExternalLink size={10} />
+        </a>
+      )}
+      {(u.error || u.refundReason || u.lastError) && <span style={{ fontWeight: 500 }}>{u.error || u.refundReason || u.lastError}</span>}
+      {(u.canReboot || u.canRetry || u.canRefund) && (
+        <span style={{ display: 'inline-flex', gap: 5, flexWrap: 'wrap' }}>
+          {u.canReboot && <button type="button" disabled={busy} style={btn} onClick={() => act('reboot')} title="Reboot lewat API HostHatch untuk menerapkan paket baru (restart paksa)">Reboot</button>}
+          {u.canRetry && <button type="button" disabled={busy} style={btn} onClick={() => act('retry')}>Coba lagi</button>}
+          {u.canRefund && <button type="button" disabled={busy} style={btn} onClick={() => act('refund')}>Refund</button>}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function UpstreamBanner({ items }) {
   const todo = (items || []).filter((it) => NEEDS_PAY.includes(it.renewal?.state))
     .sort((a, b) => NEEDS_PAY.indexOf(b.renewal.state) - NEEDS_PAY.indexOf(a.renewal.state));
@@ -186,8 +246,8 @@ function UpstreamBanner({ items }) {
               ? <>HostHatch baru dibayar s/d {dt(it.upstream?.nextDue)} dan sudah <b>disuspend</b>.</>
               : <>HostHatch {it.renewal.state === 'overdue' ? 'lewat jatuh tempo' : 'jatuh tempo'} <b>{dt(it.upstream?.nextDue)}</b>{it.upstream?.recurring != null ? ` (${upCost(it.upstream)})` : ''}.</>}
             {' '}{it.upstream?.panelUrl && (
-              <a href={HH_INVOICES_URL} target="_blank" rel="noreferrer" style={{ color: 'inherit', fontWeight: 800, textDecoration: 'underline', textUnderlineOffset: 2, whiteSpace: 'nowrap' }}>
-                Daftar invoice HostHatch <ExternalLink size={11} style={{ verticalAlign: -1 }} />
+              <a href={hhInvoiceHref(it.upstream)} title={hhInvoiceTitle(it.upstream)} target="_blank" rel="noreferrer" style={{ color: 'inherit', fontWeight: 800, textDecoration: 'underline', textUnderlineOffset: 2, whiteSpace: 'nowrap' }}>
+                {hhInvoiceLabel(it.upstream)} <ExternalLink size={11} style={{ verticalAlign: -1 }} />
               </a>
             )}
           </li>
@@ -315,6 +375,7 @@ export default function ActiveResellerVps({ line, showBandwidth = false }) {
                         </span>
                       )}
                       {line === 'hosthatch' && <UpstreamNote it={it} onLink={linkUpstream} linking={linking} />}
+                      {line === 'hosthatch' && it.upgrade && <UpgradeNote it={it} onDone={load} />}
                     </td>
                     {showBandwidth && (
                       <td style={{ padding: '10px 12px' }}>
@@ -684,8 +745,8 @@ function ControlModal({ line, item, onClose, onLinked }) {
                   </a>
                 )}
                 {up?.panelUrl && (
-                  <a href={HH_INVOICES_URL} target="_blank" rel="noreferrer" style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 6, alignSelf: 'flex-start', fontSize: 12.5, fontWeight: 700, color: '#0f766e', textDecoration: 'none' }}>
-                    Daftar invoice HostHatch <ExternalLink size={13} />
+                  <a href={hhInvoiceHref(up)} title={hhInvoiceTitle(up)} target="_blank" rel="noreferrer" style={{ marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 6, alignSelf: 'flex-start', fontSize: 12.5, fontWeight: 700, color: '#0f766e', textDecoration: 'none' }}>
+                    {hhInvoiceLabel(up)} <ExternalLink size={13} />
                   </a>
                 )}
               </div>

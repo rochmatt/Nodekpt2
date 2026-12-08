@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Header & Footer editor. Edits the public `site.*` settings that drive the
@@ -9,17 +7,17 @@ import { previewFetch } from '@/preview/api.mjs';
  */
 
 import { useEffect, useState } from 'react';
-import { Layout, Plus, Trash2, ArrowUp, ArrowDown, Save, ExternalLink } from 'lucide-react';
+import { Layout, Plus, Trash2, ArrowUp, ArrowDown, Save, ExternalLink, Bell, Send } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useToast } from '../../components/Toast';
 import {
-  DEFAULT_NAV, DEFAULT_FOOTER_COLUMNS, DEFAULT_FOOTER_DESC, DEFAULT_CONTACT, DEFAULT_COPYRIGHT,
+  DEFAULT_NAV, DEFAULT_FOOTER_COLUMNS, DEFAULT_FOOTER_DESC, DEFAULT_COPYRIGHT, getContact,
 } from '../../lib/siteContent';
 import MenuBuilder from '../../components/MenuBuilder';
 import styles from '../../components/dashboard.module.css';
 import { PageSkeleton } from '../../components/Skeleton';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 function move(arr, i, dir) {
   const j = i + dir;
@@ -48,7 +46,7 @@ export default function SiteContentPage() {
     // Sources for the menu builder (published pages + posts).
     api.get('/api/pages').then((d) => setPages(d.pages || [])).catch(() => {});
     api.get('/api/blog?limit=100').then((d) => setPosts(d.posts || [])).catch(() => {});
-    previewFetch(`${API_BASE}/api/public/branding`, { credentials: 'include' })
+    fetch(`${API_BASE}/api/public/branding`, { credentials: 'include' })
       .then((r) => r.json())
       .then((d) => {
         const b = d.branding || {};
@@ -56,9 +54,7 @@ export default function SiteContentPage() {
         setColumns(Array.isArray(b['site.footerColumns']) && b['site.footerColumns'].length ? b['site.footerColumns'] : DEFAULT_FOOTER_COLUMNS);
         setFooterDesc(b['site.footerDesc'] || DEFAULT_FOOTER_DESC);
         setContact({
-          email: b['site.contactEmail'] || DEFAULT_CONTACT.email,
-          phone: b['site.contactPhone'] || DEFAULT_CONTACT.phone,
-          address: b['site.contactAddress'] || DEFAULT_CONTACT.address,
+          ...getContact(b),
           bankName: b['site.bankName'] || '',
           bankAccountName: b['site.bankAccountName'] || '',
           bankAccountNumber: b['site.bankAccountNumber'] || '',
@@ -181,6 +177,8 @@ export default function SiteContentPage() {
         </p>
       </Card>
 
+      <BellAnnouncement />
+
       {/* ── Header nav (WordPress-style menu builder) ── */}
       <Card title="Menu Navigasi Header">
         <MenuBuilder value={nav} onChange={setNav} pages={pages} posts={posts} />
@@ -256,9 +254,123 @@ export default function SiteContentPage() {
       </div>
 
       <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 12 }}>
-        Halaman CMS yang ditandai "Tampilkan di footer" otomatis muncul sebagai kolom tersendiri — atur di menu Halaman.
+        Halaman CMS yang ditandai &quot;Tampilkan di footer&quot; otomatis muncul sebagai kolom tersendiri — atur di menu Halaman.
       </p>
     </>
+  );
+}
+
+const AUDIENCE_LABEL = { all: 'Semua buyer & seller', buyers: 'Buyer saja', sellers: 'Seller saja' };
+const EMPTY_BELL = { audience: 'all', titleId: '', bodyId: '', titleEn: '', bodyEn: '', link: '' };
+
+/** Send an announcement to the notification bell (POST /api/admin/announcements). Separate from
+ *  the banner above and from "Simpan Semua": it sends right away, after a confirm step. */
+function BellAnnouncement() {
+  const { addToast } = useToast();
+  const [form, setForm] = useState(EMPTY_BELL);
+  const [info, setInfo] = useState({ history: [], recipients: {} });
+  const [confirming, setConfirming] = useState(false);
+  const [sending, setSending] = useState(false);
+  const set = (patch) => { setForm((f) => ({ ...f, ...patch })); setConfirming(false); };
+  const load = () => api.get('/api/admin/announcements').then(setInfo).catch(() => {});
+  useEffect(() => { load(); }, []);
+
+  const count = info.recipients?.[form.audience];
+  const ready = form.titleId.trim().length >= 3 && form.bodyId.trim().length >= 3
+    && !!form.titleEn.trim() === !!form.bodyEn.trim();
+
+  async function send() {
+    setSending(true);
+    try {
+      const r = await api.post('/api/admin/announcements', form);
+      addToast(`Pengumuman dikirim ke ${r.recipients} user. Masuk ke lonceng dalam beberapa detik.`, 'success');
+      setForm(EMPTY_BELL);
+      setConfirming(false);
+      setTimeout(load, 4000);
+    } catch (e) {
+      addToast(e.message || 'Gagal mengirim pengumuman', 'error');
+    } finally { setSending(false); }
+  }
+
+  return (
+    <Card title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><Bell size={18} color="#0d9488" /> Kirim Pengumuman ke Lonceng</span>}>
+      <p style={{ fontSize: 13, color: '#64748b', marginTop: 0, marginBottom: 12 }}>
+        Masuk ke lonceng notifikasi user (dan push bagi yang mengaktifkan push sistem). Tidak dikirim lewat email.
+        Langsung terkirim saat dikonfirmasi, terpisah dari tombol Simpan Semua.
+      </p>
+      <Row label="Kirim ke">
+        <select className="form-input" value={form.audience} onChange={(e) => set({ audience: e.target.value })} style={{ width: '100%' }}>
+          {Object.entries(AUDIENCE_LABEL).map(([k, label]) => (
+            <option key={k} value={k}>{label}{info.recipients?.[k] != null ? ` (${info.recipients[k]} user)` : ''}</option>
+          ))}
+        </select>
+      </Row>
+      <Row label="Judul (Indonesia)">
+        <input className="form-input" value={form.titleId} maxLength={120} onChange={(e) => set({ titleId: e.target.value })}
+          placeholder="mis. Maintenance jaringan Sabtu 21.00 WIB" style={{ width: '100%' }} />
+      </Row>
+      <Row label="Isi (Indonesia)">
+        <textarea className="form-input" value={form.bodyId} maxLength={1000} rows={3} onChange={(e) => set({ bodyId: e.target.value })}
+          style={{ width: '100%', boxSizing: 'border-box', resize: 'vertical' }} />
+      </Row>
+      <details style={{ marginBottom: 12 }}>
+        <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 600, color: '#334155' }}>Versi Inggris (opsional)</summary>
+        <p style={{ fontSize: 12, color: '#94a3b8', margin: '6px 0 10px' }}>
+          Dipakai untuk user yang memakai bahasa Inggris. Kalau kosong, semua user menerima versi Indonesia.
+        </p>
+        <Row label="Title (English)">
+          <input className="form-input" value={form.titleEn} maxLength={120} onChange={(e) => set({ titleEn: e.target.value })} style={{ width: '100%' }} />
+        </Row>
+        <Row label="Body (English)">
+          <textarea className="form-input" value={form.bodyEn} maxLength={1000} rows={3} onChange={(e) => set({ bodyEn: e.target.value })}
+            style={{ width: '100%', boxSizing: 'border-box', resize: 'vertical' }} />
+        </Row>
+      </details>
+      <Row label="Link (opsional)">
+        <input className="form-input" value={form.link} onChange={(e) => set({ link: e.target.value })} placeholder="/blog/maintenance atau https://…" style={{ width: '100%' }} />
+      </Row>
+      {!!form.titleEn.trim() !== !!form.bodyEn.trim() && (
+        <p style={{ fontSize: 12, color: '#b45309', marginTop: 0 }}>Versi Inggris: isi judul dan isi, atau kosongkan keduanya.</p>
+      )}
+      {!confirming ? (
+        <button type="button" className="btn btn-secondary" disabled={!ready || sending} onClick={() => setConfirming(true)}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <Send size={15} /> Kirim pengumuman…
+        </button>
+      ) : (
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ fontSize: 13, fontWeight: 600 }}>
+            Kirim ke {count != null ? `${count} user` : 'semua user terpilih'} ({AUDIENCE_LABEL[form.audience].toLowerCase()})? Tidak bisa dibatalkan.
+          </span>
+          <button type="button" className="btn btn-primary" disabled={sending} onClick={send}>{sending ? 'Mengirim…' : 'Ya, kirim'}</button>
+          <button type="button" className="btn btn-secondary" disabled={sending} onClick={() => setConfirming(false)}>Batal</button>
+        </div>
+      )}
+      {info.history?.length > 0 && (
+        <div style={{ marginTop: 16, overflowX: 'auto' }}>
+          <div style={{ fontSize: 13, fontWeight: 600, color: '#334155', marginBottom: 6 }}>Riwayat</div>
+          <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ textAlign: 'left', color: '#64748b' }}>
+                <th style={{ padding: '4px 8px' }}>Judul</th><th style={{ padding: '4px 8px' }}>Ke</th>
+                <th style={{ padding: '4px 8px' }}>Terkirim</th><th style={{ padding: '4px 8px' }}>Dibaca</th><th style={{ padding: '4px 8px' }}>Waktu</th>
+              </tr>
+            </thead>
+            <tbody>
+              {info.history.map((h) => (
+                <tr key={h.id} style={{ borderTop: '1px solid #e2e8f0' }}>
+                  <td style={{ padding: '6px 8px' }}>{h.title}</td>
+                  <td style={{ padding: '6px 8px' }}>{AUDIENCE_LABEL[h.audience] || h.audience}</td>
+                  <td style={{ padding: '6px 8px' }}>{h.delivered}</td>
+                  <td style={{ padding: '6px 8px' }}>{h.read}</td>
+                  <td style={{ padding: '6px 8px', whiteSpace: 'nowrap' }}>{new Date(h.sentAt).toLocaleString('id-ID')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Card>
   );
 }
 

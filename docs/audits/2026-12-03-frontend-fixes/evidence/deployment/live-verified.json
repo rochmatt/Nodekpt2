@@ -1,0 +1,33 @@
+{
+  "verifiedAtUtc": "2026-12-03T00:32:45.140269+00:00",
+  "state": "published-and-verified",
+  "buildId": "V23KjYaWagM9bnJUsef85",
+  "target": "/root/nodekpt-releases/20261203-frontend-audit-fixes/frontend/.next",
+  "frontendPid": 2235183,
+  "frontendStatus": "online",
+  "frontendRestarts": 7,
+  "frontendMemoryMiB": 253.8,
+  "newFrontendErrorLogBytes": 0,
+  "allPm2Online": true,
+  "pm2ProcessCount": 33,
+  "otherProcessPidsChanged": [],
+  "publicPagesPassed": 12,
+  "publicAssetsPassed": 25,
+  "retainedOldAssetStatus": 200,
+  "publicBrowserChecksPassed": 15,
+  "originBrowserChecks": [
+    {
+      "variant": "id-light",
+      "passed": 31
+    },
+    {
+      "variant": "en-dark",
+      "passed": 31
+    }
+  ],
+  "imageRouteChecksPassed": 14,
+  "nginxChanged": true,
+  "nginxScope": "local catalog raster optimizer allowlist",
+  "rollbackAvailable": true,
+  "sourceHashesMatch": 50
+}

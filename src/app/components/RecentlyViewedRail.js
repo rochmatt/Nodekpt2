@@ -18,7 +18,7 @@ import { Clock, X } from 'lucide-react';
 import { useRecentlyViewed } from '../lib/recentlyViewed';
 import { useTranslations } from 'next-intl';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 function absUrl(u) {
   if (!u) return '';

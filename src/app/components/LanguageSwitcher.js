@@ -73,7 +73,7 @@ export default function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={t('label')}
+        aria-label={`${t('label')}: ${current.code.toUpperCase()}`}
         aria-haspopup={isMobile ? 'dialog' : 'menu'}
         aria-expanded={open}
         disabled={isPending}

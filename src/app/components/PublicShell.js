@@ -11,7 +11,7 @@
  *                     (slide-down panel: Marketplace + Login + Daftar)
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -33,6 +33,8 @@ function dashPath(role) {
 export default function PublicShell({ children }) {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
+  const menuTrigger = useRef(null);
+  const menuPanel = useRef(null);
   const [searchQ, setSearchQ] = useState('');
   const router = useRouter();
   const t = useTranslations('nav');
@@ -72,11 +74,17 @@ export default function PublicShell({ children }) {
   // mobile breakpoint (e.g. portrait → landscape on tablet).
   useEffect(() => {
     if (!open) return;
+    const trigger = menuTrigger.current;
+    menuPanel.current?.querySelector('a, button')?.focus();
+    const onKey = event => { if (event.key === 'Escape') { event.preventDefault(); setOpen(false); } };
+    document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onResize = () => { if (window.innerWidth > 768) setOpen(false); };
     window.addEventListener('resize', onResize);
     return () => {
+      document.removeEventListener('keydown', onKey);
+      trigger?.focus();
       document.body.style.overflow = prev;
       window.removeEventListener('resize', onResize);
     };
@@ -112,7 +120,7 @@ export default function PublicShell({ children }) {
           box-shadow: 0 10px 30px rgba(15,23,42,.12); padding: 6px;
           display: none; z-index: 100;
         }
-        .ps-navHasSub:hover > .ps-navSub { display: block; }
+        .ps-navHasSub:hover > .ps-navSub, .ps-navHasSub:focus-within > .ps-navSub { display: block; }
         .ps-navSubLink {
           display: block; padding: 8px 12px; border-radius: 7px;
           font-size: 13.5px; color: var(--text-secondary); text-decoration: none; white-space: nowrap;
@@ -236,6 +244,7 @@ export default function PublicShell({ children }) {
       `}</style>
 
       <header className="ps-header">
+        <a href="#public-content" className="skip-link">{tps('skipContent')}</a>
         <div className="ps-row">
           <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }} onClick={close}>
             <BrandLogo size={34} />
@@ -301,7 +310,9 @@ export default function PublicShell({ children }) {
             <HeaderCart iconClassName="ps-iconBtn" badgeClassName="ps-iconBadge" ariaLabel="Keranjang" />
             <button
               type="button"
+              ref={menuTrigger}
               className="ps-hamburger"
+              aria-controls="public-mobile-menu"
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? tps('closeMenu') : tps('openMenu')}
               aria-expanded={open}
@@ -312,7 +323,7 @@ export default function PublicShell({ children }) {
         </div>
 
         {open && <div className="ps-backdrop" onClick={close} aria-hidden="true" />}
-        <div className={`ps-panel ${open ? 'ps-panel--open' : ''}`}>
+        <div id="public-mobile-menu" ref={menuPanel} inert={!open} className={`ps-panel ${open ? 'ps-panel--open' : ''}`}>
           <div className="ps-panelInner">
             <Link href="/marketplace" className="ps-panelLink" onClick={close}>{t('marketplace')}</Link>
             <Link href="/marketplace/proxy" className="ps-panelLink" onClick={close}>{t('proxy')}</Link>
@@ -355,7 +366,7 @@ export default function PublicShell({ children }) {
         </div>
       </header>
 
-      <main style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 20px' }}>
+      <main id="public-content" tabIndex={-1} style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 20px' }}>
         {children}
       </main>
     </div>

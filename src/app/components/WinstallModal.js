@@ -21,6 +21,7 @@ import EscapeToClose from './EscapeToClose';
 
 export default function WinstallModal({ open, vpsId, onClose, onCompleted }) {
   const t = useTranslations('winstall');
+  const tr = useTranslations('reinstall'); // shared reinstall-log texts (serverError, alreadyRunning)
   const tc = useTranslations('common');
   const [versions, setVersions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -74,7 +75,7 @@ export default function WinstallModal({ open, vpsId, onClose, onCompleted }) {
       });
       setLogId(r.logId);
     } catch (e) {
-      addToast(e.message || t('triggerFailed'), 'error');
+      addToast(e.code === 'REINSTALL_RUNNING' ? tr('alreadyRunning') : (e.message || t('triggerFailed')), 'error');
       setPhase('select');
     }
   }
@@ -94,7 +95,7 @@ export default function WinstallModal({ open, vpsId, onClose, onCompleted }) {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <MonitorDown size={22} color="#0d9488" />
+            <MonitorDown size={22} color="var(--accent-primary)" />
             <h3 style={{ margin: 0, fontSize: 18 }}>{t('title')}</h3>
           </div>
           {phase !== 'running' && (
@@ -192,7 +193,7 @@ export default function WinstallModal({ open, vpsId, onClose, onCompleted }) {
         {/* ============ running ============ */}
         {phase === 'running' && (
           <div style={{ padding: 24, textAlign: 'center' }}>
-            <Loader2 size={40} className="spin" color="#0d9488" />
+            <Loader2 size={40} className="spin" color="var(--accent-primary)" />
             <div style={{ marginTop: 16, fontWeight: 600, fontSize: 14 }}>{t('running')}</div>
             <div style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 8 }}>{t('stage', { stage: log?.status || t('starting') })}</div>
             <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>
@@ -224,7 +225,7 @@ export default function WinstallModal({ open, vpsId, onClose, onCompleted }) {
             <XCircle size={48} color="#dc2626" />
             <div style={{ marginTop: 12, fontWeight: 700, fontSize: 16, color: 'var(--tw-red-800)' }}>{t('errorTitle')}</div>
             <div style={{ fontSize: 12, color: 'var(--tw-red-900)', marginTop: 8, padding: 10, background: 'var(--tw-red-50)', borderRadius: 6 }}>
-              {log?.errorMsg || t('unknownError')}
+              {log?.errorCode === 'SERVER_ERROR' ? tr('serverError') : (log?.errorMsg || t('unknownError'))}
             </div>
             <div style={{ fontSize: 12, color: 'var(--tw-slate-600)', marginTop: 10, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: 6 }}>
               <Lightbulb size={13} style={{ flexShrink: 0, marginTop: 2 }} /> <span>{t('rollbackHint')}</span>

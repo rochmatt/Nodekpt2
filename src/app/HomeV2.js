@@ -29,7 +29,7 @@ import { productHref } from './lib/marketplacePreview';
 import { countryCodeFromLocation } from './lib/countryFlag';
 import { buildHexNetwork, hexPoints, regionOf } from './lib/hexNetwork';
 import { api } from './lib/api';
-import { DealSwitch, DealBadge, useNow } from './components/promo/PromoBits';
+import { DealSwitch, DealBadge, useDealEndNow } from './components/promo/PromoBits';
 import { dealPriceAfter } from './lib/promo';
 import s from './homeV2.module.css';
 import { useSiteDesign, DesignScope } from './components/design/SiteDesignContext';
@@ -47,7 +47,7 @@ import RepositoryPromo from './components/design/RepositoryPromo';
 import { selectMobileProducts } from './lib/mobileCatalogSelection';
 import { hasRepositoryCards } from './lib/repositoryCards';
 import ds from './components/design/design.module.css';
-import StorefrontHero from './components/refresh/StorefrontHero';
+import storefrontStyles from './components/home/storefront.module.css';
 
 // ── Static content (labels come from the `homeV2` i18n namespace) ───────────
 // `art` = the matching illustration in public/home/icons (drawn in Canva, design
@@ -217,7 +217,7 @@ function Price({ p, t, size = 'md' }) {
 // DESIGN.md world: slate neutrals, teal only for the live/primary signal, JetBrains
 // Mono for machine values. No location data (feed unreachable) = nothing to map, so the
 // full dashboard card takes the right column instead.
-export function LegacyHomeHero({ stats, locations = [] }) {
+function Hero({ stats, locations = [] }) {
   const t = useTranslations('homeV2');
   const locale = useLocale();
   const fmt = (n) => new Intl.NumberFormat(locale === 'id' ? 'id-ID' : 'en-US').format(n);
@@ -440,7 +440,7 @@ function LocationIndex({ locations, total }) {
           {locations.map((l) => (
             <li key={l.name} style={{ '--reg': `var(--reg-${regionOf(l.name) || 'af'})`, '--share': `${share(l.count)}%` }}>
               <Link href={`/marketplace?location=${encodeURIComponent(l.name)}`} className={`${s.locItem} ${s.locItemColor}`}
-                aria-label={t('locsItemAria', { country: l.label || l.name, n: fmt(l.count) })}>
+                >
                 <i className={s.locHex} aria-hidden="true" />
                 <Flag location={l.name} size={18} />
                 <span className={s.locName}>{l.label || l.name}</span>
@@ -500,14 +500,14 @@ const TABS = [
 const GRID_CARDS = 32;
 const PHONE_CARDS = 8;
 
-function ProductCards({ products, config, folded = false, mobile = false, dark = false }) {
+function ProductCards({ products, config, folded = false, mobile = false, dark = false, uniformCards = false }) {
   const t = useTranslations('homeV2');
   const sd = useTranslations('siteDesign');
-  const now = useNow();
+  const now = useDealEndNow(products.map(product => product.deal));
   const studio = config.template === 'studio';
   const desktopColumns = Number.isInteger(config.desktopColumns) && config.desktopColumns >= 1 && config.desktopColumns <= 6 ? config.desktopColumns : 'auto';
   const fixedColumns = studio && desktopColumns !== 'auto';
-  return (hasRepositoryCards(config) ? <RepositoryCatalog items={products.map(p => ({ kind: 'home', data: p, href: productHref(p), price: priceInfo(p) }))} config={config} folded={folded} surface={mobile ? 'mobile' : 'desktop'} /> : <div className={`${studio ? ds.cards : s.cards} ${folded ? s.cardsFolded : ''} ${hasMobileCards(config) ? 'nodekpt-desktop-catalog' : ''}`}
+  return (hasRepositoryCards(config) ? <RepositoryCatalog items={products.map(p => ({ kind: 'home', data: p, href: productHref(p), price: priceInfo(p) }))} config={config} folded={folded} surface={mobile ? 'mobile' : 'desktop'} uniformCards={uniformCards} /> : <div className={`${studio ? ds.cards : s.cards} ${folded ? s.cardsFolded : ''} ${hasMobileCards(config) ? 'nodekpt-desktop-catalog' : ''}`}
             data-desktop-grid={studio ? true : undefined} data-desktop-columns={studio ? desktopColumns : undefined}
             role={fixedColumns ? 'region' : undefined} tabIndex={fixedColumns ? 0 : undefined} aria-label={fixedColumns ? sd('desktopGridLabel') : undefined}>
             {products.map((p, index) => {
@@ -546,7 +546,7 @@ function ProductCards({ products, config, folded = false, mobile = false, dark =
           </div>);
 }
 
-function Products({ products, mobileCatalog, heroFilter, onHeroFilterChange, stats, kinds }) {
+function Products({ products, mobileCatalog, heroFilter, onHeroFilterChange, desktopPreviewCount = GRID_CARDS }) {
   const t = useTranslations('homeV2');
   const config = useSiteDesign();
   const studio = config.template === 'studio';
@@ -569,15 +569,15 @@ function Products({ products, mobileCatalog, heroFilter, onHeroFilterChange, sta
     if (activeTab !== 'all' && p.kind !== activeTab) return false;
     if (heroFilter?.location && heroFilter.location !== 'all' && countryCodeFromLocation(p.location)?.toUpperCase() !== heroFilter.location) return false;
     return !heroFilter?.search || `${p.name} ${p.location}`.toLowerCase().includes(heroFilter.search.toLowerCase());
-  }).slice(0, GRID_CARDS), [products, activeTab, heroFilter]);
+  }).slice(0, desktopPreviewCount), [products, activeTab, heroFilter, desktopPreviewCount]);
   return (
     <section className={`${s.section} ${s.productsSection} ${hasMobileStorefront(config) ? ds.mobileProducts : ''}`} data-mobile-storefront={hasMobileStorefront(config) ? (dark ? 'dark' : 'light') : undefined} id="products">
-      <div className={`${s.container} ${fixedColumns ? ds.desktopProducts : ''}`}>
-        {hasMobileStorefront(config) && <MobileStorefront dark={dark} setTheme={setTheme} category={mobileActiveTab} showHeader={usesCompactMobileHeader(config)} headingAs={config.heroModel === 'classic_ryusan' ? 'h2' : 'h1'}
+      <div className={`${s.container} ${fixedColumns ? ds.desktopProducts : ''}`} data-home-catalog-container>
+        {hasMobileStorefront(config) && <MobileStorefront dark={dark} setTheme={setTheme} category={mobileActiveTab} showHeader={usesCompactMobileHeader(config)}
           categories={TABS.filter(x => x.key === 'all' || mobileKinds.has(x.key)).map(x => ({ id: x.key, label: x.key === 'vps' ? 'Cloud VPS' : x.key === 'bare' ? 'Bare Metal' : t(x.label) }))}
           onCategoryChange={key => { setTab(key); onHeroFilterChange?.({ category: null }); setOpen(false); }} />}
-        {studio && hasMobileStorefront(config) && config.heroModel === 'classic_ryusan' && <StorefrontHero config={config} stats={stats} kinds={kinds} compact />}
         {/* phones hide this header (the heading stays for screen readers) so the products come first */}
+        <h2 className={s.mobileCatalogHeading}>{t('productsTitle')}</h2>
         <div className={`${s.sectionHead} ${s.productsHead}`} data-mobile-desktop-only>
           <div>
             <h2 className={s.h2}>{t('productsTitle')}</h2>
@@ -596,7 +596,6 @@ function Products({ products, mobileCatalog, heroFilter, onHeroFilterChange, sta
         </div>
 
         {studio && <MobileProductBrowser
-          anchorId="mobile-catalog-products"
           key={JSON.stringify([mobileActiveTab, heroFilter?.location, heroFilter?.search, config.mobileProductCount, config.mobileMoreStyle, config.mobileCardStyle, config.mobileProductSource, config.mobileProductCategories, config.mobileProductKeys])}
           products={mobileList} config={mobileConfig} catalogFailed={config.mobileProductSource === 'selected' && mobileCatalog == null}
           catalogItem={p => ({ kind: 'home', data: p, href: productHref(p), price: priceInfo(p) })}
@@ -608,7 +607,7 @@ function Products({ products, mobileCatalog, heroFilter, onHeroFilterChange, sta
           </div>
         ) : (
             <div className={studio ? s.desktopProductList : undefined}>
-              <ProductCards products={list} config={config} folded={!open} />
+              <ProductCards products={list} config={config} folded={!open} uniformCards={desktopPreviewCount === 8} />
             </div>
         )}
         {!studio && !open && list.length > PHONE_CARDS && (
@@ -841,7 +840,7 @@ function Faq() {
 function HelpBanner() {
   const t = useTranslations('homeV2');
   return (
-    <section className={s.helpWrap}>
+    <section className={s.helpWrap} aria-label={t('helpTitle')}>
       <div className={s.container}>
         <div className={s.help}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -889,18 +888,18 @@ function Footer({ hideLinks }) {
         </div>
         {columns.map((c) => (
           <div key={c.title} className={s.footerCol}>
-            <h4>{c.title}</h4>
+            <h2>{c.title}</h2>
             {c.links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
           </div>
         ))}
         {cmsPages.length > 0 && (
           <div className={s.footerCol}>
-            <h4>{tFooter('pages')}</h4>
+            <h2>{tFooter('pages')}</h2>
             {cmsPages.map((p) => <Link key={p.slug} href={`/p/${p.slug}`}>{p.title}</Link>)}
           </div>
         )}
         <div className={s.footerCol}>
-          <h4>{t('footerContact')}</h4>
+          <h2>{t('footerContact')}</h2>
           {contact.email && <a href={`mailto:${contact.email}`}><Mail size={14} /> {contact.email}</a>}
           {contact.phone && <a href={telHref(contact.phone)}><Phone size={14} /> {contact.phone}</a>}
           {contact.address && <span className={s.footerAddr}><MapPin size={14} /> {contact.address}</span>}
@@ -930,22 +929,25 @@ function Footer({ hideLinks }) {
 function HomeContent({ products = [], mobileCatalog = null, stats = {}, hideLinks = [], kinds = null, locations = [] }) {
   const auth = useSoftAuth();
   const config = useSiteDesign();
+  const tStorefront = useTranslations('homeStorefront');
   const [heroFilter, setHeroFilter] = useState(null);
   const filterHero = patch => setHeroFilter(previous => ({ ...previous, ...patch }));
+  const storefront = config.template === 'studio' && config.heroModel === 'classic_ryusan';
   if (config.template === 'studio') return <DesignScope>
-    <div className={`${s.page} ${s.pageColor} ${ds.homeRoot}`}>
+    <div className={`${s.page} ${s.pageColor} ${ds.homeRoot} ${storefront ? storefrontStyles.page : ''}`}>
+      {storefront && <a href="#main-content" className={storefrontStyles.skipLink}>{tStorefront('skipToContent')}</a>}
       <div className={usesCompactMobileHeader(config) ? ds.desktopChrome : undefined} data-home-header="classic">
         <AnnouncementBanner surface="public" />
-        <Header auth={auth} hideLinks={hideLinks} />
+        <Header auth={auth} hideLinks={hideLinks} storefront={storefront} className={storefront ? storefrontStyles.header : ''} />
         <div className={s.headerClear} aria-hidden="true" />
       </div>
       {showsMobileQuickMenu(config) && <QuickMenu />}
       <DesignedHome config={config} stats={stats} locations={locations} kinds={kinds} products={products} onFilterChange={filterHero} sections={{
-        products: <div id="katalog-produk"><Products products={products} mobileCatalog={mobileCatalog} heroFilter={heroFilter} onHeroFilterChange={filterHero} stats={stats} kinds={kinds} /></div>, locations: <LocationIndex locations={locations} total={stats.products} />,
+        products: <div id="katalog-produk"><Products products={products} mobileCatalog={mobileCatalog} heroFilter={heroFilter} onHeroFilterChange={filterHero} desktopPreviewCount={storefront ? 8 : GRID_CARDS} /></div>, locations: <LocationIndex locations={locations} total={stats.products} />,
         benefits: <Benefits stats={stats} />, steps: <Steps />, uses: <UseCases />, payments: <Payments />,
         sellers: <SellerBand />, faq: <Faq />,
       }} />
-      <div className={ds.desktopChrome}><HelpBanner /><Footer hideLinks={hideLinks} /></div>
+      <div className={ds.desktopChrome}>{!storefront && <HelpBanner />}<Footer hideLinks={hideLinks} /></div>
     </div>
   </DesignScope>;
   return (
@@ -957,7 +959,7 @@ function HomeContent({ products = [], mobileCatalog = null, stats = {}, hideLink
       {showsMobileQuickMenu(config) && <QuickMenu />}
       {/* phones show the product grid right after the hero (CSS order, see .main) */}
       <main className={s.main}>
-        <StorefrontHero stats={stats} kinds={kinds} />
+        <Hero stats={stats} locations={locations} />
         <CategoryRail kinds={kinds} />
         <ProductMarquee products={products} />
         <LocationIndex locations={locations} total={stats.products} />

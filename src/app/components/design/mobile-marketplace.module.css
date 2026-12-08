@@ -3,8 +3,4 @@
   .surface { background: #f5f9fc; min-height: 100svh; padding-bottom: 80px; }
   .surface[data-mobile-storefront="dark"] { background: #0a1628; }
   .surface > :global(.mp-layout) { padding: 12px; }
-  /* Only the guest catalog shell is replaced; account navigation keeps its
-     existing session-aware controls in the signed-in dashboard. */
-  :global(div:has(> main [data-mobile-marketplace-header="compact"]) > .ps-header) { display: none; }
-  :global(main:has(> [data-mobile-marketplace="true"])) { padding: 0 !important; }
 }

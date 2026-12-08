@@ -21,7 +21,7 @@ import { useMobileBottomSlot } from '../lib/mobileBottomSlot';
 import { useTranslations } from 'next-intl';
 import { useCompare } from '../lib/compare';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 function absUrl(u) {
   if (!u) return '';

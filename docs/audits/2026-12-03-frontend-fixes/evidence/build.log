@@ -1,0 +1,210 @@
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.mjs took 333ms
+- Experiments (use with caution):
+  · cpus: 1
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 10.2min
+  Running TypeScript ...
+  Finished TypeScript in 167ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/140) ...
+  Generating static pages using 1 worker (35/140) 
+  Generating static pages using 1 worker (70/140) 
+Failed to build /buyer/nodekpt-plus/page: /buyer/nodekpt-plus (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /buyer/notifications/page: /buyer/notifications (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /buyer/orders/page: /buyer/orders (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /buyer/page: /buyer (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /buyer/profile/page: /buyer/profile (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /buyer/referrals/page: /buyer/referrals (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /buyer/subscriptions/page: /buyer/subscriptions (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /buyer/support/page: /buyer/support (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+  Generating static pages using 1 worker (73/140) 
+  Generating static pages using 1 worker (105/140) 
+✓ Generating static pages using 1 worker (140/140) in 3.3min
+  Finalizing page optimization ...
+
+Route (app)                                     Revalidate  Expire
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /admin
+├ ƒ /admin/abuse
+├ ƒ /admin/ai
+├ ƒ /admin/anti-spoof
+├ ƒ /admin/backup-policies
+├ ƒ /admin/backups
+├ ƒ /admin/blog
+├ ƒ /admin/clusters
+├ ƒ /admin/compliance
+├ ƒ /admin/coupons
+├ ƒ /admin/datalix
+├ ƒ /admin/disputes
+├ ƒ /admin/disputes/[id]
+├ ƒ /admin/drivers
+├ ƒ /admin/finance
+├ ƒ /admin/finance-center
+├ ƒ /admin/fraud
+├ ƒ /admin/hero-slides
+├ ƒ /admin/hetzner
+├ ƒ /admin/hetzner-cloud
+├ ƒ /admin/hosthatch
+├ ƒ /admin/invoices
+├ ƒ /admin/kimsufi
+├ ƒ /admin/legal
+├ ƒ /admin/macros
+├ ƒ /admin/marketplace-ranking
+├ ƒ /admin/messages
+├ ƒ /admin/moderation
+├ ƒ /admin/notifications
+├ ƒ /admin/observability
+├ ƒ /admin/orders
+├ ƒ /admin/orders/[id]
+├ ƒ /admin/orders/invoice/[ref]
+├ ƒ /admin/os-images
+├ ƒ /admin/pages
+├ ƒ /admin/platform-backups
+├ ƒ /admin/profile
+├ ƒ /admin/promotions
+├ ƒ /admin/proxy
+├ ƒ /admin/proxy711
+├ ƒ /admin/qris-payments
+├ ƒ /admin/queue
+├ ƒ /admin/reviews
+├ ƒ /admin/sales
+├ ƒ /admin/seo
+├ ƒ /admin/settings
+├ ƒ /admin/settings/audit-log
+├ ƒ /admin/site-content
+├ ƒ /admin/site-design
+├ ƒ /admin/tax
+├ ƒ /admin/tickets
+├ ƒ /admin/tickets/[id]
+├ ƒ /admin/topup-packages
+├ ƒ /admin/usage
+├ ƒ /admin/users
+├ ƒ /admin/users/[id]
+├ ƒ /admin/vpsttt
+├ ƒ /admin/vultr
+├ ƒ /admin/webhorizon
+├ ƒ /auth/forgot-password
+├ ƒ /auth/login
+├ ƒ /auth/register
+├ ƒ /auth/reset-password
+├ ƒ /auth/verify-email
+├ ƒ /blog
+├ ƒ /blog/[slug]
+├ ƒ /buyer
+├ ƒ /buyer/account
+├ ƒ /buyer/affiliate
+├ ƒ /buyer/bare-metal
+├ ƒ /buyer/baremetal
+├ ƒ /buyer/become-seller
+├ ƒ /buyer/cloud
+├ ƒ /buyer/disputes
+├ ƒ /buyer/disputes/[id]
+├ ƒ /buyer/invoices
+├ ƒ /buyer/invoices/[id]
+├ ƒ /buyer/invoices/order/[orderNumber]
+├ ƒ /buyer/messages
+├ ƒ /buyer/nodekpt-plus
+├ ƒ /buyer/notifications
+├ ƒ /buyer/orders
+├ ƒ /buyer/orders/[id]
+├ ƒ /buyer/pay/qris/[id]
+├ ƒ /buyer/profile
+├ ƒ /buyer/referrals
+├ ƒ /buyer/subscriptions
+├ ƒ /buyer/subscriptions/[id]
+├ ƒ /buyer/support
+├ ƒ /buyer/support/[id]
+├ ƒ /buyer/vps
+├ ƒ /buyer/vps/[id]
+├ ƒ /buyer/vps/[id]/console
+├ ƒ /buyer/vps/[id]/upgrade
+├ ƒ /buyer/vps/provider/[provider]/[serviceId]
+├ ƒ /buyer/wallet
+├ ƒ /buyer/wishlist
+├ ƒ /cart
+├ ƒ /contact
+├ ƒ /design-preview
+├ ƒ /docs
+├ ƒ /docs/api
+├ ƒ /docs/buyer
+├ ƒ /docs/seller
+├ ƒ /install-hypervisor
+├ ƒ /legal/[slug]
+├ ƒ /legal/accept
+├ ƒ /marketplace
+├ ƒ /marketplace/[slug]
+├ ƒ /marketplace/bare-metal
+├ ƒ /marketplace/bare-metal/vultr/[planCode]
+├ ƒ /marketplace/cloud/[location]
+├ ƒ /marketplace/cloudeka
+├ ƒ /marketplace/dedicated
+├ ƒ /marketplace/proxy
+├ ƒ /marketplace/proxy/[slug]
+├ ƒ /marketplace/proxy711
+├ ƒ /marketplace/proxy711/[slug]
+├ ƒ /marketplace/recently-viewed
+├ ƒ /marketplace/store/[idOrSlug]
+├ ƒ /onboarding/complete-profile
+├ ƒ /onboarding/verify-email
+├ ƒ /p/[slug]
+├ ƒ /report
+├ ƒ /report/status
+├ ○ /robots.txt                                         5m      1y
+├ ƒ /seller
+├ ƒ /seller/analytics
+├ ƒ /seller/baremetal
+├ ƒ /seller/customer-baremetal
+├ ƒ /seller/customer-vps
+├ ƒ /seller/customer-vps/[vpsId]
+├ ƒ /seller/customer-vps/[vpsId]/console
+├ ƒ /seller/developers
+├ ƒ /seller/disputes
+├ ƒ /seller/disputes/[id]
+├ ƒ /seller/earnings
+├ ƒ /seller/finance
+├ ƒ /seller/invoices
+├ ƒ /seller/invoices/[id]
+├ ƒ /seller/marketplace
+├ ƒ /seller/marketplace/bare-metal
+├ ƒ /seller/marketplace/dedicated
+├ ƒ /seller/marketplace/proxy
+├ ƒ /seller/messages
+├ ƒ /seller/nat-routers
+├ ƒ /seller/nodes
+├ ƒ /seller/nodes/[id]/ipam
+├ ƒ /seller/nodes/[id]/ipv4
+├ ƒ /seller/nodes/[id]/os-images
+├ ƒ /seller/nodes/[id]/vms
+├ ƒ /seller/nodes/[id]/vms/[vmId]
+├ ƒ /seller/nodes/[id]/vms/[vmId]/console
+├ ƒ /seller/nodes/[id]/vms/create
+├ ƒ /seller/nodes/install
+├ ƒ /seller/nodes/virtfusion-guide
+├ ƒ /seller/notifications
+├ ƒ /seller/orders
+├ ƒ /seller/orders/[id]
+├ ƒ /seller/packages
+├ ƒ /seller/packages/editor/[id]
+├ ƒ /seller/profile
+├ ƒ /seller/promotions
+├ ƒ /seller/promotions/affiliate
+├ ƒ /seller/promotions/bonus
+├ ƒ /seller/promotions/discount
+├ ƒ /seller/promotions/flash-sale
+├ ƒ /seller/promotions/vouchers
+├ ƒ /seller/reviews
+├ ƒ /seller/topup-packages
+├ ƒ /seller/wallet
+├ ○ /sitemap.xml                                        1h      1y
+├ ƒ /status
+├ ƒ /status/network
+└ ƒ /winstaller
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

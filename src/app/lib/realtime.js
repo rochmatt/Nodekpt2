@@ -14,7 +14,7 @@
  * fallback, so realtime is a pure accelerator, never a dependency.
  */
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 let es = null;
 const handlers = new Set(); // { kind, fn }

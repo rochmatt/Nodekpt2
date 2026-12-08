@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -8,7 +6,7 @@ import Link from 'next/link';
 import { Search, AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 // Labels live in i18n ns `reportPage` as st_<STATUS>.
 const STATUS_LABELS = {
@@ -33,7 +31,7 @@ function StatusBody() {
     e?.preventDefault();
     setError(''); setReport(null); setLoading(true);
     try {
-      const res = await previewFetch(`${API_BASE}/api/abuse/reports/status?ref=${encodeURIComponent(ref)}&email=${encodeURIComponent(email)}`);
+      const res = await fetch(`${API_BASE}/api/abuse/reports/status?ref=${encodeURIComponent(ref)}&email=${encodeURIComponent(email)}`);
       const data = await res.json();
       if (!res.ok) { setError(data.error || t('stNotFound')); return; }
       setReport(data.report);

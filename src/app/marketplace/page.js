@@ -32,12 +32,9 @@ import MobileStorefront, { useMobileStorefront } from '../components/design/Mobi
 import ms from '../components/design/mobile-marketplace.module.css';
 import { hasMobileCards, hasMobileStorefront, usesCompactMobileHeader } from '../lib/mobileCatalog';
 import { hasRepositoryCards } from '../lib/repositoryCards';
-import PageHeading from '../components/refresh/PageHeading';
-import { Button } from '@/components/ui/button';
-import { Input, NativeSelect } from '@/components/ui/input';
-import { Card } from '@/components/ui/card';
+import { cardRating } from '../lib/cardRating';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 const TEAL = '#0d9488';
 // Fulfilment types a third-party seller can list (backend SELLER_FULFILLMENT_TYPES + seller bare metal);
@@ -595,21 +592,38 @@ function MarketplaceGrid({ catVps }) {
   }
 
   return (
-    <div data-ui-refresh="catalog" className={`${g.designSurface} ${g.marketplaceSurface} ${hasMobileStorefront(design) ? ms.surface : ''}`} {...designAttributes(design)} data-mobile-marketplace={hasMobileStorefront(design) ? 'true' : undefined} data-mobile-marketplace-header={usesCompactMobileHeader(design) ? 'compact' : 'classic'} data-mobile-storefront={dark ? 'dark' : 'light'}>
+    <div className={`${g.designSurface} ${g.marketplaceSurface} ${hasMobileStorefront(design) ? ms.surface : ''}`} {...designAttributes(design)} data-mobile-marketplace={hasMobileStorefront(design) ? 'true' : undefined} data-mobile-marketplace-header={usesCompactMobileHeader(design) ? 'compact' : 'classic'} data-mobile-storefront={dark ? 'dark' : 'light'}>
       {hasMobileStorefront(design) && <MobileStorefront dark={dark} setTheme={setTheme} category={catVps ? 'vps' : 'all'} showHeader={usesCompactMobileHeader(design)}
         categories={[{ id: 'all', label: locale === 'id' ? 'Semua' : 'All' }, { id: 'vps', label: 'Cloud VPS' }, { id: 'bare', label: 'Bare Metal' }, { id: 'dedicated', label: t('catDedicated') }, { id: 'proxy', label: 'Proxy' }]}
         onCategoryChange={key => router.push(key === 'all' ? marketBase : key === 'vps' ? `${marketBase}?cat=vps` : `${marketBase}/${key === 'bare' ? 'bare-metal' : key}`)} />}
-      <div className={hasMobileStorefront(design) ? ms.intro : undefined}>
-        <PageHeading eyebrow={<><Globe size={13} aria-hidden="true" />{t('headerBadge')}</>} title={t('pageTitle')} description={t('pageSubtitle')}
-          actions={<>
-            <Button asChild variant="ghost" size="sm"><Link href="/buyer/orders"><History aria-hidden="true" />{t('orderHistory')}</Link></Button>
-            <Button asChild variant="outline" size="sm"><Link href="/buyer/wishlist"><Heart aria-hidden="true" />{t('wishlist')}{wishCount > 0 && <span>{wishCount}</span>}</Link></Button>
-          </>} />
+      <div className={hasMobileStorefront(design) ? ms.intro : undefined} style={{ marginBottom: 20 }}>
+        {/* Badge + two-tone title + subtitle (left); Order History + Wishlist (right) */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
+          <div style={{ minWidth: 0 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: '1px solid var(--tint-accent-line)', background: 'var(--tint-accent-bg)', color: 'var(--tint-accent-fg)', borderRadius: 999, padding: '5px 12px', fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1.4 }}>
+              <Sparkles size={12} /> {t('headerBadge')}
+            </span>
+            <h1 style={{ margin: '14px 0 0', fontSize: 'clamp(26px, 4vw, 38px)', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.08, letterSpacing: '-0.02em' }}>
+              {(() => { const p = t('pageTitle').split(' '); const first = p.shift(); return (<>{first} <span style={{ color: TEAL }}>{p.join(' ')}</span></>); })()}
+            </h1>
+            <p style={{ margin: '12px 0 0', maxWidth: 600, fontSize: 14, lineHeight: 1.6, color: 'var(--text-tertiary)' }}>{t('pageSubtitle')}</p>
+          </div>
+          <div className="mp-header-actions" style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+            <Link href="/buyer/orders" aria-label={t('orderHistory')} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 14px', borderRadius: 10, fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', textDecoration: 'none', background: 'transparent', border: '1px solid transparent' }}>
+              <History size={16} color={TEAL} /> <span className="mp-header-actions-label">{t('orderHistory')}</span>
+            </Link>
+            <Link href="/buyer/wishlist" aria-label={t('wishlist')} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 14px', borderRadius: 10, fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', textDecoration: 'none', background: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
+              <Heart size={16} color={TEAL} /> <span className="mp-header-actions-label">{t('wishlist')}</span>
+              {wishCount > 0 && <span style={{ borderRadius: 999, background: 'var(--tint-accent-bd)', color: 'var(--tint-accent-fg)', padding: '1px 7px', fontSize: 10.5, fontWeight: 800 }}>{wishCount}</span>}
+            </Link>
+          </div>
+        </div>
+
       </div>
 
       {/* 2-column on desktop: sidebar + results. Mobile drops to one column
           and uses the drawer trigger from inside the toolbar card. */}
-      <div className="mp-layout" style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: 20, alignItems: 'start' }}>
+      <div className={`mp-layout ${g.layout}`}>
         <MarketplaceFilters
           filters={filters}
           locations={catVps ? locations : (feedLocations || [])}
@@ -627,7 +641,7 @@ function MarketplaceGrid({ catVps }) {
           controls row (search / sort / history) + count + active filter
           chips. Grouping these into one card matches Lovable's marketplace
           shell so tabs, filters, and results read as one control surface. */}
-      <Card className={`${styles.mktToolbarCard} nk:p-4`}>
+      <div className={styles.mktToolbarCard}>
         <div className={hasMobileStorefront(design) ? ms.categories : undefined}><CategoryTabs active={catVps ? 'vps' : 'all'} /></div>
 
         <div className={styles.toolbar} style={{ marginTop: 14 }}>
@@ -635,19 +649,18 @@ function MarketplaceGrid({ catVps }) {
             <span className={styles.searchIconLeft}>
               <Search size={18} />
             </span>
-            <Input
-              type="search"
-              aria-label={t('searchPlaceholder')}
-              className="nk:pl-10"
+            <input
+              type="text"
+              className={styles.searchInputIcon}
               placeholder={t('searchPlaceholder')}
               value={filters.search}
               onChange={(e) => applyFilters({ ...filters, search: e.target.value, page: 1 })}
             />
           </div>
 
-          <NativeSelect
+          <select
             aria-label={t('sortLabel')}
-            className="mp-sort"
+            className={`${styles.filterSelect} mp-sort`}
             value={filters.sortBy}
             onChange={(e) => applyFilters({ ...filters, sortBy: e.target.value, page: 1 })}
           >
@@ -657,7 +670,7 @@ function MarketplaceGrid({ catVps }) {
             <option value="price_asc">{t('sortPriceLow')}</option>
             <option value="price_desc">{t('sortPriceHigh')}</option>
             <option value="popular">{t('sortPopular')}</option>
-          </NativeSelect>
+          </select>
 
           <Link
             href="/marketplace/recently-viewed"
@@ -756,7 +769,7 @@ function MarketplaceGrid({ catVps }) {
             </div>
           )}
         </div>
-      </Card>
+      </div>
 
       <h2 className="sr-only">{t('plansHeading')}</h2>
 
@@ -777,8 +790,8 @@ function MarketplaceGrid({ catVps }) {
         </div>
       ) : (
         <>
-          <MobileCatalog items={gridItems} config={mobileConfig} showCompare />
-          {hasRepositoryCards(design) ? <RepositoryCatalog items={gridItems} config={design} uniformCards showCompare /> : <div className={`${g.grid} ${g.standardCards} ${viewMode === 'list' ? g.gridList : ''} ${hasMobileCards(design) ? 'nodekpt-desktop-catalog' : ''}`}
+          <MobileCatalog items={gridItems} config={mobileConfig} />
+          {hasRepositoryCards(design) ? <RepositoryCatalog items={gridItems} config={design} uniformCards /> : <div className={`${g.grid} ${g.standardCards} ${viewMode === 'list' ? g.gridList : ''} ${hasMobileCards(design) ? 'nodekpt-desktop-catalog' : ''}`}
             data-desktop-grid={design.template === 'studio' ? true : undefined} data-desktop-columns={design.template === 'studio' ? desktopColumns : undefined}
             role={fixedColumns ? 'region' : undefined} tabIndex={fixedColumns ? 0 : undefined} aria-label={fixedColumns ? sd('desktopGridLabel') : undefined}>
             {gridItems.map((item) => {
@@ -809,7 +822,8 @@ function MarketplaceGrid({ catVps }) {
               // The tick marks NodeKPT's own lines (platform-only fulfilment types, proxies). Third-party
               // seller identity is not verified — kycStatus is APPROVED for every seller since KYC was dropped.
               const official = isProxy || (!!pkg.fulfillmentType && !SELLER_FULFILLMENT.has(pkg.fulfillmentType));
-              const showRating = !isProxy && Number(pkg.reviewCount) > 0;
+              const displayedRating = cardRating(pkg);
+              const showRating = !isProxy && displayedRating.rating > 0;
               const sellerName = isProxy ? '9proxy' : (pkg.seller?.storeName || '-');
               const isPremium = pkg.premiumUntil && new Date(pkg.premiumUntil) > new Date();
               // orderable=false: checkout would refuse it (e.g. no usable node), so it reads as sold out.
@@ -886,7 +900,7 @@ function MarketplaceGrid({ catVps }) {
                         })()}
                       </div>
                       {showRating && (
-                        <span className={g.sellerRating}><Star size={12} fill="#f59e0b" /> {Number(pkg.rating).toFixed(1)} ({pkg.reviewCount})</span>
+                        <span className={g.sellerRating}><Star size={12} fill="#f59e0b" /> {displayedRating.rating.toFixed(1)}{displayedRating.reviewCount > 0 && ` (${displayedRating.reviewCount})`}</span>
                       )}
                     </div>
                     <span className={g.typeBadge}>
@@ -1042,11 +1056,7 @@ function MarketplaceGrid({ catVps }) {
         @media (max-width: 480px) {
           :global(.mp-header-actions-label) { display: none; }
         }
-        @media (max-width: 900px) {
-          :global(.mp-layout) {
-            grid-template-columns: 1fr !important;
-          }
-        }
+
       `}</style>
     </div>
   );

@@ -4,7 +4,7 @@ import { use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import {
-  ArrowLeft, RefreshCw, Network, Server, Layers, Globe, Info, Plus, X, Link2,
+  RefreshCw, Network, Server, Layers, Globe, Info, Plus, X, Link2,
   TriangleAlert, CircleCheck, CircleX, ChevronDown, LoaderCircle, BookOpen, Router,
 } from 'lucide-react';
 import { api } from '../../../../lib/api';
@@ -12,6 +12,7 @@ import { PageSkeleton } from '../../../../components/Skeleton';
 import dash from '../../../../components/dashboard.module.css';
 import { validateIpv4Plan, prefixOfMask, isIPv4, LOW_IPV4 } from '../../../../lib/ipv4Plan';
 import s from './ipv4.module.css';
+import { useBreadcrumbNames } from '../../../../components/Breadcrumbs';
 
 /**
  * VirtFusion node → IPv4: the panel's IP blocks bound to the node's hypervisor group. VirtFusion
@@ -151,9 +152,9 @@ export default function SellerNodeIpv4Page({ params }) {
     await run(`bind:${block.id}`, block.name, () => api.post(`${base}/blocks/${block.id}/bind`, {}), (r) => stepLines(r.steps, t));
   }
 
+  useBreadcrumbNames({ [`/seller/nodes/${nodeId}`]: data?.node?.name });
   if (loading && !data && !loadError) return <PageSkeleton />;
 
-  const back = <Link href="/seller/nodes" className={s.back}><ArrowLeft size={14} /> {t('backToNodes')}</Link>;
   const refresh = (
     <button type="button" className="btn btn-secondary btn-sm" onClick={load} disabled={loading || !!busy} style={{ gap: 6 }}>
       <RefreshCw size={13} className={loading ? s.spin : undefined} /> {t('refresh')}
@@ -166,7 +167,6 @@ export default function SellerNodeIpv4Page({ params }) {
   if (!data) {
     return (
       <div className={s.wrap}>
-        {back}
         <div className={s.head}>
           <div className={s.headText}><h1 className={dash.pageTitle}>{t('title')}</h1></div>
           <div className={s.headActions}>{refresh}</div>
@@ -192,7 +192,6 @@ export default function SellerNodeIpv4Page({ params }) {
 
   return (
     <div className={s.wrap}>
-      {back}
       <div className={s.head}>
         <div className={s.headText}>
           <h1 className={dash.pageTitle}>{t('title')}</h1>

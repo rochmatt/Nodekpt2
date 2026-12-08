@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -29,7 +27,7 @@ import BrandLogo from '../../components/BrandLogo';
  * page that silently jumps somewhere else reads as a bug rather than help.
  */
 
-const API = '';
+const API = process.env.NEXT_PUBLIC_API_URL || '';
 const REDIRECT_SECONDS = 6;
 
 function ResetPasswordInner() {
@@ -53,7 +51,7 @@ function ResetPasswordInner() {
 
   const checkToken = useCallback(async (tok) => {
     try {
-      const res = await previewFetch(`${API}/api/auth/reset-password/check?token=${encodeURIComponent(tok)}`);
+      const res = await fetch(`${API}/api/auth/reset-password/check?token=${encodeURIComponent(tok)}`);
       const data = await res.json();
       if (!data.valid) setDead({ code: data.code, error: data.error });
     } catch {
@@ -80,7 +78,7 @@ function ResetPasswordInner() {
     if (newPassword.length < 8) { setError(t('resetTooShort')); return; }
     setLoading(true);
     try {
-      const res = await previewFetch(`${API}/api/auth/reset-password`, {
+      const res = await fetch(`${API}/api/auth/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: urlToken, newPassword }),

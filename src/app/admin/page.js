@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Users, Store, ShoppingCart, Package, Server, Boxes, Clock, Ticket,
   Wallet, TrendingUp, ShieldCheck, AlertTriangle, Scale, Monitor,
 } from 'lucide-react';
-import { previewData } from '@/preview/api.mjs';
 import { api } from '../lib/api';
 import DisputeWidget from '../components/DisputeWidget';
 import AttentionWidget from '../components/AttentionWidget';
@@ -31,9 +30,8 @@ function StatCard({ Icon, value, label, color = '#0d9488' }) {
 }
 
 export default function AdminDashboard() {
-  const initialStatsData = useMemo(() => previewData('/api/admin/stats', { role: 'ADMIN' }), []);
-  const [stats, setStats] = useState(() => initialStatsData?.stats || null);
-  const [loading, setLoading] = useState(false);
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     api.get('/api/admin/stats')

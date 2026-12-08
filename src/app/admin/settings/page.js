@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
@@ -41,7 +39,7 @@ const CATEGORY_META = {
 };
 
 function TutorialVideoUploader({ values, onUpdated }) {
-  const API = '';
+  const API = process.env.NEXT_PUBLIC_API_URL || '';
   const url = values?.['proxy.tutorialVideoUrl'] || '';
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -55,7 +53,7 @@ function TutorialVideoUploader({ values, onUpdated }) {
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
       const fd = new FormData();
       fd.append('file', file);
-      const res = await previewFetch(`${API}/api/admin/settings/tutorial-video/upload`, {
+      const res = await fetch(`${API}/api/admin/settings/tutorial-video/upload`, {
         method: 'POST', credentials: 'include', headers: csrf ? { 'X-CSRF-Token': csrf } : {}, body: fd,
       });
       const data = await res.json();
@@ -94,7 +92,7 @@ function TutorialVideoUploader({ values, onUpdated }) {
 }
 
 function BrandingUploader({ values, onUpdated }) {
-  const API = '';
+  const API = process.env.NEXT_PUBLIC_API_URL || '';
   const logoUrl = values?.['branding.logoUrl'] || '';
   const faviconUrl = values?.['branding.faviconUrl'] || '';
   const emailLogoUrl = values?.['branding.emailLogoUrl'] || '';
@@ -106,7 +104,7 @@ function BrandingUploader({ values, onUpdated }) {
     setAutoGen(true); setAutoErr('');
     try {
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-      const res = await previewFetch(`${API}/api/admin/settings/branding/auto-favicon`, {
+      const res = await fetch(`${API}/api/admin/settings/branding/auto-favicon`, {
         method: 'POST', credentials: 'include',
         headers: csrf ? { 'X-CSRF-Token': csrf } : {},
       });
@@ -219,7 +217,7 @@ function BrandingSlot({ type, label, help, currentUrl, apiBase, accept, onUpdate
       const fd = new FormData();
       fd.append('file', file);
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-      const res = await previewFetch(`${apiBase}/api/admin/settings/branding/upload?type=${type}`, {
+      const res = await fetch(`${apiBase}/api/admin/settings/branding/upload?type=${type}`, {
         method: 'POST',
         credentials: 'include',
         headers: csrf ? { 'X-CSRF-Token': csrf } : {},
@@ -240,7 +238,7 @@ function BrandingSlot({ type, label, help, currentUrl, apiBase, accept, onUpdate
     setRemoving(true);
     try {
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-      const res = await previewFetch(`${apiBase}/api/admin/settings/branding/${type}`, {
+      const res = await fetch(`${apiBase}/api/admin/settings/branding/${type}`, {
         method: 'DELETE',
         credentials: 'include',
         headers: csrf ? { 'X-CSRF-Token': csrf } : {},
@@ -331,7 +329,7 @@ function BrandingSlot({ type, label, help, currentUrl, apiBase, accept, onUpdate
  * to the `images.watermark.logoUrl` setting.
  */
 function WatermarkUploader({ values, onUpdated }) {
-  const API = '';
+  const API = process.env.NEXT_PUBLIC_API_URL || '';
   const logoUrl = values?.['images.watermark.logoUrl'] || '';
   const [uploading, setUploading] = useState(false);
   const [removing, setRemoving] = useState(false);
@@ -344,7 +342,7 @@ function WatermarkUploader({ values, onUpdated }) {
       const fd = new FormData();
       fd.append('file', file);
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-      const res = await previewFetch(`${API}/api/admin/settings/watermark/upload`, {
+      const res = await fetch(`${API}/api/admin/settings/watermark/upload`, {
         method: 'POST',
         credentials: 'include',
         headers: csrf ? { 'X-CSRF-Token': csrf } : {},
@@ -365,7 +363,7 @@ function WatermarkUploader({ values, onUpdated }) {
     setRemoving(true); setErr('');
     try {
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-      const res = await previewFetch(`${API}/api/admin/settings/watermark`, {
+      const res = await fetch(`${API}/api/admin/settings/watermark`, {
         method: 'DELETE',
         credentials: 'include',
         headers: csrf ? { 'X-CSRF-Token': csrf } : {},

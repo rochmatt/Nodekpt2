@@ -1,0 +1,142 @@
+{
+  "base": "http://127.0.0.1:3259",
+  "locale": "en",
+  "theme": "light",
+  "results": [
+    {
+      "name": "catalog filter layout is correct before hydration at 390",
+      "passed": true
+    },
+    {
+      "name": "catalog filter layout is correct before hydration at 1440",
+      "passed": true
+    },
+    {
+      "name": "closed mobile menu cannot receive keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "mobile menu opens with focus and Escape returns to its trigger",
+      "passed": true
+    },
+    {
+      "name": "catalog sort and CPU/RAM bounds have accessible labels",
+      "passed": true
+    },
+    {
+      "name": "product card has a native destination link",
+      "passed": true
+    },
+    {
+      "name": "catalog does not prefetch product detail data",
+      "passed": true
+    },
+    {
+      "name": "mobile seller link responds to a real tap",
+      "passed": true
+    },
+    {
+      "name": "product link responds to a real tap for ordering",
+      "passed": true
+    },
+    {
+      "name": "catalog reflows at 320",
+      "passed": true
+    },
+    {
+      "name": "catalog reflows at 390",
+      "passed": true
+    },
+    {
+      "name": "catalog reflows at 768",
+      "passed": true
+    },
+    {
+      "name": "catalog reflows at 1024",
+      "passed": true
+    },
+    {
+      "name": "catalog reflows at 1440",
+      "passed": true
+    },
+    {
+      "name": "bare-metal RAM and disk bounds have accessible labels",
+      "passed": true
+    },
+    {
+      "name": "contact controls are associated with their visible labels",
+      "passed": true
+    },
+    {
+      "name": "/auth/login has one main landmark",
+      "passed": true
+    },
+    {
+      "name": "/auth/register has one main landmark",
+      "passed": true
+    },
+    {
+      "name": "/auth/forgot-password has one main landmark",
+      "passed": true
+    },
+    {
+      "name": "/cart has one main landmark",
+      "passed": true
+    },
+    {
+      "name": "/status has one main landmark",
+      "passed": true
+    },
+    {
+      "name": "failed status is unknown rather than permanently loading or down",
+      "passed": true
+    },
+    {
+      "name": "client navigation from public pages receives portal translations",
+      "passed": true
+    },
+    {
+      "name": "reinstall close has a 44px touch target",
+      "passed": true
+    },
+    {
+      "name": "reinstall dialog has no automated WCAG violations",
+      "passed": true
+    },
+    {
+      "name": "reinstall moves focus inside the dialog",
+      "passed": true
+    },
+    {
+      "name": "reinstall contains forward and backward keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "reinstall Escape restores the surviving menu trigger",
+      "passed": true
+    },
+    {
+      "name": "reinstall close restores the menu trigger",
+      "passed": true
+    },
+    {
+      "name": "reinstall cancel restores the menu trigger",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "writesIntercepted": [
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST"
+    },
+    {
+      "path": "/api/auth/refresh",
+      "method": "POST"
+    }
+  ]
+}

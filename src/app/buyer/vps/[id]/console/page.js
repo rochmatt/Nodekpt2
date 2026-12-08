@@ -1,14 +1,14 @@
 'use client';
 
 import { use, useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import {
-  ArrowLeft, Maximize2, Minimize2, Power, Keyboard,
+  Maximize2, Minimize2, Power, Keyboard,
   AlertTriangle, Loader2, RefreshCw,
 } from 'lucide-react';
 import { api } from '../../../../lib/api';
 import { useToast } from '../../../../components/Toast';
+import { useBreadcrumbNames } from '../../../../components/Breadcrumbs';
 
 /**
  * NoVNC console viewer.
@@ -29,6 +29,7 @@ export default function BuyerVpsConsolePage({ params }) {
   const [errorMsg, setErrorMsg] = useState('');
   const [fullscreen, setFullscreen] = useState(false);
   const [info, setInfo] = useState(null); // { width, height }
+  useBreadcrumbNames({ [`/buyer/vps/${vpsId}`]: info?.name });
   const { addToast } = useToast();
 
   const connect = useCallback(async () => {
@@ -71,7 +72,7 @@ export default function BuyerVpsConsolePage({ params }) {
     }
     if (canvasRef.current) {
       // Clear node — noVNC adds children
-      while (canvasRef.current.firstChild) canvasRef.current.removeChild(canvasRef.current.firstChild);
+      canvasRef.current.replaceChildren();
     }
 
     // 4. Instantiate RFB
@@ -172,13 +173,6 @@ export default function BuyerVpsConsolePage({ params }) {
           display: 'flex', alignItems: 'center', flexWrap: 'wrap', padding: '12px 16px',
           background: '#1e293b', borderBottom: '1px solid var(--text-secondary)', gap: 12, rowGap: 8,
         }}>
-          <Link href={`/buyer/vps/${vpsId}`} style={{
-            display: 'inline-flex', alignItems: 'center', gap: 4,
-            color: '#94a3b8', fontSize: 13, textDecoration: 'none',
-          }}>
-            <ArrowLeft size={14} /> {t('detailVps')}
-          </Link>
-
           {/* flex-basis 140px: on a phone the title takes its own line instead of being
               squeezed to one letter by the badge + buttons. */}
           <div style={{ flex: '1 1 140px', minWidth: 0, fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

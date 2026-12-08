@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { useEffect, useState, Suspense, useMemo, useRef } from 'react';
 import Link from 'next/link';
@@ -11,7 +9,7 @@ import styles from '../auth.module.css';
 import AuthShell from '../../components/AuthShell';
 import GoogleSignInButton from '../../components/GoogleSignInButton';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const PASSWORD_MIN = 8;
 
 function RegisterForm() {
@@ -53,11 +51,11 @@ function RegisterForm() {
   const captchaWidgetRef = useRef(null);
 
   useEffect(() => {
-    previewFetch(`${API_BASE}/api/legal/current`)
+    fetch(`${API_BASE}/api/legal/current`)
       .then((r) => r.ok ? r.json() : { documents: [], enforcedKinds: [] })
       .then((d) => setLegal(d))
       .catch(() => {});
-    previewFetch(`${API_BASE}/api/public/captcha`)
+    fetch(`${API_BASE}/api/public/captcha`)
       .then((r) => r.ok ? r.json() : { turnstile: {} })
       .then((d) => setCaptcha(d.turnstile || { enabled: false, siteKey: '' }))
       .catch(() => {});
@@ -169,7 +167,7 @@ function RegisterForm() {
 
     try {
       const acceptDocIds = legal.documents.filter((d) => accepted[d.id]).map((d) => d.id);
-      const res = await previewFetch(`${API_BASE}/api/auth/register`, {
+      const res = await fetch(`${API_BASE}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -417,6 +415,7 @@ function RegisterForm() {
           position: relative;
         }
         .reg-pwd-toggle {
+          min-width: 32px;
           position: absolute;
           right: 10px; top: 50%;
           transform: translateY(-50%);
@@ -503,7 +502,7 @@ function RegisterForm() {
           transform: scale(1);
         }
         :global(.reg-legal-link) {
-          color: var(--accent-primary);
+          color: var(--accent-link);
           font-weight: 600;
           text-decoration: none;
         }

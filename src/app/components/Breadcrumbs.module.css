@@ -1,0 +1,69 @@
+/* Client-area breadcrumb (2026-12-04). Theme tokens only, so light and dark both follow globals.css. */
+.nav { margin: 0 0 14px; font-size: 0.85rem; line-height: 1.4; }
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list > li { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; }
+/* Decorative divider, kept out of the accessibility tree; the first declaration is for browsers without alt text in content. */
+.list > li + li::before {
+  content: "›";
+  content: "›" / "";
+  padding: 0 8px;
+  color: var(--text-muted);
+}
+.link {
+  display: inline-block;
+  max-width: 28ch;
+  overflow: hidden;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.link:hover { color: var(--accent-primary); text-decoration: underline; text-underline-offset: 3px; }
+.link:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+/* The current page is never cut short: it wraps instead. */
+.current .link {
+  max-width: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.current .link:hover { color: var(--text-primary); text-decoration: none; }
+
+.back { display: none; }
+
+@media (max-width: 768px) {
+  .nav { margin-bottom: 8px; }
+  .list { display: none; }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    min-height: 44px;
+    padding-right: 8px;
+    margin-left: -4px;
+    border-radius: 7px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .back:hover { color: var(--accent-primary); }
+  .back:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+  .backText { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+@media (forced-colors: active) {
+  .current .link { text-decoration: underline; }
+}

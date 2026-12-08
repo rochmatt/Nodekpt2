@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Public /status/network — live VPS infrastructure status board.
@@ -15,7 +13,7 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { Server, RefreshCw, Activity, MapPin, CheckCircle2, AlertTriangle, XCircle, HelpCircle } from 'lucide-react';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const REFRESH_MS = 60_000;
 
 const STATUS_META = {
@@ -139,7 +137,7 @@ export default function StatusNetworkPage() {
 
   const load = useCallback(async (w) => {
     try {
-      const r = await previewFetch(`${API_BASE}/api/public/nodes/uptime?window=${w}`, { cache: 'no-store' });
+      const r = await fetch(`${API_BASE}/api/public/nodes/uptime?window=${w}`, { cache: 'no-store' });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       setData(d);

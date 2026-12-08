@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -20,10 +20,11 @@ import { fmtDiskGb } from '../../lib/diskTb';
 import { useCart, supportsAutoRenew } from '../../lib/cart';
 import QuantityStepper from '../../components/QuantityStepper';
 import { useAuth } from '../../components/AuthProvider';
+import { useMobileBottomSlot } from '../../lib/mobileBottomSlot';
 import {
   Cpu, MemoryStick, HardDrive, Wifi, Server, Zap, Globe, ShoppingCart, LogIn, Store, Bell, BellRing,
   BadgeCheck, Check, ChevronRight, Star, MapPin, Shield, Sparkles, Heart, Share2, MessageCircle,
-  Clock, Gauge, Package as PackageIcon, ArrowLeft, Cloud, Network, Activity, Layers, Info, Power, RotateCcw, Gift,
+  Clock, Gauge, Package as PackageIcon, ArrowLeft, Cloud, Network, Activity, Layers, Info, Power, RotateCcw, Gift, CreditCard,
 } from 'lucide-react';
 import s from './detail.module.css';
 import ProductGallery from './ProductGallery';
@@ -31,7 +32,7 @@ import { useTrackViewContent, trackInitiateCheckout } from '../../lib/adEvents';
 import { pricePromoFor, bonusPromoFor, bonusForCycle, priceDiscount, discountLabel, isLive, affiliateLink } from '../../lib/promo';
 import { Countdown, PromoBanner, VoucherChips, usePromoErrorText, bonusText } from '../../components/promo/PromoBits';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 
 function formatPrice(price) {
@@ -261,8 +262,11 @@ export default function PackageDetailPage() {
   const effHourlyMinBalance = Math.max(hourlyMinBalance, effectiveHourlyRate() * hourlyMinHours);
   const hourlyBalanceShort = isHourly && walletBalance < effHourlyMinBalance;
 
+  // Seller rule: plans with at least publicIpFreeMinRamGb GB RAM get the public IP free
+  // (same GB rounding as backend services/publicIpFree.js).
+  function isPublicIpFree() { return publicIpFreeAt(pkg?.publicIpFreeMinRamGb, priceSource()?.ramMb); }
   function getPublicIpSurcharge() {
-    if (orderForm.ipKind !== 'PUBLIC') return 0;
+    if (orderForm.ipKind !== 'PUBLIC' || isPublicIpFree()) return 0;
     const perMonth = Number(pkg?.publicIpSurchargeMonthly || 0);
     if (!perMonth) return 0;
     const c = CYCLES.find((x) => x.id === orderForm.billingCycle);
@@ -270,7 +274,7 @@ export default function PackageDetailPage() {
     return perMonth * months;
   }
   function getPublicIpSetupFee() {
-    if (orderForm.ipKind !== 'PUBLIC') return 0;
+    if (orderForm.ipKind !== 'PUBLIC' || isPublicIpFree()) return 0;
     return Number(pkg?.publicIpSetupFee || 0);
   }
   // One-time Windows install fee (HostHatch/WebHorizon) when a Windows OS is
@@ -597,6 +601,12 @@ export default function PackageDetailPage() {
                 <SectionHead eyebrow="Step 1" title={t('cfgTitle')} hint={t('cfgHint')} />
 
                 <div style={{ display: 'grid', gap: 20 }}>
+                  {hourlyAvailable() && (
+                    <div className={s.billingMobile}>
+                      <BillingModePicker mode={billingMode} placement="mobile" onChange={(mode) => { setBillingMode(mode); clearCoupon(); }} />
+                    </div>
+                  )}
+
                   {/* VARIANT plan picker */}
                   {pkg.productType === 'VARIANT' && (
                     (pkg.variants || []).length === 0 ? (
@@ -629,6 +639,7 @@ export default function PackageDetailPage() {
                         nowMs={nowMs}
                         isHourly={isHourly}
                         selectedQuote={quoteFits ? quote : null}
+                        freeIpMinGb={pkg.fulfillmentType === 'AUTO' && pkg.ipMode !== 'NAT' && !isHourly ? pkg.publicIpFreeMinRamGb : 0}
                         onSelect={(id) => { setSelectedVariantId(id); clearCoupon(); }}
                       />
                     )
@@ -645,28 +656,6 @@ export default function PackageDetailPage() {
                       maxLength={255}
                     />
                   </div>
-
-                  {/* Monthly / Hourly mode switch */}
-                  {hourlyAvailable() && (
-                    <div className={s.field}>
-                      <label className={s.fieldLabel}>{t('dpBillingMode')}</label>
-                      <div className={s.optGrid}>
-                        {[
-                          { id: 'MONTHLY', title: t('modeMonthly'), sub: t('modeMonthlySub') },
-                          { id: 'HOURLY', title: t('modeHourly'), sub: t('modeHourlySub') },
-                        ].map((m) => {
-                          const active = billingMode === m.id;
-                          return (
-                            <button key={m.id} type="button" onClick={() => { setBillingMode(m.id); clearCoupon(); }}
-                              className={`${s.optCard} ${active ? s.optCardActive : ''}`}>
-                              <div className={s.optTitle}>{m.title}</div>
-                              <div className={s.optNote}>{m.sub}</div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
 
                   {/* City / sub-location (multi-city region, e.g. United States) */}
                   {subLocations.length > 0 && (
@@ -777,8 +766,10 @@ export default function PackageDetailPage() {
                           { id: 'PUBLIC', label: t('dpPublicIpLabel'), desc: t('dpIpPublicDesc') },
                         ].map((opt) => {
                           const active = orderForm.ipKind === opt.id;
-                          const sur = opt.id === 'PUBLIC' ? Number(pkg.publicIpSurchargeMonthly || 0) : 0;
-                          const setup = opt.id === 'PUBLIC' ? Number(pkg.publicIpSetupFee || 0) : 0;
+                          const ipFree = opt.id === 'PUBLIC' && isPublicIpFree();
+                          const sur = opt.id === 'PUBLIC' && !ipFree ? Number(pkg.publicIpSurchargeMonthly || 0) : 0;
+                          const setup = opt.id === 'PUBLIC' && !ipFree ? Number(pkg.publicIpSetupFee || 0) : 0;
+                          const freeFrom = opt.id === 'PUBLIC' && !ipFree && (sur > 0 || setup > 0) ? Number(pkg.publicIpFreeMinRamGb) || 0 : 0;
                           return (
                             <button key={opt.id} type="button" onClick={() => setOrderForm({ ...orderForm, ipKind: opt.id })}
                               className={`${s.optCard} ${active ? s.optCardActive : ''}`}>
@@ -786,6 +777,8 @@ export default function PackageDetailPage() {
                               <div className={s.optNote}>{opt.desc}</div>
                               {sur > 0 && <div style={{ fontSize: 12, color: 'var(--accent-strong)', fontWeight: 700, marginTop: 4 }}>+{formatPrice(sur)}{t('dpPerMo')}</div>}
                               {setup > 0 && <div style={{ fontSize: 11, color: 'var(--ink-faint)', fontWeight: 600, marginTop: 2 }}>+ setup {formatPrice(setup)} ({t('dpOnce')})</div>}
+                              {ipFree && <div style={{ fontSize: 12, color: 'var(--accent-strong)', fontWeight: 700, marginTop: 4 }}>{t('dpPublicIpFree')}</div>}
+                              {freeFrom > 0 && <div style={{ fontSize: 11, color: 'var(--ink-muted)', fontWeight: 600, marginTop: 2 }}>{t('dpPublicIpFreeFrom', { gb: freeFrom })}</div>}
                             </button>
                           );
                         })}
@@ -834,6 +827,13 @@ export default function PackageDetailPage() {
 
             {/* ── RIGHT: sticky order + seller ── */}
             <aside className={s.rightCol}>
+              {/* Monthly / Hourly mode switch */}
+              {hourlyAvailable() && (
+                <div className={`${s.card} ${s.pad} ${s.billingDesktop}`}>
+                  <BillingModePicker mode={billingMode} placement="desktop" onChange={(mode) => { setBillingMode(mode); clearCoupon(); }} />
+                </div>
+              )}
+
               {/* Billing cycle / hourly rate — moved out of the left config column
                   so the term sits next to the total. `.rightCol .cycleGrid` forces
                   a single column here (380px sidebar can't fit two cycle cards). */}
@@ -857,6 +857,9 @@ export default function PackageDetailPage() {
                         min: formatPrice(effHourlyMinBalance),
                       })}
                     </p>
+                    {pkg?.fulfillmentType === 'AUTO' && (
+                      <p style={{ fontSize: 12, color: 'var(--ink-muted)', margin: '6px 0 0', lineHeight: 1.5 }}>{t('hourlyEmptyNote')}</p>
+                    )}
                   </div>
                 ) : (
                   <div className={s.cycleGrid}>
@@ -1076,7 +1079,7 @@ export default function PackageDetailPage() {
                   <div className={s.promoCountdown} data-promo-countdown><Countdown endsAt={appliedPromo.endsAt} /></div>
                 )}
                 <button type="submit" className={`${s.btnPrimary} ${s.wFull} ${s.mt10}`} style={{ padding: '12px', fontSize: 15 }}
-                  disabled={ordering || pkg.stock <= 0 || (isHourly && hourlyBalanceShort)}>
+                  disabled={ordering || pkg.stock <= 0 || (user && isHourly && hourlyBalanceShort)}>
                   {user ? <Zap size={16} /> : <LogIn size={16} />}
                   {ordering ? t('btnProcessing') : pkg.stock <= 0 ? t('btnOutOfStock') : !user ? t('btnLoginToOrder') : qty > 1 ? tc('orderNUnits', { n: qty }) : isHourly ? t('btnStartHourly') : t('btnCreateVps')}
                 </button>
@@ -1134,11 +1137,11 @@ export default function PackageDetailPage() {
 
           {/* Mobile floating buy bar */}
           <MobileBuyBar
-            price={isHourly ? hourlyRate() : getPrice()}
-            label={isHourly ? t('rate') : cyc(orderForm.billingCycle)}
+            price={isHourly ? effectiveHourlyRate() : getPrice()}
+            label={isHourly ? t('dpHourlyRate') : cyc(orderForm.billingCycle)}
             perHour={isHourly}
             ordering={ordering}
-            disabled={ordering || pkg.stock <= 0 || (isHourly && hourlyBalanceShort)}
+            disabled={ordering || pkg.stock <= 0 || (user && isHourly && hourlyBalanceShort)}
             cta={pkg.stock <= 0 ? t('btnOutOfStock') : !user ? t('btnLoginToOrder') : t('dpBuy')}
           />
         </form>
@@ -1148,6 +1151,33 @@ export default function PackageDetailPage() {
 }
 
 /* ============================ presentational pieces ============================ */
+
+function BillingModePicker({ mode, placement, onChange }) {
+  const t = useTranslations('marketplace');
+  return (
+    <fieldset className={s.billingPicker}>
+      <legend className={s.billingLegend}>
+        <span className={s.billingHeading}><CreditCard size={17} aria-hidden="true" />{t('dpBillingMode')}</span>
+        {mode === 'HOURLY' && <span className={s.billingBadge}>{t('dpHourlyFlexible')}</span>}
+      </legend>
+      <div className={s.billingOptions}>
+        {[
+          { id: 'MONTHLY', title: t('modeMonthly'), note: t('modeMonthlySub') },
+          { id: 'HOURLY', title: t('modeHourly'), note: t('modeHourlySub') },
+        ].map((option) => (
+          <label key={option.id} className={s.billingOption}>
+            <input type="radio" name={`billing-mode-${placement}`} value={option.id}
+              checked={mode === option.id} onChange={() => onChange(option.id)}
+              aria-labelledby={`billing-title-${placement}-${option.id}`}
+              aria-describedby={`billing-note-${placement}-${option.id}`} />
+            <span id={`billing-title-${placement}-${option.id}`} className={s.billingOptionTitle}>{option.title}</span>
+            <span id={`billing-note-${placement}-${option.id}`} className={s.billingOptionNote}>{option.note}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 
 /** Catalogue the product belongs to — the breadcrumb's third crumb. */
 function crumbCategory(pkg, t) {
@@ -1537,15 +1567,14 @@ function SellerAvatarInner({ seller }) {
 
 function MobileBuyBar({ price, label, perHour, ordering, disabled, cta }) {
   const t = useTranslations('marketplace');
+  const barRef = useRef(null);
+  useMobileBottomSlot(barRef, true);
   return (
-    <div className={s.mobileBar}>
+    <div ref={barRef} className={s.mobileBar}>
       <div className={s.mobileBarInner}>
-        <a href="/marketplace" className={`${s.btnSecondary} ${s.mobileBarBack}`} style={{ height: 40, width: 40, padding: 0, flexShrink: 0, borderRadius: 999 }} aria-label={t('dpBack')}>
-          <ArrowLeft size={16} />
-        </a>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div className={s.mobileBarLabel}>{perHour ? label : t('dpBarTotal', { label })}</div>
-          <div className={s.mobileBarPrice}>{formatPrice(price)}{perHour ? <span style={{ fontSize: 12, fontWeight: 600 }}>{t('perHour')}</span> : ''}</div>
+          <div className={s.mobileBarPrice} aria-live="polite" aria-atomic="true">{formatPrice(price)}{perHour ? <span>{t('perHour')}</span> : ''}</div>
         </div>
         <button type="submit" className={`${s.btnPrimary} ${s.mobileBarBtn}`} disabled={disabled}>
           <ShoppingCart size={16} /> <span>{ordering ? '…' : cta}</span>
@@ -1725,7 +1754,10 @@ function planLineGroups(variants) {
   return { groups, useTabs };
 }
 
-function SelectServerPlan({ variants, billingCycle, selectedId, onSelect, hourlyEnabled, packageLocation, unmetered = true, promotions, promoLimits, nowMs, isHourly, selectedQuote }) {
+// Seller rule: public IP free from this RAM (GB to one decimal, as buyers see it); same as backend services/publicIpFree.js.
+function publicIpFreeAt(minGb, ramMb) { return Number(minGb) > 0 && Math.round(Number(ramMb) / 102.4) / 10 >= Number(minGb); }
+
+function SelectServerPlan({ variants, billingCycle, selectedId, onSelect, hourlyEnabled, packageLocation, unmetered = true, promotions, promoLimits, nowMs, isHourly, selectedQuote, freeIpMinGb = 0 }) {
   const t = useTranslations('marketplace');
   const price = (v) => priceForCycleHelper(v, billingCycle);
   const fmtRam = (mb) => (mb >= 1024 ? `${(mb / 1024).toFixed(0)} GB RAM` : `${mb} MB RAM`);
@@ -1753,25 +1785,33 @@ function SelectServerPlan({ variants, billingCycle, selectedId, onSelect, hourly
   return (
     <div>
       <style>{`
-        .ssp-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        @media (min-width: 720px) { .ssp-grid { grid-template-columns: 1fr 1fr; } }
-        .ssp-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s; }
+        .ssp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+        /* Wheel scrolling can move several plans under a stationary pointer. Keep hover borders instant. */
+        .ssp-card { width: 100%; min-width: 0; text-align: left; font: inherit; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: background-color .15s; }
         .ssp-card:hover { border-color: var(--accent-primary); box-shadow: 0 4px 12px rgba(15, 23, 42, .06); }
-        .ssp-card[data-selected="true"] { background: var(--tint-accent-bg); border-color: var(--accent-primary); box-shadow: 0 0 0 1px var(--accent-primary) inset; }
+        .ssp-card[data-selected="true"] { background: var(--accent-tint); border-color: var(--tint-accent-fg); }
+        .ssp-card:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 3px; }
         .ssp-card[data-oos="true"] { cursor: not-allowed; opacity: .5; }
         .ssp-card[data-oos="true"]:hover { border-color: var(--border-color); box-shadow: none; }
         .ssp-cardHead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; min-width: 0; }
         /* min-width:0 + truncation so a long plan title cannot shove the price
            out of the card — flex children refuse to shrink below content width. */
         .ssp-provider { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-primary); font-size: 15px; min-width: 0; }
+        .ssp-providerIcon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: var(--tint-blue-bg); color: var(--tint-blue-fg); flex-shrink: 0; }
         .ssp-providerText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .ssp-price { font-weight: 800; color: var(--text-primary); font-size: 15px; white-space: nowrap; }
-        .ssp-priceBox { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-        .ssp-priceHourly { font-size: 12px; font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
-        .ssp-specs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; }
+        .ssp-price { font-weight: 800; color: var(--text-primary); font-size: 16px; white-space: nowrap; }
+        .ssp-priceBox { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; margin-left: auto; }
+        .ssp-hourlyPrice { color: var(--accent-deal); }
+        .ssp-priceUnit { font-size: 11px; font-weight: 600; }
+        .ssp-billingTag { padding: 3px 9px; border-radius: 8px; background: var(--tint-accent-bd); color: var(--tint-accent-fg); font-size: 11px; font-weight: 700; line-height: 1.5; }
+        .ssp-monthlyCap { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+        .ssp-specs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; padding-top: 12px; border-top: 1px solid var(--border-color); }
         .ssp-spec { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; color: var(--text-secondary); min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
         .ssp-spec svg { flex-shrink: 0; color: var(--text-tertiary); margin-top: 1px; }
+        .ssp-planMeta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-columns: subgrid; gap: 6px 14px; align-items: center; color: var(--accent-strong); font-weight: 600; }
+        .ssp-planBadges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
         .ssp-cpubadge { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; line-height: 1.6; flex-shrink: 0; }
+        .ssp-planBadges .ssp-cpubadge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
         .ssp-cpubadge.ded { background: var(--tint-accent-bd); color: var(--tint-accent-fg); }
         .ssp-cpubadge.shared { background: var(--bg-secondary); color: var(--text-tertiary); }
         .ssp-oos { font-size: 12px; color: #ea580c; font-weight: 600; margin-top: 6px; }
@@ -1788,9 +1828,11 @@ function SelectServerPlan({ variants, billingCycle, selectedId, onSelect, hourly
         .ssp-tab[data-active="true"] .ssp-tabLabel { color: var(--text-inverse); }
         .ssp-tabCount { font-size: 11.5px; font-weight: 600; color: var(--text-tertiary); }
         .ssp-tab[data-active="true"] .ssp-tabCount { color: rgba(255,255,255,.82); }
+        @media (max-width: 399px) { .ssp-card { padding: 12px; } .ssp-cardHead { gap: 6px; } .ssp-provider { font-size: 14px; gap: 6px; } .ssp-providerIcon { width: 26px; height: 26px; } .ssp-price { font-size: 15px; } .ssp-monthlyCap { font-size: 12px; } }
+        @media (prefers-reduced-motion: reduce) { .ssp-card { transition: none; } }
       `}</style>
 
-      <label className={s.fieldLabel} style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Server size={16} /> {t('dpSelectPlan')}</label>
+      <h3 className={s.planHeading}><Server size={16} aria-hidden="true" /> {t('dpSelectPlan')}</h3>
 
       {useTabs && (
         <div className="ssp-tabs" role="tablist">
@@ -1819,16 +1861,27 @@ function SelectServerPlan({ variants, billingCycle, selectedId, onSelect, hourly
           const listPrice = quoted ? Number(selectedQuote.basePrice) : price(v);
           const promo = isHourly ? null : quoted ? selectedQuote.promo : pricePromoFor(promotions, v.id, nowMs);
           const cut = promo ? quoted ? Number(promo.discount) || 0 : priceDiscount(promo, listPrice, promoLimits) : 0;
+          const hourlyPlan = isHourly && hourlyEnabled && Number(v.priceHourly) > 0;
+          const freeIp = publicIpFreeAt(freeIpMinGb, v.ramMb);
           return (
-            <div key={v.id} role="button" tabIndex={oos ? -1 : 0} className="ssp-card" data-plan-id={v.id} data-selected={selected || undefined} data-oos={oos || undefined}
-              onClick={() => !oos && onSelect(v.id)}
-              onKeyDown={(e) => { if (oos) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(v.id); } }}>
+            <button key={v.id} type="button" disabled={oos} aria-pressed={selected} className="ssp-card" data-plan-id={v.id} data-selected={selected || undefined} data-oos={oos || undefined}
+              onClick={() => onSelect(v.id)}>
               <div className="ssp-cardHead">
-                <span className="ssp-provider"><Cloud size={18} color="#3b82f6" strokeWidth={1.8} /><span className="ssp-providerText">{v.provider || '—'}</span></span>
+                <span className="ssp-provider"><span className="ssp-providerIcon"><Cloud size={16} strokeWidth={1.8} aria-hidden="true" /></span><span className="ssp-providerText">{v.provider || '—'}</span></span>
                 <span className="ssp-priceBox">
-                  {cut > 0 && <span className={s.planPromoMeta}><s className={s.planOriginalPrice}>{formatPrice(listPrice)}</s><span className={s.planDiscountBadge}>{discountLabel(promo)}</span></span>}
-                  <span className="ssp-price" style={cut > 0 ? { color: 'var(--accent-deal)' } : undefined}>{formatPrice(listPrice - cut)}</span>
-                  {hourlyEnabled && Number(v.priceHourly) > 0 && <span className="ssp-priceHourly">{formatPrice(Number(v.priceHourly))}{t('perHour')}</span>}
+                  {hourlyPlan ? (
+                    <>
+                      <span className="ssp-billingTag">{t('dpPayAsYouGo')}</span>
+                      <span className="ssp-price ssp-hourlyPrice">{formatPrice(Number(v.priceHourly))}<span className="ssp-priceUnit">{t('perHour')}</span></span>
+                      <span className="ssp-monthlyCap">{t('dpMonthlyCap', { amount: formatPrice(priceForCycleHelper(v, 'MONTHLY')) })}</span>
+                    </>
+                  ) : (
+                    <>
+                      {cut > 0 && <span className={s.planPromoMeta}><s className={s.planOriginalPrice}>{formatPrice(listPrice)}</s><span className={s.planDiscountBadge}>{discountLabel(promo)}</span></span>}
+                      <span className="ssp-price" style={cut > 0 ? { color: 'var(--accent-deal)' } : undefined}>{formatPrice(listPrice - cut)}</span>
+                      {isHourly && <span className="ssp-monthlyCap">{t('dpHourlyUnavailable')}</span>}
+                    </>
+                  )}
                 </span>
               </div>
               <div className="ssp-specs">
@@ -1836,17 +1889,27 @@ function SelectServerPlan({ variants, billingCycle, selectedId, onSelect, hourly
                 <span className="ssp-spec"><MemoryStick size={15} strokeWidth={1.8} /> {fmtRam(v.ramMb)}</span>
                 <span className="ssp-spec"><HardDrive size={15} strokeWidth={1.8} /> {fmtDiskGb(v.diskGb)} Storage</span>
                 <span className="ssp-spec"><Wifi size={15} strokeWidth={1.8} /> {fmtEgress(v, unmetered)}</span>
-                {(v.node?.location || packageLocation) && (
-                  <span className="ssp-spec" style={{ gridColumn: '1 / -1', color: 'var(--accent-primary)', fontWeight: 600, alignItems: 'center', justifyContent: 'space-between' }}>
+                {(v.node?.location || packageLocation || freeIp) && (
+                  // Keep location and benefits aligned with the two specification columns.
+                  <span className="ssp-spec ssp-planMeta">
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0, overflowWrap: 'anywhere' }}>
-                      <CountryFlag location={v.node?.location || packageLocation} size={18} /> {v.node?.location || packageLocation}
+                      {(v.node?.location || packageLocation) && <><CountryFlag location={v.node?.location || packageLocation} size={18} /> {v.node?.location || packageLocation}</>}
                     </span>
-                    {v.cpuNote && (<em className={`ssp-cpubadge ${/dedicated/i.test(v.cpuNote) ? 'ded' : 'shared'}`}>{v.cpuNote}</em>)}
+                    {(v.cpuNote || freeIp) && (
+                      <span className="ssp-planBadges">
+                        {v.cpuNote && (<em className={`ssp-cpubadge ${/dedicated/i.test(v.cpuNote) ? 'ded' : 'shared'}`}>{v.cpuNote}</em>)}
+                        {freeIp && (
+                          <em className="ssp-cpubadge ded" data-free-ip style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                            <Globe size={12} strokeWidth={2} aria-hidden="true" style={{ color: 'inherit', marginTop: 0 }} />{t('dpPublicIpFreeBadge')}
+                          </em>
+                        )}
+                      </span>
+                    )}
                   </span>
                 )}
               </div>
               {oos && <div className="ssp-oos">{t('outOfStock')}</div>}
-            </div>
+            </button>
           );
         })}
       </div>

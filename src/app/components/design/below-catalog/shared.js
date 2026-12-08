@@ -1,12 +1,10 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import s from '../below-catalog.module.css';
 
-export const API_BASE = '';
+export const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 export function usePublicData(path, interval = 0) {
   const [version, setVersion] = useState(0);
   const [snapshot, setSnapshot] = useState(null);
@@ -17,7 +15,7 @@ export function usePublicData(path, interval = 0) {
       if (pending) return;
       pending = true;
       try {
-        const r = await previewFetch(API_BASE + path, { credentials: 'include', cache: 'no-store', signal: controller.signal });
+        const r = await fetch(API_BASE + path, { credentials: 'include', cache: 'no-store', signal: controller.signal });
         if (!r.ok) throw Error('Unavailable');
         const data = await r.json();
         if (active) setSnapshot({ path, data, error: false });

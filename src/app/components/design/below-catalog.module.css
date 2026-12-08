@@ -1,4 +1,4 @@
-.root { --bc-bg: #fff; --bc-soft: #f5f9ff; --bc-ink: #102540; --bc-muted: #61758d; --bc-line: #dce6f2; --bc-accent: #0064d2; --bc-tint: #e9f3ff; display: grid; gap: 26px; max-width: 1280px; margin: 28px auto 50px; padding: 0 20px; min-width: 0; color: var(--bc-ink); font-family: inherit; }
+.root { --bc-bg: #fff; --bc-soft: #f5f9ff; --bc-ink: #102540; --bc-muted: #475569; --bc-line: #dce6f2; --bc-accent: #0064d2; --bc-tint: #e9f3ff; display: grid; gap: 26px; max-width: 1280px; margin: 28px auto 50px; padding: 0 20px; min-width: 0; color: var(--bc-ink); font-family: inherit; }
 .root[data-below-theme="dark"] { --bc-bg: #0e223c; --bc-soft: #09182d; --bc-ink: #edf5ff; --bc-muted: #a9bed5; --bc-line: #263e5b; --bc-accent: #65baff; --bc-tint: #133253; }
 .root { overflow-wrap: anywhere; }
 .panel { padding: 32px; min-width: 0; border: 1px solid var(--bc-line); border-radius: 28px; background: var(--bc-bg); box-shadow: 0 10px 35px #16345b06; }

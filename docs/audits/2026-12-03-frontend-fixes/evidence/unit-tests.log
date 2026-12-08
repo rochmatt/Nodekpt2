@@ -1,0 +1,48 @@
+(node:2017101) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///www/wwwroot/nodekpt.com/frontend/src/app/lib/clientNamespaces.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /www/wwwroot/nodekpt.com/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ id: public views retain shared chrome and purchase messages without portal payloads (7.247248ms)
+✔ id: portal navigation receives its messages and preserves supplier-specific route boundaries (1.600769ms)
+✔ en: public views retain shared chrome and purchase messages without portal payloads (5.5348ms)
+✔ en: portal navigation receives its messages and preserves supplier-specific route boundaries (0.680086ms)
+(node:2017105) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///www/wwwroot/nodekpt.com/frontend/src/app/lib/sessionSnapshot.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /www/wwwroot/nodekpt.com/frontend/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ parallel refresh deduplicates and clear rejects late session (5.156898ms)
+✔ 401 is guest; server and network failure are error with no identity (37.48846ms)
+✔ fresh refresh after clear can authenticate while stale request cannot overwrite it (4.523939ms)
+✔ navigation uses segment boundaries, portal context and standalone documents (11.985877ms)
+✔ unread counts only current portal fields, rejects malformed responses (59.571268ms)
+✔ unread poller discards late account response and errors clear previous count (5.614039ms)
+✔ server access never creates a personal store; subscriptions can detach (0.929851ms)
+✔ error during refresh erases previous identity and preserves error classification (3.96527ms)
+✔ groupOsOptions groups the live catalog (15.460673ms)
+✔ pickVersion prefers current then default then first (3.563913ms)
+✔ isWindowsOs matches the backend rule (0.480534ms)
+✔ hostname rules (0.737763ms)
+✔ parseSshKeys accepts CRLF and blank lines (0.820387ms)
+✔ parseSshKeys mirrors the server: plain ASCII, space/tab separators, no DSA (0.300499ms)
+✔ 11 keys → sshTooMany (0.943977ms)
+✔ bad second line → sshInvalidLine 2 (0.306309ms)
+✔ passwordError mirrors the server rules (0.652794ms)
+✔ generatePassword: 16 chars, alphabet only, all 3 classes, passes the Windows rules (41.245322ms)
+✔ buildReinstallBody sends everything the buyer set (1.585621ms)
+✔ buildReinstallBody drops keys for Windows (0.251148ms)
+✔ buildReinstallBody omits an unchanged hostname (case-insensitive) (0.190544ms)
+✔ buildReinstallBody omits hostname and keys without accessFields (seller) (0.204691ms)
+✔ buildReinstallBody omits hostname and keys off Proxmox (0.206825ms)
+✔ buildReinstallBody omits password on VIRTFUSION (0.314966ms)
+✔ cleared contacts from the settings API stay hidden (2.61672ms)
+✔ clearing the address preserves the other configured contacts (0.348459ms)
+✔ configured contacts are trimmed and kept (0.273118ms)
+✔ missing settings still use defaults before branding is available (0.446661ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 355.225483

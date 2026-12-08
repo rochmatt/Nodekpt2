@@ -2,12 +2,11 @@
 
 /**
  * Dedicated (seller-owned) servers as a price ladder: every listing ordered from the
- * cheapest up along one rail of hexagon nodes (the logo's motif, the same language as
- * the homepage "how to order" line), each step showing what it costs over the one
- * before and a RAM bar relative to the biggest box, so the reader sees what more money
- * buys. Billing (monthly / hourly), location and the automated-panel filter re-rank the
- * ladder, and rungs glide to their new place instead of jumping. Phones: two compact
- * cards per row, numbered in ladder order.
+ * cheapest up, each card with a RAM bar relative to the biggest box, so the reader sees
+ * what more money buys. Billing (monthly / hourly), location and the automated-panel
+ * filter re-rank the ladder, and cards glide to their new place instead of jumping.
+ * The numbered hexagon rail was removed (owner 2026-11-20). Phones: two compact cards
+ * per row, the price on top.
  *
  * Truth: CPU, storage and network are the seller's own text, shown as written; RAM is
  * the only number compared. Root access is always delivered by the seller after
@@ -19,7 +18,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { ArrowRight, ChevronDown, Cpu, Globe, Store } from 'lucide-react';
 import CategoryTabs from '../../components/CategoryTabs';
-import { DealBadge, useDealNow } from '../../components/promo/PromoBits';
+import { DealBadge, useDealEndNow } from '../../components/promo/PromoBits';
 import { dealPriceAfter } from '../../lib/promo';
 import { countryCodeFromLocation } from '../../lib/countryFlag';
 import s from './dedicated.module.css';
@@ -99,7 +98,7 @@ export default function DedicatedLadder({ servers = null }) {
 
   const all = useMemo(() => servers || [], [servers]);
   // Clock only while a card has a deal, so an ended promotion drops back to the normal price.
-  const now = useDealNow(all.some((x) => x.deal));
+  const now = useDealEndNow(all.map((x) => x.deal));
   const hasHourly = all.some((x) => x.priceHourly != null);
   const autoCount = all.filter(isAuto).length;
   const showAutoFilter = autoCount > 0 && autoCount < all.length;
@@ -205,7 +204,6 @@ export default function DedicatedLadder({ servers = null }) {
               {list.map((sv, i) => {
                 const price = priceOf(sv, billing, now);
                 const deal = dealAfter(sv, billing, now) != null;
-                const step = i > 0 ? price - priceOf(list[i - 1], billing, now) : 0;
                 const ram = Number(sv.spec?.ramGb) || 0;
                 const cpu = sv.spec?.cpu;
                 const showCpu = cpu && !norm(sv.name).includes(norm(cpu)) && !norm(cpu).includes(norm(sv.name));
@@ -213,13 +211,9 @@ export default function DedicatedLadder({ servers = null }) {
                 return (
                   <li key={sv.packageId} ref={flipRef(sv.packageId)} className={s.rung}
                     style={{ '--f': list.length > 1 ? i / (list.length - 1) : 0 }}>
+                    {/* phones only: the price sits on top of the compact card (the card hides its own) */}
                     <div className={s.rail}>
-                      <span className={s.node} aria-hidden="true">{i + 1}</span>
-                      {/* phones show the price here (the card hides its own); wider screens show the step */}
                       <span className={`${s.railPrice} ${deal ? s.dealVal : ''}`}>{fmtStep(price)}<small> / {unit}</small></span>
-                      {i === 0 ? <span className={s.step}>{t('stepFirst')}</span>
-                        : step > 0 ? <span className={s.step} aria-label={t('deltaAria', { amount: fmtStep(step) })}>+{fmtStep(step)}</span>
-                          : <span className={s.step}>{t('stepSame')}</span>}
                     </div>
                     <article className={s.card} aria-labelledby={`ded-${sv.packageId}`}>
                       <div className={s.main}>

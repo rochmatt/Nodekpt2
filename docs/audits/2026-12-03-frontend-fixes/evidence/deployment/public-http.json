@@ -1,0 +1,222 @@
+{
+  "timestampUtc": "2026-12-03T00:31:10.651211+00:00",
+  "buildId": "V23KjYaWagM9bnJUsef85",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 1005597
+    },
+    {
+      "path": "/marketplace",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 317212
+    },
+    {
+      "path": "/marketplace/proxy",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 326012
+    },
+    {
+      "path": "/marketplace/bare-metal",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 286971
+    },
+    {
+      "path": "/marketplace/dedicated",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 296956
+    },
+    {
+      "path": "/auth/login",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 253331
+    },
+    {
+      "path": "/auth/register",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 268073
+    },
+    {
+      "path": "/auth/forgot-password",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 254918
+    },
+    {
+      "path": "/cart",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 259324
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 287651
+    },
+    {
+      "path": "/docs",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 271173
+    },
+    {
+      "path": "/status",
+      "status": 200,
+      "curlExit": 0,
+      "newBuildIdPresent": true,
+      "bytes": 281434
+    }
+  ],
+  "assets": [
+    {
+      "path": "/_next/static/chunks/0-9tqsqeybbhd.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/0_sw8t0h03uf3.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/0a1rq3hjalkz3.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/0k1lk04387xk2.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/0r-so2ypoum2e.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/12ikqlfb79me7.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/16awknq8h5pn9.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/1bl-7kl4wvt1d.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/1g_q8bptmnowd.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/1yf-a3w3rwjpl.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/20phm19vfb5d4.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/24n7a-2yukykz.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/251ef_9onme_g.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/26a2-ektxt_cb.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/2d-t-glgvzphd.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/2nubat8dvaczk.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/2uf5k-iwph8_l.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/32s-0cqnw-s2f.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/3_oih53-he9be.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/3jvgfrz5r41ws.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/3l1nka5xj4sk3.css",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/3plnpic23-cbr.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/412unclw_rhd7.js",
+      "status": 200,
+      "curlExit": 0
+    },
+    {
+      "path": "/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+      "status": 200,
+      "curlExit": 0
+    }
+  ],
+  "retainedOldAsset": {
+    "path": "/_next/static/chunks/19c3amwb72p18.js",
+    "status": 200,
+    "curlExit": 0
+  }
+}

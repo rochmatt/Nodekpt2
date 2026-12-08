@@ -6,7 +6,6 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '../../components/AuthProvider';
 import { api } from '../../lib/api';
-import { previewData } from '@/preview/api.mjs';
 import { providerTag } from '../../lib/providerLabel';
 import { useToast } from '../../components/Toast';
 import OrderIdCell, { SearchBar } from '../../components/OrderIdCell';
@@ -29,13 +28,13 @@ function getStatusClass(s) {
 }
 
 function AdminOrdersPageInner() {
-  const [orders, setOrders] = useState(() => previewData('/api/admin/orders', { role: 'ADMIN' })?.orders || []);
+  const [orders, setOrders] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1 });
   // The invoice document carries the buyer's tax data (NPWP/address), so it is gated on
   // tax.read — the same permission as its backend route and the /admin/orders/invoice page.
   const { hasPermission } = useAuth();
   const canInvoice = hasPermission('tax.read');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
   const searchParams = useSearchParams();
   const [search, setSearch] = useState(searchParams.get('q') || '');
@@ -94,10 +93,12 @@ function AdminOrdersPageInner() {
       if (ctForm.mode === 'PARTIAL') body.refundAmount = Math.max(0, Number(ctForm.amount) || 0);
       const r = await api.post(`/api/admin/vps/${ctVps.vpsInstance.id}/cancel-terminate`, body);
       const refunded = Number(r.refundAmount || 0);
-      addToast(refunded > 0 ? `VPS diterminasi · refund Rp ${refunded.toLocaleString('id-ID')} ke wallet buyer.` : 'VPS diterminasi.', 'success');
+      const refundText = refunded > 0 ? ` · refund Rp ${refunded.toLocaleString('id-ID')} ke wallet buyer` : '';
+      if (r.vmDestroyPending) addToast(`Layanan dibatalkan${refundText}. Node ${r.node || '-'} tidak merespons, jadi VM akan dihapus otomatis begitu node online lagi.`, 'info');
+      else addToast(`VPS diterminasi${refundText}.`, 'success');
       setCtVps(null);
       loadOrders();
-    } catch (e) { addToast(e.message || 'Gagal batalkan + terminate.', 'error'); }
+    } catch (e) { addToast(e.message || 'Gagal batalkan + terminate.', 'error'); loadOrders(); }
     finally { setCtBusy(false); }
   }
 

@@ -8,7 +8,7 @@
   --ded-cat: #7c3aed;
   --lad-a: #3b82f6; --lad-b: #10b981;
   --cta-bg: #0f766e; --cta-fg: #ffffff; --cta-hover: #115e59;
-  --auto-fg: #047857;
+  --auto-fg: #065f46;
   --deal-fg: var(--accent-deal, #db2777);
   --ink: var(--text-primary); --ink-2: var(--text-secondary); --ink-3: var(--text-tertiary);
   --line: var(--border-color); --card: var(--bg-card); --soft: var(--bg-secondary);
@@ -74,27 +74,15 @@
 .noMatch button { margin-left: 6px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: var(--cta-bg); text-decoration: underline; text-underline-offset: 3px; }
 
 .ladder { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-/* one line through every node, cheapest (blue) at the top to priciest (green) */
-.ladder::before {
-  content: ''; position: absolute; top: 30px; bottom: 30px; left: 21px; width: 2px; border-radius: 4px;
-  background: linear-gradient(180deg, var(--lad-a), var(--lad-b));
-}
 .rung {
   min-width: 0;
   --rung: color-mix(in oklab, var(--lad-a) calc(100% - var(--f, 0) * 100%), var(--lad-b));
-  position: relative; display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 14px; align-items: start;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
 }
-.rail { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; align-items: center; padding-top: 12px; }
-.node {
-  grid-row: span 2; display: grid; place-items: center; width: 44px; height: 50px;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: var(--rung); color: #ffffff; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700;
-  text-shadow: 0 1px 1px rgba(2, 6, 23, 0.25);
-}
-/* the rail says what each step costs over the one before; the card carries the price */
+/* the rail only exists on phones, where it carries the price; wider screens show the card alone */
+.rail { display: none; }
 .railPrice { display: none; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .railPrice small { font-family: var(--font-primary); font-size: 0.75rem; font-weight: 500; color: var(--ink-3); }
-.step { grid-row: span 2; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: color-mix(in srgb, var(--rung) 60%, var(--ink)); white-space: nowrap; }
 
 .card {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(176px, auto); gap: 22px; align-items: center;
@@ -219,12 +207,10 @@
   .buy .cta { margin: 0 0 0 auto; }
 }
 @media (max-width: 760px) {
-  .rung { grid-template-columns: 118px minmax(0, 1fr); gap: 10px; }
   .card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .how { grid-template-columns: minmax(0, 1fr); }
 }
-/* Phones: two compact cards per row, numbered in ladder order; each card carries its
-   own rung (node + price), so the rail line goes. */
+/* Phones: two compact cards per row in ladder order; each card shows its price on top. */
 @media (max-width: 560px) {
   .page { padding: 16px 16px 56px; }
   .intro { gap: 12px; margin-bottom: 16px; }
@@ -239,12 +225,9 @@
   .ladderHead { margin-top: 20px; }
   .h2 { font-size: 1.125rem; }
   .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .ladder::before { display: none; }
   .rung { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; }
   .rail { display: flex; align-items: center; gap: 8px; padding: 10px 10px 0; }
-  .node { grid-row: auto; flex: none; width: 26px; height: 30px; font-size: 0.75rem; }
   .railPrice { display: inline; }
-  .step { display: none; }
   .card { flex: 1; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 8px 10px 10px; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .card:hover { box-shadow: none; }
   .meta { gap: 4px 6px; }

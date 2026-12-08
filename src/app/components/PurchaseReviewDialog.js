@@ -11,7 +11,7 @@ import { reviewDrafts } from '../lib/reviewDrafts';
 import StarRating from './StarRating';
 import styles from './purchaseReview.module.css';
 
-const assetUrl = url => /^https?:\/\//.test(url || '') ? url : /^\/api\/uploads\//.test(url || '') ? `${''}${url}` : undefined;
+const assetUrl = url => /^https?:\/\//.test(url || '') ? url : /^\/api\/uploads\//.test(url || '') ? `${process.env.NEXT_PUBLIC_API_URL || ''}${url}` : undefined;
 function visibilityKey(review) {
   if (review.moderationStatus === 'HOLD') return 'held';
   if (review.hiddenByAdmin) return 'hidden';

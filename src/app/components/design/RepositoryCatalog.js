@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { RyusanCard } from './repository/cards/RyusanCard';
@@ -16,7 +17,7 @@ import { Style1CyberSlate } from './repository/cards/Style1CyberSlate';
 import { Style2ImmersiveBackdrop } from './repository/cards/Style2ImmersiveBackdrop';
 import { Style3EnterpriseSpec } from './repository/cards/Style3EnterpriseSpec';
 import { Style4CompactMarketplace } from './repository/cards/Style4CompactMarketplace';
-import { useNow } from '../promo/PromoBits';
+import { useDealEndNow } from '../promo/PromoBits';
 import RepositoryPromo from './RepositoryPromo';
 import { hasRepositoryCards, repositoryProduct } from '../../lib/repositoryCards';
 import { hasMobileCards } from '../../lib/mobileCatalog';
@@ -24,9 +25,6 @@ import { mobileCardConfig } from '../../lib/mobileCatalog';
 import MobileCardPresentation from './MobileCardPresentation';
 import './repository/cards/repository-cards.css';
 import s from './repository-catalog.module.css';
-import CompareToggle from '../CompareToggle';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 
 const CARDS = {
   ryusan: RyusanCard,
@@ -45,11 +43,10 @@ const CARDS = {
 };
 const RADIUS = { 8: 'rounded-lg', 16: 'rounded-2xl', 24: 'rounded-3xl' };
 
-function Catalog({ items, config, folded = false, compactPromo = false, uniformCards = false, showCompare = false }) {
+function Catalog({ items, config, folded = false, compactPromo = false, uniformCards = false }) {
   const router = useRouter();
   const t = useTranslations('siteDesign');
-  const mt = useTranslations('marketplace');
-  const now = useNow();
+  const now = useDealEndNow(items.map(item => (item.data || item.pkg || item.region || item.card || item.plan)?.deal));
   const [visitorDark, setVisitorDark] = useState(false);
   useEffect(() => {
     const sync = () => setVisitorDark(document.documentElement.dataset.theme === 'dark');
@@ -71,13 +68,11 @@ function Catalog({ items, config, folded = false, compactPromo = false, uniformC
     {items.map(item => {
       const product = repositoryProduct(item, config, now);
       const open = () => { if (product.href && !product.disabled) router.push(product.href); };
-      return <article key={product.id} className={s.item} role={showCompare && item.kind === 'pkg' ? undefined : 'link'} tabIndex={product.disabled || (showCompare && item.kind === 'pkg') ? undefined : 0}
-        aria-label={product.name} aria-disabled={product.disabled || undefined} inert={product.disabled || undefined}
+      return <article key={product.id} className={s.item} inert={product.disabled || undefined}
         data-repository-card={product.id} data-repository-href={product.href || ''} data-repository-price={product.rawPrice} data-repository-period={product.periodLabel}
-        onKeyDown={event => { if (event.target === event.currentTarget && event.key === 'Enter') { event.preventDefault(); open(); } }}
         onErrorCapture={event => {
           if (event.target.tagName === 'IMG' && !event.target.dataset.fallback) {
-            event.target.dataset.fallback = 'true'; event.target.src = product.fallbackImage;
+            event.target.dataset.fallback = 'true'; event.target.removeAttribute('srcset'); event.target.removeAttribute('sizes'); event.target.src = product.fallbackImage;
           }
         }}>
         <div className={`nodekpt-repository-cards ${s.source}`} data-repository-card-theme={dark ? 'dark' : 'light'}>
@@ -86,18 +81,18 @@ function Catalog({ items, config, folded = false, compactPromo = false, uniformC
             showOrderButton={config.showOrderButton} variant={dark ? 'dark' : 'light'} discountStyle={config.discountStyle} compactPromo={compactPromo}
             promo={compactPromo && config.desktopCardStyle !== 'ryusan' ? <RepositoryPromo product={product} style={config.discountStyle} dark={dark} compact /> : undefined} />
         </div>
-        {showCompare && item.kind === 'pkg' && <div data-catalog-compare className="nk:flex nk:flex-wrap nk:items-center nk:justify-between nk:gap-1"><Button asChild variant="link" size="sm"><Link href={product.href}>{mt('viewDetailsShort')}</Link></Button><CompareToggle product={item.pkg} /></div>}
         {!compactPromo && config.desktopCardStyle !== 'ryusan' && <RepositoryPromo product={product} style={config.discountStyle} dark={dark} />}
+        {product.href && !product.disabled && <Link data-product-link prefetch={false} href={product.href} className={s.cardLink} aria-label={product.name} />}
       </article>;
     })}
   </div>;
 }
 
-export default function RepositoryCatalog({ items, config, folded = false, surface = 'responsive', uniformCards = false, showCompare = false }) {
-  if (surface === 'mobile') return <Catalog items={items} config={mobileCardConfig(config)} folded={folded} compactPromo showCompare={showCompare} />;
-  if (surface === 'desktop' || hasMobileCards(config)) return <Catalog items={items} config={config} folded={folded} uniformCards={uniformCards} showCompare={showCompare} />;
+export default function RepositoryCatalog({ items, config, folded = false, surface = 'responsive', uniformCards = false }) {
+  if (surface === 'mobile') return <Catalog items={items} config={mobileCardConfig(config)} folded={folded} compactPromo />;
+  if (surface === 'desktop' || hasMobileCards(config)) return <Catalog items={items} config={config} folded={folded} uniformCards={uniformCards} />;
   return <>
-    <div className={s.desktopOnly}><Catalog items={items} config={config} folded={folded} uniformCards={uniformCards} showCompare={showCompare} /></div>
-    <div className={s.mobileOnly}><MobileCardPresentation config={config}><Catalog items={items} config={mobileCardConfig(config)} folded={folded} compactPromo showCompare={showCompare} /></MobileCardPresentation></div>
+    <div className={s.desktopOnly}><Catalog items={items} config={config} folded={folded} uniformCards={uniformCards} /></div>
+    <div className={s.mobileOnly}><MobileCardPresentation config={config}><Catalog items={items} config={mobileCardConfig(config)} folded={folded} compactPromo /></MobileCardPresentation></div>
   </>;
 }

@@ -1,0 +1,1908 @@
+--- a/messages/en.json
++++ b/messages/en.json
+@@ -542,6 +542,11 @@
+     "addonDriversChips": "GPU drivers|Proxy apps|Verified"
+   },
+   "marketplace": {
++    "sortLabel": "Sort products",
++    "filterCpuMin": "Minimum CPU",
++    "filterCpuMax": "Maximum CPU",
++    "filterRamMin": "Minimum RAM",
++    "filterRamMax": "Maximum RAM",
+     "viewGrid": "Grid view",
+     "viewList": "List view",
+     "title": "Marketplace",
+@@ -1183,6 +1188,7 @@
+     "stateOperational": "Operational",
+     "stateDegraded": "Degraded",
+     "stateDown": "Unavailable",
++    "stateUnknown": "Unknown",
+     "refresh": "Refresh status",
+     "comp_web_name": "Website & API",
+     "comp_web_desc": "Marketplace, accounts and the public API.",
+@@ -6394,6 +6400,7 @@
+     "boughtWeek": "{n} bought this week"
+   },
+   "publicShell": {
++    "skipContent": "Skip to content",
+     "searchPh": "Search VPS or location…",
+     "searchAria": "Search the marketplace",
+     "closeMenu": "Close menu",
+--- a/messages/id.json
++++ b/messages/id.json
+@@ -542,6 +542,11 @@
+     "addonDriversChips": "Driver GPU|Aplikasi proxy|Terverifikasi"
+   },
+   "marketplace": {
++    "sortLabel": "Urutkan produk",
++    "filterCpuMin": "CPU minimum",
++    "filterCpuMax": "CPU maksimum",
++    "filterRamMin": "RAM minimum",
++    "filterRamMax": "RAM maksimum",
+     "viewGrid": "Tampilan grid",
+     "viewList": "Tampilan list",
+     "title": "Marketplace",
+@@ -1183,6 +1188,7 @@
+     "stateOperational": "Operasional",
+     "stateDegraded": "Bermasalah",
+     "stateDown": "Tidak tersedia",
++    "stateUnknown": "Belum diketahui",
+     "refresh": "Muat ulang status",
+     "comp_web_name": "Website & API",
+     "comp_web_desc": "Marketplace, akun, dan API publik.",
+@@ -6394,6 +6400,7 @@
+     "boughtWeek": "{n} dibeli minggu ini"
+   },
+   "publicShell": {
++    "skipContent": "Lewati ke konten",
+     "searchPh": "Cari VPS atau lokasi…",
+     "searchAria": "Cari di marketplace",
+     "closeMenu": "Tutup menu",
+--- a/src/app/HomeV2.js
++++ b/src/app/HomeV2.js
+@@ -29,7 +29,7 @@
+ import { countryCodeFromLocation } from './lib/countryFlag';
+ import { buildHexNetwork, hexPoints, regionOf } from './lib/hexNetwork';
+ import { api } from './lib/api';
+-import { DealSwitch, DealBadge, useNow } from './components/promo/PromoBits';
++import { DealSwitch, DealBadge, useDealNow } from './components/promo/PromoBits';
+ import { dealPriceAfter } from './lib/promo';
+ import s from './homeV2.module.css';
+ import { useSiteDesign, DesignScope } from './components/design/SiteDesignContext';
+@@ -439,7 +439,7 @@
+           {locations.map((l) => (
+             <li key={l.name} style={{ '--reg': `var(--reg-${regionOf(l.name) || 'af'})`, '--share': `${share(l.count)}%` }}>
+               <Link href={`/marketplace?location=${encodeURIComponent(l.name)}`} className={`${s.locItem} ${s.locItemColor}`}
+-                aria-label={t('locsItemAria', { country: l.label || l.name, n: fmt(l.count) })}>
++                >
+                 <i className={s.locHex} aria-hidden="true" />
+                 <Flag location={l.name} size={18} />
+                 <span className={s.locName}>{l.label || l.name}</span>
+@@ -502,7 +502,7 @@
+ function ProductCards({ products, config, folded = false, mobile = false, dark = false }) {
+   const t = useTranslations('homeV2');
+   const sd = useTranslations('siteDesign');
+-  const now = useNow();
++  const now = useDealNow(products.some(product => product.deal));
+   const studio = config.template === 'studio';
+   const desktopColumns = Number.isInteger(config.desktopColumns) && config.desktopColumns >= 1 && config.desktopColumns <= 6 ? config.desktopColumns : 'auto';
+   const fixedColumns = studio && desktopColumns !== 'auto';
+@@ -576,6 +576,7 @@
+           categories={TABS.filter(x => x.key === 'all' || mobileKinds.has(x.key)).map(x => ({ id: x.key, label: x.key === 'vps' ? 'Cloud VPS' : x.key === 'bare' ? 'Bare Metal' : t(x.label) }))}
+           onCategoryChange={key => { setTab(key); onHeroFilterChange?.({ category: null }); setOpen(false); }} />}
+         {/* phones hide this header (the heading stays for screen readers) so the products come first */}
++        <h2 className={s.mobileCatalogHeading}>{t('productsTitle')}</h2>
+         <div className={`${s.sectionHead} ${s.productsHead}`} data-mobile-desktop-only>
+           <div>
+             <h2 className={s.h2}>{t('productsTitle')}</h2>
+@@ -838,7 +839,7 @@
+ function HelpBanner() {
+   const t = useTranslations('homeV2');
+   return (
+-    <section className={s.helpWrap}>
++    <section className={s.helpWrap} aria-label={t('helpTitle')}>
+       <div className={s.container}>
+         <div className={s.help}>
+           {/* eslint-disable-next-line @next/next/no-img-element */}
+@@ -886,18 +887,18 @@
+         </div>
+         {columns.map((c) => (
+           <div key={c.title} className={s.footerCol}>
+-            <h4>{c.title}</h4>
++            <h2>{c.title}</h2>
+             {c.links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+           </div>
+         ))}
+         {cmsPages.length > 0 && (
+           <div className={s.footerCol}>
+-            <h4>{tFooter('pages')}</h4>
++            <h2>{tFooter('pages')}</h2>
+             {cmsPages.map((p) => <Link key={p.slug} href={`/p/${p.slug}`}>{p.title}</Link>)}
+           </div>
+         )}
+         <div className={s.footerCol}>
+-          <h4>{t('footerContact')}</h4>
++          <h2>{t('footerContact')}</h2>
+           {contact.email && <a href={`mailto:${contact.email}`}><Mail size={14} /> {contact.email}</a>}
+           {contact.phone && <a href={telHref(contact.phone)}><Phone size={14} /> {contact.phone}</a>}
+           {contact.address && <span className={s.footerAddr}><MapPin size={14} /> {contact.address}</span>}
+--- /dev/null
++++ b/src/app/admin/PortalClient.js
+@@ -0,0 +1,79 @@
++'use client';
++
++import { usePathname } from 'next/navigation';
++import { AuthProvider, AuthGuard } from '../components/AuthProvider';
++import { ToastProvider } from '../components/Toast';
++import DashboardLayout from '../components/DashboardLayout';
++import ErrorBoundary from '../components/ErrorBoundary';
++
++/**
++ * Map admin route prefix → required permission.
++ * Matched by longest prefix that matches the current pathname.
++ * Routes not listed have no extra permission check (only `role=ADMIN`).
++ */
++const ROUTE_PERMISSIONS = [
++  ['/admin/settings',   'settings.read'],
++  ['/admin/site-design', 'settings.read'],
++  ['/admin/site-content', 'settings.read'],
++  ['/admin/ai',         'settings.read'],
++  ['/admin/users',      'users.read'],
++  ['/admin/orders/invoice', 'tax.read'],  // invoice doc carries buyer tax PII (NPWP/address) — matches the backend gate; longer prefix wins over /admin/orders
++  ['/admin/orders',     'orders.read'],
++  ['/admin/finance',    'finance.read'],
++  // Must be listed explicitly: matching is `pathname === prefix || pathname.startsWith(prefix + '/')`, so
++  // '/admin/finance-center' is NOT covered by '/admin/finance' and would otherwise only need role=ADMIN.
++  // (The page itself also asks the server whether the Finance Center is switched on; see FinanceCenterHome.)
++  ['/admin/finance-center', 'finance.read'],
++  ['/admin/sales',      'finance.read'],
++  ['/admin/qris-payments', 'finance.read'],
++  ['/admin/marketplace-ranking', 'packages.read'],
++  ['/admin/promotions', 'promotions.read'],
++  ['/admin/drivers',    'os.write'],
++  ['/admin/tickets',    'tickets.read'],
++  ['/admin/queue',      'stats.read'],
++  ['/admin/moderation', 'moderation.read'],
++  ['/admin/proxy',      'proxy.manage'],
++  ['/admin/proxy711',   'proxy.manage'],
++  ['/admin/hetzner',    'hetzner.manage'],
++  ['/admin/kimsufi',    'kimsufi.manage'],
++  ['/admin/webhorizon', 'webhorizon.manage'],
++  ['/admin/hosthatch',  'hosthatch.manage'],
++  ['/admin/vpsttt',     'vpsttt.manage'],
++  ['/admin/vultr',      'vultr.manage'],
++  ['/admin/datalix',    'datalix.manage'],
++  ['/admin/seo',        'settings.read'],
++];
++
++function requiredPermissionFor(pathname) {
++  if (!pathname) return null;
++  // Sort by longest prefix first so that nested routes match correctly.
++  const sorted = [...ROUTE_PERMISSIONS].sort((a, b) => b[0].length - a[0].length);
++  const match = sorted.find(([prefix]) => pathname === prefix || pathname.startsWith(prefix + '/'));
++  return match ? match[1] : null;
++}
++
++function AdminGuard({ children }) {
++  const pathname = usePathname();
++  const permission = requiredPermissionFor(pathname);
++  return (
++    <AuthGuard roles={['ADMIN']} permission={permission}>
++      {children}
++    </AuthGuard>
++  );
++}
++
++export default function AdminLayout({ children }) {
++  return (
++    <AuthProvider>
++      <ToastProvider>
++        <AdminGuard>
++          <DashboardLayout>
++            <ErrorBoundary>
++              {children}
++            </ErrorBoundary>
++          </DashboardLayout>
++        </AdminGuard>
++      </ToastProvider>
++    </AuthProvider>
++  );
++}
+--- a/src/app/admin/layout.js
++++ b/src/app/admin/layout.js
+@@ -1,79 +1,6 @@
+-'use client';
++import PortalMessages from '../components/PortalMessages';
++import PortalClient from './PortalClient';
+ 
+-import { usePathname } from 'next/navigation';
+-import { AuthProvider, AuthGuard } from '../components/AuthProvider';
+-import { ToastProvider } from '../components/Toast';
+-import DashboardLayout from '../components/DashboardLayout';
+-import ErrorBoundary from '../components/ErrorBoundary';
+-
+-/**
+- * Map admin route prefix → required permission.
+- * Matched by longest prefix that matches the current pathname.
+- * Routes not listed have no extra permission check (only `role=ADMIN`).
+- */
+-const ROUTE_PERMISSIONS = [
+-  ['/admin/settings',   'settings.read'],
+-  ['/admin/site-design', 'settings.read'],
+-  ['/admin/site-content', 'settings.read'],
+-  ['/admin/ai',         'settings.read'],
+-  ['/admin/users',      'users.read'],
+-  ['/admin/orders/invoice', 'tax.read'],  // invoice doc carries buyer tax PII (NPWP/address) — matches the backend gate; longer prefix wins over /admin/orders
+-  ['/admin/orders',     'orders.read'],
+-  ['/admin/finance',    'finance.read'],
+-  // Must be listed explicitly: matching is `pathname === prefix || pathname.startsWith(prefix + '/')`, so
+-  // '/admin/finance-center' is NOT covered by '/admin/finance' and would otherwise only need role=ADMIN.
+-  // (The page itself also asks the server whether the Finance Center is switched on; see FinanceCenterHome.)
+-  ['/admin/finance-center', 'finance.read'],
+-  ['/admin/sales',      'finance.read'],
+-  ['/admin/qris-payments', 'finance.read'],
+-  ['/admin/marketplace-ranking', 'packages.read'],
+-  ['/admin/promotions', 'promotions.read'],
+-  ['/admin/drivers',    'os.write'],
+-  ['/admin/tickets',    'tickets.read'],
+-  ['/admin/queue',      'stats.read'],
+-  ['/admin/moderation', 'moderation.read'],
+-  ['/admin/proxy',      'proxy.manage'],
+-  ['/admin/proxy711',   'proxy.manage'],
+-  ['/admin/hetzner',    'hetzner.manage'],
+-  ['/admin/kimsufi',    'kimsufi.manage'],
+-  ['/admin/webhorizon', 'webhorizon.manage'],
+-  ['/admin/hosthatch',  'hosthatch.manage'],
+-  ['/admin/vpsttt',     'vpsttt.manage'],
+-  ['/admin/vultr',      'vultr.manage'],
+-  ['/admin/datalix',    'datalix.manage'],
+-  ['/admin/seo',        'settings.read'],
+-];
+-
+-function requiredPermissionFor(pathname) {
+-  if (!pathname) return null;
+-  // Sort by longest prefix first so that nested routes match correctly.
+-  const sorted = [...ROUTE_PERMISSIONS].sort((a, b) => b[0].length - a[0].length);
+-  const match = sorted.find(([prefix]) => pathname === prefix || pathname.startsWith(prefix + '/'));
+-  return match ? match[1] : null;
++export default function Layout({ children }) {
++  return <PortalMessages><PortalClient>{children}</PortalClient></PortalMessages>;
+ }
+-
+-function AdminGuard({ children }) {
+-  const pathname = usePathname();
+-  const permission = requiredPermissionFor(pathname);
+-  return (
+-    <AuthGuard roles={['ADMIN']} permission={permission}>
+-      {children}
+-    </AuthGuard>
+-  );
+-}
+-
+-export default function AdminLayout({ children }) {
+-  return (
+-    <AuthProvider>
+-      <ToastProvider>
+-        <AdminGuard>
+-          <DashboardLayout>
+-            <ErrorBoundary>
+-              {children}
+-            </ErrorBoundary>
+-          </DashboardLayout>
+-        </AdminGuard>
+-      </ToastProvider>
+-    </AuthProvider>
+-  );
+-}
+--- a/src/app/auth/auth.module.css
++++ b/src/app/auth/auth.module.css
+@@ -146,7 +146,7 @@
+ }
+ 
+ .authLink {
+-  color: var(--accent-primary-light);
++  color: var(--accent-link);
+   font-weight: 600;
+ }
+ 
+@@ -515,3 +515,6 @@
+ }
+ .brandFeatureTitle { font-size: 0.875rem; font-weight: 600; }
+ .brandFeatureDesc { margin-top: 0.1rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.8); }
++
++/* Enlarge the checkbox's label, preserving its native semantics. */
++.authRemember { min-height: 44px; }
+--- a/src/app/auth/forgot-password/page.js
++++ b/src/app/auth/forgot-password/page.js
+@@ -125,7 +125,7 @@
+         <div className={styles.authOrb1}></div>
+         <div className={styles.authOrb2}></div>
+       </div>
+-      <div className={styles.authContainer}>
++      <main className={styles.authContainer}>
+         <Link href="/" className={styles.authLogo}>
+           <BrandLogo size={56} />
+         </Link>
+@@ -250,7 +250,7 @@
+             <p><Link href="/auth/login" className={styles.authLink}>{t('backToLogin')}</Link></p>
+           </div>
+         </div>
+-      </div>
++      </main>
+ 
+       <style jsx>{`
+         @keyframes spin { to { transform: rotate(360deg); } }
+--- a/src/app/auth/login/page.js
++++ b/src/app/auth/login/page.js
+@@ -483,7 +483,7 @@
+               onChange={(e) => { setRememberEmailOn(e.target.checked); if (!e.target.checked) forgetEmail(); }} />
+             <span>
+               {t('rememberEmail')}
+-              <span style={{ display: 'block', fontSize: 11.5, opacity: 0.75, lineHeight: 1.4 }}>
++              <span style={{ display: 'block', fontSize: 11.5, lineHeight: 1.4 }}>
+                 {t('rememberEmailHint')}
+               </span>
+             </span>
+--- a/src/app/auth/register/page.js
++++ b/src/app/auth/register/page.js
+@@ -415,6 +415,7 @@
+           position: relative;
+         }
+         .reg-pwd-toggle {
++          min-width: 32px;
+           position: absolute;
+           right: 10px; top: 50%;
+           transform: translateY(-50%);
+@@ -501,7 +502,7 @@
+           transform: scale(1);
+         }
+         :global(.reg-legal-link) {
+-          color: var(--accent-primary);
++          color: var(--accent-link);
+           font-weight: 600;
+           text-decoration: none;
+         }
+--- /dev/null
++++ b/src/app/buyer/PortalClient.js
+@@ -0,0 +1,33 @@
++'use client';
++
++import { usePathname } from 'next/navigation';
++import { AuthProvider, AuthGuard } from '../components/AuthProvider';
++import { ToastProvider } from '../components/Toast';
++import DashboardLayout from '../components/DashboardLayout';
++import ErrorBoundary from '../components/ErrorBoundary';
++
++export default function BuyerLayout({ children }) {
++  const pathname = usePathname();
++  // Any invoice detail view under /buyer/invoices/* — the MINV document
++  // (/buyer/invoices/:id) and the per-order receipt (/buyer/invoices/order/:n) —
++  // opens in its own tab and reads as a standalone document: render it WITHOUT the
++  // dashboard chrome (sidebar, top bar, onboarding banners), keeping only auth +
++  // toast + error boundary so the pay button and session guard still work. Only
++  // the list itself (/buyer/invoices, no trailing segment) keeps the chrome.
++  const bareInvoice = /^\/buyer\/invoices\/.+/.test(pathname || '');
++  const inner = <ErrorBoundary>{children}</ErrorBoundary>;
++  return (
++    <AuthProvider>
++      {/* SELLER included: a seller can also act as a buyer (own orders, wallet,
++          bare-metal, subscriptions). Mirrors the backend's
++          authorize('BUYER','SELLER','ADMIN') on /api/buyer. Without SELLER here,
++          a buyer who upgrades to seller gets bounced off /buyer/* (blank page)
++          and loses access to orders they already placed. */}
++      <AuthGuard roles={['BUYER', 'SELLER', 'ADMIN']}>
++        <ToastProvider>
++          {bareInvoice ? inner : <DashboardLayout>{inner}</DashboardLayout>}
++        </ToastProvider>
++      </AuthGuard>
++    </AuthProvider>
++  );
++}
+--- a/src/app/buyer/layout.js
++++ b/src/app/buyer/layout.js
+@@ -1,33 +1,6 @@
+-'use client';
++import PortalMessages from '../components/PortalMessages';
++import PortalClient from './PortalClient';
+ 
+-import { usePathname } from 'next/navigation';
+-import { AuthProvider, AuthGuard } from '../components/AuthProvider';
+-import { ToastProvider } from '../components/Toast';
+-import DashboardLayout from '../components/DashboardLayout';
+-import ErrorBoundary from '../components/ErrorBoundary';
+-
+-export default function BuyerLayout({ children }) {
+-  const pathname = usePathname();
+-  // Any invoice detail view under /buyer/invoices/* — the MINV document
+-  // (/buyer/invoices/:id) and the per-order receipt (/buyer/invoices/order/:n) —
+-  // opens in its own tab and reads as a standalone document: render it WITHOUT the
+-  // dashboard chrome (sidebar, top bar, onboarding banners), keeping only auth +
+-  // toast + error boundary so the pay button and session guard still work. Only
+-  // the list itself (/buyer/invoices, no trailing segment) keeps the chrome.
+-  const bareInvoice = /^\/buyer\/invoices\/.+/.test(pathname || '');
+-  const inner = <ErrorBoundary>{children}</ErrorBoundary>;
+-  return (
+-    <AuthProvider>
+-      {/* SELLER included: a seller can also act as a buyer (own orders, wallet,
+-          bare-metal, subscriptions). Mirrors the backend's
+-          authorize('BUYER','SELLER','ADMIN') on /api/buyer. Without SELLER here,
+-          a buyer who upgrades to seller gets bounced off /buyer/* (blank page)
+-          and loses access to orders they already placed. */}
+-      <AuthGuard roles={['BUYER', 'SELLER', 'ADMIN']}>
+-        <ToastProvider>
+-          {bareInvoice ? inner : <DashboardLayout>{inner}</DashboardLayout>}
+-        </ToastProvider>
+-      </AuthGuard>
+-    </AuthProvider>
+-  );
++export default function Layout({ children }) {
++  return <PortalMessages><PortalClient>{children}</PortalClient></PortalMessages>;
+ }
+--- a/src/app/cart/page.js
++++ b/src/app/cart/page.js
+@@ -184,11 +184,11 @@
+   }
+ 
+   return (
+-    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
++    <main style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
+       {/* Top bar */}
+       <div style={{ background: 'var(--bg-card)', borderBottom: '1px solid var(--border-color)' }}>
+         <div style={{ maxWidth: 1000, margin: '0 auto', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
+-          <Link href="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--accent-primary)', textDecoration: 'none', fontSize: 14, fontWeight: 600 }}>
++          <Link href="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--accent-link)', textDecoration: 'none', fontSize: 14, fontWeight: 600 }}>
+             <ArrowLeft size={16} /> {t('cartContinueShopping')}
+           </Link>
+           <h1 style={{ margin: 0, marginLeft: 'auto', fontSize: 20, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
+@@ -251,7 +251,7 @@
+                       <Link href={`/marketplace/${it.slug || it.packageId}`} style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', textDecoration: 'none' }}>
+                         {it.name}
+                       </Link>
+-                      {it.sellerName && <div style={{ fontSize: 12, color: '#94a3b8' }}>{it.sellerName}</div>}
++                      {it.sellerName && <div style={{ fontSize: 12, color: 'var(--text-muted-strong)' }}>{it.sellerName}</div>}
+                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
+                         {it.variantName && <span style={chip}>{it.variantName}</span>}
+                         {(it.subLocationLabel || it.subLocation) && <span style={chip}>📍 {it.subLocationLabel || it.subLocation}</span>}
+@@ -277,7 +277,7 @@
+                         <span style={{ minWidth: 20, textAlign: 'center', fontSize: 13, fontWeight: 600 }}>{qty}</span>
+                         <button type="button" onClick={() => updateQty(k, qty + 1)} aria-label={`${tc('increaseQty')}: ${it.name}`} style={qtyBtn(false)}><Plus size={13} /></button>
+                       </div>
+-                      <div className="cartItemPrice" style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-primary)', whiteSpace: 'nowrap' }}>{formatPrice((it.unitPrice || 0) * qty)}</div>
++                      <div className="cartItemPrice" style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-link)', whiteSpace: 'nowrap' }}>{formatPrice((it.unitPrice || 0) * qty)}</div>
+                     </div>
+                   </div>
+                 );
+@@ -291,7 +291,7 @@
+ 
+         {/* Summary column */}
+         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 14, padding: 18, position: 'sticky', top: 24 }}>
+-          <h3 style={{ margin: '0 0 14px', fontSize: 16, fontWeight: 800, color: 'var(--text-primary)' }}>{t('cartSummary')}</h3>
++          <h2 style={{ margin: '0 0 14px', fontSize: 16, fontWeight: 800, color: 'var(--text-primary)' }}>{t('cartSummary')}</h2>
+           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, color: 'var(--text-muted-strong)', marginBottom: 8 }}>
+             <span>{t('cartItems')}</span><span>{count}</span>
+           </div>
+@@ -302,7 +302,7 @@
+           {/* Payment method — one invoice covers the whole cart. */}
+           {user && gateways.length > 0 && (
+             <div style={{ marginBottom: 14 }}>
+-              <div style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
++              <div style={{ fontSize: 11, color: 'var(--text-muted-strong)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
+                 {t('cartPaymentMethod')}
+               </div>
+               <select className="form-input" value={gateway} onChange={(e) => setGateway(e.target.value)} style={{ width: '100%' }}>
+@@ -330,7 +330,7 @@
+             >
+               {checkingOut ? t('cartCheckoutProcessing') : !authChecked ? '…' : user ? t('cartCheckout') : t('cartCheckoutLogin')}
+             </button>
+-            <p style={{ fontSize: 11, color: '#94a3b8', marginTop: 10, marginBottom: 0, lineHeight: 1.5 }}>
++            <p style={{ fontSize: 11, color: 'var(--text-muted-strong)', marginTop: 10, marginBottom: 0, lineHeight: 1.5 }}>
+               {t('cartCheckoutNote')}<br />{t('cartAutoRenewDefault')}
+             </p>
+             {error && (
+@@ -351,7 +351,7 @@
+         paidText={t('cartQrPaid')}
+         onClose={() => { window.location.href = '/buyer/orders'; }}
+       />
+-    </div>
++    </main>
+   );
+ }
+ 
+--- a/src/app/components/AuthShell.js
++++ b/src/app/components/AuthShell.js
+@@ -24,7 +24,7 @@
+     <div className={styles.authSplit}>
+       <div className={styles.authSplitInner}>
+       {/* Form side */}
+-      <div className={styles.authFormSide}>
++      <main className={styles.authFormSide}>
+         <div className={`${styles.authFormInner} ${wide ? styles.authFormInnerWide : ''}`}>
+           <Link href="/" className={styles.authLogo2} aria-label="NodeKPT home">
+             <BrandLogo size={40} />
+@@ -42,7 +42,7 @@
+             })}
+           </p>
+         </div>
+-      </div>
++      </main>
+ 
+       {/* Brand side — desktop only */}
+       <aside className={styles.authBrandSide}>
+--- a/src/app/components/BareMetalFilters.js
++++ b/src/app/components/BareMetalFilters.js
+@@ -17,7 +17,7 @@
+ import { RovingGroup } from '../lib/a11yFilters';
+ import { regionName } from '../lib/countryFlag';
+ 
+-const TEAL = '#0d9488';
++const TEAL = '#0f766e';
+ const DEBOUNCE_MS = 280;
+ 
+ // Country name → ISO alpha-2 for the flag list (mirrors the bare-metal page).
+@@ -95,7 +95,7 @@
+           {active > 0 && (
+             <>
+               <button type="button" onClick={reset}
+-                style={{ marginLeft: 'auto', background: 'transparent', border: 'none', color: '#94a3b8', fontSize: 11.5, fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4, padding: 0 }}>
++                style={{ marginLeft: 'auto', background: 'transparent', border: 'none', color: 'var(--text-muted-strong)', fontSize: 11.5, fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4, padding: 0 }}>
+                 <RotateCcw size={12} /> {t('reset')}
+               </button>
+               <span style={{ background: TEAL, color: '#fff', borderRadius: 999, fontSize: 10, padding: '2px 7px', fontWeight: 700, minWidth: 20, textAlign: 'center' }}>{active}</span>
+@@ -117,7 +117,7 @@
+               is a comma-separated list; clicking a row toggles that country. */}
+           <RovingGroup as="ul" signature={(facets?.countries || []).length} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+             {(facets?.countries || []).length === 0 && (
+-              <li style={{ fontSize: 13, color: '#94a3b8', padding: '4px 2px' }}>{t('allCountries')}</li>
++              <li style={{ fontSize: 13, color: 'var(--text-muted-strong)', padding: '4px 2px' }}>{t('allCountries')}</li>
+             )}
+             {(facets?.countries || []).map((c) => {
+               const code = BM_COUNTRY_CODE[c];
+@@ -167,14 +167,14 @@
+         </Section>
+ 
+         <Section title={t('ram')}>
+-          <RangeSlider min={ramMin} max={ramMax} step={1}
++          <RangeSlider labelMin={`${t('ram')} ${t('min')}`} labelMax={`${t('ram')} ${t('max')}`} min={ramMin} max={ramMax} step={1}
+             valueMin={Number(draft.minRam) || ramMin} valueMax={Number(draft.maxRam) || ramMax}
+             formatValue={(v) => `${v} GB`}
+             onChange={(lo, hi) => set({ minRam: lo === ramMin ? undefined : lo, maxRam: hi === ramMax ? undefined : hi })} />
+         </Section>
+ 
+         <Section title={t('disk')}>
+-          <RangeSlider min={diskMin} max={diskMax} step={Math.max(1, Math.round((diskMax - diskMin) / 100))}
++          <RangeSlider labelMin={`${t('disk')} ${t('min')}`} labelMax={`${t('disk')} ${t('max')}`} min={diskMin} max={diskMax} step={Math.max(1, Math.round((diskMax - diskMin) / 100))}
+             valueMin={Number(draft.minDisk) || diskMin} valueMax={Number(draft.maxDisk) || diskMax}
+             formatValue={(v) => (v >= 1000 ? `${(v / 1000).toFixed(v % 1000 ? 1 : 0)} TB` : `${v} GB`)}
+             onChange={(lo, hi) => set({ minDisk: lo === diskMin ? undefined : lo, maxDisk: hi === diskMax ? undefined : hi })} />
+@@ -191,9 +191,9 @@
+       </div>
+ 
+       <style jsx global>{`
+-        .bm-range-input { position:absolute; inset:0; width:100%; height:22px; background:transparent; appearance:none; -webkit-appearance:none; pointer-events:none; margin:0; }
+-        .bm-range-input::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:18px; height:18px; background:var(--bg-card); border:2px solid ${TEAL}; border-radius:50%; cursor:grab; pointer-events:auto; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
+-        .bm-range-input::-moz-range-thumb { width:18px; height:18px; background:var(--bg-card); border:2px solid ${TEAL}; border-radius:50%; cursor:grab; pointer-events:auto; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
++        .bm-range-input { position:absolute; inset:0; width:100%; height:28px; background:transparent; appearance:none; -webkit-appearance:none; pointer-events:none; margin:0; }
++        .bm-range-input::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:24px; height:24px; background:var(--bg-card); border:2px solid ${TEAL}; border-radius:50%; cursor:grab; pointer-events:auto; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
++        .bm-range-input::-moz-range-thumb { width:24px; height:24px; background:var(--bg-card); border:2px solid ${TEAL}; border-radius:50%; cursor:grab; pointer-events:auto; box-shadow:0 1px 3px rgba(15,23,42,0.18); }
+         .bm-range-input::-moz-range-track, .bm-range-input::-webkit-slider-runnable-track { background:transparent; border:none; }
+         .bm-num::-webkit-outer-spin-button, .bm-num::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+       `}</style>
+@@ -247,14 +247,14 @@
+ function MoneyInput({ value, onChange, placeholder }) {
+   return (
+     <div style={{ position: 'relative', flex: 1 }}>
+-      <span style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', fontSize: 11, color: '#94a3b8', fontWeight: 600, pointerEvents: 'none' }}>Rp</span>
++      <span style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', fontSize: 11, color: 'var(--text-muted-strong)', fontWeight: 600, pointerEvents: 'none' }}>Rp</span>
+       <input type="number" placeholder={placeholder} value={value || ''} onChange={(e) => onChange(e.target.value || undefined)} className="bm-num"
+         style={{ ...inputStyle, padding: '8px 8px 8px 28px', MozAppearance: 'textfield' }} />
+     </div>
+   );
+ }
+ 
+-function RangeSlider({ min, max, step = 1, valueMin, valueMax, formatValue, onChange }) {
++function RangeSlider({ min, max, step = 1, valueMin, valueMax, formatValue, labelMin, labelMax, onChange }) {
+   const lo = Math.min(valueMin, valueMax);
+   const hi = Math.max(valueMin, valueMax);
+   const span = max - min || 1;
+@@ -267,11 +267,11 @@
+         <span style={{ color: 'var(--border-color-hover)' }}>—</span>
+         <span>{formatValue(hi)}</span>
+       </div>
+-      <div style={{ position: 'relative', height: 22 }}>
++      <div style={{ position: 'relative', height: 28 }}>
+         <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 4, marginTop: -2, background: 'var(--bg-tertiary)', borderRadius: 999 }} />
+         <div style={{ position: 'absolute', top: '50%', left: `${pctLo}%`, right: `${100 - pctHi}%`, height: 4, marginTop: -2, background: TEAL, borderRadius: 999 }} />
+-        <input type="range" min={min} max={max} step={step} value={lo} onChange={(e) => onChange(Math.min(Number(e.target.value), hi), hi)} className="bm-range-input" style={{ zIndex: lo > max - hi ? 3 : 2 }} />
+-        <input type="range" min={min} max={max} step={step} value={hi} onChange={(e) => onChange(lo, Math.max(Number(e.target.value), lo))} className="bm-range-input" style={{ zIndex: 3 }} />
++        <input type="range" min={min} max={max} step={step} value={lo} aria-label={labelMin} aria-valuetext={formatValue(lo)} onChange={(e) => onChange(Math.min(Number(e.target.value), hi), hi)} className="bm-range-input" style={{ zIndex: lo > max - hi ? 3 : 2 }} />
++        <input type="range" min={min} max={max} step={step} value={hi} aria-label={labelMax} aria-valuetext={formatValue(hi)} onChange={(e) => onChange(lo, Math.max(Number(e.target.value), lo))} className="bm-range-input" style={{ zIndex: 3 }} />
+       </div>
+     </div>
+   );
+--- a/src/app/components/CategoryTabs.js
++++ b/src/app/components/CategoryTabs.js
+@@ -101,11 +101,11 @@
+           font-size: 10px;
+           font-weight: 700;
+           background: rgba(148, 163, 184, 0.14);
+-          color: var(--status-neutral-fg);
++          color: var(--text-muted-strong);
+         }
+         .catTabCountActive {
+           background: rgba(13, 148, 136, 0.14);
+-          color: var(--tint-accent-fg, #0f766e);
++          color: var(--text-primary);
+         }
+         .catTabUnderline {
+           position: absolute;
+--- a/src/app/components/LanguageSwitcher.js
++++ b/src/app/components/LanguageSwitcher.js
+@@ -73,7 +73,7 @@
+       <button
+         type="button"
+         onClick={() => setOpen((v) => !v)}
+-        aria-label={t('label')}
++        aria-label={`${t('label')}: ${current.code.toUpperCase()}`}
+         aria-haspopup={isMobile ? 'dialog' : 'menu'}
+         aria-expanded={open}
+         disabled={isPending}
+--- a/src/app/components/MarketplaceFilters.js
++++ b/src/app/components/MarketplaceFilters.js
+@@ -19,6 +19,7 @@
+ // fed RAW location strings ("Surabaya, Indonesia"), which the old local copy
+ // couldn't parse — the shared one splits comma segments itself.
+ import { countryCodeFromLocation as ccFromLocation } from '../lib/countryFlag';
++import styles from './MarketplaceFilters.module.css';
+ 
+ // Slider bounds — VPS specs realistically span these ranges in the catalog.
+ // Edge values (VCPU_MIN, VCPU_MAX) double as the "no filter" defaults:
+@@ -153,6 +154,7 @@
+ 
+       <Section title={t('filterVcpu')}>
+         <RangeSlider
++          labelMin={t('filterCpuMin')} labelMax={t('filterCpuMax')}
+           min={VCPU_MIN}
+           max={VCPU_MAX}
+           step={1}
+@@ -168,6 +170,7 @@
+ 
+       <Section title={t('filterRam')}>
+         <RangeSlider
++          labelMin={t('filterRamMin')} labelMax={t('filterRamMax')}
+           min={RAM_MIN_GB}
+           max={RAM_MAX_GB}
+           step={1}
+@@ -267,12 +270,11 @@
+       <button
+         ref={triggerRef}
+         onClick={() => setOpen(true)}
+-        className="mp-filter-mobile-trigger"
++        className={`mp-filter-mobile-trigger ${styles.mobileTrigger}`}
+         aria-expanded={open}
+         aria-controls="mp-filter-drawer"
+         aria-haspopup="dialog"
+         style={{
+-          display: 'none',
+           background: 'var(--bg-card)', border: '1px solid var(--border-color-hover)', borderRadius: 7,
+           padding: '8px 12px', fontSize: 13, fontWeight: 600, color: 'var(--text-primary)',
+           cursor: 'pointer', alignItems: 'center', gap: 6,
+@@ -292,7 +294,7 @@
+       {/* Desktop inline sidebar — no maxHeight/scroll: content flows
+           naturally and the column doesn't sprout a second scrollbar. */}
+       <aside
+-        className="mp-filter-desktop"
++        className={`mp-filter-desktop ${styles.desktop}`}
+         style={{
+           background: 'var(--bg-card)',
+           border: '1px solid var(--border-color)',
+@@ -381,10 +383,6 @@
+       )}
+ 
+       <style jsx>{`
+-        @media (max-width: 900px) {
+-          :global(.mp-filter-mobile-trigger) { display: inline-flex !important; }
+-          :global(.mp-filter-desktop) { display: none !important; }
+-        }
+         /* Strip the WebKit number-input arrows so the price field reads
+            as a clean money field — the "Rp" prefix already disambiguates. */
+         :global(.mp-price-input::-webkit-outer-spin-button),
+@@ -399,7 +397,7 @@
+           position: absolute;
+           inset: 0;
+           width: 100%;
+-          height: 22px;
++          height: 28px;
+           background: transparent;
+           appearance: none;
+           -webkit-appearance: none;
+@@ -409,8 +407,8 @@
+         :global(.mp-range-input::-webkit-slider-thumb) {
+           -webkit-appearance: none;
+           appearance: none;
+-          width: 18px;
+-          height: 18px;
++          width: 24px;
++          height: 24px;
+           background: var(--bg-card);
+           border: 2px solid var(--accent-primary);
+           border-radius: 50%;
+@@ -428,8 +426,8 @@
+           transform: scale(1.15);
+         }
+         :global(.mp-range-input::-moz-range-thumb) {
+-          width: 18px;
+-          height: 18px;
++          width: 24px;
++          height: 24px;
+           background: var(--bg-card);
+           border: 2px solid var(--accent-primary);
+           border-radius: 50%;
+@@ -686,7 +684,7 @@
+  * Native ranges keep us free of touch-handling code (mouse + touch + keyboard
+  * all work for free) — much smaller than rolling our own drag math.
+  */
+-function RangeSlider({ min, max, step = 1, valueMin, valueMax, formatValue, onChange }) {
++function RangeSlider({ min, max, step = 1, valueMin, valueMax, formatValue, onChange, labelMin, labelMax }) {
+   // Guard against transient invalid states while the user drags one handle
+   // past the other; we always emit `lo <= hi`.
+   const lo = Math.min(valueMin, valueMax);
+@@ -715,7 +713,7 @@
+         <span>{formatValue(hi)}</span>
+       </div>
+ 
+-      <div style={{ position: 'relative', height: 22 }}>
++      <div style={{ position: 'relative', height: 28 }}>
+         {/* Track background */}
+         <div style={{
+           position: 'absolute', top: '50%', left: 0, right: 0,
+@@ -735,13 +733,13 @@
+             on the track itself so the handles get clicks. */}
+         <input
+           type="range" min={min} max={max} step={step}
+-          value={lo} onChange={handleLo}
++          value={lo} onChange={handleLo} aria-label={labelMin} aria-valuetext={formatValue(lo)}
+           className="mp-range-input"
+           style={{ zIndex: lo > max - hi ? 3 : 2 }}
+         />
+         <input
+           type="range" min={min} max={max} step={step}
+-          value={hi} onChange={handleHi}
++          value={hi} onChange={handleHi} aria-label={labelMax} aria-valuetext={formatValue(hi)}
+           className="mp-range-input"
+           style={{ zIndex: 3 }}
+         />
+--- /dev/null
++++ b/src/app/components/MarketplaceFilters.module.css
+@@ -0,0 +1,8 @@
++/* Keep sidebar geometry correct before client JavaScript inserts styled-jsx. */
++.mobileTrigger { display: inline-flex; }
++.desktop { display: none; }
++
++@media (min-width: 901px) {
++  .mobileTrigger { display: none; }
++  .desktop { display: block; }
++}
+--- /dev/null
++++ b/src/app/components/PortalMessages.js
+@@ -0,0 +1,9 @@
++import { NextIntlClientProvider } from 'next-intl';
++import { getMessages } from 'next-intl/server';
++import { portalClientMessages } from '../lib/clientNamespaces';
++
++// A server boundary reloads portal messages even after navigation from a public page.
++export default async function PortalMessages({ children }) {
++  const messages = portalClientMessages(await getMessages());
++  return <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>;
++}
+--- a/src/app/components/PublicShell.js
++++ b/src/app/components/PublicShell.js
+@@ -11,7 +11,7 @@
+  *                     (slide-down panel: Marketplace + Login + Daftar)
+  */
+ 
+-import { useEffect, useState } from 'react';
++import { useEffect, useRef, useState } from 'react';
+ import Link from 'next/link';
+ import { useRouter } from 'next/navigation';
+ import { useTranslations } from 'next-intl';
+@@ -33,6 +33,8 @@
+ export default function PublicShell({ children }) {
+   const { user } = useAuth();
+   const [open, setOpen] = useState(false);
++  const menuTrigger = useRef(null);
++  const menuPanel = useRef(null);
+   const [searchQ, setSearchQ] = useState('');
+   const router = useRouter();
+   const t = useTranslations('nav');
+@@ -72,11 +74,17 @@
+   // mobile breakpoint (e.g. portrait → landscape on tablet).
+   useEffect(() => {
+     if (!open) return;
++    const trigger = menuTrigger.current;
++    menuPanel.current?.querySelector('a, button')?.focus();
++    const onKey = event => { if (event.key === 'Escape') { event.preventDefault(); setOpen(false); } };
++    document.addEventListener('keydown', onKey);
+     const prev = document.body.style.overflow;
+     document.body.style.overflow = 'hidden';
+     const onResize = () => { if (window.innerWidth > 768) setOpen(false); };
+     window.addEventListener('resize', onResize);
+     return () => {
++      document.removeEventListener('keydown', onKey);
++      trigger?.focus();
+       document.body.style.overflow = prev;
+       window.removeEventListener('resize', onResize);
+     };
+@@ -112,7 +120,7 @@
+           box-shadow: 0 10px 30px rgba(15,23,42,.12); padding: 6px;
+           display: none; z-index: 100;
+         }
+-        .ps-navHasSub:hover > .ps-navSub { display: block; }
++        .ps-navHasSub:hover > .ps-navSub, .ps-navHasSub:focus-within > .ps-navSub { display: block; }
+         .ps-navSubLink {
+           display: block; padding: 8px 12px; border-radius: 7px;
+           font-size: 13.5px; color: var(--text-secondary); text-decoration: none; white-space: nowrap;
+@@ -236,6 +244,7 @@
+       `}</style>
+ 
+       <header className="ps-header">
++        <a href="#public-content" className="skip-link">{tps('skipContent')}</a>
+         <div className="ps-row">
+           <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }} onClick={close}>
+             <BrandLogo size={34} />
+@@ -301,7 +310,9 @@
+             <HeaderCart iconClassName="ps-iconBtn" badgeClassName="ps-iconBadge" ariaLabel="Keranjang" />
+             <button
+               type="button"
++              ref={menuTrigger}
+               className="ps-hamburger"
++              aria-controls="public-mobile-menu"
+               onClick={() => setOpen((v) => !v)}
+               aria-label={open ? tps('closeMenu') : tps('openMenu')}
+               aria-expanded={open}
+@@ -312,7 +323,7 @@
+         </div>
+ 
+         {open && <div className="ps-backdrop" onClick={close} aria-hidden="true" />}
+-        <div className={`ps-panel ${open ? 'ps-panel--open' : ''}`}>
++        <div id="public-mobile-menu" ref={menuPanel} inert={!open} className={`ps-panel ${open ? 'ps-panel--open' : ''}`}>
+           <div className="ps-panelInner">
+             <Link href="/marketplace" className="ps-panelLink" onClick={close}>{t('marketplace')}</Link>
+             <Link href="/marketplace/proxy" className="ps-panelLink" onClick={close}>{t('proxy')}</Link>
+@@ -355,7 +366,7 @@
+         </div>
+       </header>
+ 
+-      <main style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 20px' }}>
++      <main id="public-content" tabIndex={-1} style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 20px' }}>
+         {children}
+       </main>
+     </div>
+--- a/src/app/components/ReinstallModal.js
++++ b/src/app/components/ReinstallModal.js
+@@ -13,7 +13,7 @@
+ import { useTranslations } from 'next-intl';
+ import { api } from '../lib/api';
+ import { useToast } from './Toast';
+-import EscapeToClose from './EscapeToClose';
++
+ import { OsIcon } from '../lib/osIcon';
+ import {
+   groupOsOptions, pickVersion, isWindowsOs, normalizeHostname, hostnameError, parseSshKeys,
+@@ -62,6 +62,13 @@
+   const [log, setLog] = useState(null);
+   const [doneHostname, setDoneHostname] = useState(null);
+   const inFlight = useRef(false);
++  const dialogRef = useRef(null);
++  useEffect(() => {
++    if (!shown || inline) return;
++    const dialog = dialogRef.current;
++    dialog.showModal();
++    return () => dialog.close();
++  }, [shown, inline]);
+ 
+   const groups = useMemo(() => groupOsOptions(options), [options]);
+   const group = groups.find((g) => g.family === familyKey);
+@@ -105,7 +112,7 @@
+   }, [shown, load]);
+   const reset = () => { clearForm(); load(); };
+   // Inline there is nothing to close: Cancel / Finish start over (and refresh the "current" badge).
+-  const close = inline ? reset : onClose;
++  const close = inline ? reset : () => { dialogRef.current?.close(); onClose?.(); };
+ 
+   useEffect(() => {
+     if (phase !== 'running' || !logId) return;
+@@ -344,29 +351,21 @@
+   if (inline) return <div>{body}</div>;
+ 
+   return (
+-    <div style={{
+-      position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.55)',
+-      display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16,
+-    }}>
+-      <EscapeToClose onClose={phase === 'running' || busy ? undefined : onClose} />
+-      <div role="dialog" aria-modal="true" aria-labelledby={`${id}-title`} onClick={(e) => e.stopPropagation()} style={{
+-        background: 'var(--bg-card)', borderRadius: 12, padding: 24,
+-        maxWidth: 600, width: '100%', maxHeight: '90vh', overflowY: 'auto',
+-        boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
+-      }}>
++    <dialog ref={dialogRef} className={f.dialog} aria-labelledby={`${id}-title`}
++      closedBy={phase === 'running' || busy ? 'none' : 'closerequest'}
++      onCancel={event => { event.preventDefault(); if (phase !== 'running' && !busy) close(); }}>
+         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+             <Disc size={22} color="var(--accent-primary)" />
+             <h3 id={`${id}-title`} style={{ margin: 0, fontSize: 18 }}>{t('title')}</h3>
+           </div>
+           {phase !== 'running' && !busy && (
+-            <button onClick={onClose} aria-label={tc('close')} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
++            <button onClick={close} aria-label={tc('close')} style={{ background: 'none', border: 'none', cursor: 'pointer', minWidth: 44, minHeight: 44, flexShrink: 0 }}>
+               <X size={20} />
+             </button>
+           )}
+         </div>
+         {body}
+-      </div>
+-    </div>
++    </dialog>
+   );
+ }
+--- a/src/app/components/ServerQuickActions.js
++++ b/src/app/components/ServerQuickActions.js
+@@ -73,7 +73,7 @@
+       {items.length > 0 && actions.length > 0 && <div role="separator" className={s.sep} />}
+       {items.map(({ key, label, Icon, href, target, onClick, danger, disabled }) => href
+         ? <Link role="menuitem" key={key} href={href} target={target} rel={target ? 'noopener noreferrer' : undefined} className={danger ? s.danger : undefined} onClick={() => setOpen(false)}>{Icon && <Icon size={16} aria-hidden="true" />}{label}</Link>
+-        : <button role="menuitem" type="button" key={key} disabled={disabled} className={danger ? s.danger : undefined} onClick={() => { setOpen(false); onClick(); }}>{Icon && <Icon size={16} aria-hidden="true" />}{label}</button>)}
++        : <button role="menuitem" type="button" key={key} disabled={disabled} className={danger ? s.danger : undefined} onClick={() => { trigger.current?.focus(); setOpen(false); onClick(); }}>{Icon && <Icon size={16} aria-hidden="true" />}{label}</button>)}
+     </div>, document.body)}
+     {confirming && <SellerVmDialog title={t(confirming)} closeLabel={t('cancel')} busy={busy} onClose={() => setConfirming(null)}><p className={s.confirm}>{t('confirmAction', { action: t(confirming), name: hostname })}</p>{confirming === 'stop' && powerNotice && <p>{powerNotice}</p>}<div className={s.actions}><button className={s.button} disabled={busy} onClick={() => setConfirming(null)}>{t('cancel')}</button><button className={s.button} disabled={busy} onClick={() => submit(confirming)}>{busy ? t('processing') : t('confirm')}</button></div></SellerVmDialog>}
+   </>;
+--- /dev/null
++++ b/src/app/components/design/CatalogImage.js
+@@ -0,0 +1,10 @@
++import Image from 'next/image';
++
++/** Optimize same-origin uploads; preserve arbitrary seller URLs and SVG fallbacks. */
++export default function CatalogImage({ src, alt, priority = false, eager = false, ...props }) {
++  const local = typeof src === 'string' && src.startsWith('/') && !src.startsWith('//');
++  return <Image {...props} src={src} alt={alt} width={1280} height={800}
++    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
++    loading={priority || eager ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}
++    unoptimized={!local || /\.svg(?:[?#]|$)/i.test(src)} />;
++}
+--- a/src/app/components/design/MobileCatalog.js
++++ b/src/app/components/design/MobileCatalog.js
+@@ -1,13 +1,14 @@
+ 'use client';
+ 
+ import { useEffect, useState } from 'react';
++import Link from 'next/link';
+ import { useRouter } from 'next/navigation';
+ import { MobileTwoGridRyusanCard, MobileTwoGridNoButtonCard, MobileTwoGridCyberCard, MobileTwoGridEcommerceCard, MobileTwoGridSlateCard, MobileTwoGridScarcityCard } from './repository/mobile/MobileTwoGridCards';
+ import { MobileTapRowCard } from './repository/mobile/MobileTapRowCard';
+ import { MobileBentoCard } from './repository/mobile/MobileBentoCard';
+ import { MobileSwipeCard } from './repository/mobile/MobileSwipeCard';
+ import { MobileQuickAddCard } from './repository/mobile/MobileQuickAddCard';
+-import { useNow } from '../promo/PromoBits';
++import { useDealNow } from '../promo/PromoBits';
+ import RepositoryPromo from './RepositoryPromo';
+ import { hasMobileCards, mobileProduct, mobileAppearance, mobileCardConfig } from '../../lib/mobileCatalog';
+ import MobileCardPresentation from './MobileCardPresentation';
+@@ -17,7 +18,7 @@
+ const CARDS = { two_grid_ryusan: MobileTwoGridRyusanCard, two_grid_nobtn: MobileTwoGridNoButtonCard, two_grid_cyber: MobileTwoGridCyberCard, two_grid_ecom: MobileTwoGridEcommerceCard, two_grid_slate: MobileTwoGridSlateCard, two_grid_scarcity: MobileTwoGridScarcityCard, tap_row: MobileTapRowCard, bento: MobileBentoCard, swipe: MobileSwipeCard, quick_add: MobileQuickAddCard };
+ export default function MobileCatalog({ items, config, folded = false }) {
+   const router = useRouter();
+-  const now = useNow();
++  const now = useDealNow(items.some(item => (item.data || item.pkg || item.region || item.card || item.plan)?.deal));
+   const [visitorDark, setVisitorDark] = useState(false);
+   useEffect(() => {
+     const sync = () => setVisitorDark(document.documentElement.dataset.theme === 'dark');
+@@ -30,15 +31,15 @@
+   const { dark, showOrderButton } = mobileAppearance(config, visitorDark);
+   const presentation = mobileCardConfig(config);
+   return <MobileCardPresentation config={config}><div className={`nodekpt-repository-mobile ${s.catalog} ${style.startsWith('two_grid') ? s.twoGrid : style === 'swipe' ? s.swipe : s.oneColumn} ${style === 'bento' ? s.bento : ''} ${folded && style !== 'swipe' ? s.folded : ''}`} data-mobile-style={style} data-mobile-theme={dark ? 'dark' : 'light'}>
+-    {items.map(item => {
++    {items.map((item, index) => {
+       const product = mobileProduct(item, presentation, now);
+       const open = () => { if (product.href && !product.disabled) router.push(product.href); };
+       return <article key={product.id} data-mobile-card={product.id} data-mobile-href={product.href || ''} data-mobile-price={product.rawPrice} data-mobile-period={product.periodLabel}
+-        className={s.item} role="link" tabIndex={product.disabled ? -1 : 0} aria-label={product.name} aria-disabled={product.disabled || undefined} inert={product.disabled || undefined}
+-        onKeyDown={e => { if (e.target === e.currentTarget && e.key === 'Enter') { e.preventDefault(); open(); } }}
+-        onErrorCapture={e => { if (e.target.tagName === 'IMG' && !e.target.dataset.fallback) { e.target.dataset.fallback = 'true'; e.target.src = product.fallbackImage; } }}>
+-        <Card product={product} billingPeriod="monthly" currency="IDR" onOrder={open} showOrderButton={showOrderButton} variant={dark ? 'dark' : 'light'}
++        className={s.item} inert={product.disabled || undefined}
++        onErrorCapture={e => { if (e.target.tagName === 'IMG' && !e.target.dataset.fallback) { e.target.dataset.fallback = 'true'; e.target.removeAttribute('srcset'); e.target.removeAttribute('sizes'); e.target.src = product.fallbackImage; } }}>
++        <Card product={product} billingPeriod="monthly" currency="IDR" onOrder={open} showOrderButton={showOrderButton} variant={dark ? 'dark' : 'light'} imagePriority={index === 0} imageEager={index < 2}
+           promo={<RepositoryPromo product={product} style={presentation.discountStyle} dark={dark} compact />} />
++        {product.href && !product.disabled && <Link data-product-link prefetch={false} href={product.href} className={s.cardLink} aria-label={product.name} />}
+       </article>;
+     })}
+   </div></MobileCardPresentation>;
+--- a/src/app/components/design/RepositoryCatalog.js
++++ b/src/app/components/design/RepositoryCatalog.js
+@@ -1,6 +1,7 @@
+ 'use client';
+ 
+ import { useEffect, useState } from 'react';
++import Link from 'next/link';
+ import { useRouter } from 'next/navigation';
+ import { useTranslations } from 'next-intl';
+ import { RyusanCard } from './repository/cards/RyusanCard';
+@@ -16,7 +17,7 @@
+ import { Style2ImmersiveBackdrop } from './repository/cards/Style2ImmersiveBackdrop';
+ import { Style3EnterpriseSpec } from './repository/cards/Style3EnterpriseSpec';
+ import { Style4CompactMarketplace } from './repository/cards/Style4CompactMarketplace';
+-import { useNow } from '../promo/PromoBits';
++import { useDealNow } from '../promo/PromoBits';
+ import RepositoryPromo from './RepositoryPromo';
+ import { hasRepositoryCards, repositoryProduct } from '../../lib/repositoryCards';
+ import { hasMobileCards } from '../../lib/mobileCatalog';
+@@ -45,7 +46,7 @@
+ function Catalog({ items, config, folded = false, compactPromo = false, uniformCards = false }) {
+   const router = useRouter();
+   const t = useTranslations('siteDesign');
+-  const now = useNow();
++  const now = useDealNow(items.some(item => (item.data || item.pkg || item.region || item.card || item.plan)?.deal));
+   const [visitorDark, setVisitorDark] = useState(false);
+   useEffect(() => {
+     const sync = () => setVisitorDark(document.documentElement.dataset.theme === 'dark');
+@@ -67,13 +68,11 @@
+     {items.map(item => {
+       const product = repositoryProduct(item, config, now);
+       const open = () => { if (product.href && !product.disabled) router.push(product.href); };
+-      return <article key={product.id} className={s.item} role="link" tabIndex={product.disabled ? -1 : 0}
+-        aria-label={product.name} aria-disabled={product.disabled || undefined} inert={product.disabled || undefined}
++      return <article key={product.id} className={s.item} inert={product.disabled || undefined}
+         data-repository-card={product.id} data-repository-href={product.href || ''} data-repository-price={product.rawPrice} data-repository-period={product.periodLabel}
+-        onKeyDown={event => { if (event.target === event.currentTarget && event.key === 'Enter') { event.preventDefault(); open(); } }}
+         onErrorCapture={event => {
+           if (event.target.tagName === 'IMG' && !event.target.dataset.fallback) {
+-            event.target.dataset.fallback = 'true'; event.target.src = product.fallbackImage;
++            event.target.dataset.fallback = 'true'; event.target.removeAttribute('srcset'); event.target.removeAttribute('sizes'); event.target.src = product.fallbackImage;
+           }
+         }}>
+         <div className={`nodekpt-repository-cards ${s.source}`} data-repository-card-theme={dark ? 'dark' : 'light'}>
+@@ -83,6 +82,7 @@
+             promo={compactPromo && config.desktopCardStyle !== 'ryusan' ? <RepositoryPromo product={product} style={config.discountStyle} dark={dark} compact /> : undefined} />
+         </div>
+         {!compactPromo && config.desktopCardStyle !== 'ryusan' && <RepositoryPromo product={product} style={config.discountStyle} dark={dark} />}
++        {product.href && !product.disabled && <Link data-product-link prefetch={false} href={product.href} className={s.cardLink} aria-label={product.name} />}
+       </article>;
+     })}
+   </div>;
+--- a/src/app/components/design/RepositoryPromo.js
++++ b/src/app/components/design/RepositoryPromo.js
+@@ -5,13 +5,13 @@
+ import Link from 'next/link';
+ import { catalogDiscount, DISCOUNT_STYLES } from '../../lib/repositoryUpdate';
+ import { countdownText } from '../../lib/promo';
+-import { useNow } from '../promo/PromoBits';
++import { useDealNow } from '../promo/PromoBits';
+ import './repository/update/repository-update.css';
+ import s from './repository-update.module.css';
+ 
+ /** A visual notice. Checkout and coupon eligibility remain authoritative on the detail page. */
+ export default function RepositoryPromo({ product, style, dark = false, compact = false }) {
+-  const now = useNow();
++  const now = useDealNow(Boolean(product?.deal));
+   const locale = useLocale();
+   const promo = catalogDiscount(product, now);
+   if (!promo || !DISCOUNT_STYLES.includes(style)) return null;
+--- a/src/app/components/design/below-catalog.module.css
++++ b/src/app/components/design/below-catalog.module.css
+@@ -1,4 +1,4 @@
+-.root { --bc-bg: #fff; --bc-soft: #f5f9ff; --bc-ink: #102540; --bc-muted: #61758d; --bc-line: #dce6f2; --bc-accent: #0064d2; --bc-tint: #e9f3ff; display: grid; gap: 26px; max-width: 1280px; margin: 28px auto 50px; padding: 0 20px; min-width: 0; color: var(--bc-ink); font-family: inherit; }
++.root { --bc-bg: #fff; --bc-soft: #f5f9ff; --bc-ink: #102540; --bc-muted: #475569; --bc-line: #dce6f2; --bc-accent: #0064d2; --bc-tint: #e9f3ff; display: grid; gap: 26px; max-width: 1280px; margin: 28px auto 50px; padding: 0 20px; min-width: 0; color: var(--bc-ink); font-family: inherit; }
+ .root[data-below-theme="dark"] { --bc-bg: #0e223c; --bc-soft: #09182d; --bc-ink: #edf5ff; --bc-muted: #a9bed5; --bc-line: #263e5b; --bc-accent: #65baff; --bc-tint: #133253; }
+ .root { overflow-wrap: anywhere; }
+ .panel { padding: 32px; min-width: 0; border: 1px solid var(--bc-line); border-radius: 28px; background: var(--bc-bg); box-shadow: 0 10px 35px #16345b06; }
+--- a/src/app/components/design/design.module.css
++++ b/src/app/components/design/design.module.css
+@@ -1,4 +1,5 @@
+ .scope[data-site-design="studio"] {
++  --design-link: var(--design-accent);
+   --accent-primary: var(--design-accent); --accent-primary-hover: var(--design-accent);
+   --accent-deep: var(--design-accent); --accent-light: var(--design-accent);
+   --ds-bg: #f5f9fc; --ds-surface: #fff; --ds-ink: #102540; --ds-muted: #586b80; --ds-line: #dce6f0;
+@@ -10,12 +11,13 @@
+ :global(html[data-theme="dark"]) .scope[data-site-design="studio"][data-design-theme="visitor"] {
+   --ds-bg: #0a1628; --ds-surface: #10243d; --ds-ink: #edf5ff; --ds-muted: #b0c2d8; --ds-line: #294059;
+   --text-secondary: #c5d3e5; --bg-secondary: #172e48;
++  --design-link: color-mix(in srgb, var(--design-accent) 40%, white);
+ }
+ .home { background: var(--ds-bg); color: var(--ds-ink); }
+ .scope[data-site-design="studio"] .homeRoot {
+   --h-bg: var(--ds-bg); --h-soft: var(--bg-secondary); --h-card: var(--ds-surface);
+   --h-ink: var(--ds-ink); --h-ink-2: var(--text-secondary); --h-ink-3: var(--ds-muted); --h-line: var(--ds-line);
+-  --h-teal: var(--design-accent); --h-teal-ink: var(--design-accent); --h-teal-deep: var(--design-accent);
++  --h-teal: var(--design-accent); --h-teal-ink: var(--design-link); --h-teal-deep: var(--design-accent);
+   --h-cta-bg: var(--design-accent); --h-cta-hover: var(--design-accent); --h-cta-fg: #fff;
+ }
+ .hero { position: relative; overflow: hidden; background: linear-gradient(125deg,#0064d2,#084797 57%,#092b5a); color: #fff; padding: 62px 24px 105px; }
+@@ -95,7 +97,7 @@
+ .hubItem > div > span { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 750; }
+ .hubItem p { font-size: 12px; line-height: 1.6; margin: 7px 0; color: var(--ds-muted); }
+ .hubItem small { font-size: 11px; color: var(--ds-muted); }
+-.hubItem small b { color: var(--design-accent); }
++.hubItem small b { color: var(--design-link); }
+ .hubItem > svg { color: var(--design-accent); flex-shrink: 0; }
+ .section { min-width: 0; }
+ /* Own the spacing at Studio section boundaries so nested defaults do not add up. */
+--- a/src/app/components/design/mobile-catalog.module.css
++++ b/src/app/components/design/mobile-catalog.module.css
+@@ -12,3 +12,11 @@
+   .folded > :nth-child(n + 9) { display: none; }
+   .catalog ~ :global(.nodekpt-desktop-catalog) { display: none !important; }
+ }
++
++.item { position: relative; }
++.cardLink { position: absolute; inset: 0; z-index: 1; border-radius: var(--design-radius, 12px); }
++.cardLink:focus-visible { outline: 3px solid var(--design-accent, #0064d2); outline-offset: 3px; }
++.item :where(button, a:not(.cardLink)) { position: relative; z-index: 2; }
++
++/* Keep nested actions above the native card link during pointer activation. */
++.item > div:first-child { transform: none !important; translate: var(--catalog-root-motion, none) !important; scale: var(--catalog-root-motion, none) !important; }
+--- a/src/app/components/design/mobile-product-browser.module.css
++++ b/src/app/components/design/mobile-product-browser.module.css
+@@ -1,6 +1,6 @@
+ .root { display: none; min-width: 0; }
+ .controls { padding: 8px 12px 18px; }
+-.progress { margin: 4px 0 12px; color: var(--h-ink-3, #64748b); font-size: 12px; text-align: center; }
++.progress { margin: 4px 0 12px; color: var(--text-muted-strong, #475569); font-size: 12px; text-align: center; }
+ .action, .pagination button {
+   display: flex; align-items: center; justify-content: center; gap: 8px;
+   min-height: 44px; border: 1px solid var(--h-line, #dce6f0); border-radius: 12px;
+--- a/src/app/components/design/repository/cards/RyusanCard.js
++++ b/src/app/components/design/repository/cards/RyusanCard.js
+@@ -1,14 +1,14 @@
+ 'use client';
+-/* eslint-disable -- Generated original repository card with production catalog bindings. */
+ import React from 'react';
++import CatalogImage from '../../CatalogImage';
+ import s from './ryusan-card.module.css';
+ import { BadgeCheck, Star, Cpu, Server, } from 'lucide-react';
+ import RepositoryPromo from '../../RepositoryPromo';
+ import RyusanPrice from '../../RyusanPrice';
+ import { catalogDiscount } from '../../../../lib/repositoryUpdate';
+-import { useNow } from '../../../promo/PromoBits';
++import { useDealNow } from '../../../promo/PromoBits';
+ export const RyusanCard = ({ product, billingPeriod, currency, onOrder, showOrderButton = true, variant = 'light', discountStyle = 'none', compactPromo = false, }) => {
+-    const now = useNow();
++    const now = useDealNow(Boolean(product.deal));
+     const promo = catalogDiscount(product, now);
+     const isLight = variant === 'light';
+     if (!promo)
+@@ -19,7 +19,7 @@
+       {/* Uniform thumbnail frame preserves the original image without cropping */}
+       <div>
+         <div data-mobile-thumbnail="header" style={{ aspectRatio: 'var(--design-ratio, 16 / 10)' }} className={`relative overflow-hidden ${isLight ? 'bg-ryusan-blue-pale' : 'bg-[#0a1628]'}`}>
+-          <img data-product-thumbnail src={product.image} alt={product.name} referrerPolicy="no-referrer" className="absolute inset-0 block w-full h-full" style={{ objectFit: 'contain' }}/>
++          <CatalogImage data-product-thumbnail src={product.image} alt={product.name} referrerPolicy="no-referrer" className="absolute inset-0 block w-full h-full" style={{ objectFit: 'contain' }}/>
+           <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15"/>
+ 
+           {/* Top Left Category Pill (ryusan.id style) */}
+@@ -32,7 +32,7 @@
+           {/* Top Right Condition / Promo Pill (ryusan.id Blue or Orange) */}
+           <div className="absolute top-3 right-3">
+             <span className={`text-xs font-semibold px-3 py-1 rounded-full shadow-sm ${product.popular
+-            ? 'bg-ryusan-orange text-white'
++            ? 'bg-ryusan-orange text-ryusan-dark'
+             : 'bg-ryusan-blue text-white'}`}>
+               {product.statusLabel ?? "Lihat detail"}
+             </span>
+@@ -94,7 +94,7 @@
+               <div className={`${s.metadata} ${isLight ? 'text-ryusan-gray' : 'text-slate-400'}`} data-ryusan-seller-details>
+                 <span><Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"/>{product.ratingLabel ?? '\u2014'}</span>
+                 <span>{product.soldCount ?? 0} terjual</span>
+-                <span className="text-emerald-600 dark:text-emerald-400">{product.slaLabel || 'Info layanan'}</span>
++                <span className="text-emerald-700 dark:text-emerald-400">{product.slaLabel || 'Info layanan'}</span>
+               </div>
+             </div>
+           </div>
+--- a/src/app/components/design/repository/cards/repository-cards.css
++++ b/src/app/components/design/repository/cards/repository-cards.css
+@@ -2,7 +2,7 @@
+ .nodekpt-repository-cards.nodekpt-repository-cards,
+ .nodekpt-repository-cards.nodekpt-repository-cards {
+     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
++    --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+     --color-red-400: oklch(70.4% 0.191 22.216);
+     --color-red-500: oklch(63.7% 0.237 25.331);
+     --color-orange-50: oklch(98% 0.016 73.684);
+--- a/src/app/components/design/repository/mobile/MobileBentoCard.js
++++ b/src/app/components/design/repository/mobile/MobileBentoCard.js
+@@ -1,5 +1,6 @@
+ 'use client';
+ import Link from 'next/link';
++import CatalogImage from '../../CatalogImage';
+ import { useLocale, useTranslations } from 'next-intl';
+ import { ArrowUpRight, ChevronRight, MapPin, Star, Store } from 'lucide-react';
+ import s from './MobileBentoCard.module.css';
+@@ -8,7 +9,7 @@
+ const fiveStars = className => <span className={className}>{[0, 1, 2, 3, 4].map(i => <Star key={i} aria-hidden="true" />)}</span>;
+ 
+ /** One-column storefront card: 16:10 cover, store + country, real reviews, price and promo. */
+-export const MobileBentoCard = ({ product, onOrder, showOrderButton = true, variant = 'light' }) => {
++export const MobileBentoCard = ({ product, onOrder, showOrderButton = true, variant = 'light', imagePriority = false, imageEager = false }) => {
+   const t = useTranslations('mobileCard');
+   const locale = useLocale();
+   const { saving, stock, reviewCount, rating } = product;
+@@ -18,8 +19,7 @@
+     : product.soldCount > 0 ? <span className={s.sold}>{t('sold', { count: product.soldCount })}</span> : null;
+   return (<div className={s.card} data-variant={variant === 'dark' ? 'dark' : 'light'} onClick={() => onOrder(product)}>
+     <div data-mobile-thumbnail="header" className={s.thumb}>
+-      {/* eslint-disable-next-line @next/next/no-img-element -- seller uploads and fallbacks are arbitrary hosts */}
+-      <img data-product-thumbnail src={product.image} alt={product.name} referrerPolicy="no-referrer" loading="lazy" decoding="async" />
++      <CatalogImage data-product-thumbnail src={product.image} alt={product.name} referrerPolicy="no-referrer" priority={imagePriority} eager={imageEager} />
+       <span className={s.category}>{product.categoryLabel}</span>
+     </div>
+     <div className={s.body}>
+--- a/src/app/components/design/repository/mobile/MobileBentoCard.module.css
++++ b/src/app/components/design/repository/mobile/MobileBentoCard.module.css
+@@ -3,7 +3,7 @@
+ .card.card.card {
+   --c-bg: #fff; --c-line: #e3eaf2; --c-text: #0a1628; --c-muted: #687176; --c-link: #0064d2;
+   --c-price: #0064d2; --c-chip: #0064d2e6; --c-star: #f59e0b; --c-star-off: #b6bec9;
+-  --c-low: #ea580c; --c-out: #b91c1c; --c-promo: #dc2626; --c-strike: #94a3b8; --c-thumb: #e2e8f0;
++  --c-low: #c2410c; --c-out: #b91c1c; --c-promo: #dc2626; --c-strike: #475569; --c-thumb: #e2e8f0;
+   position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+   background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-line); border-radius: 12px;
+   cursor: pointer; touch-action: manipulation; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.4;
+@@ -11,7 +11,7 @@
+ }
+ .card.card.card[data-variant="dark"] {
+   --c-bg: #0f2341; --c-line: #ffffff1a; --c-text: #f1f5f9; --c-muted: #94a3b8; --c-link: #60a5fa;
+-  --c-price: #60a5fa; --c-star-off: #64748b; --c-low: #fb923c; --c-out: #f87171; --c-promo: #f87171; --c-strike: #64748b; --c-thumb: #0a1628;
++  --c-price: #60a5fa; --c-star-off: #64748b; --c-low: #fb923c; --c-out: #f87171; --c-promo: #f87171; --c-strike: #94a3b8; --c-thumb: #0a1628;
+ }
+ .card.card.card:active { transform: scale(.99); }
+ @media (hover: hover) { .card.card.card:hover { border-color: color-mix(in srgb, var(--c-link) 45%, var(--c-line)); } }
+@@ -51,14 +51,14 @@
+ .card.card .filled { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; }
+ 
+ .card.card .priceRow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 2px; }
+-.card.card .price { font: 700 16px 'JetBrains Mono', ui-monospace, monospace; color: var(--c-price); white-space: nowrap; font-variant-numeric: tabular-nums; }
++.card.card .price { font: 700 16px var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace; color: var(--c-price); white-space: nowrap; font-variant-numeric: tabular-nums; }
+ .card.card .price small { margin-left: 3px; font: 500 11px 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--c-muted); }
+ .card.card .sold { font-size: 11.5px; color: var(--c-muted); white-space: nowrap; }
+ .card.card .low { font-size: 11.5px; font-weight: 700; color: var(--c-low); white-space: nowrap; }
+ .card.card .soldOut { font-size: 11.5px; font-weight: 700; color: var(--c-out); white-space: nowrap; }
+ 
+ .card.card .promo { font-size: 11px; font-weight: 600; color: var(--c-promo); overflow-wrap: anywhere; }
+-.card.card .promo s { margin-right: 5px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; color: var(--c-strike); }
++.card.card .promo s { margin-right: 5px; font-family: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; color: var(--c-strike); }
+ 
+ .card.card .order {
+   margin-top: 4px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+@@ -66,3 +66,6 @@
+ }
+ .card.card .order svg { width: 14px; height: 14px; }
+ .card.card .order:focus-visible { outline: 2px solid var(--color-ryusan-blue, #0064d2); outline-offset: 2px; }
++
++.card.card .store { min-height: 44px; }
++.card.card .order { min-height: 44px; }
+--- a/src/app/components/design/repository/mobile/repository-mobile.css
++++ b/src/app/components/design/repository/mobile/repository-mobile.css
+@@ -2,7 +2,7 @@
+ .nodekpt-repository-mobile.nodekpt-repository-mobile,
+ .nodekpt-repository-mobile.nodekpt-repository-mobile {
+     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
++    --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+     --color-orange-50: oklch(98% 0.016 73.684);
+     --color-orange-200: oklch(90.1% 0.076 70.697);
+     --color-orange-600: oklch(64.6% 0.222 41.116);
+--- a/src/app/components/design/repository-catalog.module.css
++++ b/src/app/components/design/repository-catalog.module.css
+@@ -55,3 +55,11 @@
+   .uniformCards [data-ryusan-promo] { margin-top: auto; }
+   .uniformCards [data-ryusan-price] { grid-template-rows: auto auto minmax(18px, auto); }
+ }
++
++.item { position: relative; }
++.cardLink { position: absolute; inset: 0; z-index: 1; border-radius: var(--design-radius, 12px); }
++.cardLink:focus-visible { outline: 3px solid var(--design-accent, #0064d2); outline-offset: 3px; }
++.item :where(button, a:not(.cardLink)) { position: relative; z-index: 2; }
++
++/* Keep nested actions above the native card link during pointer activation. */
++.source > div { transform: none !important; translate: var(--catalog-root-motion, none) !important; scale: var(--catalog-root-motion, none) !important; }
+--- a/src/app/components/reinstallForm.module.css
++++ b/src/app/components/reinstallForm.module.css
+@@ -66,3 +66,7 @@
+ .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+ .danger { background: #dc2626; color: var(--text-inverse); display: inline-flex; align-items: center; gap: 6px; }
+ .danger:disabled { opacity: 0.5; cursor: not-allowed; }
++
++.dialog { margin: auto; border: 0; border-radius: 12px; padding: 24px; width: min(600px, calc(100% - 32px)); max-width: none; max-height: 90dvh; overflow-y: auto; background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-xl); }
++.dialog:modal { overscroll-behavior: contain; }
++.dialog::backdrop { background: rgba(15,23,42,.55); overflow: hidden; overscroll-behavior: contain; }
+--- a/src/app/contact/page.js
++++ b/src/app/contact/page.js
+@@ -7,7 +7,7 @@
+  * the submitter. Honeypot field hidden via CSS catches naive spam bots.
+  */
+ 
+-import { useState } from 'react';
++import { Children, cloneElement, isValidElement, useId, useState } from 'react';
+ import Link from 'next/link';
+ import { useTranslations } from 'next-intl';
+ import { useBranding } from '../components/BrandingContext';
+@@ -127,7 +127,7 @@
+         <aside>
+           {/* Primary contact card */}
+           <div style={cardStyle}>
+-            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', letterSpacing: 0.6, marginBottom: 12 }}>
++            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-link)', letterSpacing: 0.6, marginBottom: 12 }}>
+               {t('directContact')}
+             </div>
+             <InfoRow Icon={Mail} label={t('email')} value={contact.email} href={`mailto:${contact.email}`} />
+@@ -141,7 +141,7 @@
+                 <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{t('weekend')}</span>
+               </>}
+             />
+-            <Link href="/about" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, fontWeight: 600, color: 'var(--accent-primary)', textDecoration: 'none' }}>
++            <Link href="/about" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, fontWeight: 600, color: 'var(--accent-link)', textDecoration: 'none' }}>
+               <Building2 size={14} /> {t('aboutLink')}
+             </Link>
+           </div>
+@@ -280,7 +280,7 @@
+                     rows={6}
+                   />
+                   <div style={{
+-                    textAlign: 'right', fontSize: 11, color: '#94a3b8',
++                    textAlign: 'right', fontSize: 11, color: 'var(--text-muted-strong)',
+                     marginTop: 4,
+                   }}>{form.message.length}/4000</div>
+                 </Field>
+@@ -307,9 +307,9 @@
+                 {submitting ? t('sending') : t('send')}
+               </button>
+ 
+-              <p style={{ fontSize: 11, color: '#94a3b8', margin: '14px 0 0', lineHeight: 1.5 }}>
++              <p style={{ fontSize: 11, color: 'var(--text-muted-strong)', margin: '14px 0 0', lineHeight: 1.5 }}>
+                 {t.rich('consent', {
+-                  a: (c) => <Link href="/legal/privacy" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>{c}</Link>,
++                  a: (c) => <Link href="/legal/privacy" style={{ color: 'var(--accent-link)', textDecoration: 'underline' }}>{c}</Link>,
+                 })}
+               </p>
+             </form>
+@@ -382,7 +382,7 @@
+         <Link href={cta.href} style={{
+           display: 'inline-block', marginTop: 10,
+           fontSize: 12, fontWeight: 600,
+-          color: 'var(--accent-primary)', textDecoration: 'none',
++          color: 'var(--accent-link)', textDecoration: 'none',
+         }}>
+           {cta.label}
+         </Link>
+@@ -392,16 +392,20 @@
+ }
+ 
+ function Field({ label, required, children }) {
++  const generatedId = useId();
++  const controls = ['input', 'select', 'textarea'];
++  const control = Children.toArray(children).find(child => isValidElement(child) && controls.includes(child.type));
++  const id = control?.props.id || generatedId;
+   return (
+     <div>
+-      <label style={{
++      <label htmlFor={id} style={{
+         display: 'block',
+         fontSize: 12, fontWeight: 600,
+         color: 'var(--text-muted-strong)', marginBottom: 6,
+       }}>
+         {label} {required && <span style={{ color: 'var(--tw-red-600)' }}>*</span>}
+       </label>
+-      {children}
++      {Children.map(children, child => isValidElement(child) && controls.includes(child.type) ? cloneElement(child, { id }) : child)}
+     </div>
+   );
+ }
+--- a/src/app/docs/DocsShell.js
++++ b/src/app/docs/DocsShell.js
+@@ -25,7 +25,7 @@
+       }}>
+         <Link href="/" style={{
+           display: 'inline-flex', alignItems: 'center', gap: 4,
+-          color: '#64748b', fontSize: 13, textDecoration: 'none',
++          color: 'var(--text-muted-strong)', fontSize: 13, textDecoration: 'none',
+         }}>
+           <ArrowLeft size={14} /> NodeKPT
+         </Link>
+@@ -93,7 +93,7 @@
+                     display: 'flex', alignItems: 'center', gap: 8,
+                     padding: '8px 12px', borderRadius: 8,
+                     background: active ? 'var(--tint-accent-bg)' : 'transparent',
+-                    color: active ? '#0d9488' : 'var(--tw-slate-600)',
++                    color: active ? 'var(--accent-link)' : 'var(--tw-slate-600)',
+                     fontWeight: active ? 600 : 500, fontSize: 13,
+                     textDecoration: 'none',
+                   }}>
+@@ -108,7 +108,7 @@
+             borderRadius: 8, fontSize: 11, color: 'var(--tint-accent-fg)',
+           }}>
+             💡 Butuh bantuan lebih?<br/>
+-            <Link href="/buyer/support" style={{ color: '#0d9488', textDecoration: 'underline' }}>
++            <Link href="/buyer/support" style={{ color: 'var(--accent-link)', textDecoration: 'underline' }}>
+               Buka Support Ticket
+             </Link>
+           </div>
+--- a/src/app/docs/page.js
++++ b/src/app/docs/page.js
+@@ -20,7 +20,7 @@
+           icon={ShoppingCart}
+           title="Panduan Buyer"
+           description="Cara membeli VPS, mengelola server, reinstall OS, backup, top-up bandwidth, dan lainnya."
+-          color="#0d9488"
++          color="var(--accent-link)"
+           items={[
+             'Registrasi & beli VPS',
+             'Kontrol VPS (start/stop/restart)',
+@@ -103,18 +103,18 @@
+           <Icon size={24} />
+         </div>
+         <div>
+-          <h3 style={{ margin: 0, fontSize: 17, color }}>{title}</h3>
+-          <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>{items.length} topik</div>
++          <h2 style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>{title}</h2>
++          <div style={{ fontSize: 11, color: 'var(--text-muted-strong)', marginTop: 2 }}>{items.length} topik</div>
+         </div>
+       </div>
+       <p style={{ fontSize: 13, color: 'var(--text-muted-strong)', marginTop: 0 }}>{description}</p>
+       <ul style={{ fontSize: 12, color: 'var(--text-tertiary)', paddingLeft: 18, margin: '12px 0' }}>
+         {items.slice(0, 5).map((it) => <li key={it}>{it}</li>)}
+-        {items.length > 5 && <li style={{ color: '#94a3b8', fontStyle: 'italic' }}>+ {items.length - 5} lainnya</li>}
++        {items.length > 5 && <li style={{ color: 'var(--text-muted-strong)', fontStyle: 'italic' }}>+ {items.length - 5} lainnya</li>}
+       </ul>
+       <div style={{
+         display: 'inline-flex', alignItems: 'center', gap: 4,
+-        color, fontWeight: 600, fontSize: 13, marginTop: 8,
++        color: 'var(--accent-link)', fontWeight: 600, fontSize: 13, marginTop: 8,
+       }}>
+         Baca panduan <ArrowRight size={14} />
+       </div>
+@@ -128,7 +128,7 @@
+       padding: 12, background: 'var(--bg-card)', borderRadius: 10,
+       border: '1px solid var(--border-color)',
+     }}>
+-      <Icon size={20} color="#0d9488" />
++      <Icon size={20} color="var(--accent-link)" />
+       <div style={{ fontWeight: 600, fontSize: 13, marginTop: 6 }}>{label}</div>
+       <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 2 }}>{desc}</div>
+     </div>
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -3,7 +3,6 @@
+    Clean light theme inspired by joinbareng.com
+    ============================================================================ */
+ 
+-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+ 
+ /* ============================================================================
+    Design Tokens (Light theme)
+@@ -19,7 +18,8 @@
+   --bg-glass-hover: rgba(255, 255, 255, 0.95);
+ 
+   /* Accent — modern teal */
+-  --accent-primary: #0d9488;          /* teal-600 */
++  --accent-primary: #0f766e;          /* teal-700: readable white button text */
++  --accent-link: #0f766e;
+   --accent-primary-light: #14b8a6;    /* teal-500 */
+   --accent-primary-dark: #0f766e;     /* teal-700 */
+   --accent-secondary: #0ea5e9;        /* sky-500  — secondary blue */
+@@ -43,13 +43,13 @@
+   /* Text */
+   --text-primary: #020617;       /* slate-950 — deep, sharp headings */
+   --text-secondary: #334155;     /* slate-700 — higher contrast body text */
+-  --text-tertiary: #64748b;      /* slate-500 — muted */
+-  --text-muted: #64748b;
++  --text-tertiary: #475569;      /* slate-500 — muted */
++  --text-muted: #475569;
+   --text-muted-strong: #475569;  /* slate-600 muted; dark variant lifts for readability */
+   --text-inverse: #ffffff;
+ 
+   /* Aliases */
+-  --primary: #0d9488;
++  --primary: #0f766e;
+   --primary-hsl: 174, 84%, 32%;
+   --border: #e2e8f0;
+ 
+@@ -68,8 +68,8 @@
+   --shadow-glow-sm: 0 12px 24px -6px rgba(13, 148, 136, 0.3), 0 6px 12px -3px rgba(13, 148, 136, 0.15);
+ 
+   /* Typography */
+-  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
++  --font-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
++  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', 'Fira Code', monospace;
+ 
+   /* Spacing */
+   --space-xs: 0.25rem;
+@@ -107,6 +107,7 @@
+ :root[data-theme="dark"] {
+   /* native controls (unstyled inputs/textareas, scrollbars) follow the theme */
+   color-scheme: dark;
++  --accent-link: #5eead4;
+   --bg-primary: #020617;
+   --bg-secondary: #0f172a;
+   --bg-tertiary: #1e293b;
+@@ -117,8 +118,8 @@
+ 
+   --text-primary: #f8fafc;
+   --text-secondary: #94a3b8;
+-  --text-tertiary: #64748b;
+-  --text-muted: #64748b;
++  --text-tertiary: #94a3b8;
++  --text-muted: #94a3b8;
+   --text-muted-strong: #94a3b8;  /* dark: lift slate-600 muted text for contrast */
+ 
+   --border-color: #1e293b;
+@@ -234,7 +235,7 @@
+ }
+ 
+ a {
+-  color: var(--accent-primary);
++  color: var(--accent-link);
+   text-decoration: none;
+   transition: color var(--transition-fast);
+ }
+@@ -350,7 +351,7 @@
+ }
+ 
+ .btn-primary:hover {
+-  background: var(--accent-primary-light);
++  background: var(--accent-primary-dark);
+   transform: translateY(-1px);
+   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--shadow-glow);
+   color: #fff;
+@@ -1018,3 +1019,6 @@
+     --bg-primary: #f5f9fc; --bg-card: #fff; --bg-secondary: #f0f6fc; --text-primary: #16304f; --border-color: #d6e2f1;
+   }
+ }
++
++.skip-link { position: fixed; top: 8px; left: 8px; z-index: 3000; padding: 12px 16px; color: var(--text-inverse); background: var(--accent-primary); border-radius: 8px; transform: translateY(-180%); }
++.skip-link:focus { transform: none; outline: 2px solid currentColor; outline-offset: 2px; }
+--- a/src/app/homeV2.module.css
++++ b/src/app/homeV2.module.css
+@@ -238,7 +238,7 @@
+ .footerSocial { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+ .footerSocial a { color: #e6fffb; font-size: 0.85rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); }
+ .footerCol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+-.footerCol h4 { margin: 0 0 6px; color: #ffffff; font-size: 1rem; font-weight: 700; letter-spacing: 0; }
++.footerCol h2 { margin: 0 0 6px; color: #ffffff; font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+ .footerCol a, .footerAddr { display: inline-flex; align-items: flex-start; gap: 8px; color: var(--on-band-3); font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
+ .footerCol a svg, .footerAddr svg { flex: none; margin-top: 3px; }
+ .footerCol a:hover { color: #ffffff; }
+@@ -728,3 +728,6 @@
+   .heroV3Trust { margin-top: 14px; }
+   .productsHead + .tabs { margin-bottom: 12px; }
+ }
++
++.mobileCatalogHeading { display: none; }
++@media (max-width: 767px) { .mobileCatalogHeading { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+--- a/src/app/layout.js
++++ b/src/app/layout.js
+@@ -15,7 +15,11 @@
+ import ThemeManager from './components/ThemeManager';
+ import ClientErrorReporter from './components/ClientErrorReporter';
+ import { SITE_URL, SITE_NAME, SITE_DEFAULT_DESCRIPTION, organizationJsonLd, websiteJsonLd, absoluteUrl } from './lib/seo';
+-import { ADMIN_ONLY_NAMESPACES, ROUTE_ONLY_NAMESPACES } from './lib/clientNamespaces';
++import { publicClientMessages } from './lib/clientNamespaces';
++import { Inter, JetBrains_Mono } from 'next/font/google';
++
++const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
++const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains-mono', display: 'swap', preload: false });
+ 
+ const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
+ 
+@@ -148,8 +152,7 @@
+   };
+ }
+ 
+-// i18n namespaces kept out of the global payload (admin-only + single-route content).
+-const LOCAL_NAMESPACES = [...ADMIN_ONLY_NAMESPACES, ...ROUTE_ONLY_NAMESPACES];
++
+ 
+ export default async function RootLayout({ children }) {
+   // Fetch branding server-side and seed it into every client component via
+@@ -161,11 +164,9 @@
+   // client component can call useTranslations() without a per-page setup.
+   const locale = await getLocale();
+   const messages = await getMessages();
+-  // Admin-only namespaces stay out of this global payload: every page serializes the messages it
+-  // is given (view-source), and these name the upstream supplier, which only admins may see
+-  // (white-label). Their admin pages re-provide the full set — see admin/sales/layout.js.
+-  // Single-route content (the VirtFusion guide) is likewise left to its own route layout.
+-  const clientMessages = Object.fromEntries(Object.entries(messages).filter(([ns]) => !LOCAL_NAMESPACES.includes(ns)));
++  // Shared public namespaces stay available across client navigation. Each protected
++  // portal has a server provider for its larger, route-specific message set.
++  const clientMessages = publicClientMessages(messages);
+   // Combined JSON-LD graph — Organization + WebSite — surfaced on every page
+   // so search engines have a single canonical record of who we are and how to
+   // search the site. Per-page Product / BreadcrumbList JSON-LD lives in those
+@@ -188,7 +189,7 @@
+     websiteJsonLd({ siteName, locale }),
+   ];
+   return (
+-    <html lang={locale}>
++    <html lang={locale} className={`${inter.variable} ${mono.variable}`}>
+       <body>
+         {/* Pre-paint theme guard: stamps data-theme on <html> before first
+             paint (no FOUC). Dark applies ONLY on allowlisted, tokenized routes
+--- a/src/app/lib/clientNamespaces.js
++++ b/src/app/lib/clientNamespaces.js
+@@ -21,3 +21,16 @@
+   return Object.fromEntries(Object.entries(messages).filter(([ns]) =>
+     !ADMIN_ONLY_NAMESPACES.includes(ns) && (ns === ownNamespace || !ROUTE_ONLY_NAMESPACES.includes(ns))));
+ }
++
++/** Public pages share one stable set across client navigation. Portals re-provide their own set. */
++export function publicClientMessages(messages) {
++  const local = new Set([...ADMIN_ONLY_NAMESPACES, ...ROUTE_ONLY_NAMESPACES,
++    'financeCenter', 'hetznerBilling', 'hetznerInvoiceMail', 'invoiceEditor']);
++  return Object.fromEntries(Object.entries(messages).filter(([name]) =>
++    !local.has(name) && !/^(buyer|seller|admin)/i.test(name)));
++}
++
++export function portalClientMessages(messages) {
++  const local = new Set([...ADMIN_ONLY_NAMESPACES, ...ROUTE_ONLY_NAMESPACES]);
++  return Object.fromEntries(Object.entries(messages).filter(([name]) => !local.has(name)));
++}
+--- a/src/app/marketplace/dedicated/dedicated.module.css
++++ b/src/app/marketplace/dedicated/dedicated.module.css
+@@ -8,7 +8,7 @@
+   --ded-cat: #7c3aed;
+   --lad-a: #3b82f6; --lad-b: #10b981;
+   --cta-bg: #0f766e; --cta-fg: #ffffff; --cta-hover: #115e59;
+-  --auto-fg: #047857;
++  --auto-fg: #065f46;
+   --deal-fg: var(--accent-deal, #db2777);
+   --ink: var(--text-primary); --ink-2: var(--text-secondary); --ink-3: var(--text-tertiary);
+   --line: var(--border-color); --card: var(--bg-card); --soft: var(--bg-secondary);
+--- a/src/app/marketplace/marketplaceGrid.module.css
++++ b/src/app/marketplace/marketplaceGrid.module.css
+@@ -559,3 +559,7 @@
+   min-width: 0;
+   margin-inline: auto;
+ }
++
++/* Initial render is already a phone layout; desktop expands when space permits. */
++.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
++@media (min-width: 901px) { .layout { grid-template-columns: 280px minmax(0, 1fr); } }
+--- a/src/app/marketplace/page.js
++++ b/src/app/marketplace/page.js
+@@ -622,7 +622,7 @@
+ 
+       {/* 2-column on desktop: sidebar + results. Mobile drops to one column
+           and uses the drawer trigger from inside the toolbar card. */}
+-      <div className="mp-layout" style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: 20, alignItems: 'start' }}>
++      <div className={`mp-layout ${g.layout}`}>
+         <MarketplaceFilters
+           filters={filters}
+           locations={catVps ? locations : (feedLocations || [])}
+@@ -658,6 +658,7 @@
+           </div>
+ 
+           <select
++            aria-label={t('sortLabel')}
+             className={`${styles.filterSelect} mp-sort`}
+             value={filters.sortBy}
+             onChange={(e) => applyFilters({ ...filters, sortBy: e.target.value, page: 1 })}
+@@ -1053,11 +1054,7 @@
+         @media (max-width: 480px) {
+           :global(.mp-header-actions-label) { display: none; }
+         }
+-        @media (max-width: 900px) {
+-          :global(.mp-layout) {
+-            grid-template-columns: 1fr !important;
+-          }
+-        }
++
+       `}</style>
+     </div>
+   );
+--- /dev/null
++++ b/src/app/seller/PortalClient.js
+@@ -0,0 +1,27 @@
++'use client';
++
++import { usePathname } from 'next/navigation';
++import { AuthProvider, AuthGuard } from '../components/AuthProvider';
++import { ToastProvider } from '../components/Toast';
++import DashboardLayout from '../components/DashboardLayout';
++import ErrorBoundary from '../components/ErrorBoundary';
++
++export default function SellerLayout({ children }) {
++  const pathname = usePathname();
++  // Any invoice detail view under /seller/invoices/* opens in its own tab and
++  // reads/prints as a standalone document: render it WITHOUT the dashboard chrome
++  // (sidebar, top bar, onboarding banners), keeping only auth + toast + error
++  // boundary so the pay button and session guard still work. Only the list itself
++  // (/seller/invoices, no trailing segment) keeps the chrome.
++  const bareInvoice = /^\/seller\/invoices\/.+/.test(pathname || '');
++  const inner = <ErrorBoundary>{children}</ErrorBoundary>;
++  return (
++    <AuthProvider>
++      <AuthGuard roles={['SELLER', 'ADMIN']} deniedRedirect="/buyer/become-seller?from=seller">
++        <ToastProvider>
++          {bareInvoice ? inner : <DashboardLayout>{inner}</DashboardLayout>}
++        </ToastProvider>
++      </AuthGuard>
++    </AuthProvider>
++  );
++}
+--- a/src/app/seller/layout.js
++++ b/src/app/seller/layout.js
+@@ -1,27 +1,6 @@
+-'use client';
++import PortalMessages from '../components/PortalMessages';
++import PortalClient from './PortalClient';
+ 
+-import { usePathname } from 'next/navigation';
+-import { AuthProvider, AuthGuard } from '../components/AuthProvider';
+-import { ToastProvider } from '../components/Toast';
+-import DashboardLayout from '../components/DashboardLayout';
+-import ErrorBoundary from '../components/ErrorBoundary';
+-
+-export default function SellerLayout({ children }) {
+-  const pathname = usePathname();
+-  // Any invoice detail view under /seller/invoices/* opens in its own tab and
+-  // reads/prints as a standalone document: render it WITHOUT the dashboard chrome
+-  // (sidebar, top bar, onboarding banners), keeping only auth + toast + error
+-  // boundary so the pay button and session guard still work. Only the list itself
+-  // (/seller/invoices, no trailing segment) keeps the chrome.
+-  const bareInvoice = /^\/seller\/invoices\/.+/.test(pathname || '');
+-  const inner = <ErrorBoundary>{children}</ErrorBoundary>;
+-  return (
+-    <AuthProvider>
+-      <AuthGuard roles={['SELLER', 'ADMIN']} deniedRedirect="/buyer/become-seller?from=seller">
+-        <ToastProvider>
+-          {bareInvoice ? inner : <DashboardLayout>{inner}</DashboardLayout>}
+-        </ToastProvider>
+-      </AuthGuard>
+-    </AuthProvider>
+-  );
++export default function Layout({ children }) {
++  return <PortalMessages><PortalClient>{children}</PortalClient></PortalMessages>;
+ }
+--- a/src/app/status/page.js
++++ b/src/app/status/page.js
+@@ -35,6 +35,7 @@
+ 
+ export default function StatusPage() {
+   const t = useTranslations('status');
++  const tc = useTranslations('common');
+   const dateLocale = useLocale() === 'id' ? 'id-ID' : 'en-GB';
+   const [data, setData] = useState(null);
+   const [loading, setLoading] = useState(true);
+@@ -44,6 +45,7 @@
+   const load = useCallback(async () => {
+     try {
+       const r = await fetch(`${API_BASE}/api/public/status`, { cache: 'no-store' });
++      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+       const d = await r.json();
+       setData(d);
+       setErr(null);
+@@ -61,12 +63,14 @@
+     return () => clearInterval(t);
+   }, [load]);
+ 
+-  const overall = data?.overall || (err ? 'down' : 'operational');
+-  const meta = STATUS_META[overall] || STATUS_META.operational;
++  const overall = data?.overall || null;
++  const pendingMeta = { bg: 'var(--bg-card)', fg: 'var(--text-secondary)', dot: 'var(--text-tertiary)', icon: Activity };
++  const meta = STATUS_META[overall] || pendingMeta;
++  const components = data?.components || STATUS_COMPONENTS.map(id => ({ id, status: null }));
+   const Icon = meta.icon;
+ 
+   return (
+-    <main className="flush-x-sm" style={{ maxWidth: 800, margin: '0 auto', padding: '32px 20px 60px' }}>
++    <section className="flush-x-sm" style={{ maxWidth: 800, margin: '0 auto', padding: '32px 20px 60px' }}>
+       <h1 style={{ fontSize: 28, fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
+         {t('title')}
+       </h1>
+@@ -84,15 +88,14 @@
+         <Icon size={32} />
+         <div style={{ flex: 1 }}>
+           <div style={{ fontWeight: 800, fontSize: 18 }}>
++            {!overall && (loading ? tc('loading') : t('stateUnknown'))}
+             {overall === 'operational' && t('allOk')}
+             {overall === 'degraded' && t('someDegraded')}
+             {overall === 'down' && t('allDown')}
+           </div>
+-          {lastFetch && (
+-            <div style={{ fontSize: 12, opacity: 0.85, marginTop: 4 }}>
+-              {t('updatedAt', { time: new Date(lastFetch).toLocaleString(dateLocale) })}
+-            </div>
+-          )}
++          <div style={{ fontSize: 12, marginTop: 4, minHeight: '1.6em' }}>
++            {lastFetch ? t('updatedAt', { time: new Date(lastFetch).toLocaleString(dateLocale) }) : '\u00a0'}
++          </div>
+         </div>
+         <button
+           onClick={load}
+@@ -112,8 +115,8 @@
+         {t('components')}
+       </h2>
+       <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 12, overflow: 'hidden' }}>
+-        {(data?.components || []).map((c, i) => {
+-          const cm = STATUS_META[c.status] || STATUS_META.operational;
++        {components.map((c, i) => {
++          const cm = STATUS_META[c.status] || pendingMeta;
+           const CIcon = COMPONENT_ICONS[c.id] || Activity;
+           return (
+             // Wraps on a phone: the status pill drops under the text instead of squeezing the
+@@ -139,21 +142,16 @@
+                 display: 'inline-flex', alignItems: 'center', gap: 6,
+                 padding: '5px 12px', borderRadius: 999,
+                 background: cm.bg, color: cm.fg, fontSize: 12, fontWeight: 700,
+-                flexShrink: 0, marginLeft: 'auto',
++                flexShrink: 0, marginLeft: 'auto', minWidth: 124, justifyContent: 'center',
+               }}>
+                 <span style={{ width: 8, height: 8, borderRadius: 999, background: cm.dot }} />
+-                {t(cm.labelKey)}
++                {cm.labelKey ? t(cm.labelKey) : loading ? tc('loading') : t('stateUnknown')}
+               </div>
+             </div>
+           );
+         })}
+         {/* Empty / loading state — show only on the very first fetch so a brief
+             refresh blip doesn't blank the list. */}
+-        {loading && !data && (
+-          <div style={{ padding: 40, textAlign: 'center' }}>
+-            <div className="spinner" style={{ margin: '0 auto' }} />
+-          </div>
+-        )}
+         {err && !data && (
+           <div style={{ padding: 30, textAlign: 'center', color: 'var(--tw-red-700)', fontSize: 13 }}>
+             {t('loadFailed', { err })}
+@@ -162,10 +160,10 @@
+       </div>
+ 
+       {/* Latency mini-stats */}
+-      {data?.metrics && (
++      {(
+         <div style={{ display: 'flex', gap: 16, marginTop: 24, flexWrap: 'wrap' }}>
+-          <Stat label="Database" value={data.metrics.dbLatencyMs} unit="ms" />
+-          <Stat label="Redis" value={data.metrics.redisLatencyMs} unit="ms" />
++          <Stat label="Database" value={data?.metrics?.dbLatencyMs} unit="ms" />
++          <Stat label="Redis" value={data?.metrics?.redisLatencyMs} unit="ms" />
+         </div>
+       )}
+ 
+@@ -191,29 +189,28 @@
+         </a>
+       </div>
+ 
+-      <p style={{ marginTop: 32, fontSize: 12, color: '#94a3b8', textAlign: 'center' }}>
+-        {t('issuesNotListed')} <a href="mailto:support@nodekpt.com" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>support@nodekpt.com</a>.
++      <p style={{ marginTop: 32, fontSize: 12, color: 'var(--text-muted-strong)', textAlign: 'center' }}>
++        {t('issuesNotListed')} <a href="mailto:support@nodekpt.com" style={{ color: 'var(--accent-link)', fontWeight: 600 }}>support@nodekpt.com</a>.
+       </p>
+ 
+       <style>{`
+         .sp { animation: stsp 1s linear infinite; }
+         @keyframes stsp { to { transform: rotate(360deg); } }
+       `}</style>
+-    </main>
++    </section>
+   );
+ }
+ 
+ function Stat({ label, value, unit }) {
+-  if (value == null) return null;
+   return (
+     <div style={{
+       flex: '1 1 160px', minWidth: 160,
+       background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 10,
+       padding: '12px 14px',
+     }}>
+-      <div style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600, letterSpacing: 0.4, textTransform: 'uppercase' }}>{label}</div>
++      <div style={{ fontSize: 11, color: 'var(--text-muted-strong)', fontWeight: 600, letterSpacing: 0.4, textTransform: 'uppercase' }}>{label}</div>
+       <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)', marginTop: 4 }}>
+-        {value}<span style={{ fontSize: 12, color: '#94a3b8', marginLeft: 4 }}>{unit}</span>
++        {value ?? '—'}<span style={{ fontSize: 12, color: 'var(--text-muted-strong)', marginLeft: 4 }}>{unit}</span>
+       </div>
+     </div>
+   );

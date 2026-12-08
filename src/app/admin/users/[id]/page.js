@@ -10,6 +10,8 @@ import {
   Phone, Home, Printer,
 } from 'lucide-react';
 import HoldCasePanel from '../../../components/HoldCasePanel';
+import AdminUserTopupHistory from '../../../components/AdminUserTopupHistory';
+import AdminUserPurchaseHistory from '../../../components/AdminUserPurchaseHistory';
 import { api } from '../../../lib/api';
 import { useToast } from '../../../components/Toast';
 import { useAuth } from '../../../components/AuthProvider';
@@ -997,26 +999,14 @@ function WalletDebitModal({ open, user, onClose, onDone }) {
 // ============================================================================
 // Tab B: Finansial & Transaksi
 // ============================================================================
-const ORDER_STATUS_BADGE = {
-  ACTIVE: { bg: '#dcfce7', fg: '#15803d' }, COMPLETED: { bg: '#dcfce7', fg: '#15803d' },
-  PAID: { bg: '#dbeafe', fg: '#1d4ed8' }, PROVISIONING: { bg: '#dbeafe', fg: '#1d4ed8' }, SELLER_REVIEW: { bg: '#dbeafe', fg: '#1d4ed8' },
-  PENDING_PAYMENT: { bg: '#fef3c7', fg: '#b45309' }, SUSPENDED: { bg: '#fee2e2', fg: '#b91c1c' },
-  CANCELLED: { bg: '#f1f5f9', fg: '#64748b' }, EXPIRED: { bg: '#f1f5f9', fg: '#64748b' },
-};
-
 function TabFinancial({ user, financial }) {
-  const [orders, setOrders] = useState([]);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     (async () => {
       try {
-        const [o, t] = await Promise.all([
-          api.get(`/api/admin/users/${user.id}/orders?limit=50`),
-          api.get(`/api/admin/users/${user.id}/transactions?limit=50`),
-        ]);
-        setOrders(o.orders || []);
+        const t = await api.get(`/api/admin/users/${user.id}/transactions?limit=50`);
         setTransactions(t.transactions || []);
       } catch { /* ignore */ }
       finally { setLoading(false); }
@@ -1048,48 +1038,9 @@ function TabFinancial({ user, financial }) {
         </div>
       </div>
 
-      <div className={styles.card} style={{ marginBottom: 16 }}>
-        <h3 className={styles.cardTitle} style={{ marginBottom: 12 }}>Riwayat Pembelian ({orders.length})</h3>
-        {loading ? <div className="spinner" /> : orders.length === 0 ? (
-          <p style={{ color: 'var(--text-tertiary)', fontSize: 13 }}>Belum ada order.</p>
-        ) : (
-          <>
-            <style>{`.ord-row:hover{border-color:#c7d2fe !important;box-shadow:0 3px 10px rgba(2,6,23,0.06);background:#fbfdff !important}`}</style>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {orders.map((o) => {
-                const ip = o.vpsInstance?.ipAddress || o.hetznerServer?.ip;
-                const cpu = o.specSnapshot?.cpu;
-                const b = ORDER_STATUS_BADGE[o.status] || { bg: '#f1f5f9', fg: '#475569' };
-                const cycle = o.billingMode === 'HOURLY' ? 'Per jam' : (o.billingCycle || o.billingMode);
-                return (
-                  <Link key={o.id} href={`/admin/orders/${o.id}`} className="ord-row"
-                    style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 14px', border: '1px solid #eef2f7', borderRadius: 11, background: '#fff', textDecoration: 'none', color: 'inherit', transition: 'box-shadow .15s, border-color .15s, background .15s' }}>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 800, fontSize: 13.5, color: '#0f172a' }}>{o.orderNumber || o.id.slice(0, 8)}</span>
-                        <span style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: b.bg, color: b.fg, letterSpacing: '0.02em' }}>{o.status.replace(/_/g, ' ')}</span>
-                      </div>
-                      <div style={{ fontSize: 12.5, color: '#334155', marginTop: 4, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {o.package?.name}{cpu ? <span style={{ color: '#94a3b8', fontWeight: 500 }}> · {cpu}</span> : null}
-                      </div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 3, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-                        {ip && <span style={{ fontFamily: 'var(--font-mono)', color: '#64748b' }}>{ip}</span>}
-                        <span>{new Date(o.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-                        <span>{cycle}</span>
-                        {o.seller?.storeName && <span>{o.seller.storeName}</span>}
-                      </div>
-                    </div>
-                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>{rupiah(o.amount)}</div>
-                      <div style={{ fontSize: 11, color: '#2563eb', fontWeight: 700, marginTop: 2 }}>Detail →</div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </>
-        )}
-      </div>
+      <AdminUserTopupHistory key={user.id} userId={user.id} />
+
+      <AdminUserPurchaseHistory key={`purchases-${user.id}`} userId={user.id} />
 
       <div className={styles.card}>
         <h3 className={styles.cardTitle} style={{ marginBottom: 12 }}>Riwayat Transaksi ({transactions.length})</h3>

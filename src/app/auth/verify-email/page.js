@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Landing page for the verification link in the email. Reads ?token=… from
@@ -27,7 +25,7 @@ import { CheckCircle2, AlertCircle, MailCheck, Hourglass, RotateCw } from 'lucid
 import styles from '../auth.module.css';
 import BrandLogo from '../../components/BrandLogo';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 /** Long enough to read the confirmation, short enough not to feel stuck. */
 const REDIRECT_SECS = 5;
 /** ?verified=1 lets the login page confirm what just happened instead of appearing out of nowhere. */
@@ -48,7 +46,7 @@ function VerifyEmailInner() {
     let active = true;
     (async () => {
       try {
-        const res = await previewFetch(`${API_BASE}/api/auth/verify-email?token=${encodeURIComponent(token)}`);
+        const res = await fetch(`${API_BASE}/api/auth/verify-email?token=${encodeURIComponent(token)}`);
         const data = await res.json().catch(() => ({}));
         if (!active) return;
         if (res.ok && data.ok) {

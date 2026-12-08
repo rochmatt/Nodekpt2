@@ -9,9 +9,9 @@ import { api } from '../lib/api';
 import {
   LayoutDashboard, Store, Server, Package, Boxes, ShoppingCart, Wallet, WalletCards,
   Users, ShieldCheck, Ticket, Settings, UserCircle, LifeBuoy, LogOut,
-  Menu, X, ChevronDown, ChevronRight, Plus, PanelLeftClose, PanelLeftOpen, Activity, HardDriveDownload, HardDrive, Zap, Shield, Network, Disc, BookOpen,
+  Menu, X, ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen, Activity, HardDriveDownload, HardDrive, Zap, Shield, Network, Disc, BookOpen,
   Scale, RefreshCcw, Star, FileText, Gift, Code2, ShieldAlert, MessageSquare, Globe, Heart, Clock, Mail, Crown, MonitorDown, BarChart3, Layout, Megaphone, Cloud, TrendingUp, ListOrdered,
-  Handshake, ArrowRight, Search, Sparkles, Share2, Landmark,
+  Handshake, ArrowRight, Search, Sparkles, Share2, Landmark, Cpu, QrCode,
 } from 'lucide-react';
 import { useMessages } from 'next-intl';
 import { useAuth } from './AuthProvider';
@@ -23,12 +23,15 @@ import ProfileCompletionBanner from './ProfileCompletionBanner';
 import EmailVerificationBanner from './EmailVerificationBanner';
 import PushNotificationBanner from './PushNotificationBanner';
 import AnnouncementBanner from './AnnouncementBanner';
+import { BannerQueueProvider } from './BannerQueue';
 import NotificationBell from './NotificationBell';
 import ChatBell from './ChatBell';
 import HeaderCart from './HeaderCart';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
 import ContextSwitch from './ContextSwitch';
+import GlobalSearch from './GlobalSearch';
+import Breadcrumbs, { BreadcrumbProvider } from './Breadcrumbs';
 import styles from './DashboardLayout.module.css';
 import { useMobileLayer } from '../lib/mobileLayers';
 
@@ -39,99 +42,127 @@ import { useMobileLayer } from '../lib/mobileLayers';
 const MENU_GROUPS = {
   BUYER: [
     {
+      // Owner 2026-11-20: buyer mode keeps the storefront entries (they were dropped with the redesign).
+      key: 'utama',
       label: 'Utama', labelKey: 'groupMain',
       items: [
         { href: '/buyer/become-seller', Icon: Handshake, label: 'Jadi Seller', labelKey: 'becomeSeller', subtitleKey: 'becomeSellerSub', highlight: true },
         { href: '/buyer',         Icon: LayoutDashboard, label: 'Dashboard', labelKey: 'dashboard' },
         { href: '/marketplace',   Icon: Store,           label: 'Marketplace', labelKey: 'marketplace' },
         { href: '/marketplace/proxy', Icon: Globe,       label: 'Proxy', labelKey: 'proxy' },
-        { href: '/marketplace/bare-metal', Icon: Server, label: 'Bare Metal', labelKey: 'bareMetal' },
-        { href: '/marketplace/dedicated', Icon: HardDrive, label: 'Dedicated Server', labelKey: 'dedicatedServer' },
+        { href: '/marketplace/bare-metal', Icon: HardDrive, label: 'Bare Metal', labelKey: 'bareMetal' },
+        { href: '/marketplace/dedicated', Icon: Cpu,     label: 'Dedicated Servers', labelKey: 'dedicatedServers' },
       ],
     },
     {
-      label: 'Layanan', labelKey: 'groupServices',
+      key: 'compute',
+      label: 'Compute & Server', labelKey: 'groupServices',
       items: [
-        { href: '/buyer/vps',     Icon: Server,          label: 'VPS Saya', labelKey: 'myVps' },
-        { href: '/winstaller',    Icon: MonitorDown,     label: 'Winstaller', labelKey: 'winstaller' },
-        { href: '/buyer/bare-metal', Icon: Server,       label: 'Bare Metal Saya', labelKey: 'myBareMetal' },
+        { href: '/buyer/vps',     Icon: Server,          label: 'My VPS', labelKey: 'myVps', badgeKey: 'vps' },
+        { href: '/buyer/cloud',   Icon: Cloud,           label: 'My Cloud VPS', labelKey: 'myCloudVps' },
+        { href: '/buyer/bare-metal', Icon: Server,       label: 'My Bare Metal', labelKey: 'myBareMetal' },
         { href: '/buyer/baremetal', Icon: HardDrive,     label: 'My Dedicated Servers', labelKey: 'myDedicated' },
-        { href: '/buyer/cloud',   Icon: Cloud,           label: 'Cloud VPS Saya', labelKey: 'myCloudVps' },
-        { href: '/buyer/orders',  Icon: Package,         label: 'Pesanan', labelKey: 'orders' },
-        { href: '/buyer/wallet',  Icon: Wallet,          label: 'Saldo & Wallet', labelKey: 'wallet' },
-        { href: '/buyer/invoices', Icon: FileText,       label: 'Invoices', labelKey: 'invoices' },
-        { href: '/buyer/wishlist', Icon: Heart,          label: 'Wishlist', labelKey: 'wishlist' },
-        { href: '/marketplace/recently-viewed', Icon: Clock, label: 'Baru Dilihat', labelKey: 'recentlyViewed' },
-        { href: '/buyer/messages', Icon: MessageSquare,  label: 'Pesan', labelKey: 'messages' },
-        { href: '/buyer/subscriptions', Icon: RefreshCcw, label: 'Langganan', labelKey: 'subscriptions' },
-        { href: '/buyer/referrals', Icon: Gift,           label: 'Referral', labelKey: 'referrals' },
-        { href: '/buyer/affiliate', Icon: Share2,         label: 'Afiliasi', labelKey: 'affiliate' },
-        { href: '/buyer/disputes', Icon: Scale,          label: 'Sengketa', labelKey: 'disputes' },
+        { href: '/winstaller',    Icon: MonitorDown,     label: 'Winstaller', labelKey: 'winstaller' },
       ],
     },
     {
-      label: 'Akun', labelKey: 'groupAccount',
+      key: 'billing',
+      label: 'Transaksi & Billing', labelKey: 'groupBilling',
+      items: [
+        { href: '/buyer/orders',  Icon: Package,         label: 'Orders', labelKey: 'orders' },
+        { href: '/buyer/subscriptions', Icon: RefreshCcw, label: 'Subscriptions', labelKey: 'subscriptions' },
+        { href: '/buyer/wallet',  Icon: Wallet,          label: 'Wallet & Balance', labelKey: 'wallet', badgeKey: 'wallet' },
+        { href: '/buyer/invoices', Icon: FileText,       label: 'Invoices', labelKey: 'invoices' },
+      ],
+    },
+    {
+      key: 'activity',
+      label: 'Aktivitas & Program', labelKey: 'groupActivity',
+      items: [
+        { href: '/buyer/messages', Icon: MessageSquare,  label: 'Messages', labelKey: 'messages', badgeKey: 'messages', badgeColor: 'emerald' },
+        { href: '/buyer/wishlist', Icon: Heart,          label: 'Wishlist', labelKey: 'wishlist' },
+        { href: '/marketplace/recently-viewed', Icon: Clock, label: 'Recently Viewed', labelKey: 'recentlyViewed' },
+        { href: '/buyer/referrals', Icon: Gift,           label: 'Referrals', labelKey: 'referrals' },
+        { href: '/buyer/affiliate', Icon: Share2,         label: 'Affiliate', labelKey: 'affiliate' },
+        { href: '/buyer/disputes', Icon: Scale,          label: 'Disputes', labelKey: 'disputes' },
+      ],
+    },
+    {
+      key: 'account',
+      label: 'Bantuan & Akun', labelKey: 'groupAccount',
       items: [
         { href: '/buyer/nodekpt-plus', Icon: Crown, label: 'NodeKPT+', featureFlag: 'nodekptPlus' },
-        { href: '/docs/buyer',    Icon: BookOpen,        label: 'Panduan', labelKey: 'guide' },
+        { href: '/docs/buyer',    Icon: BookOpen,        label: 'Guide', labelKey: 'guide' },
         { href: '/buyer/support', Icon: LifeBuoy,        label: 'Support', labelKey: 'support' },
         { href: '/contact',       Icon: Mail,            label: 'Contact', labelKey: 'contact' },
-        { href: '/buyer/profile', Icon: UserCircle,      label: 'Profil', labelKey: 'profile' },
+        { href: '/buyer/profile', Icon: UserCircle,      label: 'Profile', labelKey: 'profile' },
       ],
     },
   ],
   SELLER: [
     {
+      key: 'utama',
       label: 'Utama', labelKey: 'groupMain',
       items: [
         { href: '/seller',          Icon: LayoutDashboard, label: 'Dashboard', labelKey: 'dashboard' },
         { href: '/seller/analytics', Icon: BarChart3,      label: 'Analytics', labelKey: 'analytics' },
-        // Seller-scoped mirror of the buyer marketplace: same catalog, but rendered
-        // INSIDE Seller Centre (path stays /seller/* → portal stays SELLER, layout
-        // never remounts → smooth same-tab nav, no mode flip). Product/checkout links
-        // inside still go to /marketplace/* (buyer) — so browsing is Seller, buying is
-        // Buyer, exactly as the owner wants. See src/app/seller/marketplace/*.
         { href: '/seller/marketplace',     Icon: Store,           label: 'Marketplace', labelKey: 'marketplace' },
         { href: '/seller/marketplace/proxy', Icon: Globe,         label: 'Proxy', labelKey: 'proxy' },
-        { href: '/seller/marketplace/bare-metal', Icon: Server,   label: 'Bare Metal', labelKey: 'bareMetal' },
+        { href: '/seller/marketplace/bare-metal', Icon: HardDrive, label: 'Bare Metal', labelKey: 'bareMetal' },
+        { href: '/seller/marketplace/dedicated', Icon: Cpu, label: 'Dedicated Servers', labelKey: 'dedicatedServers' },
       ],
     },
     {
-      label: 'Toko', labelKey: 'groupStore',
+      key: 'seller-infrastructure',
+      label: 'Server & Infrastruktur', labelKey: 'groupSellerInfrastructure',
       items: [
-        { href: '/seller/nodes',    Icon: Server,          label: 'Kelola Node', labelKey: 'manageNodes' },
+        { href: '/seller/nodes',    Icon: Server,          label: 'Kelola Node', labelKey: 'manageNodes', badgeKey: 'nodes' },
         { href: '/seller/nodes/install', Icon: HardDriveDownload, label: 'Install Hypervisor', labelKey: 'installHypervisor' },
         { href: '/winstaller',      Icon: MonitorDown,     label: 'Winstaller', labelKey: 'winstaller' },
         { href: '/seller/nat-routers', Icon: Network, label: 'NAT Routers', labelKey: 'natRouters' },
-        { href: '/seller/packages', Icon: Boxes,           label: 'Kelola Paket', labelKey: 'managePackages' },
-        { href: '/seller/orders',   Icon: ShoppingCart,    label: 'Pesanan Masuk', labelKey: 'incomingOrders' },
-        { href: '/seller/promotions', Icon: Megaphone,     label: 'Pusat Promosi', labelKey: 'promotionCenter' },
-        { href: '/seller/customer-vps', Icon: Users,        label: 'VPS Pelanggan', labelKey: 'customerVps' },
-        // "My Bare Metal", not "Bare Metal": the seller sidebar already has a "Bare Metal" entry
-        // pointing at /marketplace/bare-metal (the Hetzner/Kimsufi reseller feed). Two identical
-        // labels going to different places is the kind of thing you only notice after clicking both.
         { href: '/seller/baremetal', Icon: Server,          label: 'My Bare Metal', labelKey: 'myBareMetalInventory' },
-        { href: '/seller/invoices', Icon: FileText,        label: 'Invoices', labelKey: 'invoices' },
-        { href: '/seller/messages', Icon: MessageSquare,   label: 'Pesan', labelKey: 'messages' },
-        { href: '/seller/reviews',  Icon: Star,            label: 'Ulasan Toko', labelKey: 'storeReviews' },
-        { href: '/seller/disputes', Icon: Scale,           label: 'Sengketa', labelKey: 'disputes' },
-        { href: '/seller/earnings', Icon: TrendingUp, label: 'My earnings', labelKey: 'sellerEarnings' },
-        { href: '/seller/finance', Icon: Wallet, label: 'Store balance', labelKey: 'storeBalance' },
-        { href: '/seller/wallet',   Icon: WalletCards,     label: 'Saldo & Wallet', labelKey: 'wallet' },
-        { href: '/seller/topup-packages', Icon: Zap,       label: 'Top-up Bandwidth', labelKey: 'topupBandwidth' },
-        { href: '/seller/developers', Icon: Code2,         label: 'API & Webhooks', labelKey: 'apiWebhooks' },
       ],
     },
     {
-      // A seller's own buyer-side purchases (orders, VPS, bare-metal, cloud)
-      // live in the Client Area — reachable via the header "Buyer Mode" context
-      // switch, so the Seller Centre stays focused on operations.
-      label: 'Akun', labelKey: 'groupAccount',
+      key: 'seller-sales',
+      label: 'Penjualan', labelKey: 'groupSellerSales',
       items: [
+        { href: '/seller/packages', Icon: Boxes,           label: 'Kelola Paket', labelKey: 'managePackages' },
+        { href: '/seller/orders',   Icon: ShoppingCart,    label: 'Pesanan Masuk', labelKey: 'incomingOrders', badgeKey: 'orders', badgeColor: 'amber' },
+        { href: '/seller/promotions', Icon: Megaphone,     label: 'Pusat Promosi', labelKey: 'promotionCenter' },
+        { href: '/seller/topup-packages', Icon: Zap,       label: 'Top-up Bandwidth', labelKey: 'topupBandwidth' },
+      ],
+    },
+    {
+      key: 'seller-customers',
+      label: 'Pelanggan', labelKey: 'groupSellerCustomers',
+      items: [
+        { href: '/seller/customer-vps', Icon: Users,        label: 'VPS Pelanggan', labelKey: 'customerVps' },
+        { href: '/seller/customer-baremetal', Icon: HardDrive, label: 'Bare Metal Pelanggan', labelKey: 'customerBaremetal' },
+        { href: '/seller/messages', Icon: MessageSquare,   label: 'Pesan', labelKey: 'messages' },
+        { href: '/seller/reviews',  Icon: Star,            label: 'Ulasan Toko', labelKey: 'storeReviews' },
+        { href: '/seller/disputes', Icon: Scale,           label: 'Sengketa', labelKey: 'disputes' },
+      ],
+    },
+    {
+      key: 'seller-finance',
+      label: 'Keuangan', labelKey: 'groupSellerFinance',
+      items: [
+        { href: '/seller/invoices', Icon: FileText,        label: 'Invoices', labelKey: 'invoices' },
+        { href: '/seller/earnings', Icon: TrendingUp, label: 'My earnings', labelKey: 'sellerEarnings' },
+        { href: '/seller/finance', Icon: Wallet, label: 'Store balance', labelKey: 'storeBalance' },
+        { href: '/seller/wallet',   Icon: WalletCards,     label: 'Saldo & Wallet', labelKey: 'wallet' },
+      ],
+    },
+    {
+      key: 'account',
+      label: 'Akun & Integrasi', labelKey: 'groupSellerAccount',
+      items: [
+        { href: '/seller/developers', Icon: Code2,         label: 'API & Webhooks', labelKey: 'apiWebhooks' },
         { href: '/buyer/nodekpt-plus', Icon: Crown, label: 'NodeKPT+', featureFlag: 'nodekptPlus' },
-        { href: '/docs/seller',     Icon: BookOpen,        label: 'Panduan', labelKey: 'guide' },
-        { href: '/seller/profile',  Icon: Store,           label: 'Profil Toko', labelKey: 'storeProfile' },
+        { href: '/docs/seller',     Icon: BookOpen,        label: 'Guide', labelKey: 'guide' },
         { href: '/buyer/support',   Icon: LifeBuoy,        label: 'Support', labelKey: 'support' },
+        { href: '/seller/profile',  Icon: UserCircle,      label: 'Profile', labelKey: 'profile' },
         { href: '/contact',         Icon: Mail,            label: 'Contact', labelKey: 'contact' },
       ],
     },
@@ -152,6 +183,7 @@ const MENU_GROUPS = {
         { href: '/admin/finance-center', Icon: Landmark, label: 'Finance Center', permission: 'finance.read', featureFlag: 'financeCenter' },
         { href: '/admin/sales',     Icon: TrendingUp,      label: 'Sales Stats',  permission: 'finance.read' },
         { href: '/admin/invoices',  Icon: FileText,        label: 'Invoice Manual', permission: 'invoices.manage' },
+        { href: '/admin/qris-payments', Icon: QrCode,     label: 'Pembayaran QRIS', permission: 'finance.read' },
         { href: '/admin/disputes',  Icon: Scale,           label: 'Sengketa',     permission: 'orders.read' },
         { href: '/admin/queue',     Icon: Server,          label: 'Provisioning', permission: 'stats.read' },
         { href: '/admin/usage',     Icon: Activity,        label: 'Usage & BW',   permission: 'vps.read' },
@@ -280,7 +312,6 @@ export default function DashboardLayout({ children }) {
     sync(); media.addEventListener('change', sync); return () => media.removeEventListener('change', sync);
   }, []);
   const buyerShell = pathname === '/buyer' || pathname.startsWith('/buyer/');
-  const vpsObsidian = pathname === '/buyer/vps' || pathname.startsWith('/buyer/vps/');
   useMobileLayer({ open: buyerShell && drawerViewport && sidebarOpen, panelRef: sidebarRef, triggerRef: menuRef, onClose: () => setSidebarOpen(false) });
   // Desktop collapse / icon-only mode. Independent from `sidebarOpen` which
   // only drives the mobile drawer. Persisted in localStorage so a buyer (or
@@ -320,13 +351,10 @@ export default function DashboardLayout({ children }) {
   // Hydrate collapsed state from localStorage on mount. We don't read on every
   // render — that would mismatch SSR and trigger a hydration warning.
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      try {
-        const saved = localStorage.getItem('nodekpt:sidebarCollapsed');
-        if (saved === '1') setSidebarCollapsed(true);
-      } catch { /* private mode */ }
-    });
-    return () => cancelAnimationFrame(id);
+    try {
+      const saved = localStorage.getItem('nodekpt:sidebarCollapsed');
+      if (saved === '1') setSidebarCollapsed(true);
+    } catch { /* private mode */ }
   }, []);
 
   function toggleCollapsed() {
@@ -364,6 +392,58 @@ export default function DashboardLayout({ children }) {
     : 'BUYER';
   const canSell = user?.role === 'SELLER' || user?.role === 'ADMIN';
   const router = useRouter();
+
+  const [collapsedGroups, setCollapsedGroups] = useState({});
+  const toggleGroup = (key) => setCollapsedGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+
+  const [badgeStats, setBadgeStats] = useState({
+    nodes: null,
+    orders: null,
+    vps: null,
+    wallet: null,
+    messages: null,
+  });
+
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    if (portal === 'SELLER') {
+      Promise.all([
+        api.get('/api/seller/nodes').catch(() => ({ nodes: [] })),
+        api.get('/api/seller/orders').catch(() => ({ orders: [] })),
+      ]).then(([nodesData, ordersData]) => {
+        if (!alive) return;
+        const pendingOrders = (ordersData.orders || []).filter(
+          (o) => o.status === 'PAID' || o.status === 'SELLER_REVIEW' || o.status === 'PENDING'
+        ).length;
+        setBadgeStats((prev) => ({
+          ...prev,
+          nodes: String(nodesData.nodes?.length ?? 0),
+          orders: pendingOrders > 0 ? String(pendingOrders) : null,
+        }));
+      });
+    } else if (portal === 'BUYER') {
+      Promise.all([
+        api.get('/api/buyer/vps').catch(() => ({ vps: [] })),
+        api.get('/api/buyer/wallet').catch(() => ({ balance: 0 })),
+      ]).then(([vpsData, walletData]) => {
+        if (!alive) return;
+        const count = (vpsData.vps || []).length;
+        const bal = Number(walletData.balance || 0);
+        const formattedBal = bal >= 1_000_000
+          ? `Rp ${(bal / 1_000_000).toFixed(1)}M`
+          : bal >= 1_000
+          ? `Rp ${Math.round(bal / 1_000)}k`
+          : `Rp ${bal}`;
+        setBadgeStats((prev) => ({
+          ...prev,
+          vps: count > 0 ? String(count) : null,
+          wallet: formattedBal,
+        }));
+      });
+    }
+    return () => { alive = false; };
+  }, [user, portal]);
 
   // "Finance Center" is shown only while the SERVER says it is switched on
   // (FINANCE_CENTER_ENABLED, off by default). Only an admin who can read finance asks; the answer is one boolean and
@@ -441,8 +521,12 @@ export default function DashboardLayout({ children }) {
     .filter((g) => g.items.length > 0);
 
   const badge = roleBadge(user.role);
+  // This user's sidebar pages (translated, permission-filtered): shared by the header search and the breadcrumb.
+  const navPages = groups
+    .flatMap((g) => g.items.map(({ href, Icon, label, labelKey }) => ({ href, Icon, label: translateNav(labelKey) || label })))
+    .filter((p, i, all) => all.findIndex((x) => x.href === p.href) === i);
 
-  const isActive = (href) => {
+  const matchesPath = (href) => {
     if (pathname === href) return true;
     if (href === '/buyer' || href === '/seller' || href === '/admin') return false;
     if (href === '/marketplace') return pathname === '/marketplace' || pathname.startsWith('/marketplace/');
@@ -450,18 +534,12 @@ export default function DashboardLayout({ children }) {
     if (href === '/admin/finance') return pathname.startsWith('/admin/finance/');
     return pathname.startsWith(href);
   };
-
-  const vpsSegment = vpsObsidian && pathname !== '/buyer/vps'
-    ? decodeURIComponent(pathname.replace(/^\/buyer\/vps\//, '').split('/')[0] || '')
-    : null;
+  // Only the most specific match lights up: on /seller/marketplace/dedicated that is "Dedicated Servers", not "Marketplace" too.
+  const activeHref = groups.flatMap((g) => g.items.map((it) => it.href)).filter(matchesPath).sort((a, b) => b.length - a.length)[0];
+  const isActive = (href) => href === activeHref;
 
   return (
-    <div
-      data-ui-refresh="dashboard"
-      data-buyer-shell={buyerShell || undefined}
-      data-vps-obsidian={vpsObsidian ? 'true' : undefined}
-      className={`${styles.layout} ${sidebarCollapsed ? styles.collapsed : ''}`}
-    >
+    <div data-buyer-shell={buyerShell || undefined} className={`${styles.layout} ${sidebarCollapsed ? styles.collapsed : ''}`}>
       {sidebarOpen && (
         <div data-shell-backdrop className={styles.overlay} onClick={() => setSidebarOpen(false)} />
       )}
@@ -492,123 +570,157 @@ export default function DashboardLayout({ children }) {
           </button>
         </div>
 
+        {/* Mode Switcher */}
+        {!sidebarCollapsed && user.role !== 'ADMIN' && (
+          <div className={styles.modeSwitchWrap}>
+            <div className={styles.modeSwitch}>
+              <button
+                type="button"
+                className={`${styles.modeSwitchBtn} ${portal === 'SELLER' ? styles.modeSwitchBtnActive : ''}`}
+                onClick={() => {
+                  if (portal !== 'SELLER') {
+                    if (canSell) {
+                      setPortalPref('SELLER');
+                      router.push('/seller');
+                      setSidebarOpen(false);
+                    } else {
+                      router.push('/buyer/become-seller');
+                      setSidebarOpen(false);
+                    }
+                  }
+                }}
+              >
+                Mode Seller
+              </button>
+              <button
+                type="button"
+                className={`${styles.modeSwitchBtn} ${portal === 'BUYER' ? styles.modeSwitchBtnActive : ''}`}
+                onClick={() => {
+                  if (portal !== 'BUYER') {
+                    setPortalPref('BUYER');
+                    router.push('/buyer');
+                    setSidebarOpen(false);
+                  }
+                }}
+              >
+                Mode Pembeli
+              </button>
+            </div>
+          </div>
+        )}
+
         <nav className={styles.nav}>
-          {vpsObsidian && !sidebarCollapsed && (
-            <Link href="/marketplace" className={styles.deployServerCta} onClick={() => setSidebarOpen(false)}>
-              <Plus size={16} strokeWidth={2.4} />
-              <span>{translateNav('deployServer') || 'Deploy Server'}</span>
-            </Link>
-          )}
           {groups.map((group, i) => {
-            // Falls back to the static `label` so admin (which we haven't
-            // translated yet) keeps rendering. Once a group/item has a
-            // `labelKey`, the translated version takes over.
+            const groupKey = group.key || `grp-${i}`;
+            const isCollapsed = Boolean(collapsedGroups[groupKey]);
             const groupLabel = translateNav(group.labelKey) || group.label;
             return (
-              <div key={i} className={styles.navGroup}>
-                <div className={styles.navGroupLabel}>{groupLabel}</div>
-                {group.items.map(({ href, Icon, label, labelKey, subtitleKey, highlight }) => {
-                  const itemLabel = translateNav(labelKey) || label;
-                  const itemSubtitle = subtitleKey ? (translateNav(subtitleKey) || '') : '';
-                  const active = isActive(href);
-                  // "Become a Seller" CTA card — Lovable-style: teal-tint bg,
-                  // teal icon box, title + subtitle, arrow-right hint.
-                  if (highlight && !sidebarCollapsed) {
-                    return (
-                      <Link
-                        key={href}
-                        href={href}
-                        className={styles.ctaCard}
-                        onClick={() => setSidebarOpen(false)}
-                      >
-                        <span className={styles.ctaIcon}>
-                          <Icon size={16} strokeWidth={1.9} />
-                        </span>
-                        <span className={styles.ctaText}>
-                          <span className={styles.ctaTitle}>{itemLabel}</span>
-                          {itemSubtitle && <span className={styles.ctaSub}>{itemSubtitle}</span>}
-                        </span>
-                        <ArrowRight size={14} strokeWidth={2} className={styles.ctaArrow} />
-                      </Link>
-                    );
-                  }
-                  return (
-                    <Link
-                      key={href}
-                      href={href}
-                      className={`${styles.navItem} ${active ? styles.navItemActive : ''} ${highlight ? styles.navItemHighlight : ''}`}
-                      onClick={() => setSidebarOpen(false)}
-                      title={sidebarCollapsed ? itemLabel : undefined}
-                    >
-                      <Icon className={styles.navIcon} size={18} strokeWidth={1.8} />
-                      <span className={styles.navLabel}>{itemLabel}</span>
-                    </Link>
-                  );
-                })}
+              <div key={groupKey} className={styles.navGroup}>
+                {!sidebarCollapsed ? (
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(groupKey)}
+                    className={styles.navGroupHeader}
+                    title={groupLabel}
+                    aria-expanded={!isCollapsed}
+                  >
+                    <span>{groupLabel}</span>
+                    <ChevronDown
+                      size={13}
+                      className={`${styles.navGroupChevron} ${isCollapsed ? styles.navGroupChevronRotated : ''}`}
+                    />
+                  </button>
+                ) : (
+                  <div className={styles.navGroupLabel}>{groupLabel}</div>
+                )}
+                {(!isCollapsed || sidebarCollapsed) && (
+                  <div className={styles.navGroupItems}>
+                    {group.items.map(({ href, Icon, label, labelKey, subtitleKey, highlight, badgeKey, badgeColor }) => {
+                      const itemLabel = translateNav(labelKey) || label;
+                      const itemSubtitle = subtitleKey ? (translateNav(subtitleKey) || '') : '';
+                      const active = isActive(href);
+                      const badgeText = badgeKey && badgeStats[badgeKey];
+                      if (highlight && !sidebarCollapsed) {
+                        return (
+                          <Link
+                            key={href}
+                            href={href}
+                            className={styles.ctaCard}
+                            onClick={() => setSidebarOpen(false)}
+                          >
+                            <span className={styles.ctaIcon}>
+                              <Icon size={16} strokeWidth={1.9} />
+                            </span>
+                            <span className={styles.ctaText}>
+                              <span className={styles.ctaTitle}>{itemLabel}</span>
+                              {itemSubtitle && <span className={styles.ctaSub}>{itemSubtitle}</span>}
+                            </span>
+                            <ArrowRight size={14} strokeWidth={2} className={styles.ctaArrow} />
+                          </Link>
+                        );
+                      }
+                      return (
+                        <Link
+                          key={href}
+                          href={href}
+                          className={`${styles.navItem} ${active ? styles.navItemActive : ''} ${highlight ? styles.navItemHighlight : ''}`}
+                          onClick={() => setSidebarOpen(false)}
+                          title={sidebarCollapsed ? itemLabel : undefined}
+                        >
+                          <div className={styles.navItemContent}>
+                            <Icon className={styles.navIcon} size={17} strokeWidth={1.8} />
+                            <span className={styles.navLabel}>{itemLabel}</span>
+                          </div>
+                          {!sidebarCollapsed && (
+                            <div className={styles.navItemRight}>
+                              {badgeText && (
+                                <span className={`${styles.navBadge} ${badgeColor === 'amber' ? styles.navBadgeAmber : badgeColor === 'emerald' ? styles.navBadgeEmerald : active ? styles.navBadgeEmerald : styles.navBadgeSlate}`}>
+                                  {badgeText}
+                                </span>
+                              )}
+                              {active && <span className={styles.navItemDot} />}
+                            </div>
+                          )}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })}
         </nav>
 
         <div className={styles.sidebarFooter}>
-          {vpsObsidian && !sidebarCollapsed ? (
-            <div className={styles.obsidianProfileCard}>
-              {(() => { const _avf = avatarFor(user); return (
-                <div className={styles.obsidianProfileAvatar} style={{ background: _avf.bg }}>{_avf.initials}</div>
-              ); })()}
-              <div className={styles.obsidianProfileMeta}>
-                <div className={styles.obsidianProfileName}>{user.name}</div>
-                <div className={styles.obsidianProfileEmail}>{user.email}</div>
-              </div>
-              <button
-                onClick={() => setLogoutOpen(true)}
-                className={styles.obsidianFooterLogout}
-                title={translateNav('logout') || 'Logout'}
-                aria-label={translateNav('logout') || 'Logout'}
-              >
-                <LogOut size={16} strokeWidth={1.9} />
-              </button>
-            </div>
-          ) : (
-            <button onClick={() => setLogoutOpen(true)} className={styles.logoutBtn} title={sidebarCollapsed ? (translateNav('logout') || 'Logout') : undefined}>
-              <LogOut className={styles.navIcon} size={18} strokeWidth={1.8} />
-              <span className={styles.navLabel}>{translateNav('logout') || 'Logout'}</span>
-            </button>
-          )}
+          <button onClick={() => setLogoutOpen(true)} className={styles.logoutBtn} title={sidebarCollapsed ? (translateNav('logout') || 'Logout') : undefined}>
+            <LogOut className={styles.navIcon} size={18} strokeWidth={1.8} />
+            <span className={styles.navLabel}>{translateNav('logout') || 'Logout'}</span>
+          </button>
         </div>
       </aside>
 
       {/* Main content */}
+      <BreadcrumbProvider>
       <div className={styles.main}>
         <header className={styles.topbar}>
-          <div className={styles.topbarLeft}>
-            <button
-              className={styles.menuToggle}
-              ref={menuRef}
-              aria-expanded={sidebarOpen}
-              onClick={() => setSidebarOpen(true)}
-              aria-label={translateNav("openSidebar") || translateNav("groupMain") || "Menu"}
-            >
-              <Menu size={20} />
-            </button>
-            {vpsObsidian && (
-              <nav className={styles.obsidianBreadcrumb} aria-label="Breadcrumb">
-                <Link href="/buyer" className={styles.crumbLink}>Home</Link>
-                <ChevronRight size={13} className={styles.crumbSep} />
-                <span className={styles.crumbMuted}>{translateNav('groupServices') || 'Services'}</span>
-                <ChevronRight size={13} className={styles.crumbSep} />
-                {vpsSegment ? (
-                  <>
-                    <Link href="/buyer/vps" className={styles.crumbLink}>{translateNav('myVps') || 'My VPS'}</Link>
-                    <ChevronRight size={13} className={styles.crumbSep} />
-                    <span className={styles.crumbCurrent}>{vpsSegment}</span>
-                  </>
-                ) : (
-                  <span className={styles.crumbCurrent}>{translateNav('myVps') || 'My VPS'}</span>
-                )}
-              </nav>
-            )}
-          </div>
+          <button
+            className={styles.menuToggle}
+            ref={menuRef}
+            aria-expanded={sidebarOpen}
+            onClick={() => setSidebarOpen(true)}
+            aria-label={translateNav("openSidebar") || translateNav("groupMain") || "Menu"}
+          >
+            <Menu size={20} />
+          </button>
+
+          {/* Header search (2026-12-04): client areas only; admin has its own tools. Pages = this user's sidebar. */}
+          {portal !== 'ADMIN' && (
+            <GlobalSearch
+              portal={portal}
+              className={styles.searchSlot}
+              pages={navPages}
+            />
+          )}
 
           <div className={styles.topbarRight}>
             {/* Context switch (Client Area ⇄ Seller Centre) — stays visible on
@@ -700,6 +812,8 @@ export default function DashboardLayout({ children }) {
           {/* Email verification reminder — soft mode. Highest priority banner
               because unverified users are gated from checkout/seller/top-up,
               and an unverified inbox means email can't reach them either. */}
+          {/* The four account nudges share one slot (BannerQueue): only the most important shows. */}
+          <BannerQueueProvider>
           <EmailVerificationBanner />
           {/* Soft 2FA enforcement banner — hidden for buyers and for users
               who already enabled 2FA. Admin variant is non-dismissable. */}
@@ -711,9 +825,13 @@ export default function DashboardLayout({ children }) {
               unsupported browsers, when already subscribed, blocked previously,
               or dismissed this session. */}
           <PushNotificationBanner />
+          </BannerQueueProvider>
+          {/* Breadcrumb (2026-12-04): client areas only, on pages below a sidebar item. */}
+          {portal !== 'ADMIN' && <Breadcrumbs nav={navPages} />}
           {children}
         </main>
       </div>
+      </BreadcrumbProvider>
 
       {/* Root-level on purpose: mounted inside the user-menu dropdown it would unmount the instant the
           menu closed, taking the open dialog with it. */}

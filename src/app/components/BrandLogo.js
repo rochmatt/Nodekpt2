@@ -2,7 +2,7 @@
 
 import { useBranding } from './BrandingContext';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 /**
  * Brand logo — renders uploaded SVG/PNG if admin uploaded one,

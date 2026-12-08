@@ -14,7 +14,7 @@ import ClassicEditor from '../../components/ClassicEditor';
 import styles from '../../components/dashboard.module.css';
 import { PageSkeleton } from '../../components/Skeleton';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (u) => (!u ? '' : u.startsWith('http') ? u : `${API_BASE}${u}`);
 
 const EMPTY = { title: '', slug: '', excerpt: '', body: '', coverImage: '', tags: '', seoTitle: '', seoDescription: '', status: 'DRAFT' };
@@ -293,6 +293,7 @@ function TagInput({ value, onChange }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing || e.keyCode === 229) return; // IME still composing (keyCode 229 covers Safari)
             if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(); }
             else if (e.key === 'Backspace' && !input && tags.length) { remove(tags[tags.length - 1]); }
           }}

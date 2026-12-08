@@ -5,17 +5,17 @@
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(0.55rem + env(safe-area-inset-bottom));
+  bottom: calc(0.45rem + env(safe-area-inset-bottom));
   z-index: 200;
-  width: calc(100% - 1.5rem);
-  max-width: 26rem;
+  width: calc(100% - 1.25rem);
+  max-width: 24rem;
   background: var(--glass-96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
-  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.28);
-  padding: 6px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.25);
+  padding: 4px;
   align-items: center;
   justify-content: space-around;
   gap: 2px;
@@ -90,9 +90,9 @@
   box-shadow: 0 0 0 2px var(--bg-card);
 }
 /* Shared shell controls use existing NodeKPT tokens. */
-.tile { border: 0; background: transparent; font: inherit; min-width: 44px; min-height: 48px; cursor: pointer; }
+.tile { border: 0; background: transparent; font: inherit; min-width: 44px; min-height: 44px; cursor: pointer; }
 .tileActive { background: var(--bg-secondary); color: var(--accent-primary); }
-.label { font-size: 11px; line-height: 1.3; overflow-wrap: anywhere; }
+.label { font-size: 10px; line-height: 1.2; overflow-wrap: anywhere; }
 .tile:focus-visible, .service:focus-visible, .close:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
 .sessionRetry { position: absolute; bottom: 100%; right: 0; min-height: 44px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 12px; }
 .backdrop { position: fixed; inset: 0; z-index: 2100; background: rgba(15,23,42,.55); display: flex; align-items: flex-end; justify-content: center; }

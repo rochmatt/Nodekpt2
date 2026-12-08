@@ -17,12 +17,14 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Cpu, MemoryStick, HardDrive, Shield, ArrowLeft, Sparkles, AlertCircle, Wallet } from 'lucide-react';
+import { Cpu, MemoryStick, HardDrive, Shield, Sparkles, AlertCircle, Wallet } from 'lucide-react';
 import { api } from '../../../../lib/api';
 import { useToast } from '../../../../components/Toast';
 import { Skeleton } from '../../../../components/Skeleton';
+import VpsIpv4Panel from '../../../../components/VpsIpv4Panel';
+import ds from '../../../../components/vpsDashboard.module.css';
+import { useBreadcrumbNames } from '../../../../components/Breadcrumbs';
 
 function rupiah(n) {
   return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -41,6 +43,7 @@ export default function VpsUpgradePage() {
   const tc = useTranslations('common');
 
   const [store, setStore] = useState(null);
+  useBreadcrumbNames({ [`/buyer/vps/${id}`]: store?.hostname });
   const [wallet, setWallet] = useState(0);
   // backupOff is an EXPLICIT flag (separate from backup:true) so the backend
   // can never mistake an untouched checkbox for "remove my paid backup".
@@ -49,6 +52,8 @@ export default function VpsUpgradePage() {
   const [quoting, setQuoting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState('');
+  // Grow disk (2026-12-05): after a disk purchase the page stays here and shows how to use the new space.
+  const [diskBought, setDiskBought] = useState(false);
 
   useEffect(() => {
     api.get(`/api/buyer/vps/${id}/addons`).then(setStore).catch((e) => setErr(e.message));
@@ -77,12 +82,26 @@ export default function VpsUpgradePage() {
     return () => clearTimeout(handle);
   }, [selection, store, id]);
 
+  // While the server is still growing the disk, re-read the real size every 15 s.
+  useEffect(() => {
+    if (store?.disk?.state !== 'growing') return;
+    const handle = setTimeout(() => api.get(`/api/buyer/vps/${id}/addons`).then(setStore).catch(() => {}), 15000);
+    return () => clearTimeout(handle);
+  }, [store, id]);
+
   async function submit() {
     if (!quote || quote.items.length === 0) return;
     setSubmitting(true);
     try {
       await api.post(`/api/buyer/vps/${id}/addons`, selection);
       addToast(t('purchased'), 'success');
+      if (selection.diskGb > 0) {
+        setDiskBought(true);
+        setSelection({ vcpu: 0, ramGb: 0, diskGb: 0, backup: false, backupOff: false });
+        setStore(await api.get(`/api/buyer/vps/${id}/addons`));
+        setSubmitting(false);
+        return;
+      }
       router.push(`/buyer/vps/${id}`);
     } catch (e) {
       addToast(e.message || t('purchaseError'), 'error');
@@ -112,16 +131,9 @@ export default function VpsUpgradePage() {
   const base = store.base;
 
   return (
-    <div className="flush-x-sm" style={{ padding: 20, maxWidth: 1100, margin: '0 auto' }}>
-      <Link href={`/buyer/vps/${id}`} style={{
-        display: 'inline-flex', alignItems: 'center', gap: 6,
-        color: 'var(--accent-primary)', textDecoration: 'none', fontSize: 13, marginBottom: 10,
-      }}>
-        <ArrowLeft size={14} /> {t('backToVps')}
-      </Link>
-
+    <div className={`flush-x-sm ${ds.theme}`} style={{ padding: 20, maxWidth: 1100, margin: '0 auto' }}>
       <h1 style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 22, margin: '0 0 4px' }}>
-        <Sparkles size={20} color="#0d9488" /> {t('title')}
+        <Sparkles size={20} color="var(--accent-primary)" /> {t('title')}
       </h1>
       <p style={{ color: 'var(--text-tertiary)', fontSize: 13, margin: '0 0 20px' }}>
         {t.rich('intro', { hostname: store.hostname || id.slice(0, 8), b: (c) => <strong>{c}</strong> })}
@@ -144,6 +156,8 @@ export default function VpsUpgradePage() {
         }
       `}</style>
 
+      <VpsIpv4Panel vpsId={id} />
+
       <div className="upgrade-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(min(100%, 280px), 1fr)', gap: 18, alignItems: 'start' }}>
         {/* Left: add-on rows */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -163,7 +177,35 @@ export default function VpsUpgradePage() {
                 t('addonsActive', { cpu: store.addons.vcpu, ram: formatRam(store.addons.ramMb), disk: store.addons.diskGb })
               )}
             </div>
+            {store.disk?.state === 'ok' && (
+              <div data-testid="disk-ok" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, marginTop: 8 }}>
+                <HardDrive size={13} aria-hidden="true" /> {t('diskOnServer', { size: store.disk.sizeGb })}
+              </div>
+            )}
+            {store.disk?.state === 'growing' && (
+              <div data-testid="disk-growing" role="status" style={{
+                display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 12, marginTop: 8,
+                background: 'var(--tw-amber-100)', border: '1px solid var(--tw-amber-300)', color: 'var(--tw-amber-800)',
+                borderRadius: 7, padding: '8px 10px',
+              }}>
+                <AlertCircle size={13} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
+                {t('diskGrowing', { from: store.disk.sizeGb, to: store.disk.targetGb })}
+              </div>
+            )}
           </div>
+
+          {(diskBought || store.disk?.state === 'growing') && (
+            <div data-testid="disk-guide" style={{
+              border: '1px solid var(--border-default)', borderRadius: 10, padding: 14, fontSize: 13,
+              background: 'var(--bg-secondary)', color: 'var(--text-secondary)',
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>
+                <HardDrive size={15} aria-hidden="true" /> {t('diskUseTitle')}
+              </div>
+              {store.disk?.family !== 'windows' && <p style={{ margin: '0 0 4px' }}>{t('diskUseLinux')}</p>}
+              {store.disk?.family !== 'linux' && <p style={{ margin: 0 }}>{t('diskUseWindows')}</p>}
+            </div>
+          )}
 
           {/* Steppers go NEGATIVE down to −(owned add-on units): buyers can
               return what they bought, never below the package's base spec. */}

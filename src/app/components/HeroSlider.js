@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Full-bleed hero image slider for the landing page. Slides are admin-managed
@@ -49,7 +47,7 @@ export default function HeroSlider({ slides }) {
       if (navigator.sendBeacon) {
         navigator.sendBeacon(url, '');
       } else {
-        previewFetch(url, { method: 'POST', keepalive: true }).catch(() => {});
+        fetch(url, { method: 'POST', keepalive: true }).catch(() => {});
       }
     } catch { /* ignore */ }
   }

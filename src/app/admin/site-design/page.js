@@ -9,9 +9,10 @@ import { useToast } from '../../components/Toast';
 import { useAuth } from '../../components/AuthProvider';
 import CharacterControls from '../../components/design/CharacterControls';
 import MobileDesignControls from '../../components/design/MobileDesignControls';
+import { useImageCrop } from '../../components/ImageCropDialog';
 import s from './studio.module.css';
 
-const clone = v => JSON.parse(JSON.stringify(v));
+const clone = v => structuredClone(v);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 export default function SiteDesignStudio() {
@@ -33,6 +34,7 @@ export default function SiteDesignStudio() {
   const [previewFocus, setPreviewFocus] = useState(null);
   const [confirm, setConfirm] = useState(false);
   const [availableWidth, setAvailableWidth] = useState(800);
+  const [cropDialog, cropFile] = useImageCrop();
   const frame = useRef(null);
   const previewHost = useRef(null);
   const modal = useRef(null);
@@ -137,7 +139,9 @@ export default function SiteDesignStudio() {
     if (next < 0 || next >= list.length) return;
     [list[index], list[next]] = [list[next], list[index]]; update('sections', list);
   }
-  async function imageUpload(kind, file) {
+  async function imageUpload(kind, picked) {
+    // Fallback card thumbnails follow the same 16:10 product-image standard.
+    const file = picked && await cropFile(picked);
     if (!file) return;
     const form = new FormData(); form.append('file', file);
     const r = await api.post('/api/admin/site-design/image', form);
@@ -167,7 +171,7 @@ export default function SiteDesignStudio() {
   const reviewed = proof?.requestId === requestId && proof?.revision === data.state.revision && !dirty;
   const previewApplied = appliedPreview === requestId;
   const selectionMissing = config.mobileProductSource === 'selected' && !config.mobileProductKeys?.length;
-  return <div className={s.studio}>
+  return <div className={s.studio}>{cropDialog}
     <header className={s.top}>
       <div><span className={s.kicker}>NODEKPT / DESIGN STUDIO</span><h1>{t('title')}</h1><p>{t('intro')}</p></div>
       <div className={s.actions}>

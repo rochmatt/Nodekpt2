@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -24,7 +22,7 @@ export default function Network({ locations }) {
       const samples = [];
       for (let i = 0; i < 3; i++) {
         const start = performance.now();
-        const r = await previewFetch(API_BASE + '/api/health', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+        const r = await fetch(API_BASE + '/api/health', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
         if (!r.ok) throw Error('Unavailable');
         await r.text(); samples.push(performance.now() - start);
       }

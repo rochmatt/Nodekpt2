@@ -560,5 +560,6 @@
   margin-inline: auto;
 }
 
-/* Leave scrolling room for the fixed comparison bar after the final card. */
-.designSurface:has([data-catalog-compare] [aria-pressed="true"]) { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+/* Initial render is already a phone layout; desktop expands when space permits. */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (min-width: 901px) { .layout { grid-template-columns: 280px minmax(0, 1fr); } }

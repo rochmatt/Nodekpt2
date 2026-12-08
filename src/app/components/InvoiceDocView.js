@@ -52,7 +52,7 @@ export default function InvoiceDocView({ data, backHref, backLabel, pdfHref, onB
 
   return (
     <InvoiceDocument
-      back={onBack ? { onClick: onBack, label: backLabel } : { href: backHref, label: backLabel }}
+      back={onBack ? { onClick: onBack, label: backLabel } : backHref ? { href: backHref, label: backLabel } : null}
       pdfHref={pdfHref || null}
       number={data.invoiceNumber || data.orderNumber}
       status={cancelled ? 'CANCELLED' : 'PAID'}

@@ -142,6 +142,8 @@ export default function AdminOsImagesPage() {
         </div>
       )}
 
+      <RescueIsoSection />
+
       <EditorModal
         open={!!editing}
         initial={editing === 'new' ? null : editing}
@@ -149,6 +151,66 @@ export default function AdminOsImagesPage() {
         onSave={save}
       />
     </>
+  );
+}
+
+// ISO rescue per node Proxmox (2026-12-04, spec docs/superpowers/specs/2026-12-04-rescue-mode-design.md).
+function RescueIsoSection() {
+  const [data, setData] = useState(null);
+  const [busy, setBusy] = useState(null);
+  const [notes, setNotes] = useState({});
+  const { addToast } = useToast();
+  const load = useCallback(async () => {
+    try { setData(await api.get('/api/admin/rescue-iso')); } catch (e) { setData({ error: e.message || 'Gagal memuat' }); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  const download = async (n) => {
+    setBusy(n.nodeId);
+    setNotes((m) => ({ ...m, [n.nodeId]: null }));
+    try {
+      await api.post(`/api/admin/rescue-iso/${n.nodeId}`, {});
+      addToast(`Unduhan ISO rescue dimulai di ${n.name}. Muat ulang beberapa menit lagi.`, 'success');
+      await load();
+    } catch (e) {
+      setNotes((m) => ({ ...m, [n.nodeId]: e.message || 'Gagal memulai unduhan' }));
+    } finally { setBusy(null); }
+  };
+  const rel = data?.release;
+  return (
+    <section className={styles.card} style={{ marginTop: 20 }} data-rescue-iso>
+      <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>ISO Rescue (mode rescue buyer)</h2>
+      <p style={{ margin: '0 0 12px', fontSize: 13, color: 'var(--text-secondary)' }}>
+        Buyer VPS node bisa boot SystemRescue dari tab Konsol. ISO harus ada di node tempat VPS berjalan.
+        VPS Windows UEFI dengan Secure Boot tidak bisa memakainya.
+      </p>
+      {!data ? <p style={{ fontSize: 13 }}>Memuat…</p> : data.error ? <p role="alert" style={{ fontSize: 13 }}>{data.error}</p> : (
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+            <thead><tr style={{ textAlign: 'left' }}><th style={{ padding: '6px 8px' }}>Node</th><th style={{ padding: '6px 8px' }}>ISO rescue</th><th style={{ padding: '6px 8px' }}>Storage</th><th style={{ padding: '6px 8px' }}>Aksi</th></tr></thead>
+            <tbody>
+              {data.nodes.map((n) => (
+                <tr key={n.nodeId} style={{ borderTop: '1px solid var(--border-color)', verticalAlign: 'top' }} data-rescue-iso-node={n.name}>
+                  <td style={{ padding: '8px' }}>{n.name}</td>
+                  <td style={{ padding: '8px' }}>{n.error ? 'Node tidak menjawab' : n.version ? `SystemRescue ${n.version}` : n.downloading ? 'Sedang diunduh…' : 'Belum ada'}</td>
+                  <td style={{ padding: '8px' }}>{n.storage ? `${n.storage} (${n.freeGb} GB kosong)` : '—'}</td>
+                  <td style={{ padding: '8px' }}>
+                    {!n.error && n.version !== rel?.version && !n.downloading && (n.canDownload ? (
+                      <button type="button" className="btn btn-sm" disabled={busy === n.nodeId} onClick={() => download(n)}>{busy === n.nodeId ? 'Memulai…' : 'Unduh ke node'}</button>
+                    ) : (
+                      <span style={{ fontSize: 12 }}>Token API node ini tidak punya izin unduh. Unduh manual di Proxmox: {n.storage || 'local'} → ISO Images → Download from URL.</span>
+                    ))}
+                    {notes[n.nodeId] && <p role="alert" style={{ margin: '6px 0 0', fontSize: 12, color: 'var(--tw-red-700)' }}>{notes[n.nodeId]}</p>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {rel && <p style={{ margin: '10px 0 0', fontSize: 12, color: 'var(--text-secondary)', overflowWrap: 'anywhere' }}>
+            Versi {rel.version}: <code>{rel.url}</code> · SHA-256 <code>{rel.sha256}</code> · nama file <code>{rel.filename}</code>
+          </p>}
+        </div>
+      )}
+    </section>
   );
 }
 

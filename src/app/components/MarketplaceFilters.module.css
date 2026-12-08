@@ -1,0 +1,8 @@
+/* Keep sidebar geometry correct before client JavaScript inserts styled-jsx. */
+.mobileTrigger { display: inline-flex; }
+.desktop { display: none; }
+
+@media (min-width: 901px) {
+  .mobileTrigger { display: none; }
+  .desktop { display: block; }
+}

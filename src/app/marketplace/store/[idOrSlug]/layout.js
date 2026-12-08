@@ -1,5 +1,3 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 /**
  * Server layout for a public seller storefront. Mirrors the product layout:
  * fetches the seller by id-or-slug from the public marketplace API and emits
@@ -24,7 +22,7 @@ import {
   breadcrumbJsonLd,
 } from '../../../lib/seo';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 
 /**
  * Best-effort fetch. Returns the seller object on success, the string 'GONE'
@@ -34,7 +32,7 @@ const API_BASE = '';
  */
 async function fetchStore(idOrSlug) {
   try {
-    const r = await previewFetch(`${API_BASE}/api/marketplace/sellers/${encodeURIComponent(idOrSlug)}`, {
+    const r = await fetch(`${API_BASE}/api/marketplace/sellers/${encodeURIComponent(idOrSlug)}`, {
       next: { revalidate: 300 }, // 5-minute cache
     });
     if (r.status === 404) return 'GONE';

@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * SessionManager — sliding session refresh + inactivity auto-logout.
@@ -30,7 +28,7 @@ import { ShieldAlert, LogOut } from 'lucide-react';
 import { useAuth } from './AuthProvider';
 import { useMobileLayer } from '../lib/mobileLayers';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const DEFAULT_IDLE_MS = 2 * 60 * 60 * 1000;
 const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'wheel'];
 
@@ -64,7 +62,7 @@ export default function SessionManager() {
   const refresh = useCallback(async () => {
     lastRefreshRef.current = Date.now();
     try {
-      const res = await previewFetch(`${API_BASE}/api/auth/refresh`, { method: 'POST', credentials: 'include' });
+      const res = await fetch(`${API_BASE}/api/auth/refresh`, { method: 'POST', credentials: 'include' });
       if (res.status === 401) { endSessionExpired(); return false; }
       if (res.ok) {
         const d = await res.json();
@@ -84,7 +82,7 @@ export default function SessionManager() {
   // never treat as expired). Only 'gone'/'ok' are definitive server signals.
   const syncFromServer = useCallback(async () => {
     try {
-      const res = await previewFetch(`${API_BASE}/api/auth/me`, { credentials: 'include' });
+      const res = await fetch(`${API_BASE}/api/auth/me`, { credentials: 'include' });
       if (res.status === 401) { endSessionExpired(); return 'gone'; }
       if (res.ok) {
         const d = await res.json();

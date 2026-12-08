@@ -26,14 +26,13 @@ export function useMobileStorefront(config) {
   return { mobileConfig, dark, setTheme: theme => setOverride({ revision, theme: theme === 'navy' ? 'dark' : 'light' }) };
 }
 
-export default function MobileStorefront({ dark, setTheme, category, onCategoryChange, categories, showHeader = true, headingAs = 'h1' }) {
+export default function MobileStorefront({ dark, setTheme, category, onCategoryChange, categories, showHeader = true }) {
   const locale = useLocale();
   const labels = locale === 'id'
     ? { light: 'Terang', dark: 'Navy', lightTheme: 'Tema Terang', darkTheme: 'Tema Navy', toggleTheme: 'Ganti tema layar HP' }
     : { light: 'Light', dark: 'Navy', lightTheme: 'Light theme', darkTheme: 'Navy theme', toggleTheme: 'Toggle phone theme' };
-  const Heading = headingAs;
   return <div className={`nodekpt-repository-mobile ${s.header}`} data-mobile-storefront-header>
-    <Heading className={s.title}>{locale === 'id' ? 'Katalog NodeKPT' : 'NodeKPT catalog'}</Heading>
+    <h1 className={s.title}>{locale === 'id' ? 'Katalog NodeKPT' : 'NodeKPT catalog'}</h1>
     <MobileStorefrontHeader showHeader={showHeader} effectiveLight={!dark} setThemeOverride={setTheme}
       mobileCategory={category} setMobileCategory={onCategoryChange} categories={categories} labels={labels} />
     {showHeader && <PageScaleControls />}

@@ -1,0 +1,843 @@
+[
+  {
+    "kind": "before-hydration",
+    "width": 390,
+    "trigger": "flex",
+    "sidebar": "none"
+  },
+  {
+    "kind": "before-hydration",
+    "width": 1440,
+    "trigger": "none",
+    "sidebar": "block"
+  },
+  {
+    "kind": "delayed-javascript",
+    "version": "before",
+    "run": 1,
+    "jsDelayMs": 600,
+    "cpuRate": 4,
+    "cls": 0.3007757371197347,
+    "shifts": [
+      {
+        "value": 0.29850080600001544,
+        "time": 4010.800000190735,
+        "sources": [
+          {
+            "class": "jsx-717689e8bc6ddba9 mp-results",
+            "old": {
+              "x": 301,
+              "y": 107.5,
+              "width": 111,
+              "height": 715.5,
+              "top": 107.5,
+              "right": 412,
+              "bottom": 823,
+              "left": 301
+            },
+            "next": {
+              "x": 1,
+              "y": 161.5,
+              "width": 410,
+              "height": 661.5,
+              "top": 161.5,
+              "right": 411,
+              "bottom": 823,
+              "left": 1
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.002274931119719294,
+        "time": 4337.400000095367,
+        "sources": [
+          {
+            "class": "cPL27G_filterSelect",
+            "old": {
+              "x": 199,
+              "y": 251.5,
+              "width": 100.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 299.671875,
+              "bottom": 291.5,
+              "left": 199
+            },
+            "next": {
+              "x": 284.328125,
+              "y": 251.5,
+              "width": 100.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 385,
+              "bottom": 291.5,
+              "left": 284.328125
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.00008552514882952508,
+        "time": 5702.5,
+        "sources": [
+          {
+            "old": {
+              "x": 24,
+              "y": 694.109375,
+              "width": 364,
+              "height": 13,
+              "top": 694.109375,
+              "right": 388,
+              "bottom": 707.109375,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 696.015625,
+              "width": 364,
+              "height": 13,
+              "top": 696.015625,
+              "right": 388,
+              "bottom": 709.015625,
+              "left": 24
+            }
+          },
+          {
+            "old": {
+              "x": 24,
+              "y": 674.015625,
+              "width": 109.640625,
+              "height": 13,
+              "top": 674.015625,
+              "right": 133.640625,
+              "bottom": 687.015625,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 675.015625,
+              "width": 112.9375,
+              "height": 13,
+              "top": 675.015625,
+              "right": 136.9375,
+              "bottom": 688.015625,
+              "left": 24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "delayed-javascript",
+    "version": "after",
+    "run": 1,
+    "jsDelayMs": 600,
+    "cpuRate": 4,
+    "cls": 0.0025067812766614243,
+    "shifts": [
+      {
+        "value": 0.0002051891806260648,
+        "time": 2387.800000190735,
+        "sources": [
+          {
+            "class": "YEGOZa_filterSelect",
+            "old": {
+              "x": 211.78125,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 311.453125,
+              "bottom": 291.5,
+              "left": 211.78125
+            },
+            "next": {
+              "x": 199,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 298.671875,
+              "bottom": 291.5,
+              "left": 199
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.0023015920960353597,
+        "time": 2608.4000000953674,
+        "sources": [
+          {
+            "class": "YEGOZa_filterSelect",
+            "old": {
+              "x": 199,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 298.671875,
+              "bottom": 291.5,
+              "left": 199
+            },
+            "next": {
+              "x": 285.328125,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 385,
+              "bottom": 291.5,
+              "left": 285.328125
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.00008552514882952508,
+        "time": 3704.0999999046326,
+        "sources": [
+          {
+            "old": {
+              "x": 24,
+              "y": 716.015625,
+              "width": 364,
+              "height": 13,
+              "top": 716.015625,
+              "right": 388,
+              "bottom": 729.015625,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 717.921875,
+              "width": 364,
+              "height": 13,
+              "top": 717.921875,
+              "right": 388,
+              "bottom": 730.921875,
+              "left": 24
+            }
+          },
+          {
+            "old": {
+              "x": 24,
+              "y": 695.921875,
+              "width": 109.640625,
+              "height": 13,
+              "top": 695.921875,
+              "right": 133.640625,
+              "bottom": 708.921875,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 696.921875,
+              "width": 112.9375,
+              "height": 13,
+              "top": 696.921875,
+              "right": 136.9375,
+              "bottom": 709.921875,
+              "left": 24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "delayed-javascript",
+    "version": "before",
+    "run": 2,
+    "jsDelayMs": 600,
+    "cpuRate": 4,
+    "cls": 0.30086126226856424,
+    "shifts": [
+      {
+        "value": 0.0012314893428229878,
+        "time": 1327.5,
+        "sources": [
+          {
+            "class": "px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer bg-[#f5f9fc] text-ryusan-gray border border-slate-200",
+            "old": {
+              "x": 249.359375,
+              "y": 69,
+              "width": 135.59375,
+              "height": 26.5,
+              "top": 69,
+              "right": 384.953125,
+              "bottom": 95.5,
+              "left": 249.359375
+            },
+            "next": {
+              "x": 230.5,
+              "y": 69,
+              "width": 120.125,
+              "height": 26.5,
+              "top": 69,
+              "right": 350.625,
+              "bottom": 95.5,
+              "left": 230.5
+            }
+          },
+          {
+            "class": "px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer bg-[#f5f9fc] text-ryusan-gray border border-slate-200",
+            "old": {
+              "x": 151.578125,
+              "y": 69,
+              "width": 91.78125,
+              "height": 26.5,
+              "top": 69,
+              "right": 243.359375,
+              "bottom": 95.5,
+              "left": 151.578125
+            },
+            "next": {
+              "x": 143.09375,
+              "y": 69,
+              "width": 81.40625,
+              "height": 26.5,
+              "top": 69,
+              "right": 224.5,
+              "bottom": 95.5,
+              "left": 143.09375
+            }
+          },
+          {
+            "class": "px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer bg-[#f5f9fc] text-ryusan-gray border border-slate-200",
+            "old": {
+              "x": 390.953125,
+              "y": 69,
+              "width": 21.046875,
+              "height": 26.5,
+              "top": 69,
+              "right": 412,
+              "bottom": 95.5,
+              "left": 390.953125
+            },
+            "next": {
+              "x": 356.625,
+              "y": 69,
+              "width": 55.375,
+              "height": 26.5,
+              "top": 69,
+              "right": 412,
+              "bottom": 95.5,
+              "left": 356.625
+            }
+          },
+          {
+            "class": "",
+            "old": {
+              "x": 220.0625,
+              "y": 351.453125,
+              "width": 54.9375,
+              "height": 19.1875,
+              "top": 351.453125,
+              "right": 275,
+              "bottom": 370.640625,
+              "left": 220.0625
+            },
+            "next": {
+              "x": 225.109375,
+              "y": 352.453125,
+              "width": 49.890625,
+              "height": 19.1875,
+              "top": 352.453125,
+              "right": 275,
+              "bottom": 371.640625,
+              "left": 225.109375
+            }
+          },
+          {
+            "class": "",
+            "old": {
+              "x": 227.734375,
+              "y": 458.828125,
+              "width": 48,
+              "height": 19.1875,
+              "top": 458.828125,
+              "right": 275.734375,
+              "bottom": 478.015625,
+              "left": 227.734375
+            },
+            "next": {
+              "x": 233.953125,
+              "y": 459.828125,
+              "width": 42,
+              "height": 19.1875,
+              "top": 459.828125,
+              "right": 275.953125,
+              "bottom": 479.015625,
+              "left": 233.953125
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.29850080600001544,
+        "time": 2337.699999809265,
+        "sources": [
+          {
+            "class": "jsx-717689e8bc6ddba9 mp-results",
+            "old": {
+              "x": 301,
+              "y": 107.5,
+              "width": 111,
+              "height": 715.5,
+              "top": 107.5,
+              "right": 412,
+              "bottom": 823,
+              "left": 301
+            },
+            "next": {
+              "x": 1,
+              "y": 161.5,
+              "width": 410,
+              "height": 661.5,
+              "top": 161.5,
+              "right": 411,
+              "bottom": 823,
+              "left": 1
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.002274931119719294,
+        "time": 2517.800000190735,
+        "sources": [
+          {
+            "class": "cPL27G_filterSelect",
+            "old": {
+              "x": 199,
+              "y": 251.5,
+              "width": 100.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 299.671875,
+              "bottom": 291.5,
+              "left": 199
+            },
+            "next": {
+              "x": 284.328125,
+              "y": 251.5,
+              "width": 100.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 385,
+              "bottom": 291.5,
+              "left": 284.328125
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.00008552514882952508,
+        "time": 3361.4000000953674,
+        "sources": [
+          {
+            "old": {
+              "x": 24,
+              "y": 694.109375,
+              "width": 364,
+              "height": 13,
+              "top": 694.109375,
+              "right": 388,
+              "bottom": 707.109375,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 696.015625,
+              "width": 364,
+              "height": 13,
+              "top": 696.015625,
+              "right": 388,
+              "bottom": 709.015625,
+              "left": 24
+            }
+          },
+          {
+            "old": {
+              "x": 24,
+              "y": 674.015625,
+              "width": 109.640625,
+              "height": 13,
+              "top": 674.015625,
+              "right": 133.640625,
+              "bottom": 687.015625,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 675.015625,
+              "width": 112.9375,
+              "height": 13,
+              "top": 675.015625,
+              "right": 136.9375,
+              "bottom": 688.015625,
+              "left": 24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "delayed-javascript",
+    "version": "after",
+    "run": 2,
+    "jsDelayMs": 600,
+    "cpuRate": 4,
+    "cls": 0.0025067812766614243,
+    "shifts": [
+      {
+        "value": 0.0002051891806260648,
+        "time": 3094.2000002861023,
+        "sources": [
+          {
+            "class": "YEGOZa_filterSelect",
+            "old": {
+              "x": 211.78125,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 311.453125,
+              "bottom": 291.5,
+              "left": 211.78125
+            },
+            "next": {
+              "x": 199,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 298.671875,
+              "bottom": 291.5,
+              "left": 199
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.0023015920960353597,
+        "time": 3437.300000190735,
+        "sources": [
+          {
+            "class": "YEGOZa_filterSelect",
+            "old": {
+              "x": 199,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 298.671875,
+              "bottom": 291.5,
+              "left": 199
+            },
+            "next": {
+              "x": 285.328125,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 385,
+              "bottom": 291.5,
+              "left": 285.328125
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.00008552514882952508,
+        "time": 5243.200000286102,
+        "sources": [
+          {
+            "old": {
+              "x": 24,
+              "y": 716.015625,
+              "width": 364,
+              "height": 13,
+              "top": 716.015625,
+              "right": 388,
+              "bottom": 729.015625,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 717.921875,
+              "width": 364,
+              "height": 13,
+              "top": 717.921875,
+              "right": 388,
+              "bottom": 730.921875,
+              "left": 24
+            }
+          },
+          {
+            "old": {
+              "x": 24,
+              "y": 695.921875,
+              "width": 109.640625,
+              "height": 13,
+              "top": 695.921875,
+              "right": 133.640625,
+              "bottom": 708.921875,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 696.921875,
+              "width": 112.9375,
+              "height": 13,
+              "top": 696.921875,
+              "right": 136.9375,
+              "bottom": 709.921875,
+              "left": 24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "delayed-javascript",
+    "version": "before",
+    "run": 3,
+    "jsDelayMs": 600,
+    "cpuRate": 4,
+    "cls": 0.3007757371197347,
+    "shifts": [
+      {
+        "value": 0.29850080600001544,
+        "time": 3207.2000002861023,
+        "sources": [
+          {
+            "class": "jsx-717689e8bc6ddba9 mp-results",
+            "old": {
+              "x": 301,
+              "y": 107.5,
+              "width": 111,
+              "height": 715.5,
+              "top": 107.5,
+              "right": 412,
+              "bottom": 823,
+              "left": 301
+            },
+            "next": {
+              "x": 1,
+              "y": 161.5,
+              "width": 410,
+              "height": 661.5,
+              "top": 161.5,
+              "right": 411,
+              "bottom": 823,
+              "left": 1
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.002274931119719294,
+        "time": 3512.300000190735,
+        "sources": [
+          {
+            "class": "cPL27G_filterSelect",
+            "old": {
+              "x": 199,
+              "y": 251.5,
+              "width": 100.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 299.671875,
+              "bottom": 291.5,
+              "left": 199
+            },
+            "next": {
+              "x": 284.328125,
+              "y": 251.5,
+              "width": 100.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 385,
+              "bottom": 291.5,
+              "left": 284.328125
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.00008552514882952508,
+        "time": 4669.10000038147,
+        "sources": [
+          {
+            "old": {
+              "x": 24,
+              "y": 694.109375,
+              "width": 364,
+              "height": 13,
+              "top": 694.109375,
+              "right": 388,
+              "bottom": 707.109375,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 696.015625,
+              "width": 364,
+              "height": 13,
+              "top": 696.015625,
+              "right": 388,
+              "bottom": 709.015625,
+              "left": 24
+            }
+          },
+          {
+            "old": {
+              "x": 24,
+              "y": 674.015625,
+              "width": 109.640625,
+              "height": 13,
+              "top": 674.015625,
+              "right": 133.640625,
+              "bottom": 687.015625,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 675.015625,
+              "width": 112.9375,
+              "height": 13,
+              "top": 675.015625,
+              "right": 136.9375,
+              "bottom": 688.015625,
+              "left": 24
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "delayed-javascript",
+    "version": "after",
+    "run": 3,
+    "jsDelayMs": 600,
+    "cpuRate": 4,
+    "cls": 0.0025067812766614243,
+    "shifts": [
+      {
+        "value": 0.0002051891806260648,
+        "time": 2500.5999999046326,
+        "sources": [
+          {
+            "class": "YEGOZa_filterSelect",
+            "old": {
+              "x": 211.78125,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 311.453125,
+              "bottom": 291.5,
+              "left": 211.78125
+            },
+            "next": {
+              "x": 199,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 298.671875,
+              "bottom": 291.5,
+              "left": 199
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.0023015920960353597,
+        "time": 2789.3999996185303,
+        "sources": [
+          {
+            "class": "YEGOZa_filterSelect",
+            "old": {
+              "x": 199,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 298.671875,
+              "bottom": 291.5,
+              "left": 199
+            },
+            "next": {
+              "x": 285.328125,
+              "y": 251.5,
+              "width": 99.671875,
+              "height": 40,
+              "top": 251.5,
+              "right": 385,
+              "bottom": 291.5,
+              "left": 285.328125
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.00008552514882952508,
+        "time": 4043.0999999046326,
+        "sources": [
+          {
+            "old": {
+              "x": 24,
+              "y": 716.015625,
+              "width": 364,
+              "height": 13,
+              "top": 716.015625,
+              "right": 388,
+              "bottom": 729.015625,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 717.921875,
+              "width": 364,
+              "height": 13,
+              "top": 717.921875,
+              "right": 388,
+              "bottom": 730.921875,
+              "left": 24
+            }
+          },
+          {
+            "old": {
+              "x": 24,
+              "y": 695.921875,
+              "width": 109.640625,
+              "height": 13,
+              "top": 695.921875,
+              "right": 133.640625,
+              "bottom": 708.921875,
+              "left": 24
+            },
+            "next": {
+              "x": 24,
+              "y": 696.921875,
+              "width": 112.9375,
+              "height": 13,
+              "top": 696.921875,
+              "right": 136.9375,
+              "bottom": 709.921875,
+              "left": 24
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -52,6 +52,9 @@ export const HeroLeftContentShowcase = ({ activeModel, onSelectModel, onOpenPopu
     // Interactive states for Model 5 (Hero Search)
     const [heroSearchInput, setHeroSearchInput] = useState('');
     useEffect(() => {
+        // Only the Flash Deal model shows this countdown; ticking it under other models re-rendered the hero every second.
+        if (activeModel !== 'marketplace_promo')
+            return;
         const timer = setInterval(() => {
             setCountdown((prev) => {
                 if (prev.seconds > 0)
@@ -64,7 +67,7 @@ export const HeroLeftContentShowcase = ({ activeModel, onSelectModel, onOpenPopu
             });
         }, 1000);
         return () => clearInterval(timer);
-    }, []);
+    }, [activeModel]);
     const scrollToCatalog = () => {
         document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
     };

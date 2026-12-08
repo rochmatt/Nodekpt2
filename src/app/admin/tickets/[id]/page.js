@@ -885,7 +885,7 @@ export default function AdminTicketDetailPage({ params }) {
               {canStatus && (
                 <input id="tk-tag" className="form-input" value={tagInput} disabled={metaBusy === 'tags'}
                   onChange={(e) => setTagInput(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addTag(); } }}
+                  onKeyDown={(e) => { if (e.nativeEvent.isComposing || e.keyCode === 229) return; if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addTag(); } }}
                   onBlur={() => { if (tagInput.trim()) addTag(); }}
                   placeholder="Tambah tag, Enter untuk simpan" style={{ width: '100%', fontSize: 13, padding: '8px 10px' }} />
               )}

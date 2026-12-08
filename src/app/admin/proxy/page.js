@@ -7,6 +7,7 @@ import {
   Power, PowerOff, KeyRound, RotateCcw, Pencil, Upload, ImageOff,
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { useImageCrop } from '../../components/ImageCropDialog';
 import { useToast } from '../../components/Toast';
 import styles from '../../components/dashboard.module.css';
 
@@ -372,6 +373,7 @@ function Field({ label, children, style }) {
    file picker — no separate "Upload" page needed. */
 function CoverCell({ product, onUpload, onRemove, busy }) {
   const inputId = `cover-input-${product.id}`;
+  const [cropDialog, cropFile] = useImageCrop();
   const hasImage = !!product.image;
   const tooltip = 'Klik untuk upload cover\n'
     + 'Format: JPG · PNG · WEBP · GIF · SVG\n'
@@ -379,6 +381,7 @@ function CoverCell({ product, onUpload, onRemove, busy }) {
     + 'Maks 2 MB';
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+      {cropDialog}
       <div style={{ position: 'relative', width: 56, height: 56 }}>
         <label htmlFor={inputId} style={{
           display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -396,7 +399,7 @@ function CoverCell({ product, onUpload, onRemove, busy }) {
         </label>
       <input
         id={inputId} type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml" style={{ display: 'none' }}
-        onChange={(e) => { const f = e.target.files?.[0]; if (f) onUpload(f); e.target.value = ''; }}
+        onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) cropFile(f).then((out) => { if (out) onUpload(out); }); }}
         disabled={busy}
       />
         {hasImage && (

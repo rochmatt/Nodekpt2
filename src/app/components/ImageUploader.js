@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * ImageUploader — generic photo picker used by the profile pages for
@@ -27,7 +25,7 @@ import { previewFetch } from '@/preview/api.mjs';
 import { useRef, useState } from 'react';
 import { Upload, Trash2, RefreshCw, ImagePlus } from 'lucide-react';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 
 export default function ImageUploader({
@@ -56,7 +54,7 @@ export default function ImageUploader({
       const fd = new FormData();
       fd.append('file', file);
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-      const res = await previewFetch(`${API_BASE}${uploadUrl}`, {
+      const res = await fetch(`${API_BASE}${uploadUrl}`, {
         method: 'POST', credentials: 'include',
         headers: csrf ? { 'X-CSRF-Token': csrf } : {},
         body: fd,
@@ -78,7 +76,7 @@ export default function ImageUploader({
     setBusy(true);
     try {
       const csrf = typeof window !== 'undefined' ? sessionStorage.getItem('_csrf') : null;
-      const res = await previewFetch(`${API_BASE}${deleteUrl}`, {
+      const res = await fetch(`${API_BASE}${deleteUrl}`, {
         method: 'DELETE', credentials: 'include',
         headers: csrf ? { 'X-CSRF-Token': csrf } : {},
       });

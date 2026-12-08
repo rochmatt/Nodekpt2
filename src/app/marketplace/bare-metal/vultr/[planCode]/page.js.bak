@@ -1,0 +1,211 @@
+'use client';
+
+/**
+ * Dedicated ORDER page for one Vultr bare-metal box-spec (planCode). Replaces the
+ * inline confirm modal so the buyer has room to pick the COUNTRY the same box is
+ * available in (Vultr sells one plan-spec across several regions; the operator
+ * enables + prices each region). Ordering wallet-charges at that region's price.
+ */
+
+import { useState, useEffect } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { ArrowLeft, Cpu, Database, HardDrive, Network, MapPin, ShoppingCart, Wallet, Check, Server } from 'lucide-react';
+import { api } from '../../../../lib/api';
+import { useAuth } from '../../../../components/AuthProvider';
+import { useToast } from '../../../../components/Toast';
+import { countryCodeFromLocation } from '../../../../lib/countryFlag';
+
+const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(n) || 0);
+
+function Flag({ name, w = 20 }) {
+  const code = countryCodeFromLocation(name);
+  if (!code) return <span aria-hidden>🏳️</span>;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`https://flagcdn.com/w40/${code}.png`} alt={name || ''} width={w} height={Math.round(w * 0.75)} style={{ borderRadius: 2, objectFit: 'cover', boxShadow: '0 0 0 1px rgba(15,23,42,0.08)' }} />;
+}
+
+export default function VultrMetalOrderPage() {
+  const params = useParams();
+  const planCode = Array.isArray(params.planCode) ? params.planCode[0] : params.planCode;
+  const router = useRouter();
+  const { user } = useAuth();
+  const { addToast } = useToast();
+
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+  const [region, setRegion] = useState('');
+  const [hostname, setHostname] = useState('');
+  const [ordering, setOrdering] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    api.get(`/api/vultr/metal/${encodeURIComponent(planCode)}`)
+      .then((d) => { if (!active) return; setData(d); const first = (d.regions || []).find((r) => r.orderable) || (d.regions || [])[0]; setRegion(first?.region || ''); })
+      .catch(() => { if (active) setNotFound(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [planCode]);
+
+  if (loading) {
+    return <div style={{ maxWidth: 1100, margin: '0 auto', padding: '40px 18px' }}><div className="spinner" /></div>;
+  }
+  if (notFound || !data) {
+    return (
+      <div style={{ maxWidth: 700, margin: '0 auto', padding: '48px 18px', textAlign: 'center' }}>
+        <Server size={40} color="var(--text-tertiary)" />
+        <h1 style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)', marginTop: 12 }}>Box tidak ditemukan</h1>
+        <p style={{ color: 'var(--text-tertiary)', marginTop: 6 }}>Box ini belum dijual atau sudah tidak tersedia.</p>
+        <button onClick={() => router.push('/marketplace/bare-metal')} className="btn btn-primary btn-sm" style={{ marginTop: 16 }}>← Kembali ke Bare Metal</button>
+      </div>
+    );
+  }
+
+  const { spec, regions } = data;
+  const sel = regions.find((r) => r.region === region) || regions[0];
+  const price = sel?.priceIdr || 0;
+  const soldOutHere = !!(sel && !sel.orderable);
+  const soldLabel = sel?.status === 'oos' ? 'Stok habis' : 'Belum dijual';
+
+  const specTile = (Icon, label, value) => (
+    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 12, padding: '13px 15px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12, color: 'var(--text-tertiary)', fontWeight: 600 }}><Icon size={14} color="#0d9488" /> {label}</div>
+      <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--text-primary)', marginTop: 5 }}>{value}</div>
+    </div>
+  );
+
+  async function placeOrder() {
+    if (!user) { router.push(`/auth/login?next=${encodeURIComponent(`/marketplace/bare-metal/vultr/${planCode}`)}`); return; }
+    if (!sel || !sel.orderable || !sel.productId) return;
+    setOrdering(true);
+    try {
+      const r = await api.post('/api/vultr/order', { productId: sel.productId, hostname: hostname.trim() || undefined });
+      addToast(`Order ${r.orderNumber || ''} dibuat — sedang diproses.`, 'success');
+      router.push('/buyer/bare-metal');
+    } catch (e) {
+      addToast(e.message || 'Gagal membuat order.', 'error');
+    } finally { setOrdering(false); }
+  }
+
+  return (
+    <div style={{ maxWidth: 1120, margin: '0 auto', padding: '20px 18px 40px' }}>
+      <button type="button" onClick={() => router.push('/marketplace/bare-metal')}
+        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: 'none', background: 'none', color: '#0d9488', fontSize: 13, fontWeight: 600, cursor: 'pointer', padding: 0, marginBottom: 14 }}>
+        <ArrowLeft size={15} /> Kembali ke Bare Metal
+      </button>
+
+      {/* Hero */}
+      <div style={{ borderRadius: 16, padding: '22px 24px', marginBottom: 18, color: '#fff', background: 'linear-gradient(120deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%)', boxShadow: '0 12px 28px rgba(13,148,136,0.26)' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '4px 11px', borderRadius: 20, background: 'rgba(255,255,255,0.18)', fontSize: 11, fontWeight: 800, letterSpacing: 1, textTransform: 'uppercase' }}>
+          <HardDrive size={13} /> Bare Metal · Vultr
+        </div>
+        <h1 style={{ fontSize: 24, fontWeight: 800, margin: '10px 0 0' }}>{spec.name}</h1>
+        <div style={{ fontSize: 13.5, opacity: 0.9, marginTop: 4 }}>{spec.cpu}{spec.cpuCores ? ` · ${spec.cpuCores}C/${spec.cpuThreads}T` : ''}</div>
+      </div>
+
+      <div className="vmGrid">
+        {/* LEFT: spec + config */}
+        <div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 18 }}>
+            {specTile(Cpu, 'CPU', spec.cpu || '—')}
+            {specTile(Database, 'RAM', spec.ramGb ? `${spec.ramGb} GB` : '—')}
+            {specTile(HardDrive, 'Storage', `${spec.diskGb} GB ${spec.driveType}`)}
+            {specTile(Network, 'Network', [
+              spec.networkGbps ? `${spec.networkGbps} Gbps` : null,
+              spec.bandwidthGb ? (spec.bandwidthGb >= 1024 ? `${+(spec.bandwidthGb / 1024).toFixed(spec.bandwidthGb % 1024 ? 1 : 0)} TB` : `${spec.bandwidthGb} GB`) : null,
+            ].filter(Boolean).join(' · ') || '—')}
+          </div>
+
+          <section style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 14, padding: 20 }}>
+            <h3 style={{ fontSize: 15, fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <MapPin size={16} color="#0d9488" /> Pilih negara / lokasi
+            </h3>
+            <p style={{ fontSize: 12.5, color: 'var(--text-tertiary)', margin: '0 0 14px' }}>Semua lokasi Vultr untuk box ini ({regions.length}), diperbarui real-time. Hijau bisa langsung diorder; sisanya belum dibuka operator atau sedang stok habis.</p>
+            <div style={{ display: 'grid', gap: 10 }}>
+              {regions.map((r) => {
+                const can = r.orderable;
+                const active = can && r.region === region;
+                const oos = r.status === 'oos';
+                return (
+                  <button key={r.region} type="button" onClick={() => can && setRegion(r.region)} disabled={!can}
+                    style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', textAlign: 'left', padding: '12px 14px', borderRadius: 11,
+                      cursor: can ? 'pointer' : 'not-allowed', opacity: can ? 1 : (oos ? 0.5 : 0.65),
+                      border: `1.5px solid ${active ? '#0d9488' : 'var(--border-color)'}`, background: active ? 'var(--accent-tint, #f0fdfa)' : 'var(--bg-card)' }}>
+                    <Flag name={r.country} w={26} />
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>{r.country || r.region}</div>
+                      <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{r.city}</div>
+                    </div>
+                    {can ? (
+                      <div style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--text-primary)' }}>{rupiah(r.priceIdr)}<span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-tertiary)' }}>/bln</span></div>
+                    ) : oos ? (
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#b91c1c', border: '1px solid #fecaca', borderRadius: 20, padding: '3px 9px', whiteSpace: 'nowrap' }}>Stok habis</span>
+                    ) : (
+                      <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', border: '1px solid var(--border-color)', borderRadius: 20, padding: '3px 9px', whiteSpace: 'nowrap' }}>Belum dijual</span>
+                    )}
+                    {active && <span style={{ color: '#0d9488' }}><Check size={18} /></span>}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ marginTop: 18 }}>
+              <label style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>Sistem Operasi</label>
+              <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-color)', borderRadius: 9, padding: '9px 12px' }}>
+                Ubuntu Linux (default) — bisa reinstall OS lain dari panel setelah aktif.
+              </div>
+            </div>
+
+            <div style={{ marginTop: 16 }}>
+              <label htmlFor="vm-host" style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>Hostname (opsional)</label>
+              <input id="vm-host" value={hostname} onChange={(e) => setHostname(e.target.value)} maxLength={64} placeholder="Kosongkan untuk auto-generate"
+                style={{ width: '100%', padding: '10px 12px', borderRadius: 9, border: '1px solid var(--border-color)', background: 'var(--bg-card)', color: 'var(--text-primary)', fontSize: 14 }} />
+            </div>
+          </section>
+        </div>
+
+        {/* RIGHT: order summary */}
+        <aside className="vmSide">
+          <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 14, padding: 20 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', color: 'var(--text-tertiary)' }}>Ringkasan Pesanan</div>
+            <div style={{ display: 'grid', gap: 9, margin: '14px 0', fontSize: 13 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}><span style={{ color: 'var(--text-tertiary)' }}>Box</span><strong style={{ color: 'var(--text-primary)', textAlign: 'right' }}>{spec.name}</strong></div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}><span style={{ color: 'var(--text-tertiary)' }}>Lokasi</span><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--text-primary)', fontWeight: 600 }}><Flag name={sel?.country} /> {sel?.country || '—'}</span></div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}><span style={{ color: 'var(--text-tertiary)' }}>Billing</span><span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Bulanan</span></div>
+            </div>
+            <div style={{ borderTop: '1px solid var(--border-subtle, var(--border-color))', paddingTop: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+                <span style={{ fontSize: 13, color: 'var(--text-tertiary)' }}>Total / bulan</span>
+                {soldOutHere
+                  ? <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-tertiary)' }}>{soldLabel}</span>
+                  : <span style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)' }}>{rupiah(price)}</span>}
+              </div>
+              {!soldOutHere && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#0d9488', marginTop: 6 }}>
+                  <Wallet size={13} /> Dibayar dari saldo wallet saat order.
+                </div>
+              )}
+            </div>
+            <button type="button" onClick={placeOrder} disabled={ordering || !sel || soldOutHere}
+              style={{ width: '100%', marginTop: 16, padding: '12px', borderRadius: 10, border: 'none',
+                cursor: (ordering || soldOutHere) ? 'not-allowed' : 'pointer', opacity: soldOutHere ? 0.55 : 1,
+                background: '#0d9488', color: '#fff', fontSize: 15, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+              <ShoppingCart size={16} /> {ordering ? 'Memproses…' : soldOutHere ? 'Belum tersedia di lokasi ini' : user ? 'Order Sekarang' : 'Login untuk Order'}
+            </button>
+            <p style={{ fontSize: 11, color: 'var(--text-tertiary)', textAlign: 'center', marginTop: 8, lineHeight: 1.5 }}>
+              {soldOutHere
+                ? (sel?.status === 'oos' ? 'Lokasi ini sedang stok habis di Vultr. Pilih lokasi lain.' : 'Lokasi ini belum dibuka operator. Pilih lokasi lain yang tersedia.')
+                : 'Auto-deploy setelah bayar. Butuh saldo wallet ≥ harga 1 bulan.'}
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <style jsx>{`
+        .vmGrid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 20px; align-items: start; }
+        .vmSide { position: sticky; top: 14px; }
+        @media (max-width: 900px) { .vmGrid { grid-template-columns: 1fr; } .vmSide { position: static; } }
+      `}</style>
+    </div>
+  );
+}

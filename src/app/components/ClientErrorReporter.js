@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Sends uncaught browser errors (window "error" + "unhandledrejection", and render errors caught by
@@ -13,7 +11,7 @@ import { previewFetch } from '@/preview/api.mjs';
  */
 import { useEffect } from 'react';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const MAX_PER_PAGE = 10;
 const NOISE = /ResizeObserver loop|^Script error\.?$|NEXT_(REDIRECT|NOT_FOUND|HTTP_ERROR_FALLBACK)|ChunkLoadError|Loading (CSS )?chunk|Failed to load chunk|dynamically imported module|AbortError|aborted|^Failed to fetch$|^Load failed$|NetworkError when attempting to fetch|^Session expired$|Network request failed/i;
 const EXTENSION = /(chrome|moz|safari(-web)?|ms-browser)-extension:\/\//i;
@@ -45,7 +43,7 @@ export function reportClientError(kind, err, meta = {}) {
     sent += 1;
     let loggedIn = false;
     try { loggedIn = !!sessionStorage.getItem('_csrf'); } catch { /* storage blocked */ }
-    previewFetch(`${API_BASE}/api/public/client-errors`, {
+    fetch(`${API_BASE}/api/public/client-errors`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'omit',

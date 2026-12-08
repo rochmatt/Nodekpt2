@@ -1,4 +1,5 @@
 .scope[data-site-design="studio"] {
+  --design-link: var(--design-accent);
   --accent-primary: var(--design-accent); --accent-primary-hover: var(--design-accent);
   --accent-deep: var(--design-accent); --accent-light: var(--design-accent);
   --ds-bg: #f5f9fc; --ds-surface: #fff; --ds-ink: #102540; --ds-muted: #586b80; --ds-line: #dce6f0;
@@ -10,12 +11,13 @@
 :global(html[data-theme="dark"]) .scope[data-site-design="studio"][data-design-theme="visitor"] {
   --ds-bg: #0a1628; --ds-surface: #10243d; --ds-ink: #edf5ff; --ds-muted: #b0c2d8; --ds-line: #294059;
   --text-secondary: #c5d3e5; --bg-secondary: #172e48;
+  --design-link: color-mix(in srgb, var(--design-accent) 40%, white);
 }
 .home { background: var(--ds-bg); color: var(--ds-ink); }
 .scope[data-site-design="studio"] .homeRoot {
   --h-bg: var(--ds-bg); --h-soft: var(--bg-secondary); --h-card: var(--ds-surface);
   --h-ink: var(--ds-ink); --h-ink-2: var(--text-secondary); --h-ink-3: var(--ds-muted); --h-line: var(--ds-line);
-  --h-teal: var(--design-accent); --h-teal-ink: var(--design-accent); --h-teal-deep: var(--design-accent);
+  --h-teal: var(--design-accent); --h-teal-ink: var(--design-link); --h-teal-deep: var(--design-accent);
   --h-cta-bg: var(--design-accent); --h-cta-hover: var(--design-accent); --h-cta-fg: #fff;
 }
 .hero { position: relative; overflow: hidden; background: linear-gradient(125deg,#0064d2,#084797 57%,#092b5a); color: #fff; padding: 62px 24px 105px; }
@@ -95,7 +97,7 @@
 .hubItem > div > span { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 750; }
 .hubItem p { font-size: 12px; line-height: 1.6; margin: 7px 0; color: var(--ds-muted); }
 .hubItem small { font-size: 11px; color: var(--ds-muted); }
-.hubItem small b { color: var(--design-accent); }
+.hubItem small b { color: var(--design-link); }
 .hubItem > svg { color: var(--design-accent); flex-shrink: 0; }
 .section { min-width: 0; }
 /* Own the spacing at Studio section boundaries so nested defaults do not add up. */
@@ -188,8 +190,4 @@
   .mobileProducts > div { padding: 0; width: 100%; }
   .mobileProducts [data-mobile-desktop-only] { display: none; }
   .mobileProducts [data-mobile-style] { padding: 12px; }
-}
-@media (max-width: 767px) {
-  .mobileProducts[data-mobile-storefront="light"] { --bg-card: #fff; --bg-secondary: #edf3fa; --text-primary: #102540; --text-secondary: #42576e; --text-muted-strong: #586b80; --border-color: #dce6f0; --border-color-hover: #b8c8d8; --tint-accent-fg: #0f766e; --tint-accent-bg: #ecfdf5; --tint-accent-line: #a7e5d6; }
-  .mobileProducts[data-mobile-storefront="dark"] { --bg-card: #10243d; --bg-secondary: #172e48; --text-primary: #edf5ff; --text-secondary: #c5d3e5; --text-muted-strong: #b0c2d8; --border-color: #294059; --border-color-hover: #46617f; --tint-accent-fg: #5eead4; --tint-accent-bg: #103c37; --tint-accent-line: #285b54; }
 }

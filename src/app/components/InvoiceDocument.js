@@ -4,12 +4,12 @@ import { useTranslations, useLocale } from 'next-intl';
 import { Download, Printer, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { useBranding } from './BrandingContext';
 import s from './invoiceDocument.module.css';
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = u => !u ? '' : String(u).startsWith('http') ? u : `${API_BASE}${u}`;
 const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 const date = (d, loc) => d ? new Date(d).toLocaleDateString(loc, { day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta' }) : '—';
 const statusKey = { PAID:'statusPaid',UNPAID:'statusUnpaid',OVERDUE:'statusOverdue',CANCELLED:'statusCancelled' };
-export default function InvoiceDocument({ back={},pdfHref=null,number,status,dueAt=null,paidAt=null,issueDate=null,statusExtra=null,
+export default function InvoiceDocument({ back=null,pdfHref=null,number,status,dueAt=null,paidAt=null,issueDate=null,statusExtra=null,
   billedTo={},payTo=null,payToFallback=null,period=null,paymentMethod=null,items=[],subtotal=0,ppn=0,credit=0,total=0,balance=0,
   youReceive=null,transactions=[],notes=null,children=null,discounts=[],settlement=null,ledgerMissing=false, notice=null }) {
   const t=useTranslations('invoiceDoc');
@@ -24,7 +24,8 @@ export default function InvoiceDocument({ back={},pdfHref=null,number,status,due
   const row=(label,value,grand=false)=><div className={`${s.totalRow} ${grand?s.grand:''}`}><span>{label}</span><span>{value}</span></div>;
   return <div className={s.page}>
     <div className={`${s.toolbar} no-print`}>
-      {back.onClick?<button className={s.back} type="button" onClick={back.onClick}><ArrowLeft size={15}/>{back.label||t('allInvoices')}</button>:<Link className={s.back} href={back.href||'/'}><ArrowLeft size={15}/>{back.label||t('allInvoices')}</Link>}
+      {/* Client areas leave the way back to the breadcrumb; admin still passes one. */}
+      {back?.onClick?<button className={s.back} type="button" onClick={back.onClick}><ArrowLeft size={15}/>{back.label||t('allInvoices')}</button>:back?<Link className={s.back} href={back.href||'/'}><ArrowLeft size={15}/>{back.label||t('allInvoices')}</Link>:null}
       <div className={s.actions}>
         <button type="button" className="btn btn-secondary btn-sm" onClick={()=>window.print()}><Printer size={14}/>{t('print')}</button>
         {pdfHref&&<a className="btn btn-primary btn-sm" href={pdfHref} target="_blank" rel="noopener noreferrer"><Download size={14}/>{t('downloadPdf')}</a>}

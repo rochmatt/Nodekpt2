@@ -1,0 +1,52 @@
+{
+  "url": "https://nodekpt.com/marketplace/proxy",
+  "capturedAt": "2026-11-07T02:54:57.575Z",
+  "purpose": "Read-only current page inspection before design specification",
+  "sourceHashes": {
+    "src/app/marketplace/proxy/page.js": "4b1f2565884747ddbbe1d202b655674792bf8dba96ccd43a11574b17474820a0",
+    "src/app/marketplace/proxy/proxy.module.css": "20c022a9e2c562dac998e51e3a4447e03f4ecdd40537e9c7f4080e1899f68d60",
+    "src/app/components/design/RepositoryProxy.js": "2b92bef6500daa3996c90c1fc169cedabaacb6683051693977d313e8de26e62a",
+    "src/app/components/design/repository/update/ProxyCards.js": "5a998ad85e9cafcb819372a322506fead75b2fef3274939976368ab88b934835",
+    "src/app/components/design/repository-update.module.css": "ba833b8287685d4bbca429f9a59181901dd19b509775fef23b860b5c2362a69a",
+    "src/app/lib/repositoryUpdate.js": "c8bdf0e275bfcb689fc265c40e5acd3d76cbd02b61cac50140e224486d206d8e"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "httpStatus": 200,
+      "title": "Proxy Residential \u2014 Paket IP 9proxy & 711Proxy, Bayar Rupiah",
+      "headings": [
+        "Residential proxies"
+      ],
+      "ctaButtons": [],
+      "horizontalOverflow": false,
+      "bodyFont": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "pageErrors": [],
+      "repositoryCardCount": 0,
+      "observedRenderer": "ProxyCurve (graph and selected pack, not RepositoryProxy cards)"
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "httpStatus": 200,
+      "title": "Proxy Residential \u2014 Paket IP 9proxy & 711Proxy, Bayar Rupiah",
+      "headings": [
+        "Residential proxies"
+      ],
+      "ctaButtons": [],
+      "horizontalOverflow": false,
+      "bodyFont": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "pageErrors": [],
+      "repositoryCardCount": 0,
+      "observedRenderer": "ProxyCurve (graph and selected pack, not RepositoryProxy cards)"
+    }
+  ],
+  "notes": [
+    "repositoryCardCount measures only data-proxy-package elements; zero does not mean the catalog is empty.",
+    "The visible summary in both screenshots reports 18 packs and 2 providers at capture time.",
+    "Screenshots are current production BEFORE the redesign; no new preview exists."
+  ]
+}

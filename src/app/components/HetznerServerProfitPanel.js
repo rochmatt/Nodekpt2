@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {api} from '../lib/api';
 import {profitStatuses,rupiah,when} from '../lib/hetznerProfitLabels';
@@ -17,7 +15,7 @@ export default function HetznerServerProfitPanel({accounts=[]}) {
   useEffect(()=>{const timer=setTimeout(load,0);return ()=>{clearTimeout(timer);invalidate();};},[load,invalidate]);
   const set=(key,value)=>setDraft(d=>({...d,[key]:value}));
   function apply(event){event.preventDefault();if(draft.from>draft.to){setError('Tanggal mulai harus sebelum tanggal akhir.');return;}setFilters({...draft});}
-  async function download(format){setExporting(true);setError('');try{const q=params();q.set('format',format);const response=await previewFetch(`${''}/api/admin/hetzner/invoices/server-profit?${q}`,{credentials:'include'});if(!response.ok){const body=await response.json().catch(()=>({}));throw Error(body.error||'Ekspor gagal; periksa sesi dan izin.');}const url=URL.createObjectURL(await response.blob());const link=document.createElement('a');link.href=url;link.download=`hetzner-server-profit.${format}`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){setError(e.message);}finally{setExporting(false);}}
+  async function download(format){setExporting(true);setError('');try{const q=params();q.set('format',format);const response=await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/admin/hetzner/invoices/server-profit?${q}`,{credentials:'include'});if(!response.ok){const body=await response.json().catch(()=>({}));throw Error(body.error||'Ekspor gagal; periksa sesi dan izin.');}const url=URL.createObjectURL(await response.blob());const link=document.createElement('a');link.href=url;link.download=`hetzner-server-profit.${format}`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){setError(e.message);}finally{setExporting(false);}}
   return <section className={s.panel} aria-label="Profit dan loss per server"><div className={s.content}>
     <div className={s.header}><div><h2>Untung/rugi per server</h2><p className={s.hint}>Satu resource supplier dihitung sekali, termasuk seluruh riwayat pemilik. Urutan dari hasil terendah. Cakupan ini khusus Hetzner Robot/dedicated; Cloud ada di rekonsiliasi bulanan.</p></div><button type="button" className="btn btn-secondary btn-sm" disabled={loading} onClick={load}>Muat ulang hasil server</button></div>
     <form className={s.filters} onSubmit={apply}>

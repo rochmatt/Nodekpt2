@@ -1,30 +1,28 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
-  Server, Package, Clock, Wallet, Cpu, Database, HardDrive, Globe,
-  ChevronLeft, ChevronRight, Store, ArrowUpRight, ArrowRight,
-  Receipt, TrendingUp,
+  Server, Package, Wallet, Cpu, Database, HardDrive, Globe, ChevronLeft, ChevronRight,
+  Store, ArrowRight, Receipt, LifeBuoy, CheckCircle2, AlertTriangle, CalendarClock,
+  ShoppingCart, RefreshCcw, FileText,
 } from 'lucide-react';
-import { previewData } from '@/preview/api.mjs';
 import { api } from '../lib/api';
 import useStatusLabel from '../lib/useStatusLabel';
 import { useAuth } from '../components/AuthProvider';
 import { ListSkeleton } from '../components/Skeleton';
 import styles from '../components/dashboard.module.css';
+import h from '../components/buyerHome.module.css';
 import reviewStyles from '../components/purchaseReview.module.css';
 import BuyerOrderMenu from '../components/BuyerOrderMenu';
-import PageHeading from '../components/refresh/PageHeading';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { buildBuyerSummary } from '../lib/buyerDashboard.mjs';
+import { publicVmAddress } from '../lib/vmAddress.mjs';
+
+const TZ = 'Asia/Jakarta';
 
 function formatPrice(price) {
-  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(price);
-}
-function formatRupiah(price) {
-  return new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(price);
+  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(price);
 }
 
 function formatRAM(mb) {
@@ -49,7 +47,6 @@ function getStatusClass(status) {
   return map[status] || '';
 }
 
-
 // Match Lovable's per-kind icon/colour for the Recent Orders rows.
 function packageKind(pkg) {
   const kind = String(pkg?.kind || '').toUpperCase();
@@ -59,18 +56,18 @@ function packageKind(pkg) {
   return 'vps';
 }
 
+const DUE_ICON = { invoice: FileText, order: ShoppingCart, pastDue: AlertTriangle };
+const DUE_KIND = { invoice: 'kindInvoice', order: 'kindOrder', pastDue: 'kindPastDue' };
+
 export default function BuyerDashboard() {
   const { user } = useAuth();
   const t = useTranslations('buyerDash');
   const rt = useTranslations('purchaseReview');
-  const initialOrdersData = useMemo(() => previewData('/api/buyer/orders', { role: 'BUYER' }), []);
-  const initialVpsData = useMemo(() => previewData('/api/buyer/vps', { role: 'BUYER' }), []);
-  const initialWalletData = useMemo(() => previewData('/api/buyer/wallet', { role: 'BUYER' }), []);
-
-  const [reviewSummary, setReviewSummary] = useState(() => initialOrdersData?.reviewSummary || null);
+  const locale = useLocale();
+  const [reviewSummary, setReviewSummary] = useState(null);
   const [reviewError, setReviewError] = useState(false);
   const [reviewLoading, setReviewLoading] = useState(false);
-  const [ordersAvailable, setOrdersAvailable] = useState(true);
+  const [ordersAvailable, setOrdersAvailable] = useState(false);
   async function retryReviews() {
     setReviewLoading(true);
     try { const data = await api.get('/api/buyer/orders'); if (!Array.isArray(data.orders)) throw new Error('ORDERS_MISSING'); setOrders(data.orders); setOrdersAvailable(true); setReviewSummary(data.reviewSummary || null); setReviewError(!data.reviewSummary); }
@@ -78,35 +75,40 @@ export default function BuyerDashboard() {
     finally { setReviewLoading(false); }
   }
   const sl = useStatusLabel(); // ACTIVE / SELLER_REVIEW → translated label
-  const [orders, setOrders] = useState(() => initialOrdersData?.orders || []);
-  const [vpsInstances, setVpsInstances] = useState(() => initialVpsData?.instances || []);
+  const [orders, setOrders] = useState([]);
+  const [vpsData, setVpsData] = useState({ instances: [] });
   const [vpsPage, setVpsPage] = useState(0);
-  const [wallet, setWallet] = useState(() => ({
-    balance: Number(initialWalletData?.balance || 250000),
-    recentRefunds: initialWalletData?.recentRefunds || [],
-  }));
-  const [loading, setLoading] = useState(false);
-  const [weekAgo] = useState(() => Date.now() - 7 * 24 * 60 * 60 * 1000);
+  const [wallet, setWallet] = useState({ balance: 0, recentRefunds: [] });
+  // null = that request failed; the summary then never claims "all paid".
+  const [invoices, setInvoices] = useState([]);
+  const [subscriptions, setSubscriptions] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function load() {
       try {
-        const [ordersData, vpsData, walletData] = await Promise.all([
+        const [ordersData, vpsRes, walletData, invoiceData, subData] = await Promise.all([
           api.get('/api/buyer/orders'),
           api.get('/api/buyer/vps'),
           api.get('/api/buyer/wallet').catch(() => ({ balance: 0, recentRefunds: [] })),
+          api.get('/api/buyer/renewal-invoices/open').catch(() => null),
+          api.get('/api/buyer/subscriptions').catch(() => null),
         ]);
         setOrders(ordersData.orders || []);
         setOrdersAvailable(Array.isArray(ordersData.orders));
         setReviewSummary(ordersData.reviewSummary || null);
         setReviewError(!ordersData.reviewSummary);
-        setVpsInstances(vpsData.instances || []);
+        setVpsData(vpsRes || { instances: [] });
         setWallet({
           balance: Number(walletData.balance || 0),
           recentRefunds: walletData.recentRefunds || [],
         });
+        setInvoices(Array.isArray(invoiceData?.invoices) ? invoiceData.invoices : null);
+        setSubscriptions(Array.isArray(subData?.subscriptions) ? subData.subscriptions : null);
       } catch {
         setReviewError(true);
+        setInvoices(null);
+        setSubscriptions(null);
       } finally {
         setLoading(false);
       }
@@ -118,85 +120,132 @@ export default function BuyerDashboard() {
     return <ListSkeleton rows={4} cols={4} />;
   }
 
-  const activeVps = vpsInstances.filter((v) => v.status === 'RUNNING').length;
-  const pendingOrders = orders.filter((o) => ['PENDING_PAYMENT', 'PAID', 'SELLER_REVIEW', 'PROVISIONING'].includes(o.status)).length;
-
-  // "+ N this week" trend for total orders — count orders in the last 7 days.
-  const ordersThisWeek = orders.filter((o) => new Date(o.createdAt).getTime() >= weekAgo).length;
-
+  const vpsInstances = vpsData.instances || [];
+  const summary = buildBuyerSummary({ orders, vpsData, invoices, subscriptions });
+  const { services, status } = summary;
   const firstName = (user?.name || '').split(' ')[0] || (user?.email || '').split('@')[0] || 'there';
+  const today = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }).format(new Date());
+  const shortDate = (v) => new Date(v).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ });
+  const statusText = {
+    due: () => t('home.statusDue', { count: status.count, amount: formatPrice(status.amount) }),
+    down: () => t('home.statusDown', { count: status.count }),
+    renewing: () => t('home.statusRenewing', { count: status.count }),
+    unknown: () => t('home.statusUnknown'),
+    clear: () => t('home.statusClear'),
+  }[status.key]();
+  const StatusIcon = status.key === 'clear' ? CheckCircle2 : status.key === 'renewing' ? CalendarClock : AlertTriangle;
+  const dueRows = summary.due.slice(0, 5);
+  const renewalRows = summary.renewals.slice(0, Math.max(0, 6 - dueRows.length));
+  const sideFailed = invoices === null || subscriptions === null;
+  const other = Math.max(0, services.total - services.running - services.notRunning);
+  const pct = (n) => (services.total ? `${(n * 100) / services.total}%` : '0%');
 
   return (
-    <>
-      <PageHeading eyebrow={t('eyebrow')}
-        title={<>{t('welcomeBackPrefix')}, <span className="nk:text-accent-foreground">{firstName}</span>.</>}
-        description={t('heroDesc')} actions={<Button asChild><Link href="/marketplace"><Store aria-hidden="true" />{t('browseVps')}<ArrowUpRight aria-hidden="true" /></Link></Button>} />
+    <div className={h.page}>
+      <section className={h.hero} data-dash-hero aria-labelledby="dash-greeting">
+        <div>
+          <p className={h.date}>{today}</p>
+          <h1 id="dash-greeting" className={h.title}>{t('home.greeting', { name: firstName })}</h1>
+          <p className={h.status} data-dash-status data-key={status.key}>
+            <StatusIcon size={18} strokeWidth={2} aria-hidden="true" />
+            <span>{statusText}</span>
+          </p>
+          <div className={h.actions}>
+            <Link href="/marketplace" className="btn btn-primary btn-sm"><Store size={15} aria-hidden="true" /> {t('browseVps')}</Link>
+            <Link href="/buyer/wallet" className="btn btn-secondary btn-sm"><Wallet size={15} aria-hidden="true" /> {t('walletTopUp')}</Link>
+            <Link href="/buyer/support" className="btn btn-secondary btn-sm"><LifeBuoy size={15} aria-hidden="true" /> {t('home.openTicket')}</Link>
+          </div>
+        </div>
+        <div className={h.tiles}>
+          <Link href="/buyer/wallet" className={h.tile} data-dash-wallet>
+            <span className={h.tileLabel}><Wallet size={14} aria-hidden="true" /> {t('walletBalance')}</span>
+            <span className={h.tileValue}>{formatPrice(wallet.balance)}</span>
+            <span className={h.tileFoot}>{t('walletTopUp')} <ArrowRight size={13} aria-hidden="true" /></span>
+          </Link>
+          <Link href={summary.due[0]?.href || '/buyer/invoices'} className={h.tile} data-dash-due>
+            <span className={h.tileLabel}><Receipt size={14} aria-hidden="true" /> {t('home.amountDue')}</span>
+            <span className={h.tileValue}>{formatPrice(summary.amountDue)}</span>
+            {summary.amountDue > 0
+              ? <span className={h.tileFoot}>{t('home.payNow')} <ArrowRight size={13} aria-hidden="true" /></span>
+              : <span className={`${h.tileFoot} ${h.tileFootMuted}`}>{t('home.nothingToPay')}</span>}
+          </Link>
+        </div>
+      </section>
 
       <BuyerOrderMenu orders={ordersAvailable ? orders : null} onRetry={retryReviews} retrying={reviewLoading} />
 
-      {/* Stats grid — 2 col on mobile, 4 col on md+. */}
-      <div className={styles.dashStatsGrid}>
-        <Card className={styles.dashStat}>
-          <div className={styles.dashStatTop}>
-            <div className={`${styles.dashStatIcon} ${styles.dashStatIconSky}`}><Server size={18} strokeWidth={2} /></div>
+      <div className={h.grid}>
+        <section className={h.card} aria-labelledby="dash-services">
+          <div className={h.cardHead}>
+            <h2 id="dash-services" className={h.cardTitle}>{t('home.servicesTitle')}</h2>
+            <Link href="/buyer/vps" className={h.cardLink}>{t('viewAll')} <ArrowRight size={13} aria-hidden="true" /></Link>
           </div>
-          <div className={styles.dashStatValue}>{activeVps}</div>
-          <div className={styles.dashStatLabel}>{t('statActiveVps')}</div>
-          <div className={styles.dashStatHint}>{t('statActiveVpsHint')}</div>
-        </Card>
-        <Card className={styles.dashStat}>
-          <div className={styles.dashStatTop}>
-            <div className={`${styles.dashStatIcon} ${styles.dashStatIconAmber}`}><Package size={18} strokeWidth={2} /></div>
-            {ordersThisWeek > 0 && (
-              <span className={styles.dashStatTrend}>
-                <TrendingUp size={12} strokeWidth={2.25} /> +{ordersThisWeek}
-              </span>
-            )}
+          <div className={h.bigRow}>
+            <span className={h.big}>{services.running}</span>
+            <span className={h.bigHint}>{t('home.runningOf', { total: services.total })}</span>
           </div>
-          <div className={styles.dashStatValue}>{orders.length}</div>
-          <div className={styles.dashStatLabel}>{t('statOrders')}</div>
-          <div className={styles.dashStatHint}>{t('statOrdersHint', { count: ordersThisWeek })}</div>
-        </Card>
-        <Card className={styles.dashStat}>
-          <div className={styles.dashStatTop}>
-            <div className={`${styles.dashStatIcon} ${styles.dashStatIconOrange}`}><Clock size={18} strokeWidth={2} /></div>
+          <div className={h.meter} aria-hidden="true">
+            <span className={h.segRun} style={{ width: pct(services.running) }} />
+            <span className={h.segDown} style={{ width: pct(services.notRunning) }} />
+            <span className={h.segOther} style={{ width: pct(other) }} />
           </div>
-          <div className={styles.dashStatValue}>{pendingOrders}</div>
-          <div className={styles.dashStatLabel}>{t('statPending')}</div>
-          <div className={styles.dashStatHint}>{t('statPendingHint')}</div>
-        </Card>
-        <Card className={styles.dashStat}>
-          <div className={styles.dashStatTop}>
-            <div className={`${styles.dashStatIcon} ${styles.dashStatIconViolet}`}><HardDrive size={18} strokeWidth={2} /></div>
+          <ul className={h.legend}>
+            <li><span className={`${h.dot} ${h.segRun}`} />{t('home.running')}<b>{services.running}</b></li>
+            <li><span className={`${h.dot} ${h.segDown}`} />{t('home.notRunning')}<b>{services.notRunning}</b></li>
+            <li><span className={`${h.dot} ${h.segOther}`} />{t('home.other')}<b>{other}</b></li>
+          </ul>
+        </section>
+
+        <section className={h.card} aria-labelledby="dash-upcoming">
+          <div className={h.cardHead}>
+            <h2 id="dash-upcoming" className={h.cardTitle}>{t('home.upcomingTitle')}</h2>
+            <Link href="/buyer/invoices" className={h.cardLink}>{t('viewAll')} <ArrowRight size={13} aria-hidden="true" /></Link>
           </div>
-          <div className={styles.dashStatValue}>{vpsInstances.length}</div>
-          <div className={styles.dashStatLabel}>{t('statVps')}</div>
-          <div className={styles.dashStatHint}>{t('statVpsHint')}</div>
-        </Card>
+          {sideFailed && <p className={h.error} role="alert" data-due-error>{t('home.upcomingError')}</p>}
+          {dueRows.length + renewalRows.length === 0 ? (
+            !sideFailed && (
+              <div className={h.empty} data-due-empty>
+                <CheckCircle2 size={28} strokeWidth={1.75} aria-hidden="true" />
+                <span className={h.emptyTitle}>{t('home.upcomingEmpty')}</span>
+                <span className={h.emptyDesc}>{t('home.upcomingEmptyDesc')}</span>
+              </div>
+            )
+          ) : (
+            <ul className={h.dueList}>
+              {dueRows.map((d) => {
+                const Icon = DUE_ICON[d.kind];
+                return (
+                  <li key={`${d.kind}-${d.id}`} className={h.dueRow} data-due-row={d.kind}>
+                    <span className={`${h.dueIcon} ${h.dueIconWarn}`}><Icon size={16} aria-hidden="true" /></span>
+                    <span className={h.dueMain}>
+                      <span className={h.dueName}>{d.label}</span>
+                      <span className={h.dueMeta}>{t(`home.${DUE_KIND[d.kind]}`)}{d.ref ? ` · ${d.ref}` : ''} · {t('home.dueOn', { date: shortDate(d.dueAt) })}</span>
+                    </span>
+                    <span className={h.dueSide}>
+                      <span className={h.dueAmount}>{formatPrice(d.amount)}</span>
+                      <Link href={d.href} className={h.duePay}>{t('home.pay')}</Link>
+                    </span>
+                  </li>
+                );
+              })}
+              {renewalRows.map((r) => (
+                <li key={`renewal-${r.id}`} className={h.dueRow} data-due-row="renewal">
+                  <span className={h.dueIcon}><RefreshCcw size={16} aria-hidden="true" /></span>
+                  <span className={h.dueMain}>
+                    <Link href={r.href} className={h.dueName}>{r.label}</Link>
+                    <span className={h.dueMeta}>{t(r.autoRenew ? 'home.renewsOn' : 'home.endsOn', { date: shortDate(r.at) })}</span>
+                  </span>
+                  <span className={h.dueSide}>
+                    <span className={h.dueAmount}>{formatPrice(r.amount)}</span>
+                    <span className={h.dueTag}>{t(r.autoRenew ? 'home.autoRenew' : 'home.noAutoRenew')}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
 
-      {/* Wallet Balance card — always visible so buyers see their balance. */}
-      <div className={styles.dashWallet}>
-        <div className={styles.dashWalletEyebrow}>
-          <Wallet size={13} className={styles.ico} strokeWidth={2} />
-          {t('walletBalance')}
-        </div>
-        <div className={styles.dashWalletValueRow}>
-          <span className={styles.dashWalletCurrency}>Rp</span>
-          <span className={styles.dashWalletValue}>{formatRupiah(wallet.balance)}</span>
-        </div>
-        <p className={styles.dashWalletHint}>{t('walletHint')}</p>
-        <div className={styles.dashWalletActions}>
-          <Link href="/buyer/wallet" className="btn btn-primary">
-            {t('walletTopUp')} <ArrowRight size={14} />
-          </Link>
-          <Link href="/buyer/wallet" className="btn btn-secondary">
-            <Receipt size={14} /> {t('walletHistory')}
-          </Link>
-        </div>
-      </div>
-
-      {/* VPS Instances (unchanged section, kept for buyers who own servers). */}
       <div className={styles.card}>
         <div className={styles.cardHeader}>
           <h2 className={styles.cardTitle}>{t('myVps')}</h2>
@@ -214,21 +263,25 @@ export default function BuyerDashboard() {
           <>
           <div className={styles.vpsGrid}>
             {vpsInstances.slice(vpsPage * 10, vpsPage * 10 + 10).map((vps) => (
-              <Card key={vps.id} className={styles.vpsCard}>
-                <div className={styles.vpsHeader}>
-                  <Link href={`/buyer/vps/${vps.id}`} className={styles.vpsName}>{vps.hostname || vps.order?.package?.name || 'VPS'}</Link>
-                  <span className={`${styles.statusBadge} ${getStatusClass(vps.status)}`}>
-                    {sl(vps.status)}
-                  </span>
-                </div>
-                <div className={styles.vpsSpecs}>
-                  {/* Effective spec = provisioned base (specs, else package) + purchased add-ons. */}
-                  <div className={styles.vpsSpec}><Cpu size={12} color="#9ca3af" />{(((vps.specs?.vcpu ?? vps.order?.package?.vcpu) || 0) + (vps.addonVcpu || 0)) || '-'} vCPU</div>
-                  <div className={styles.vpsSpec}><Database size={12} color="#9ca3af" />{(() => { const r = ((vps.specs?.ramMb ?? vps.order?.package?.ramMb) || 0) + (vps.addonRamMb || 0); return r ? formatRAM(r) : '-'; })()}</div>
-                  <div className={styles.vpsSpec}><HardDrive size={12} color="#9ca3af" />{(((vps.specs?.diskGb ?? vps.order?.package?.diskGb) || 0) + (vps.addonDiskGb || 0)) || '-'} GB</div>
-                  <div className={styles.vpsSpec}><Globe size={12} color="#9ca3af" />{vps.ipAddress || t('ipPending')}</div>
-                </div>
-              </Card>
+              <Link key={vps.id} href={`/buyer/vps/${vps.order?.orderNumber || vps.id}`} className={h.vpsLink} data-vps-card>
+                <article className={styles.vpsCard}>
+                  <div className={styles.vpsHeader}>
+                    <span className={styles.vpsName}>{vps.hostname || vps.order?.package?.name || 'VPS'}</span>
+                    <span className={`${styles.statusBadge} ${getStatusClass(vps.status)}`}>
+                      {sl(vps.status)}
+                    </span>
+                  </div>
+                  <div className={styles.vpsSpecs}>
+                    {/* Effective spec = provisioned base (specs, else package) + purchased add-ons. */}
+                    <div className={styles.vpsSpec}><Cpu size={12} color="#9ca3af" />{(((vps.specs?.vcpu ?? vps.order?.package?.vcpu) || 0) + (vps.addonVcpu || 0)) || '-'} vCPU</div>
+                    <div className={styles.vpsSpec}><Database size={12} color="#9ca3af" />{(() => { const r = ((vps.specs?.ramMb ?? vps.order?.package?.ramMb) || 0) + (vps.addonRamMb || 0); return r ? formatRAM(r) : '-'; })()}</div>
+                    <div className={styles.vpsSpec}><HardDrive size={12} color="#9ca3af" />{(((vps.specs?.diskGb ?? vps.order?.package?.diskGb) || 0) + (vps.addonDiskGb || 0)) || '-'} GB</div>
+                    {/* NAT VPS: the router endpoint, never the unreachable private IP. */}
+                    <div className={`${styles.vpsSpec} ${h.vpsAddrRow}`}><Globe size={12} color="#9ca3af" /><span className={h.vpsAddress}>{publicVmAddress(vps) || t('ipPending')}</span></div>
+                  </div>
+                  <span className={h.vpsManage}>{t('home.manage')} <ArrowRight size={13} aria-hidden="true" /></span>
+                </article>
+              </Link>
             ))}
           </div>
           {vpsInstances.length > 10 && (
@@ -289,9 +342,7 @@ export default function BuyerDashboard() {
                       <span className={`${styles.statusBadge} ${getStatusClass(order.status)}`}>
                         {sl(order.status)}
                       </span>
-                      <span className={styles.dashRecentDate}>
-                        {new Date(order.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
-                      </span>
+                      <span className={styles.dashRecentDate}>{shortDate(order.createdAt)}</span>
                     </div>
                   </div>
                 </li>
@@ -300,6 +351,6 @@ export default function BuyerDashboard() {
           </ul>
         )}
       </section>
-    </>
+    </div>
   );
 }

@@ -65,7 +65,7 @@ function ConfirmModal({ open, title, message, confirmLabel, danger, onConfirm, o
         maxWidth: 460, width: '90%', boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
       }}>
         <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
-          <AlertTriangle size={28} color={danger ? '#dc2626' : '#0d9488'} style={{ flexShrink: 0 }} />
+          <AlertTriangle size={28} color={danger ? '#dc2626' : 'var(--accent-primary)'} style={{ flexShrink: 0 }} />
           <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
             <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4 }}>{title}</div>
             <div style={{ fontSize: 13, color: 'var(--text-muted-strong)', lineHeight: 1.5 }}>{message}</div>
@@ -253,35 +253,54 @@ export default function BackupPanel({ vpsId, nodeType, backupEnabled, maxSnapsho
       )}
 
       {/* Two-column: Snapshots + Backups */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', gap: 20 }}>
 
         {/* === Snapshots === */}
-        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 10, padding: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+        <div style={{ background: 'var(--bg-card, #ffffff)', border: '1px solid var(--border-color, #e2e8f0)', borderRadius: 16, padding: 24, boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Camera size={18} color="#0d9488" />
-              <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Snapshots</h4>
-              <span style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+              <div style={{ width: 32, height: 32, borderRadius: 8, background: 'color-mix(in srgb, var(--accent-primary) 12%, var(--bg-card))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Camera size={18} color="var(--accent-primary)" />
+              </div>
+              <h4 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>Snapshots</h4>
+              <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 999, background: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}>
                 {snapUsage}/{maxSnapshots} slot
               </span>
             </div>
             <button
               onClick={() => setShowNewSnap(true)}
               disabled={snapUsage >= maxSnapshots}
-              className="btn btn-sm"
+              className="btn"
               style={{
-                background: 'var(--accent-primary)', color: 'var(--text-inverse)', padding: '4px 10px',
+                background: 'var(--accent-primary-dark)', color: '#ffffff', padding: '7px 16px', borderRadius: 12,
+                fontWeight: 600, fontSize: 13, border: 0, boxShadow: '0 1px 2px 0 rgba(249, 115, 22, 0.25)',
+                cursor: snapUsage >= maxSnapshots ? 'not-allowed' : 'pointer',
                 opacity: snapUsage >= maxSnapshots ? 0.5 : 1,
+                display: 'inline-flex', alignItems: 'center', gap: 6, transition: 'all 0.15s ease',
               }}>
-              <Plus size={12} /> {t('create')}
+              <Plus size={14} /> {t('create')}
             </button>
           </div>
-          <div style={{ fontSize: 11, color: '#94a3b8', marginBottom: 8 }}>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 16, lineHeight: 1.5 }}>
             {t('snapDesc')}
           </div>
           {snapshots.length === 0 ? (
-            <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
-              {t('noSnapshots')}
+            <div style={{
+              border: '2px dashed var(--border-color, #e2e8f0)',
+              borderRadius: 16,
+              padding: '36px 20px',
+              textAlign: 'center',
+              background: 'color-mix(in srgb, var(--bg-secondary, #f8fafc) 50%, var(--bg-card, #ffffff))',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginTop: 4,
+            }}>
+              <Camera size={38} color="#94a3b8" style={{ marginBottom: 12 }} />
+              <h4 style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', margin: '0 0 4px' }}>
+                {t('noSnapshots')}
+              </h4>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -335,38 +354,54 @@ export default function BackupPanel({ vpsId, nodeType, backupEnabled, maxSnapsho
         </div>
 
         {/* === Backups === */}
-        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 10, padding: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+        <div style={{ background: 'var(--bg-card, #ffffff)', border: '1px solid var(--border-color, #e2e8f0)', borderRadius: 16, padding: 24, boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <HardDriveDownload size={18} color="#3b82f6" />
-              <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Backups</h4>
-              <span style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+              <div style={{ width: 32, height: 32, borderRadius: 8, background: 'color-mix(in srgb, #3b82f6 12%, var(--bg-card))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <HardDriveDownload size={18} color="#3b82f6" />
+              </div>
+              <h4 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>Backups</h4>
+              <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 999, background: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}>
                 {t('retainDays', { n: backupRetainDays })}
               </span>
             </div>
             {backupEnabled && (
               <button onClick={() => setShowNewBackup(true)}
                 disabled={!!acting}
-                className="btn btn-sm"
-                style={{ background: '#3b82f6', color: 'var(--text-inverse)', padding: '4px 10px' }}>
-                <Plus size={12} /> Backup
+                className="btn"
+                style={{ background: '#2563eb', color: '#ffffff', padding: '7px 16px', borderRadius: 12, fontWeight: 600, fontSize: 13, border: 0, boxShadow: '0 1px 2px 0 rgba(37, 99, 235, 0.25)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, transition: 'all 0.15s ease' }}>
+                <Plus size={14} /> Backup
               </button>
             )}
           </div>
-          <div style={{ fontSize: 11, color: '#94a3b8', marginBottom: 8 }}>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 16, lineHeight: 1.5 }}>
             {t('backupDesc')}
           </div>
           {!backupEnabled ? (
             <div style={{
-              padding: 16, background: 'var(--tw-amber-100)', borderRadius: 6, color: 'var(--tw-amber-800)',
-              fontSize: 12, display: 'flex', gap: 8, alignItems: 'flex-start',
+              padding: '14px 16px', background: 'var(--tw-amber-50)', borderRadius: 12, border: '1px solid var(--tw-amber-200)',
+              color: 'var(--tw-amber-800)', fontSize: 13, display: 'flex', gap: 10, alignItems: 'flex-start', lineHeight: 1.5, marginTop: 4,
             }}>
-              <Info size={14} style={{ flexShrink: 0, marginTop: 1 }} />
+              <Info size={16} color="var(--tw-amber-700)" style={{ flexShrink: 0, marginTop: 2 }} />
               <div>{t('noBackupFeature')}</div>
             </div>
           ) : backups.length === 0 ? (
-            <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
-              {t('noBackups')}
+            <div style={{
+              border: '2px dashed var(--border-color, #e2e8f0)',
+              borderRadius: 16,
+              padding: '36px 20px',
+              textAlign: 'center',
+              background: 'color-mix(in srgb, var(--bg-secondary, #f8fafc) 50%, var(--bg-card, #ffffff))',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginTop: 4,
+            }}>
+              <HardDriveDownload size={38} color="#94a3b8" style={{ marginBottom: 12 }} />
+              <h4 style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', margin: '0 0 4px' }}>
+                {t('noBackups')}
+              </h4>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -436,7 +471,7 @@ export default function BackupPanel({ vpsId, nodeType, backupEnabled, maxSnapsho
 
       {/* Schedule editor */}
       {backupEnabled && (
-        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 10, padding: 16 }}>
+        <div style={{ background: 'var(--bg-card, #ffffff)', border: '1px solid var(--border-color, #e2e8f0)', borderRadius: 16, padding: 24, boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
             <Calendar size={18} color="#8b5cf6" />
             <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>{t('scheduleTitle')}</h4>

@@ -11,7 +11,7 @@ import { Globe, ShieldCheck, Check } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const rupiah = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (url) => (url?.startsWith('http') ? url : `${API_BASE}${url}`);
 
 /**

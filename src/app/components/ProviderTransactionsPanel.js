@@ -25,8 +25,9 @@ const blank = { from: '', to: '', q: '', kind: '', status: '' };
 const rp = value => 'Rp ' + Number(value).toLocaleString('id-ID', { maximumFractionDigits: 2 });
 const date = value => new Date(value).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }) + ' WIB';
 const zeroUsage = row => row.kind === 'RENTAL' && row.status === 'SUCCESS' && row.amountIdr === 0;
-const statusLabel = row => row.kind === 'PREPAYMENT' ? 'Refund dicatat terpisah' : zeroUsage(row) ? 'Tanpa pemotongan' : statuses[row.status];
-const directionLabel = row => row.status !== 'SUCCESS' ? 'Belum ada perpindahan dana' : zeroUsage(row) ? 'Tidak ada pemotongan pada catatan ini' : row.direction === 'IN' ? 'Dibayar buyer' : row.direction === 'OUT' ? 'Dikembalikan ke wallet buyer' : 'Referensi; tidak dijumlah ulang';
+const capReached = row => zeroUsage(row) && row.billingContext?.capReached === true;
+const statusLabel = row => row.kind === 'PREPAYMENT' ? 'Refund dicatat terpisah' : capReached(row) ? 'Batas bulanan tercapai' : zeroUsage(row) ? 'Tanpa pemotongan' : statuses[row.status];
+const directionLabel = row => row.status !== 'SUCCESS' ? 'Belum ada perpindahan dana' : capReached(row) ? 'Sewa bulan ini sudah mencapai harga bulanan; jam ini tidak ditagih' : zeroUsage(row) ? 'Tidak ada pemotongan pada catatan ini' : row.direction === 'IN' ? 'Dibayar buyer' : row.direction === 'OUT' ? 'Dikembalikan ke wallet buyer' : 'Referensi; tidak dijumlah ulang';
 const cell = value => '"' + String(value ?? '').replace(/^[\s\u0000-\u001f]*[=+@-]/, "'$&").replaceAll('"', '""') + '"';
 
 export default function ProviderTransactionsPanel({ provider }) {
@@ -88,7 +89,7 @@ export default function ProviderTransactionsPanel({ provider }) {
     { key: 'server', header: 'Server', render: row => <><strong>{row.serverNo ? `#${row.serverNo}` : 'Nomor belum tersedia'}</strong><div className={a.hint}>{row.ip || row.hostname || '—'}</div><div className={a.hint}>{row.plan} · {row.location}</div><div className={a.hint}>{row.serverStatus}</div></> },
     { key: 'status', header: 'Status transaksi', mobileHeader: true, render: row => <span className={`${a.badge} ${zeroUsage(row) ? '' : row.status === 'SUCCESS' && row.kind !== 'PREPAYMENT' ? a.success : a.warning}`}>{statusLabel(row)}</span> },
     { key: 'amount', header: 'Nominal catatan', align: 'right', render: row => <div className={s.money}><strong className={zeroUsage(row) || row.status !== 'SUCCESS' || row.direction === 'NONE' ? s.neutral : row.direction === 'OUT' ? s.outgoing : s.incoming}>{rp(row.amountIdr)}</strong><div className={a.hint}>{directionLabel(row)}</div>{row.billingContext && <div className={s.monthContext}><span>Total sewa bulan {row.billingContext.month} (UTC)</span><strong>{rp(row.billingContext.chargedIdr)}</strong></div>}</div> },
-    { key: 'detail', header: 'Rincian', mobileFullWidth: true, render: row => <details className={s.detail}><summary>Rincian</summary><p>{row.detail}</p>{row.billingContext && <p>Total bulan UTC mencakup seluruh bulan pemakaian, meskipun filter memilih sebagian hari. Total ini adalah sewa yang ditagih ke buyer.</p>}{row.inferred && <p className={s.outgoing}>Direkonstruksi dari bukti pembayaran pesanan.</p>}<div className={a.hint}>{sources[row.source]}</div><div className={a.code}>ID: {row.recordId}</div></details> },
+    { key: 'detail', header: 'Rincian', mobileFullWidth: true, render: row => <details className={s.detail}><summary>Rincian</summary><p>{row.detail}</p>{row.billingContext && <p>Total bulan UTC mencakup seluruh bulan pemakaian, meskipun filter memilih sebagian hari. Total ini adalah sewa yang ditagih ke buyer.</p>}{row.billingContext?.capReached && <p>Tagihan per jam berhenti setelah total sewa satu bulan (UTC) mencapai harga bulanan. Potongan berjalan lagi mulai tanggal 1 pukul 07.00 WIB (00.00 UTC).</p>}{row.inferred && <p className={s.outgoing}>Direkonstruksi dari bukti pembayaran pesanan.</p>}<div className={a.hint}>{sources[row.source]}</div><div className={a.code}>ID: {row.recordId}</div></details> },
   ];
 
   return <section className={a.root} aria-label={`Riwayat transaksi ${info.name}`}>

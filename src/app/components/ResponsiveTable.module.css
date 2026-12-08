@@ -159,8 +159,3 @@ a.card:hover {
 
 /* Empty state passthrough — caller supplies the node, we just center it. */
 .empty { width: 100%; }
-
-/* Shared refreshed tables, retaining the established phone card layout. */
-.scroll, .card { border-radius: var(--ui-radius); }
-.table th { text-transform: none; letter-spacing: 0; }
-.table td { padding-block: 16px; }

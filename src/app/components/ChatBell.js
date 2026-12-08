@@ -38,7 +38,7 @@ import { subscribeRealtime } from '../lib/realtime';
 import ChatAttachmentPicker from './ChatAttachmentPicker';
 import ChatAttachmentBubble from './ChatAttachmentBubble';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (u) => (!u ? null : u.startsWith('http') ? u : `${API_BASE}${u}`);
 
 // Only ONE mounted ChatBell may emit new-message toasts. Responsive headers

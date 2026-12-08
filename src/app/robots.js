@@ -1,5 +1,3 @@
-
-import { previewFetch } from '@/preview/api.mjs';
 /**
  * /robots.txt — let crawlers index every public page but keep dashboards,
  * auth, and the API surface out of the index. Sitemap reference points
@@ -14,7 +12,7 @@ import { previewFetch } from '@/preview/api.mjs';
  */
 import { SITE_URL } from './lib/seo';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000';
 
 export const revalidate = 300;
 
@@ -28,7 +26,7 @@ const AI_BOTS = [
 
 async function readFlags() {
   try {
-    const res = await previewFetch(`${API_BASE}/api/public/branding`, { next: { revalidate } });
+    const res = await fetch(`${API_BASE}/api/public/branding`, { next: { revalidate } });
     if (!res.ok) return {};
     const b = (await res.json()).branding || {};
     return { blockAi: !!b['seo.blockAiCrawlers'], noindex: !!b['seo.noindexSite'] };

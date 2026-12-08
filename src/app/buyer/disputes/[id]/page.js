@@ -10,6 +10,7 @@ import { StatusBadge, ReasonChip, useResolutionLabel, isResolved } from '../../.
 import DisputeUploader, { AttachmentPreview } from '../../../components/DisputeUploader';
 import styles from '../../../components/dashboard.module.css';
 import { PageSkeleton } from '../../../components/Skeleton';
+import { useBreadcrumbTitle } from '../../../components/Breadcrumbs';
 
 export default function BuyerDisputeDetailPage({ params }) {
   const { id } = use(params);
@@ -77,6 +78,7 @@ export default function BuyerDisputeDetailPage({ params }) {
     }
   }
 
+  useBreadcrumbTitle(dispute?.order?.orderNumber);
   if (loading) return <PageSkeleton />;
   if (!dispute) return <p>{t('notFound')}</p>;
 

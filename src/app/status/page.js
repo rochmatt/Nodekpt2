@@ -1,6 +1,4 @@
 'use client';
-import { previewFetch } from '@/preview/api.mjs';
-
 
 /**
  * Public /status page. Polls /api/public/status every 30s and renders a single
@@ -16,7 +14,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, AlertTriangle, XCircle, RefreshCw, Activity, Globe, ShoppingCart, Server, BarChart2 } from 'lucide-react';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const REFRESH_MS = 30_000;
 
 const STATUS_META = {
@@ -37,6 +35,7 @@ const STATUS_COMPONENTS = ['web', 'checkout', 'provisioning', 'monitoring'];
 
 export default function StatusPage() {
   const t = useTranslations('status');
+  const tc = useTranslations('common');
   const dateLocale = useLocale() === 'id' ? 'id-ID' : 'en-GB';
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -45,7 +44,8 @@ export default function StatusPage() {
 
   const load = useCallback(async () => {
     try {
-      const r = await previewFetch(`${API_BASE}/api/public/status`, { cache: 'no-store' });
+      const r = await fetch(`${API_BASE}/api/public/status`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       setData(d);
       setErr(null);
@@ -63,12 +63,14 @@ export default function StatusPage() {
     return () => clearInterval(t);
   }, [load]);
 
-  const overall = data?.overall || (err ? 'down' : 'operational');
-  const meta = STATUS_META[overall] || STATUS_META.operational;
+  const overall = data?.overall || null;
+  const pendingMeta = { bg: 'var(--bg-card)', fg: 'var(--text-secondary)', dot: 'var(--text-tertiary)', icon: Activity };
+  const meta = STATUS_META[overall] || pendingMeta;
+  const components = data?.components || STATUS_COMPONENTS.map(id => ({ id, status: null }));
   const Icon = meta.icon;
 
   return (
-    <main className="flush-x-sm" style={{ maxWidth: 800, margin: '0 auto', padding: '32px 20px 60px' }}>
+    <section className="flush-x-sm" style={{ maxWidth: 800, margin: '0 auto', padding: '32px 20px 60px' }}>
       <h1 style={{ fontSize: 28, fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
         {t('title')}
       </h1>
@@ -86,15 +88,14 @@ export default function StatusPage() {
         <Icon size={32} />
         <div style={{ flex: 1 }}>
           <div style={{ fontWeight: 800, fontSize: 18 }}>
+            {!overall && (loading ? tc('loading') : t('stateUnknown'))}
             {overall === 'operational' && t('allOk')}
             {overall === 'degraded' && t('someDegraded')}
             {overall === 'down' && t('allDown')}
           </div>
-          {lastFetch && (
-            <div style={{ fontSize: 12, opacity: 0.85, marginTop: 4 }}>
-              {t('updatedAt', { time: new Date(lastFetch).toLocaleString(dateLocale) })}
-            </div>
-          )}
+          <div style={{ fontSize: 12, marginTop: 4, minHeight: '1.6em' }}>
+            {lastFetch ? t('updatedAt', { time: new Date(lastFetch).toLocaleString(dateLocale) }) : '\u00a0'}
+          </div>
         </div>
         <button
           onClick={load}
@@ -114,8 +115,8 @@ export default function StatusPage() {
         {t('components')}
       </h2>
       <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 12, overflow: 'hidden' }}>
-        {(data?.components || []).map((c, i) => {
-          const cm = STATUS_META[c.status] || STATUS_META.operational;
+        {components.map((c, i) => {
+          const cm = STATUS_META[c.status] || pendingMeta;
           const CIcon = COMPONENT_ICONS[c.id] || Activity;
           return (
             // Wraps on a phone: the status pill drops under the text instead of squeezing the
@@ -141,21 +142,16 @@ export default function StatusPage() {
                 display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '5px 12px', borderRadius: 999,
                 background: cm.bg, color: cm.fg, fontSize: 12, fontWeight: 700,
-                flexShrink: 0, marginLeft: 'auto',
+                flexShrink: 0, marginLeft: 'auto', minWidth: 124, justifyContent: 'center',
               }}>
                 <span style={{ width: 8, height: 8, borderRadius: 999, background: cm.dot }} />
-                {t(cm.labelKey)}
+                {cm.labelKey ? t(cm.labelKey) : loading ? tc('loading') : t('stateUnknown')}
               </div>
             </div>
           );
         })}
         {/* Empty / loading state — show only on the very first fetch so a brief
             refresh blip doesn't blank the list. */}
-        {loading && !data && (
-          <div style={{ padding: 40, textAlign: 'center' }}>
-            <div className="spinner" style={{ margin: '0 auto' }} />
-          </div>
-        )}
         {err && !data && (
           <div style={{ padding: 30, textAlign: 'center', color: 'var(--tw-red-700)', fontSize: 13 }}>
             {t('loadFailed', { err })}
@@ -164,10 +160,10 @@ export default function StatusPage() {
       </div>
 
       {/* Latency mini-stats */}
-      {data?.metrics && (
+      {(
         <div style={{ display: 'flex', gap: 16, marginTop: 24, flexWrap: 'wrap' }}>
-          <Stat label="Database" value={data.metrics.dbLatencyMs} unit="ms" />
-          <Stat label="Redis" value={data.metrics.redisLatencyMs} unit="ms" />
+          <Stat label="Database" value={data?.metrics?.dbLatencyMs} unit="ms" />
+          <Stat label="Redis" value={data?.metrics?.redisLatencyMs} unit="ms" />
         </div>
       )}
 
@@ -193,29 +189,28 @@ export default function StatusPage() {
         </a>
       </div>
 
-      <p style={{ marginTop: 32, fontSize: 12, color: '#94a3b8', textAlign: 'center' }}>
-        {t('issuesNotListed')} <a href="mailto:support@nodekpt.com" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>support@nodekpt.com</a>.
+      <p style={{ marginTop: 32, fontSize: 12, color: 'var(--text-muted-strong)', textAlign: 'center' }}>
+        {t('issuesNotListed')} <a href="mailto:support@nodekpt.com" style={{ color: 'var(--accent-link)', fontWeight: 600 }}>support@nodekpt.com</a>.
       </p>
 
       <style>{`
         .sp { animation: stsp 1s linear infinite; }
         @keyframes stsp { to { transform: rotate(360deg); } }
       `}</style>
-    </main>
+    </section>
   );
 }
 
 function Stat({ label, value, unit }) {
-  if (value == null) return null;
   return (
     <div style={{
       flex: '1 1 160px', minWidth: 160,
       background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 10,
       padding: '12px 14px',
     }}>
-      <div style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600, letterSpacing: 0.4, textTransform: 'uppercase' }}>{label}</div>
+      <div style={{ fontSize: 11, color: 'var(--text-muted-strong)', fontWeight: 600, letterSpacing: 0.4, textTransform: 'uppercase' }}>{label}</div>
       <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)', marginTop: 4 }}>
-        {value}<span style={{ fontSize: 12, color: '#94a3b8', marginLeft: 4 }}>{unit}</span>
+        {value ?? '—'}<span style={{ fontSize: 12, color: 'var(--text-muted-strong)', marginLeft: 4 }}>{unit}</span>
       </div>
     </div>
   );

@@ -1,0 +1,180 @@
+{
+  "base": "https://nodekpt.com",
+  "results": [
+    {
+      "name": "public home serves the new build",
+      "passed": true
+    },
+    {
+      "name": "public home fits mobile",
+      "passed": true
+    },
+    {
+      "name": "public optimized product image loads",
+      "passed": false,
+      "error": "page.waitForFunction: Timeout 18000ms exceeded."
+    },
+    {
+      "name": "public closed menu is inert",
+      "passed": true
+    },
+    {
+      "name": "public menu focuses and Escape restores focus",
+      "passed": true
+    },
+    {
+      "name": "public mobile filter has correct visibility",
+      "passed": true
+    },
+    {
+      "name": "public product card navigates through native link",
+      "passed": true
+    },
+    {
+      "name": "public catalog reflows at 320",
+      "passed": true
+    },
+    {
+      "name": "public catalog reflows at 390",
+      "passed": true
+    },
+    {
+      "name": "public catalog reflows at 1440",
+      "passed": true
+    },
+    {
+      "name": "public desktop filter labels survive production",
+      "passed": true
+    },
+    {
+      "name": "public contact controls have labels",
+      "passed": true
+    },
+    {
+      "name": "public status has one main",
+      "passed": true
+    },
+    {
+      "name": "public build assets have no HTTP errors",
+      "passed": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F357c3784dac66f46531f4c0bb2ad3bd5.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F6ad2077b6af1f374cab42e66e032f207.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F71b05dd8907aaf6ca111a613fad32cbe.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fe6cb1810ee89b73ef602fb87b27c6a43.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fdesign%2Fbaremetal.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fbb8ae98eebd914100e2cc94319dbd4ee.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F391bf87de00c2fda2d06d788d698d677.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fd1bceeb518332725b61cb4265ff071b8.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F354aac7a9655e0f891693b87b6799ba2.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fe6cb1810ee89b73ef602fb87b27c6a43.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fdc4e29e87269040039d0493e4d903ef1.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F6ad2077b6af1f374cab42e66e032f207.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F9d8a32be21056903581bb899612e6e8c.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fe6ce9ec31059351b6b969ab30559e88c.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F354aac7a9655e0f891693b87b6799ba2.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F00646cfcd85e2305fc31fa020d662cdf.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F9e423cb5cdacbbca4610c2998a0b9434.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F357c3784dac66f46531f4c0bb2ad3bd5.webp&w=640&q=75'\n+   },\n+   {\n+     status: 404,\n+     url: 'https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F71b05dd8907aaf6ca111a613fad32cbe.webp&w=640&q=75'\n+   }\n+ ]\n- []\n"
+    },
+    {
+      "name": "public pages have no uncaught browser exceptions",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "writesIntercepted": [
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    },
+    {
+      "url": "https://nodekpt.com/cdn-cgi/rum",
+      "method": "POST"
+    }
+  ],
+  "failedResources": [
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F357c3784dac66f46531f4c0bb2ad3bd5.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F6ad2077b6af1f374cab42e66e032f207.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F71b05dd8907aaf6ca111a613fad32cbe.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fe6cb1810ee89b73ef602fb87b27c6a43.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fdesign%2Fbaremetal.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fbb8ae98eebd914100e2cc94319dbd4ee.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F391bf87de00c2fda2d06d788d698d677.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fd1bceeb518332725b61cb4265ff071b8.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F354aac7a9655e0f891693b87b6799ba2.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fe6cb1810ee89b73ef602fb87b27c6a43.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fdc4e29e87269040039d0493e4d903ef1.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F6ad2077b6af1f374cab42e66e032f207.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F9d8a32be21056903581bb899612e6e8c.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2Fe6ce9ec31059351b6b969ab30559e88c.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F354aac7a9655e0f891693b87b6799ba2.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F00646cfcd85e2305fc31fa020d662cdf.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F9e423cb5cdacbbca4610c2998a0b9434.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F357c3784dac66f46531f4c0bb2ad3bd5.webp&w=640&q=75",
+      "status": 404
+    },
+    {
+      "url": "https://nodekpt.com/_next/image?url=%2Fapi%2Fuploads%2Fpackages%2F71b05dd8907aaf6ca111a613fad32cbe.webp&w=640&q=75",
+      "status": 404
+    }
+  ]
+}

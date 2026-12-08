@@ -16,7 +16,7 @@ import { useCart } from '../../lib/cart';
 import { useToast } from '../../components/Toast';
 import { isProxyItem } from '../../lib/proxyLines';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 function absUrl(u) {
   if (!u) return '';

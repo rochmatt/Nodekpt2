@@ -1,6 +1,8 @@
 .promo.promo.promo { width:100%;min-width:0; }
-:global(.nodekpt-repository-update[data-update-theme="dark"]) {--bg-primary:#0a1628;--bg-card:#0f2341;--bg-secondary:#132a4a;--text-primary:#e2e8f0;--border-color:#243f60;}
-:global(.nodekpt-repository-update[data-update-theme="light"]) {--bg-primary:#f5f9fc;--bg-card:#fff;--bg-secondary:#f0f6fc;--text-primary:#16304f;--border-color:#d6e2f1;}
+.promo:global(.nodekpt-repository-update[data-update-theme="dark"]),
+:global(.nodekpt-repository-update[data-update-theme="dark"]) .promo {--bg-primary:#0a1628;--bg-card:#0f2341;--bg-secondary:#132a4a;--text-primary:#e2e8f0;--border-color:#243f60;}
+.promo:global(.nodekpt-repository-update[data-update-theme="light"]),
+:global(.nodekpt-repository-update[data-update-theme="light"]) .promo {--bg-primary:#f5f9fc;--bg-card:#fff;--bg-secondary:#f0f6fc;--text-primary:#16304f;--border-color:#d6e2f1;}
 .promoBody.promoBody.promoBody {padding:12px 14px;border-radius:12px;background:var(--bg-secondary,#f0f6fc);color:var(--text-primary,#16304f);overflow-wrap:anywhere;}
 .coupon_box_inline.coupon_box_inline.coupon_box_inline,.voucher_claim.voucher_claim.voucher_claim {border:1px dashed #82bda4;background:#daf5e9;color:#006442;}
 .neon_purple_glow.neon_purple_glow.neon_purple_glow {background:#100c24;border:1px solid #8456c9;box-shadow:0 0 20px #8b5cf622;}

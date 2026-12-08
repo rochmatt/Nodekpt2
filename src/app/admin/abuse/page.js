@@ -13,7 +13,7 @@ import styles from '../../components/dashboard.module.css';
 import EscapeToClose from '../../components/EscapeToClose';
 import { PageSkeleton } from '../../components/Skeleton';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const CATEGORIES = ['SPAM', 'MALWARE', 'PHISHING', 'COPYRIGHT_DMCA', 'FRAUD', 'NETWORK_ABUSE', 'CSAM', 'OTHER'];
 const STATUSES = ['NEW', 'INVESTIGATING', 'ACTION_TAKEN', 'DISMISSED', 'INVALID'];
 
@@ -362,7 +362,7 @@ function ReportDetail({ report, admins, onClose, onChanged }) {
           <Section title={`Catatan internal (${report.notes?.length || 0})`}>
             <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
               <input className={styles.searchInput} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Tambah catatan…" style={{ flex: 1 }}
-                onKeyDown={(e) => { if (e.key === 'Enter') addNote(); }} />
+                onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) addNote(); }} />
               <button className={`${styles.actionBtn} ${styles.actionBtnSuccess}`} onClick={addNote} disabled={busy}>Tambah</button>
             </div>
             {(report.notes || []).map((n) => (

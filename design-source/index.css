@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-ryusan-dark: #0a1628;
+  --color-ryusan-navy: #0f2341;
+  --color-ryusan-blue: #0064d2;
+  --color-ryusan-blue-light: #1a8cff;
+  --color-ryusan-blue-dark: #0052ab;
+  --color-ryusan-blue-pale: #e6f2ff;
+  --color-ryusan-light: #f5f9fc;
+  --color-ryusan-gray: #687176;
+  --color-ryusan-orange: #ff6b00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: 6s ease-in-out infinite float;
+}
+
+.animate-float-slow {
+  animation: 8s ease-in-out infinite float-slow;
+}
+
+.animate-float-delay-1 {
+  animation: 6s ease-in-out 1s infinite float;
+}
+
+.animate-float-delay-2 {
+  animation: 6s ease-in-out 2s infinite float;
+}
+
+.animate-rotate-slow {
+  animation: 22s linear infinite rotate-slow;
+}
+
+.animate-bounce-soft {
+  animation: 2.5s ease-in-out infinite bounce-soft;
+}
+
+.glass-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.glass-card-dark {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgba(15, 35, 65, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 100, 210, 0.15);
+}

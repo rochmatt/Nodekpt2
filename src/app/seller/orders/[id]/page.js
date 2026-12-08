@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowLeft, CheckCircle2, Clock, Cpu, HardDrive, MapPin, MemoryStick, RefreshCw, Server, User, XCircle, Receipt } from 'lucide-react';
+import { CheckCircle2, Clock, Cpu, HardDrive, MapPin, MemoryStick, RefreshCw, Server, User, XCircle, Receipt } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { osLabel } from '../../../lib/osIcon';
 import useStatusLabel from '../../../lib/useStatusLabel';
@@ -12,6 +12,7 @@ import ContactBuyer from '../../../components/ContactBuyer';
 import OrderIdCell from '../../../components/OrderIdCell';
 import ProvisioningTimeline, { isPrivateIp, resolveProgress } from '../../../components/ProvisioningTimeline';
 import { PageSkeleton } from '../../../components/Skeleton';
+import { useBreadcrumbTitle } from '../../../components/Breadcrumbs';
 import s from '../../../buyer/orders/[id]/orderDetail.module.css';
 
 function Card({ title, Icon, children }) {
@@ -63,9 +64,9 @@ function SellerOrderDetail({ id }) {
   const fmtDate = value => value ? new Date(value).toLocaleString(locale === 'id' ? 'id-ID' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
   const money = value => new Intl.NumberFormat(locale === 'id' ? 'id-ID' : 'en-GB', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(value || 0));
   const refresh = () => { setRefreshing(true); load(); };
+  useBreadcrumbTitle(order?.orderNumber);
   if (loading) return <PageSkeleton />;
-  const back = <Link href="/seller/orders" className={s.back}><ArrowLeft size={15} />{tb('backToOrders')}</Link>;
-  if (!order) return <div className={s.page}>{back}<Card title={t('unavailable')} Icon={XCircle}><p role="alert">{error || t('notFound')}</p><button className="btn btn-secondary" onClick={refresh} disabled={refreshing}>{t('retry')}</button></Card></div>;
+  if (!order) return <div className={s.page}><Card title={t('unavailable')} Icon={XCircle}><p role="alert">{error || t('notFound')}</p><button className="btn btn-secondary" onClick={refresh} disabled={refreshing}>{t('retry')}</button></Card></div>;
 
   const vps = order.vpsInstance;
   const progress = resolveProgress(order.status, vps);
@@ -87,7 +88,6 @@ function SellerOrderDetail({ id }) {
 
   return (
     <div className={s.page}>
-      {back}
       <header className={s.head}>
         <div className={s.headMain}>
           <p className={s.eyebrow}>{tb('pageTitle')}</p>

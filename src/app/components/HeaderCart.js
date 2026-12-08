@@ -19,7 +19,7 @@ import { useTranslations } from 'next-intl';
 import { useCart, cartKey } from '../lib/cart';
 import { CYCLE_BY_ID, labelForCycle } from '../lib/billingCycle';
 
-const API_BASE = '';
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 const absUrl = (u) => (!u ? null : u.startsWith('http') ? u : `${API_BASE}${u}`);
 const formatPrice = (p) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(p || 0);
 

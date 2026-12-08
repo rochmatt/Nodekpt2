@@ -1,0 +1,27 @@
+.panel { margin-bottom: 16px; }
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.header h3 { display: flex; align-items: center; gap: 8px; }
+.hint { margin: 8px 0 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.filter { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+.filter select { max-width: 100%; padding: 8px 10px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; background: var(--bg-card, #fff); color: var(--text-primary); font: inherit; }
+.rows { display: grid; gap: 10px; }
+.row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 16px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; }
+.identity { min-width: 0; }
+.rowTitle { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.id { font-family: var(--font-mono); font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.badge { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 3px 9px; }
+.meta { margin-top: 6px; font-size: 12px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.reference { font-family: var(--font-mono); }
+.amounts { margin: 0; text-align: right; flex-shrink: 0; display: grid; gap: 8px; }
+.amounts dt { color: var(--text-secondary); font-size: 11px; }
+.amounts dd { margin: 2px 0 0; font-size: 15px; font-weight: 700; }
+.amounts .credit { font-size: 13px; color: var(--text-secondary); }
+.error { color: #991b1b; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; font-size: 13px; }
+@media (max-width: 640px) {
+  .row { flex-direction: column; gap: 12px; }
+  .amounts { text-align: left; display: flex; gap: 20px; flex-wrap: wrap; }
+  .controls { width: 100%; }
+  .filter { flex-wrap: wrap; }
+}

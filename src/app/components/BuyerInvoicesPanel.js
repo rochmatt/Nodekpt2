@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
 import { Download, Printer, Wallet, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { api } from '../lib/api';
-import { previewData } from '@/preview/api.mjs';
 import { useToast } from './Toast';
 import InvoicePaymentDialog from './InvoicePaymentDialog';
 import { payable, serviceEnded, serviceText, renewalHref, renewalLinkOnly, groupOf, paidToWallet } from '../lib/invoiceBuyer';
@@ -19,8 +18,8 @@ export default function BuyerInvoicesPanel() {
   const period=i=>i.periodStart||i.periodEnd?`${date(i.periodStart)} – ${date(i.periodEnd)}`:date(i.createdAt);
   const method=i=>paymentMethodLabel({gateway:i.paymentMethod},doc)||'—';
   const {addToast}=useToast();
-  const [rows,setRows]=useState(()=>previewData('/api/buyer/invoices',{role:'BUYER'})?.invoices||[]),[stats,setStats]=useState(()=>previewData('/api/buyer/invoices/summary',{role:'BUYER'})),[loading,setLoading]=useState(false),[error,setError]=useState(false),[summaryError,setSummaryError]=useState(false);
-  const [filter,setFilter]=useState('all'),[page,setPage]=useState(1),[pagination,setPagination]=useState(()=>previewData('/api/buyer/invoices',{role:'BUYER'})?.pagination||{total:3,totalPages:1});
+  const [rows,setRows]=useState([]),[stats,setStats]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(false),[summaryError,setSummaryError]=useState(false);
+  const [filter,setFilter]=useState('all'),[page,setPage]=useState(1),[pagination,setPagination]=useState({total:0,totalPages:0});
   const [draft,setDraft]=useState(emptyFilters),[filters,setFilters]=useState(emptyFilters),[exporting,setExporting]=useState(false),[payment,setPayment]=useState(null);
   const seq=useRef(0),sumSeq=useRef(0),exportPending=useRef(false);
   const query=useCallback(()=>new URLSearchParams({filter,...Object.fromEntries(Object.entries(filters).filter(([,v])=>v))}).toString(),[filter,filters]);
@@ -89,7 +88,7 @@ export default function BuyerInvoicesPanel() {
       </div>
       {pager()}
       {error?<div className={s.empty} role="alert">{t('loadFailed')} <button type="button" className="btn btn-secondary btn-sm" onClick={load}>{t('refresh')}</button></div>:loading?<div className={s.empty} role="status">{t('loading')}</div>:!rows.length?<div className={s.empty}>{t('noneFilter')}</div>:<>
-        <div className={s.tableWrap}><table className={s.table}><thead><tr>{['thInvoice','thStore','thPeriod','thTotal','thStatus','thAction'].map(k=><th scope="col" key={k} className={k==='thPeriod'?s.secondary:''} style={['thTotal','thAction'].includes(k)?{textAlign:'right'}:undefined}>{t(k)}</th>)}</tr></thead><tbody>{rows.map(i=><tr key={i.id}><td><Link className={s.link} href={`/buyer/invoices/${i.invoiceNumber}`}>{i.invoiceNumber}</Link><div className={s.title}>{i.title}</div><div className={s.muted}>{t(i.source==='RENEWAL'?'renewalBadge':'manualBadge')}{serviceText(i)&&` · ${serviceText(i)}`}</div></td><td>{i.seller?.storeName||'NodeKPT'}</td><td className={s.secondary}><div>{period(i)}</div>{i.dueAt&&<div className={s.muted}>{t('thDue')}: {date(i.dueAt)}</div>}</td><td className={s.amount}>{rp(i.totalAmount)}<div className={s.muted}>{method(i)}</div></td><td>{badge(i)}{credit(i)}{blocked(i)}</td><td>{actions(i)}</td></tr>)}</tbody></table></div>
+        <div className={s.tableWrap}><table className={s.table}><thead><tr>{['thInvoice','thStore','thPeriod','thTotal','thStatus','thAction'].map(k=><th scope="col" key={k} className={k==='thPeriod'?s.secondary:''} style={['thTotal','thAction'].includes(k)?{textAlign:'right'}:undefined}>{t(k)}</th>)}</tr></thead><tbody>{rows.map(i=><tr key={i.id}><td><Link className={s.link} href={`/buyer/invoices/${i.invoiceNumber}`}>{i.invoiceNumber}</Link><div className={s.title}>{i.title}</div><div className={s.muted}>{t(i.source==='RENEWAL'?'renewalBadge':i.source==='UPGRADE'?'upgradeBadge':'manualBadge')}{serviceText(i)&&` · ${serviceText(i)}`}</div></td><td>{i.seller?.storeName||'NodeKPT'}</td><td className={s.secondary}><div>{period(i)}</div>{i.dueAt&&<div className={s.muted}>{t('thDue')}: {date(i.dueAt)}</div>}</td><td className={s.amount}>{rp(i.totalAmount)}<div className={s.muted}>{method(i)}</div></td><td>{badge(i)}{credit(i)}{blocked(i)}</td><td>{actions(i)}</td></tr>)}</tbody></table></div>
         <div className={s.cards}>{rows.map(i=><article className={s.card} key={i.id}><div className={s.cardTop}><Link className={s.link} href={`/buyer/invoices/${i.invoiceNumber}`}>{i.invoiceNumber}</Link>{badge(i)}</div><div className={s.title}>{i.title}</div><div className={s.hint}>{i.seller?.storeName||'NodeKPT'} · {period(i)}</div>{i.dueAt&&<div className={s.hint}>{t('thDue')}: {date(i.dueAt)}</div>}<div className={s.amount} style={{textAlign:'left'}}>{rp(i.totalAmount)}</div><div className={s.hint}>{method(i)}</div>{credit(i)}{blocked(i)}{actions(i)}</article>)}</div>
       </>}
       {pager()}

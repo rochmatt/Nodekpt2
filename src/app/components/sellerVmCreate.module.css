@@ -1,4 +1,11 @@
 .panel { border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card, white); padding: 20px; margin-bottom: 20px; color: var(--text-primary); }
+.createPage { width: 100%; max-width: 960px; margin: 0 auto; min-width: 0; }
+.backLink { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text-muted-strong); font-size: 13px; }
+.pageHeader { margin: 12px 0 24px; }
+.pageHeader h1 { margin: 0; color: var(--text-primary); font-size: clamp(24px, 4vw, 30px); letter-spacing: -.025em; }
+.field input[readonly] { background: var(--bg-secondary, #f1f5f9); color: var(--text-secondary); }
+.createPage .actions button { white-space: normal; }
+@media (max-width: 520px) { .createPage .actions button { flex: 1 1 100%; width: 100%; } }
 .header, .dialogHeader { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .header h2, .dialogHeader h2 { margin: 0; font-size: 18px; }
 .muted { color: var(--text-muted-strong); font-size: 13px; line-height: 1.6; }

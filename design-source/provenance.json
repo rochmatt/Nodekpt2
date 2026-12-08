@@ -1,0 +1,17 @@
+{
+  "repository": "rochmatt/nodekpt-test-desain",
+  "heroBlob": "a8f1d8137f9b463bdc968d67eb4546179fb11743",
+  "popupBlob": "a2159617eeeb22bc66dee4a2ebef03bada68cf38",
+  "tailwind": "4.3.3",
+  "sourceSha256": {
+    "HeroLeftContentShowcase.tsx": "fc05df454f39487611d0356ea24ec01d24c895ec8ad922aaaffff7e5c629ad30",
+    "PopupShowcase.tsx": "6b1b7c29051704b9c0e9e7b583392da724fb7ba9471c37f8f1f8c54a5da1544a",
+    "index.css": "f2410758a23f2522a4bf028e6575ba8eab42092287143ff09531fb4eaeef7be0"
+  },
+  "adaptations": [
+    "TypeScript types erased; repository hero content retained",
+    "Production hero omits the demo model switcher, popup buttons, and popup-studio Bento tile; model selection stays in admin",
+    "Tailwind CSS scoped and animation/property names isolated from host styles",
+    "Existing NodeKPT catalog connected through callback props"
+  ]
+}
